@@ -59,6 +59,19 @@
       }
       .brandmark b { color: var(--gold-bright); }
 
+
+      .tabs { display: flex; gap: 8px; }
+      .tab {
+        text-decoration: none; font-weight: 800; font-size: 0.88rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 9px 18px; border-radius: 999px;
+        border: 1px solid var(--card-edge); color: var(--ink-dim); background: #121215;
+      }
+      .tab.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+        box-shadow: 0 4px 16px rgba(216, 171, 74, 0.35);
+      }
       .hero { position: relative; text-align: center; padding: 30px 0 8px; overflow: hidden; }
       .hero::before {
         content: ""; position: absolute; inset: -40% -20% auto; height: 130%;
@@ -194,11 +207,11 @@
   <body>
     <div class="wrap">
       <nav class="topbar">
-        <a class="back" href="../">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-          Games
-        </a>
         <span class="brandmark">CENTER <b>SIX</b></span>
+        <div class="tabs">
+          <a class="tab" href="../">Games</a>
+          <a class="tab on" href="./">Music</a>
+        </div>
       </nav>
 
       <header class="hero">
