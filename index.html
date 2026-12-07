@@ -254,6 +254,33 @@
       .btn-apk:hover { background: #232329; }
       .btn svg { flex: none; }
 
+
+      /* ---------- Top tabs ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(7, 7, 8, 0.88);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid #1e1e23;
+      }
+      .navrow {
+        display: flex; align-items: center; justify-content: space-between;
+        padding-top: 12px; padding-bottom: 12px;
+      }
+      .brandmark { font-family: "Cinzel", Georgia, serif; font-weight: 800; letter-spacing: 0.1em; font-size: 0.95rem; }
+      .brandmark b { color: var(--gold-bright); }
+      .tabs { display: flex; gap: 8px; }
+      .tab {
+        text-decoration: none; font-weight: 800; font-size: 0.88rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 9px 18px; border-radius: 999px;
+        border: 1px solid var(--card-edge); color: var(--ink-dim); background: #121215;
+      }
+      .tab.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+        box-shadow: 0 4px 16px rgba(216, 171, 74, 0.35);
+      }
+
       /* ---------- Footer ---------- */
       footer {
         margin-top: 40px;
@@ -285,6 +312,16 @@
     </style>
   </head>
   <body>
+
+    <nav class="topnav">
+      <div class="wrap navrow">
+        <span class="brandmark">CENTER <b>SIX</b></span>
+        <div class="tabs">
+          <a class="tab on" href="./">Games</a>
+          <a class="tab" href="music/">Music</a>
+        </div>
+      </div>
+    </nav>
     <header class="hero">
       <div class="wrap">
         <div class="hero-logo">
