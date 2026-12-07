@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <style>
       :root{
         --felt:#0e6b3c; --felt-deep:#052e1b;
@@ -167,6 +168,16 @@
       .ghostbtn:hover{ filter:brightness(1.16); transform:translateY(-1px); }
       .ghostbtn:active{ transform:translateY(1px) scale(.97); }
       .dangerbtn{ border-color:rgba(226,72,61,.6); color:#ffb3ab; }
+      /* tabletop (multiplayer pe același telefon) selector */
+      .tablebox{ max-width:820px; margin:1.2rem auto 0; background:linear-gradient(165deg,#125231,var(--panel) 78%); border:2px solid rgba(217,164,65,.45); border-radius:18px; padding:1rem 1.1rem 1.15rem; box-shadow:0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,240,190,.18); }
+      .tablebox h3{ margin:.1rem 0 .3rem; color:var(--gold-bright); font-size:1.3rem; text-align:center; }
+      .tablebox p{ margin:0 auto .7rem; color:var(--ink-dim); font-size:.92rem; line-height:1.5; text-align:center; max-width:560px; }
+      .tcountgrid{ display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin:.4rem 0 .85rem; }
+      .tcount{ width:74px; height:74px; border-radius:50%; cursor:pointer; font-weight:900; font-size:1.5rem; color:var(--ink);
+        border:6px dashed rgba(255,255,255,.9); background:radial-gradient(circle at 35% 30%, #2f6fb8, #173f74 72%);
+        box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 0 0 4px rgba(0,0,0,.22); transition:transform .16s ease, box-shadow .16s; }
+      .tcount small{ display:block; font-size:.52rem; font-weight:800; letter-spacing:.04em; }
+      .tcount.sel{ transform:scale(1.14); box-shadow:0 0 0 3px rgba(245,200,96,.55), 0 10px 22px rgba(0,0,0,.55), 0 0 22px rgba(245,200,96,.4), inset 0 0 0 4px rgba(0,0,0,.22); border-color:var(--gold-bright); }
       .homecards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.8rem; max-width:820px; margin:1rem auto;}
       .homecard{ position:relative; overflow:hidden; background:linear-gradient(165deg,#125231,var(--panel) 78%); border:1px solid rgba(217,164,65,.32); border-radius:16px; padding:1rem 1.1rem; box-shadow:0 10px 24px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,240,190,.14); transition:transform .16s ease, box-shadow .16s ease; }
       .homecard::before{ content:""; position:absolute; left:8%; right:8%; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(245,200,96,.65), transparent); }
@@ -438,8 +449,55 @@
       @keyframes cfall{ to{ transform:translateY(560px) rotate(720deg); opacity:.15; } }
       .trophy{ font-size:3.4rem; text-align:center; animation:bob 1.6s ease-in-out infinite; }
 
+      /* ---------- Tabletop mode (mai mulți oameni, același telefon) ---------- */
+      .seat-inner{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; width:100%; }
+      .felt.tabletop{ grid-template-columns:178px 1fr 178px; min-height:700px; }
+      .felt.tabletop .seat-top .seat-inner{ transform:rotate(180deg); }
+      .felt.tabletop .seat-left .seat-inner{ transform:rotate(90deg); width:300px; }
+      .felt.tabletop .seat-right .seat-inner{ transform:rotate(-90deg); width:300px; }
+      .felt.tabletop .seat-left, .felt.tabletop .seat-right{ overflow:visible; display:grid; place-items:center; }
+      .felt.tabletop .hand{ min-height:calc(clamp(46px,11vw,68px)*1.4 + 16px); padding-top:14px; }
+      .felt.tabletop .card{ --cw:clamp(46px,11vw,68px); }
+      .pcontrols{ display:flex; gap:.35rem; flex-wrap:wrap; justify-content:center; align-items:center; margin-top:4px; max-width:320px; }
+      .pbtn{ border-radius:999px; padding:.42rem .8rem; font-weight:800; font-size:.82rem; cursor:pointer; color:#eaf7ee;
+        background:linear-gradient(180deg,#1a8150,#0b4d2a); border:1.5px solid rgba(245,200,96,.65); box-shadow:0 4px 10px rgba(0,0,0,.45); }
+      .pbtn.primary{ background:linear-gradient(180deg,#ffd97a,#cf942f); color:#241a04; border-color:#8a6420; }
+      .pbtn.drawb{ background:linear-gradient(180deg,#cd4250,#67121a); color:#ffe9e4; }
+      .pbtn:disabled{ opacity:.4; cursor:not-allowed; }
+      .pbtn.macaoab{ display:none; position:relative; overflow:hidden; background:linear-gradient(180deg,#ff8266,#a81c0c); color:#fff; border:2px solid #ffd9d2; animation:bannerpulse .5s ease-in-out infinite; }
+      .pbtn.macaoab.show{ display:inline-block; }
+      .pbtn.macaoab .mbar{ position:absolute; left:0; bottom:0; height:4px; background:#ffe9ad; width:100%; }
+      .phint{ font-size:.72rem; color:var(--ink-dim); text-align:center; max-width:300px; line-height:1.3; min-height:1em; }
+      .turndot{ display:inline-block; width:.6em; height:.6em; border-radius:50%; background:var(--gold-bright); box-shadow:0 0 8px var(--gold-bright); margin-right:.3em; }
+      body.tablemode #controls, body.tablemode #hintLine{ display:none; }
+
+      /* ---------- Online ---------- */
+      .onlineoff{ background:linear-gradient(180deg,#8a5a10,#664106); border:1.5px solid var(--amber); color:#ffedbe; border-radius:12px; padding:.7rem .9rem; font-weight:700; text-align:center; margin-bottom:.8rem; line-height:1.5; }
+      .fld{ display:block; font-weight:700; font-size:.9rem; margin:.4rem 0 .7rem; color:var(--ink); }
+      .txtin{ display:block; width:100%; box-sizing:border-box; margin-top:.3rem; padding:.6rem .8rem; border-radius:12px; border:1.5px solid rgba(217,164,65,.55); background:rgba(0,0,0,.35); color:var(--ink); font-size:1rem; font-family:inherit; }
+      .txtin:focus{ outline:2px solid var(--gold-bright); outline-offset:1px; }
+      .codein{ text-transform:uppercase; letter-spacing:.35em; font-weight:900; font-size:1.25rem; text-align:center; }
+      .onlinecols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:.8rem; margin-top:.6rem; }
+      .onlinecard{ background:rgba(0,0,0,.25); border:1px solid rgba(217,164,65,.3); border-radius:14px; padding:.9rem 1rem; }
+      .onlinecard h3{ margin:.1rem 0 .35rem; }
+      .onlinecard p{ font-size:.9rem; }
+      .onlinemsg{ min-height:1.3em; text-align:center; font-weight:700; color:#ffe9ad; margin:.6rem 0 0; }
+      .roomcode{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1.9rem; letter-spacing:.3em; color:var(--gold-bright); background:rgba(0,0,0,.4); border:1.5px dashed rgba(217,164,65,.7); border-radius:12px; padding:.15rem .4rem .15rem .7rem; display:inline-block; }
+      .lobbyplayers{ display:flex; flex-direction:column; gap:.45rem; max-width:420px; margin:.7rem auto 0; }
+      .lobbyplayer{ display:flex; align-items:center; gap:.6rem; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:.45rem .8rem; font-weight:700; }
+      .lobbyplayer .lav{ font-size:1.4rem; }
+      .lobbyplayer .ltag{ margin-left:auto; font-size:.7rem; letter-spacing:.06em; font-weight:800; color:#ffe9ad; background:rgba(0,0,0,.4); border:1px solid rgba(245,200,96,.4); padding:.1rem .5rem; border-radius:999px; text-transform:uppercase; }
+      .tcount.small{ width:56px; height:56px; font-size:1.1rem; border-width:5px; }
+      .tcount.small.sel{ transform:scale(1.14); }
+      .ghostbtn.on{ background:linear-gradient(180deg,#ffd97a,#cf942f); color:#231a05; border-color:#8a6420; }
+      .fillrow{ display:flex; gap:.5rem; flex-wrap:wrap; margin:.3rem 0 .8rem; }
+
       /* ---------- Responsive ---------- */
       @media (max-width:680px){
+        .felt.tabletop{ grid-template-columns:104px 1fr 104px; min-height:620px; }
+        .felt.tabletop .seat-left .seat-inner, .felt.tabletop .seat-right .seat-inner{ width:250px; }
+        .felt.tabletop .card{ --cw:clamp(38px,10vw,54px); }
+        .pbtn{ font-size:.74rem; padding:.36rem .6rem; }
         .felt{ grid-template-columns:66px 1fr 66px; padding:12px 8px 10px; min-height:480px; border-radius:52px / 44px;}
         .rail{ border-radius:62px / 52px; padding:8px; }
         .ovalring{ inset:10px 12px; }
@@ -479,6 +537,7 @@
       <div class="brand">MACAUA<small>JOC DE CĂRȚI ROMÂNESC</small></div>
       <nav class="mainnav">
         <button class="navbtn" data-nav="home">Joacă</button>
+        <button class="navbtn" data-nav="online">Online</button>
         <button class="navbtn" data-nav="champ">Campionat</button>
         <button class="navbtn" data-nav="rules">Cum se joacă</button>
         <button class="navbtn" data-nav="board">Clasament</button>
@@ -505,7 +564,7 @@
           <div class="ambcard am3" aria-hidden="true"><span>7</span><span class="fs">♣</span></div>
           <h1>MACAUA</h1>
           <div class="suits"><span class="b">♠</span><span class="r">♥</span><span class="b">♣</span><span class="r">♦</span></div>
-          <p>Clasicul joc românesc de cărți: scapă primul de toate cărțile, strigă <b>MACAOA!</b> la ultima carte și lasă-i pe ceilalți cu punctele de penalizare. Tu contra trei adversari, la masa verde.</p>
+          <p>Clasicul joc românesc de cărți: scapă primul de toate cărțile, strigă <b>MACAOA!</b> la ultima carte și lasă-i pe ceilalți cu punctele de penalizare. Joacă singur contra adversarilor, sau la masă cu prietenii, pe același telefon.</p>
         </div>
         <h2 style="text-align:center;margin:.6rem 0 0;">Alege dificultatea și intră la masă</h2>
         <div class="diffgrid" id="diffGrid">
@@ -526,7 +585,27 @@
           </button>
         </div>
         <div style="text-align:center;">
-          <button class="bigbtn" id="startQuickBtn">🎴 Începe meciul</button>
+          <button class="bigbtn" id="startQuickBtn">🎴 Începe meciul (singur, contra roboților)</button>
+        </div>
+        <div class="tablebox">
+          <h3>👥 La masă — 2, 3 sau 4 jucători, același telefon</h3>
+          <p>Pune telefonul <b>plat pe masă</b>, fiecare jucător stă pe o latură. Fiecare își vede mâna și butoanele pe latura lui, <b>rotite spre el</b> — adversarul de vizavi le vede cu susul în jos, exact ca la masa reală. Pachetul și cartea de pe masă rămân în centru, pentru toată lumea. Fără dat telefonul din mână în mână, fără ecrane de acoperire.</p>
+          <div class="tcountgrid" id="tcountGrid">
+            <button class="tcount sel" data-tcount="2">2<small>JUCĂTORI</small></button>
+            <button class="tcount" data-tcount="3">3<small>JUCĂTORI</small></button>
+            <button class="tcount" data-tcount="4">4<small>JUCĂTORI</small></button>
+          </div>
+          <div style="text-align:center;">
+            <button class="bigbtn" id="startTableBtn">🪑 Așază-te la masă</button>
+          </div>
+          <p style="margin:.6rem auto 0;font-size:.82rem;">Jucătorul 1 jos · Jucătorul 2 vizavi (sus, rotit 180°) · la 3–4 jucători, ceilalți pe laturile stânga și dreapta, fiecare rotit spre exterior.</p>
+        </div>
+        <div class="tablebox">
+          <h3>🌐 Online — fiecare pe telefonul lui, de oriunde</h3>
+          <p>Gazda creează o cameră și primește un <b>cod de 5 caractere</b>; prietenii intră cu codul de pe telefoanele lor și toată lumea stă la aceeași masă, fiecare cu cărțile lui, fiecare pe latura lui. 2–4 jucători, iar locurile libere pot fi umplute de roboți. E nevoie de conexiune la internet.</p>
+          <div style="text-align:center;">
+            <button class="bigbtn" id="goOnlineBtn">🌐 Joacă online</button>
+          </div>
         </div>
         <div class="homecards">
           <div class="homecard">
@@ -595,6 +674,57 @@
         <div class="logwrap"><h4>Jurnalul mesei</h4><div id="log"></div></div>
       </section>
 
+      <!-- ============ ONLINE ============ -->
+      <section id="screen-online" class="screen">
+        <div class="panel">
+          <h2>🌐 Macaua online — fiecare pe telefonul lui</h2>
+          <p>Nu mai trebuie să stați în jurul aceluiași telefon: gazda creează o cameră și primește un <b>cod</b>, prietenii intră cu codul de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile — exact aceleași ca la masă: 54 de cărți, atacuri care se adună, 7 anulează, 4 = stai o tură, MACAOA! la ultima carte.</p>
+          <div id="onlineOffline" class="onlineoff" style="display:none;">📡 Nu ai conexiune la internet acum. Modul online are nevoie de internet — celelalte moduri (singur, campionat, la masă) merg perfect și fără.</div>
+          <div id="onlineMain">
+            <label class="fld">Numele tău la masă
+              <input id="onlineName" class="txtin" type="text" maxlength="14" placeholder="ex.: Marian" autocomplete="off" />
+            </label>
+            <div class="onlinecols">
+              <div class="onlinecard">
+                <h3>👑 Creează o cameră</h3>
+                <p>Primești un cod de 5 caractere pe care îl spui prietenilor. Tu apeși Start când toată lumea e înăuntru.</p>
+                <div class="fld" style="margin-bottom:.2rem;">Locuri la masă</div>
+                <div class="tcountgrid" id="seatCountGrid" style="justify-content:flex-start;margin:.2rem 0 .6rem;">
+                  <button class="tcount small" data-scount="2" type="button">2</button>
+                  <button class="tcount small" data-scount="3" type="button">3</button>
+                  <button class="tcount small sel" data-scount="4" type="button">4</button>
+                </div>
+                <div class="fld" style="margin-bottom:.2rem;">Locurile libere</div>
+                <div class="fillrow">
+                  <button class="ghostbtn on" id="fillYes" type="button">🤖 Le umplu roboții</button>
+                  <button class="ghostbtn" id="fillNo" type="button">Doar oameni</button>
+                </div>
+                <button class="bigbtn" id="createRoomBtn" type="button">Creează cameră</button>
+              </div>
+              <div class="onlinecard">
+                <h3>🚪 Intră cu cod</h3>
+                <p>Un prieten a creat deja o cameră? Scrie codul primit de la el și intră la masă.</p>
+                <label class="fld">Codul camerei
+                  <input id="joinCode" class="txtin codein" type="text" maxlength="5" placeholder="•••••" autocomplete="off" />
+                </label>
+                <button class="bigbtn" id="joinRoomBtn" type="button">Intră în cameră</button>
+              </div>
+            </div>
+            <p class="onlinemsg" id="onlineMsg"></p>
+          </div>
+          <div id="onlineLobby" style="display:none;">
+            <h3 style="text-align:center;margin-bottom:.2rem;">Camera <span class="roomcode" id="lobbyCode">-----</span></h3>
+            <p id="lobbyHint" style="text-align:center;color:var(--ink-dim);"></p>
+            <div class="lobbyplayers" id="lobbyPlayers"></div>
+            <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
+              <button class="bigbtn" id="lobbyStartBtn" type="button">▶ Start meci</button>
+              <button class="ghostbtn dangerbtn" id="lobbyLeaveBtn" type="button">Părăsește camera</button>
+            </div>
+            <p class="onlinemsg" id="lobbyMsg"></p>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ CHAMPIONSHIP ============ -->
       <section id="screen-champ" class="screen">
         <div class="panel">
@@ -625,6 +755,10 @@
           <p>Când o mutare te lasă cu <b>exact o carte</b> în mână, trebuie să strigi <b>„MACAOA!"</b>. În jocul de față ai la dispoziție aproximativ 4 secunde să apeși butonul mare roșu MACAOA!. Dacă nu strigi la timp, tragi <b>5 cărți de pedeapsă</b>. Dacă scapi de toate cărțile, ai câștigat — nu trebuie strigat nimic.</p>
           <h3>Punctajul (la finalul mâinii)</h3>
           <p>Fiecare carte rămasă în mână valorează puncte de penalizare: cărțile cu numere = valoarea lor (2–10), <b>As = 1</b>, <b>Valet (J) = 2</b>, <b>Damă (Q) = 3</b>, <b>Popă (K) = 4</b>, <b>7 = 25</b>, <b>Joker = 50</b>. Câștigătorul mâinii primește suma tuturor punctelor de penalizare ale adversarilor. De aceea un 7 sau un Joker prins în mână la final ustură rău!</p>
+          <h3>Modul „La masă" (2–4 jucători, același telefon)</h3>
+          <p>Alege numărul de jucători din ecranul principal și pune telefonul plat pe masă. Fiecare jucător stă pe o latură: mâna lui și butoanele lui (<b>Pune cărțile</b>, <b>Trage o carte</b>, <b>MACAOA!</b>) apar pe latura respectivă, rotite spre el — jos normal, sus rotit la 180°, iar pe laterale rotit spre exterior. Doar jucătorul la rând are cărțile luminate și butoanele active; ceilalți își văd mâna, dar nu pot muta. Regulile, atacurile și punctajul sunt exact aceleași ca în jocul singur. Nu există ecran de trecere a telefonului: fiecare își vede cărțile doar din locul lui, ca la o masă adevărată.</p>
+          <h3>Modul „Online" (fiecare pe telefonul lui)</h3>
+          <p>Din ecranul principal, apasă <b>Joacă online</b>: gazda creează o cameră și primește un cod de 5 caractere, iar ceilalți intră cu codul, de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile pentru toată lumea, iar fiecare jucător își vede mâna jos, pe latura lui. Dacă un jucător se deconectează în timpul meciului, un robot îi ține locul și jocul merge mai departe; dacă se deconectează gazda, meciul se încheie pentru toți. Modul online are nevoie de conexiune la internet.</p>
           <h3>Un cuvânt despre reguli</h3>
           <p>Macaua nu are o federație oficială, iar regulile diferă de la o regiune la alta și de la o casă la alta. Varianta din acest joc este cea mai jucată variantă românească online: <b>4 = stai o tură</b>, <b>7 = anulează atacul</b>, <b>Asul și Jokerul schimbă culoarea</b>. În unele zone, 7-le schimbă culoarea și Asul te face să stai o tură — aceea este o variantă diferită, care nu se aplică aici.</p>
           <div style="text-align:center;margin-top:1rem;"><button class="bigbtn" data-nav="home">Hai la masă!</button></div>
@@ -676,6 +810,17 @@
       </div>
     </div>
 
+    <!-- Host disconnected (online) -->
+    <div class="overlay" id="hostDownOverlay">
+      <div class="modal">
+        <h2>📡 Gazda s-a deconectat</h2>
+        <p style="text-align:center;color:var(--ink-dim);">Legătura cu gazda s-a pierdut, așa că meciul s-a încheiat pentru toată lumea. Cere un cod nou și jucați din nou.</p>
+        <div class="centerbtns">
+          <button class="bigbtn" id="hostDownBtn">Înapoi la meniu</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast"></div>
 
     <script>
@@ -687,6 +832,7 @@
     const rand = (n) => Math.floor(Math.random() * n);
     const pick = (arr) => arr[rand(arr.length)];
     function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rand(i+1); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+    function escapeHtml(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch])); }
 
     const SUITS = ["S","H","D","C"];
     const SUIT_SYM = { S:"♠", H:"♥", D:"♦", C:"♣" };
@@ -912,35 +1058,69 @@
     let aiTimer = null;
     let macaoaInt = null, macaoaDeadline = 0;
     let selectedDiff = "mediu";
+    let selectedTCount = 2;
 
     function topCard(){ return G.discard[G.discard.length-1]; }
     function suitInForce(){ return G.suit; }
-    function nextIdx(pi, dir){ return mod(pi + (dir || 1), 4); }
+    function nPlayers(){ return G ? G.players.length : 4; }
+    function nextIdx(pi, dir){ return mod(pi + (dir || 1), nPlayers()); }
+    /* seat slot for a player: 0=jos, 1=stânga, 2=sus, 3=dreapta (elementele #seat0..#seat3) */
+    function seatOf(pi){
+      if(!G) return pi;
+      if(G.mode === "table" || G.mode === "online"){
+        if(G.players.length === 2) return pi === 0 ? 0 : 2;
+        if(G.players.length === 3) return [0,1,2][pi];
+        return pi;
+      }
+      return pi;
+    }
+    function seatEl(pi){ return $("#seat" + seatOf(pi)); }
+    function activeHuman(){ return G && !G.over && G.players[G.turn] && G.players[G.turn].human ? G.turn : -1; }
 
-    function newGameState(mode, diff, round){
+    function newGameState(mode, diff, round, numPlayers){
       const deck = shuffle(buildDeck());
-      const names = (mode === "champ" && ROUNDS[round].names) ? ROUNDS[round].names : BASE_NAMES;
-      const avatars = (mode === "champ" && ROUNDS[round].avatars) ? ROUNDS[round].avatars : BASE_AVATARS;
-      const players = [{ name:"Tu", avatar:"😎", mood:null, hand:[], human:true, diff:null }];
-      for(let i=0;i<3;i++) players.push({ name:names[i], avatar:avatars[i], mood:null, hand:[], human:false, diff:diff });
+      let players;
+      if(mode === "table"){
+        const avs = ["😎","🤠","😄","🥳"];
+        players = [];
+        for(let i=0;i<numPlayers;i++) players.push({ name:"Jucător " + (i+1), avatar:avs[i], mood:null, hand:[], human:true, diff:null });
+      } else if(mode === "online"){
+        players = [{ name: NET.myName || "Gazda", avatar:"😎", mood:null, hand:[], human:true, diff:null, remote:false }];
+        NET.guests.forEach((g, i) => { g.pi = i + 1; players.push({ name:g.name, avatar:g.avatar, mood:null, hand:[], human:true, diff:null, remote:true }); });
+        if(NET.fillAI){
+          let ai = 0;
+          while(players.length < NET.seatCount){
+            players.push({ name: BASE_NAMES[ai % BASE_NAMES.length], avatar: BASE_AVATARS[ai % BASE_AVATARS.length], mood:null, hand:[], human:false, diff:"mediu", remote:false });
+            ai++;
+          }
+        }
+      } else {
+        const names = (mode === "champ" && ROUNDS[round].names) ? ROUNDS[round].names : BASE_NAMES;
+        const avatars = (mode === "champ" && ROUNDS[round].avatars) ? ROUNDS[round].avatars : BASE_AVATARS;
+        players = [{ name:"Tu", avatar:"😎", mood:null, hand:[], human:true, diff:null }];
+        for(let i=0;i<3;i++) players.push({ name:names[i], avatar:avatars[i], mood:null, hand:[], human:false, diff:diff });
+      }
+      const weak = {};
+      players.forEach((p,i) => weak[i] = new Set());
       return {
         mode, diff, round, players,
         draw: deck, discard: [], suit: null,
         turn: 0, pendingAttack: null, pendingSkip: 0,
         drewCardId: null, over:false, winner:-1, statsDone:false,
-        weak: { 0:new Set(), 1:new Set(), 2:new Set(), 3:new Set() },
+        weak: weak,
         discardIds: new Set(), lastPlay: null, dealing: true,
-        log: [], macaoaPending:false
+        log: [], macaoaPending:false, macaoaFor:-1
       };
     }
-    function sortHumanHand(){
+    function sortHand(pi){
       const order = { S:0, H:1, D:2, C:3 };
-      G.players[0].hand.sort((a,b) => {
+      G.players[pi].hand.sort((a,b) => {
         if(a.joker || b.joker) return a.joker ? 1 : -1;
         if(a.suit !== b.suit) return order[a.suit] - order[b.suit];
         return RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank);
       });
     }
+    function sortHumanHand(){ sortHand(0); }
     function logMsg(txt){
       G.log.push(txt);
       if(G.log.length > 60) G.log.shift();
@@ -951,7 +1131,7 @@
       const p = G.players[pi];
       if(mood) p.mood = mood;
       if(text){
-        const seat = $("#seat"+pi);
+        const seat = seatEl(pi);
         if(seat){
           let b = seat.querySelector(".bubble");
           if(!b){ b = document.createElement("div"); b.className = "bubble"; seat.appendChild(b); }
@@ -965,12 +1145,13 @@
     /* ================= SCREEN NAV ================= */
     function showScreen(name){
       $$(".screen").forEach(s => s.classList.remove("active"));
-      const map = { home:"screen-home", game:"screen-game", champ:"screen-champ", rules:"screen-rules", board:"screen-board" };
+      const map = { home:"screen-home", game:"screen-game", champ:"screen-champ", rules:"screen-rules", board:"screen-board", online:"screen-online" };
       $("#"+map[name]).classList.add("active");
       $$(".navbtn[data-nav]").forEach(b => b.classList.toggle("on", b.dataset.nav === name));
       if(name === "champ") renderChamp();
       if(name === "board") renderBoard();
       if(name === "home") renderHomeTeasers();
+      if(name === "online") renderOnline();
       window.scrollTo({ top:0 });
     }
     function renderHomeTeasers(){
@@ -984,15 +1165,26 @@
     }
 
     /* ================= START / DEAL ================= */
-    function startGame(mode, diff, round){
+    function startGame(mode, diff, round, numPlayers){
       clearTimeout(aiTimer); stopMacaoaTimer();
       SEL = new Set(); busy = true;
-      G = newGameState(mode, diff, round);
+      G = newGameState(mode, diff, round, numPlayers);
       showScreen("game");
-      $("#gameModeBadge").textContent = mode === "champ" ? ("🏆 " + ROUNDS[round].name) : "Meci rapid";
-      $("#gameDiffBadge").textContent = "Dificultate: " + DIFF_LABEL[diff];
+      document.body.classList.toggle("tablemode", mode === "table");
+      $("#felt").classList.toggle("tabletop", mode === "table");
+      // ascunde locurile nefolosite la masă (ex. 2 jucători = doar jos + sus)
+      for(let s=0;s<4;s++){
+        const used = G.players.some((p,pi) => seatOf(pi) === s);
+        const el = $("#seat"+s);
+        if(el) el.style.display = used ? "" : "none";
+      }
+      $("#gameModeBadge").textContent = mode === "champ" ? ("🏆 " + ROUNDS[round].name) : (mode === "table" ? ("🪑 La masă · " + G.players.length + " jucători") : (mode === "online" ? ("🌐 Online · Camera " + NET.code) : "Meci rapid"));
+      $("#gameDiffBadge").textContent = mode === "table" ? "Toți jucătorii sunt oameni" : (mode === "online" ? "Tu ești gazda 🌐" : ("Dificultate: " + DIFF_LABEL[diff]));
       $("#log").innerHTML = "";
-      logMsg(mode === "champ" ? "🏆 " + ROUNDS[round].name + " — dificultate " + DIFF_LABEL[diff] + ". Baftă!" : "Meci nou — dificultate " + DIFF_LABEL[diff] + ". Baftă!");
+      logMsg(mode === "champ" ? "🏆 " + ROUNDS[round].name + " — dificultate " + DIFF_LABEL[diff] + ". Baftă!"
+        : mode === "table" ? "🪑 Meci la masă cu " + G.players.length + " jucători — telefonul stă plat, fiecare pe latura lui. Baftă tuturor!"
+        : mode === "online" ? "🌐 Meci online în camera " + NET.code + " — fiecare pe telefonul lui. Baftă tuturor!"
+        : "Meci nou — dificultate " + DIFF_LABEL[diff] + ". Baftă!");
       renderAll();
       dealSequence();
     }
@@ -1000,12 +1192,13 @@
     async function dealSequence(){
       // cards fly from the deck to each player, one by one
       for(let roundN = 0; roundN < 5; roundN++){
-        for(let pi = 0; pi < 4; pi++){
+        for(let pi = 0; pi < nPlayers(); pi++){
           const c = G.draw.pop();
           G.players[pi].hand.push(c);
-          if(pi === 0) sortHumanHand();
+          if(G.players[pi].human) sortHand(pi);
           renderAll();
-          const fromEl = $("#drawPile"), toEl = pi === 0 ? $("#seat0 .hand") || $("#seat0") : $("#seat"+pi+" .avatar");
+          const seat = seatEl(pi);
+          const fromEl = $("#drawPile"), toEl = G.players[pi].human ? (seat.querySelector(".hand") || seat) : seat.querySelector(".avatar");
           flyCard(null, fromEl, toEl, true);
           AU.slide();
           await sleep(85);
@@ -1044,41 +1237,78 @@
         const c = G.draw.pop();
         p.hand.push(c); drawn.push(c);
       }
-      if(pi === 0) sortHumanHand();
+      if(p.human) sortHand(pi);
       return drawn;
     }
 
     /* ================= RENDER ================= */
     function renderAll(){ renderSeats(); renderCenter(); renderControls(); }
+    function playerControlsHTML(pi){
+      // butoanele jucătorului, pe latura lui — doar în modul La masă
+      if(!G || G.mode !== "table") return "";
+      const p = G.players[pi];
+      const isTurn = G.turn === pi && !G.over && !G.dealing;
+      const macaoaHere = G.macaoaPending && G.macaoaFor === pi;
+      if(macaoaHere){
+        return '<div class="pcontrols"><button type="button" class="pbtn macaoab show" data-act="macaoa" data-pi="'+pi+'">📣 MACAOA!<span class="mbar"></span></button></div>'
+          + '<div class="phint">Repede, ' + escapeHtml(p.name) + ' — ai o singură carte!</div>';
+      }
+      if(!isTurn) return "";
+      const chk = !busy ? selectionCheck(pi) : { ok:false };
+      const canPlay = !busy && chk.ok;
+      let h = '<div class="pcontrols">'
+        + '<button type="button" class="pbtn primary" data-act="play" data-pi="'+pi+'" ' + (canPlay ? "" : "disabled") + '>Pune cărțile</button>';
+      if(G.pendingAttack) h += '<button type="button" class="pbtn drawb" data-act="draw" data-pi="'+pi+'" ' + (busy ? "disabled" : "") + '>Trage +' + G.pendingAttack.total + '</button>';
+      else if(!G.pendingSkip && !G.drewCardId) h += '<button type="button" class="pbtn drawb" data-act="draw" data-pi="'+pi+'" ' + (busy ? "disabled" : "") + '>Trage o carte</button>';
+      if(G.drewCardId) h += '<button type="button" class="pbtn" data-act="end" data-pi="'+pi+'">Termină tura</button>';
+      if(G.pendingSkip > 0 && !G.pendingAttack) h += '<button type="button" class="pbtn" data-act="skip" data-pi="'+pi+'">Stai o tură</button>';
+      h += "</div>";
+      let hint = "";
+      if(G.pendingAttack) hint = "Atac +" + G.pendingAttack.total + " peste tine: răspunde cu 2, 3, Joker sau 7.";
+      else if(G.pendingSkip > 0) hint = "Ai de stat — pune un 4 ca să-l dai mai departe, sau stai o tură.";
+      else if(G.drewCardId) hint = "Ai tras o carte: pune-o dacă se potrivește, sau termină tura.";
+      else if(SEL.size && !chk.ok) hint = chk.msg;
+      else if(SEL.size) hint = "Selecție bună — apasă «Pune cărțile».";
+      else hint = "Atinge o carte luminată ca s-o selectezi.";
+      h += '<div class="phint">' + hint + "</div>";
+      return h;
+    }
     function renderSeats(){
       if(!G) return;
-      for(let pi=0; pi<4; pi++){
-        const seat = $("#seat"+pi);
+      for(let s=0;s<4;s++){ const el = $("#seat"+s); if(el && !G.players.some((p,pi) => seatOf(pi) === s)){ el.innerHTML = ""; el.classList.remove("active"); } }
+      for(let pi=0; pi<nPlayers(); pi++){
+        const seat = seatEl(pi);
         if(!seat) continue;
         const p = G.players[pi];
         const active = G.turn === pi && !G.over;
-        let html = '<div class="bubble"></div>'
-          + '<div class="avatar">' + (p.mood || p.avatar) + "</div>"
-          + '<div class="pname">' + p.name + "</div>"
-          + (p.human ? "" : '<span class="diffbadge">' + DIFF_LABEL[p.diff] + "</span>")
+        const showHand = G.mode === "online" ? pi === 0 : p.human;
+        let badgeHtml = "";
+        if(G.mode === "online" && pi !== 0) badgeHtml = '<span class="diffbadge">' + (p.remote ? "🌐 Online" : DIFF_LABEL[p.diff]) + "</span>";
+        else if(!p.human) badgeHtml = '<span class="diffbadge">' + DIFF_LABEL[p.diff] + "</span>";
+        let inner = '<div class="bubble"></div>'
+          + '<div class="avatar">' + escapeHtml(p.mood || p.avatar) + "</div>"
+          + '<div class="pname">' + (active && (G.mode === "table" || G.mode === "online") ? '<span class="turndot"></span>' : "") + escapeHtml(p.name) + "</div>"
+          + badgeHtml
           + '<span class="pcount">' + p.hand.length + (p.hand.length === 1 ? " carte" : " cărți") + "</span>";
-        if(!p.human){
+        if(!showHand){
           let backs = "";
           const nb = Math.min(p.hand.length, 9);
           for(let i=0;i<nb;i++) backs += '<div class="miniback"></div>';
-          html += '<div class="backs">' + backs + "</div>";
+          inner += '<div class="backs">' + backs + "</div>";
         } else {
           const n = p.hand.length;
           const hcls = n > 13 ? "hand xtight" : (n > 8 ? "hand tight" : "hand");
-          html += '<div class="'+hcls+'">' + p.hand.map(c => humanCardHTML(c)).join("") + "</div>";
+          inner += '<div class="'+hcls+'">' + p.hand.map(c => humanCardHTML(c, pi)).join("") + "</div>";
         }
-        seat.innerHTML = html;
+        inner += playerControlsHTML(pi);
+        seat.innerHTML = '<div class="seat-inner">' + inner + "</div>";
         seat.classList.toggle("active", active);
       }
     }
-    function humanCardHTML(c){
-      const playable = G && !G.over && G.turn === 0 && !busy && !G.dealing && playableSet().has(c.id);
-      const sel = SEL.has(c.id);
+    function humanCardHTML(c, pi){
+      if(pi === undefined) pi = 0;
+      const playable = G && !G.over && G.turn === pi && !busy && !G.dealing && playableSet(pi).has(c.id);
+      const sel = G && G.turn === pi && SEL.has(c.id);
       let cls = "card" + (c.joker ? " joker " + (c.joker === "red" ? "jred" : "jblack") : (SUIT_RED[c.suit] ? " red" : ""));
       cls += playable ? " playable" : " notplay";
       if(sel) cls += " selected";
@@ -1089,7 +1319,7 @@
               ? '<span class="face">'+c.rank+'</span><span class="pip" style="font-size:calc(var(--cw)*.3);transform:translateY(58%);">'+SUIT_SYM[c.suit]+'</span>'
               : '<span class="pip">'+SUIT_SYM[c.suit]+'</span>')
           + '<span class="corner br"><span>'+c.rank+'</span><span class="s">'+SUIT_SYM[c.suit]+'</span></span>';
-      return '<button type="button" class="'+cls+'" data-cid="'+c.id+'" aria-label="'+cardLong(c)+'">'+inner+"</button>";
+      return '<button type="button" class="'+cls+'" data-cid="'+c.id+'" data-pi="'+pi+'" aria-label="'+cardLong(c)+'">'+inner+"</button>";
     }
     function renderCenter(){
       if(!G) return;
@@ -1113,23 +1343,25 @@
       if(G.pendingAttack && !G.over){
         const target = G.players[G.turn];
         ab.className = "banner attack show";
-        ab.textContent = "⚔️ Atac: +" + G.pendingAttack.total + " pentru " + (target.human ? "tine" : target.name) + " — răspunde cu 2, 3, Joker sau 7!";
+        ab.textContent = "⚔️ Atac: +" + G.pendingAttack.total + " pentru " + (G.mode === "online" ? (G.turn === 0 ? "tine" : target.name) : (G.mode === "table" ? target.name : (target.human ? "tine" : target.name))) + " — răspunde cu 2, 3, Joker sau 7!";
       } else ab.className = "banner attack";
       if(G.pendingSkip > 0 && !G.pendingAttack && !G.over){
         const target = G.players[G.turn];
         sb.className = "banner skipb show";
-        sb.textContent = "⛔ " + (target.human ? "Tu ai" : target.name + " are") + " de stat " + G.pendingSkip + (G.pendingSkip === 1 ? " tură" : " ture") + " — un 4 dat mai departe scapă de stat!";
+        sb.textContent = "⛔ " + (G.mode === "online" ? (G.turn === 0 ? "Tu ai" : target.name + " are") : (G.mode === "table" ? target.name + " are" : (target.human ? "Tu ai" : target.name + " are"))) + " de stat " + G.pendingSkip + (G.pendingSkip === 1 ? " tură" : " ture") + " — un 4 dat mai departe scapă de stat!";
       } else sb.className = "banner skipb";
       // turn text
       const tt = $("#turnText");
       if(G.over){ tt.textContent = "Mâna s-a terminat."; tt.className = "turntext"; }
       else if(G.dealing){ tt.textContent = "Se împart cărțile…"; tt.className = "turntext"; }
-      else if(G.macaoaPending){ tt.textContent = "📣 Strigă MACAOA! — repede!"; tt.className = "turntext me"; }
+      else if(G.macaoaPending){ tt.textContent = "📣 " + G.players[G.macaoaFor].name + " — strigă MACAOA! Repede, pe latura ta!"; tt.className = "turntext me"; }
+      else if(G.mode === "table"){ tt.textContent = "🟢 Tura lui " + G.players[G.turn].name + (G.pendingAttack ? " — atac spre tine!" : (G.pendingSkip > 0 ? " — ai de stat!" : "")); tt.className = "turntext me"; }
       else if(G.turn === 0){ tt.textContent = G.pendingAttack ? "⚔️ Atacul vine spre tine!" : (G.pendingSkip > 0 ? "⛔ Ai de stat — sau dai un 4 mai departe!" : "🟢 Tura ta!"); tt.className = "turntext me"; }
       else { tt.textContent = "Tura lui " + G.players[G.turn].name + "…"; tt.className = "turntext"; }
     }
     function renderControls(){
       if(!G) return;
+      if(G.mode === "table") return; // controalele sunt pe latura fiecărui jucător (playerControlsHTML)
       const myTurn = G.turn === 0 && !G.over && !busy && !G.dealing && !G.macaoaPending;
       const playBtn = $("#playBtn"), drawBtn = $("#drawBtn"), endBtn = $("#endTurnBtn"), skipBtn = $("#skipBtn");
       const chk = myTurn ? selectionCheck() : { ok:false };
@@ -1144,7 +1376,7 @@
       }
       endBtn.style.display = (myTurn && G.drewCardId) ? "" : "none";
       skipBtn.style.display = (myTurn && G.pendingSkip > 0 && !G.pendingAttack) ? "" : "none";
-      $("#macaoaBtn").classList.toggle("show", !!G.macaoaPending);
+      $("#macaoaBtn").classList.toggle("show", !!G.macaoaPending && G.macaoaFor === 0);
       const hint = $("#hintLine");
       if(G.turn === 0 && !G.over && !G.dealing){
         if(G.pendingAttack) setHint("Ai un atac de +" + G.pendingAttack.total + " peste tine. Răspunde cu un 2, un 3, un Joker (adaugă) sau un 7 (anulează tot) — ori trage cărțile.", false);
@@ -1203,7 +1435,8 @@
     }
     function flyDrawTo(pi, n){
       const fromEl = $("#drawPile");
-      const toEl = pi === 0 ? $("#seat0") : $("#seat"+pi+" .avatar");
+      const seat = seatEl(pi);
+      const toEl = G.players[pi].human ? seat : seat.querySelector(".avatar");
       const count = Math.min(n, 5);
       for(let i=0;i<count;i++) setTimeout(() => flyCard(null, fromEl, toEl, true), i*90);
       if(n > 1) setTimeout(() => flyBadge("+" + n, toEl), 120);
@@ -1220,11 +1453,12 @@
       if(G.drewCardId && pi === G.turn) return c.id === G.drewCardId && matchesTop(c);
       return matchesTop(c);
     }
-    function playableSet(){
+    function playableSet(pi){
+      if(pi === undefined) pi = G ? G.turn : 0;
       const set = new Set();
-      if(!G || G.turn !== 0) return set;
-      const hand = G.players[0].hand;
-      const legalSingles = hand.filter(c => isLegalSingle(0, c));
+      if(!G || G.turn !== pi || !G.players[pi].human) return set;
+      const hand = G.players[pi].hand;
+      const legalSingles = hand.filter(c => isLegalSingle(pi, c));
       legalSingles.forEach(c => set.add(c.id));
       // group extension: same rank as a legal single can join the "pachețel" (not after a voluntary draw)
       if(!G.drewCardId){
@@ -1233,8 +1467,8 @@
       }
       return set;
     }
-    function selectionCards(){ return G.players[0].hand.filter(c => SEL.has(c.id)); }
-    function selectionCheck(){
+    function selectionCards(pi){ if(pi === undefined) pi = G.turn; return G.players[pi].hand.filter(c => SEL.has(c.id)); }
+    function selectionCheck(pi){ if(pi === undefined) pi = G ? G.turn : 0;
       const cards = selectionCards();
       if(!cards.length) return { ok:false, msg:"" };
       if(G.pendingAttack){
@@ -1273,7 +1507,7 @@
         if(ix >= 0) p.hand.splice(ix, 1);
         G.discard.push(c); G.discardIds.add(c.id);
       });
-      if(pi === 0) sortHumanHand();
+      if(p.human) sortHand(pi);
       const top = cards[cards.length-1];
       G.lastPlay = { by: pi, wild: cards.some(c => c.joker || c.rank === "A"), suit: chosenSuit || top.suit, cards: cards.slice() };
       let atk = 0, atkDir = 1, skips = 0, hasWild = false;
@@ -1323,9 +1557,9 @@
       if(p.hand.length === 0){ endHand(pi); return; }
       // MACAOA?
       if(p.hand.length === 1){
-        if(pi === 0){
-          G.macaoaPending = true;
-          logMsg("📣 Ai rămas cu o singură carte — strigă MACAOA!");
+        if(p.human){
+          G.macaoaPending = true; G.macaoaFor = pi;
+          logMsg("📣 " + p.name + " a rămas cu o singură carte — trebuie să strige MACAOA! (butonul de pe latura lui)");
           AU.fanfare();
         } else {
           react(pi, "😬", "MACAOA! 📣");
@@ -1361,16 +1595,17 @@
     /* ================= TURN FLOW ================= */
     function proceed(){
       renderAll();
+      if(G && G.mode === "online" && NET.role === "host") netBroadcast();
       if(!G || G.over || G.dealing) return;
-      if(G.macaoaPending) { renderControls(); return; } // game pauses until the human calls MACAOA!
-      if(G.turn === 0){ busy = false; renderControls(); return; }
+      if(G.macaoaPending) { renderControls(); return; } // jocul așteaptă până strigă jucătorul MACAOA!
+      if(G.players[G.turn].human){ busy = false; renderAll(); return; }
       busy = true; renderControls();
       const pi = G.turn;
       clearTimeout(aiTimer);
       aiTimer = setTimeout(() => { if(G && !G.over && G.turn === pi && !G.macaoaPending) aiAct(pi); }, 720 + rand(430));
     }
     function aiPlayAndProceed(pi, cards, suit){
-      const fromEl = $("#seat"+pi+" .avatar");
+      const fromEl = seatEl(pi).querySelector(".avatar");
       applyPlay(pi, cards, suit);
       renderAll();
       flyCard(cards[cards.length-1], fromEl, $("#discardPile"), false);
@@ -1381,28 +1616,31 @@
     function startMacaoaTimer(){
       stopMacaoaTimer();
       macaoaDeadline = Date.now() + 4000;
-      const bar = $("#macaoaBar");
       macaoaInt = setInterval(() => {
         const left = macaoaDeadline - Date.now();
+        const bar = $("#macaoaBar");
         if(bar) bar.style.width = Math.max(0, left/40) + "%";
+        $$(".pbtn.macaoab .mbar").forEach(b => b.style.width = Math.max(0, left/40) + "%");
         if(left <= 0){ stopMacaoaTimer(); resolveMacaoa(false); }
       }, 50);
-      renderControls();
+      renderAll();
     }
     function stopMacaoaTimer(){ if(macaoaInt){ clearInterval(macaoaInt); macaoaInt = null; } }
     function resolveMacaoa(called){
       if(!G || !G.macaoaPending) return;
-      G.macaoaPending = false;
+      const pi = G.macaoaFor >= 0 ? G.macaoaFor : 0;
+      const pname = G.players[pi].name;
+      G.macaoaPending = false; G.macaoaFor = -1;
       stopMacaoaTimer();
       if(called){
-        logMsg("📣 Ai strigat MACAOA! la timp. Bravo!");
-        toast("📣 MACAOA! Strigat la timp!");
+        logMsg("📣 " + pname + " a strigat MACAOA! la timp. Bravo!");
+        toast("📣 MACAOA! " + pname + " a strigat la timp!");
       } else {
-        const drawn = drawCards(0, 5, "penalty");
-        flyDrawTo(0, drawn.length);
+        const drawn = drawCards(pi, 5, "penalty");
+        flyDrawTo(pi, drawn.length);
         AU.thud();
-        logMsg("😱 Nu ai strigat MACAOA! la timp — tragi 5 cărți de pedeapsă!");
-        toast("Ai uitat să strigi MACAOA! — 5 cărți de pedeapsă.");
+        logMsg("😱 " + pname + " nu a strigat MACAOA! la timp — trage 5 cărți de pedeapsă!");
+        toast(pname + " a uitat să strige MACAOA! — 5 cărți de pedeapsă.");
       }
       proceed();
     }
@@ -1417,8 +1655,14 @@
       logMsg("🏁 " + wName + " a scăpat de toate cărțile și câștigă mâna cu " + winnerPoints + " puncte!");
       rows.forEach(r => { if(r.i !== winnerIdx && r.pts >= 40) react(r.i, "😭", null); });
       react(winnerIdx, "🏆", null);
-      if(winnerIdx === 0) AU.winJingle(); else AU.lose();
-      // stats (once)
+      if(G.mode === "table" || G.mode === "online" || winnerIdx === 0) AU.winJingle(); else AU.lose();
+      // stats (once) — modurile La masă și Online nu intră în clasamentul solo
+      if(!G.statsDone && (G.mode === "table" || G.mode === "online")){
+        G.statsDone = true;
+        G.champNote = G.mode === "online"
+          ? ("🌐 Meci online câștigat de " + wName + ". Clasamentul solo nu se schimbă.")
+          : ("🪑 Meci la masă câștigat de " + wName + ". Clasamentul solo nu se schimbă.");
+      }
       if(!G.statsDone){
         G.statsDone = true;
         STATS.matches++;
@@ -1465,34 +1709,43 @@
       }
     }
     function showEndModal(rows, winnerIdx, winnerPoints){
-      const humanWon = winnerIdx === 0;
+      const humanWon = G.mode === "table" ? true : winnerIdx === 0;
       const isChampFinal = G.mode === "champ" && G.round === 4 && humanWon;
       let html = "";
       if(isChampFinal) html += '<div class="trophy">🏆</div><h2 style="font-size:1.7rem;">CAMPION LA MACAUA!</h2>';
-      else html += "<h2>" + (humanWon ? "🎉 Ai câștigat mâna!" : "🏁 " + G.players[winnerIdx].name + " a câștigat mâna") + "</h2>";
-      html += '<p style="text-align:center;color:var(--ink-dim);margin:.1rem 0 .4rem;">' + G.players[winnerIdx].name + ' a scăpat primul de toate cărțile și ia <b class="gold">' + winnerPoints + ' puncte</b>.</p>';
+      else if(G.mode === "table") html += '<div class="trophy">🏆</div><h2>🎉 ' + escapeHtml(G.players[winnerIdx].name) + " a câștigat mâna!</h2>";
+      else html += "<h2>" + (humanWon ? "🎉 Ai câștigat mâna!" : "🏁 " + escapeHtml(G.players[winnerIdx].name) + " a câștigat mâna") + "</h2>";
+      html += '<p style="text-align:center;color:var(--ink-dim);margin:.1rem 0 .4rem;">' + escapeHtml(G.players[winnerIdx].name) + ' a scăpat primul de toate cărțile și ia <b class="gold">' + winnerPoints + ' puncte</b>.</p>';
       if(G.champNote) html += '<p style="text-align:center;font-weight:700;">' + G.champNote + "</p>";
       html += '<table class="score"><tr><th>Jucător</th><th>Cărți rămase</th><th>Puncte</th></tr>';
       rows.slice().sort((a,b) => a.pts - b.pts).forEach(r => {
         const faces = r.p.hand.length
           ? '<span class="minifaces">' + r.p.hand.map(c => c.joker ? "🃏" : '<span class="' + (SUIT_RED[c.suit] ? "r" : "") + '">' + cardShort(c) + "</span>").join(" ") + "</span>"
           : "— niciuna —";
-        html += '<tr class="' + (r.i === winnerIdx ? "winner" : "") + '"><td>' + (r.p.mood || r.p.avatar) + " " + r.p.name + (r.i === winnerIdx ? " 👑" : "") + "</td><td>" + faces + "</td><td>" + r.pts + "</td></tr>";
+        html += '<tr class="' + (r.i === winnerIdx ? "winner" : "") + '"><td>' + escapeHtml(r.p.mood || r.p.avatar) + " " + escapeHtml(r.p.name) + (r.i === winnerIdx ? " 👑" : "") + "</td><td>" + faces + "</td><td>" + r.pts + "</td></tr>";
       });
       html += "</table>";
       html += '<div class="centerbtns"><button class="bigbtn" id="againBtn">' + (G.mode === "champ" ? (humanWon && G.round < 4 ? "Joacă runda următoare" : "Joacă din nou") : "Joacă din nou") + '</button><button class="ghostbtn" id="menuBtn">Meniu principal</button></div>';
       $("#endContent").innerHTML = html;
       $("#endOverlay").classList.add("show");
       if(humanWon) spawnConfetti($("#endConfetti"));
+      if(G.mode === "online" && NET.role === "guest"){ const ab2 = $("#againBtn"); ab2.disabled = true; ab2.textContent = "⏳ Așteaptă ca gazda să înceapă alt meci"; }
       $("#againBtn").addEventListener("click", () => {
         $("#endOverlay").classList.remove("show");
-        if(G.mode === "champ"){
+        if(G.mode === "online"){ if(NET.role === "host") startOnlineMatch(); return; }
+        if(G.mode === "table"){ startGame("table", null, null, G.players.length); }
+        else if(G.mode === "champ"){
           if(humanWon && G.round < 4){ const nr = G.round + 1; startGame("champ", ROUNDS[nr].diff, nr); }
           else startGame("champ", G.diff, G.round);
         } else startGame("quick", G.diff, null);
       });
       $("#menuBtn").addEventListener("click", () => {
         $("#endOverlay").classList.remove("show");
+        if(G.mode === "online"){
+          if(NET.role === "host"){ showScreen("online"); }
+          else { netShutdown(); resetTableToHome(); }
+          return;
+        }
         showScreen(G.mode === "champ" ? "champ" : "home");
       });
     }
@@ -1755,13 +2008,14 @@
     }
 
     /* ================= HUMAN ACTIONS ================= */
-    function humanBusy(){ return !G || G.over || busy || G.dealing || G.turn !== 0 || G.macaoaPending; }
-    function onCardTap(id){
+    function humanBusy(pi){ if(pi === undefined) pi = G ? G.turn : 0; return !G || G.over || busy || G.dealing || G.turn !== pi || !G.players[pi].human || G.macaoaPending; }
+    function onCardTap(id, pi){
       AU.init();
-      if(humanBusy()) return;
-      const el = document.querySelector('button.card[data-cid="' + id + '"]');
+      if(pi === undefined || pi === null || isNaN(pi)) pi = G ? G.turn : 0;
+      if(humanBusy(pi)) return;
+      const el = document.querySelector('button.card[data-cid="' + id + '"][data-pi="' + pi + '"]');
       if(SEL.has(id)){ SEL.delete(id); renderAll(); return; }
-      if(!playableSet().has(id)){
+      if(!playableSet(pi).has(id)){
         if(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
         AU.buzz();
         let msg = "Nu poți pune asta — trebuie aceeași culoare sau aceeași valoare.";
@@ -1771,9 +2025,9 @@
         toast(msg); setHint(msg, true);
         return;
       }
-      const card = G.players[0].hand.find(c => c.id === id);
+      const card = G.players[pi].hand.find(c => c.id === id);
       if(SEL.size){
-        const first = selectionCards()[0];
+        const first = selectionCards(pi)[0];
         if(first && first.rank !== card.rank) SEL = new Set(); // switching rank starts a new selection
       }
       SEL.add(id);
@@ -1795,20 +2049,21 @@
       pendingSuitResolve = cb;
       $("#suitOverlay").classList.add("show");
     }
-    function humanPlay(){
-      if(humanBusy()) return;
-      const chk = selectionCheck();
+    function humanPlay(pi){
+      if(pi === undefined || pi === null || isNaN(pi)) pi = G ? G.turn : 0;
+      if(humanBusy(pi)) return;
+      const chk = selectionCheck(pi);
       if(!chk.ok){ toast(chk.msg || "Selecția nu e bună."); AU.buzz(); return; }
-      const cards = selectionCards();
+      const cards = selectionCards(pi);
       // order: a matching card first, last tapped card on top
       const ordered = cards.slice();
       const ix = ordered.findIndex(c => matchesTop(c) || G.pendingAttack || G.pendingSkip > 0);
       if(ix > 0){ const f = ordered.splice(ix,1)[0]; ordered.unshift(f); }
       const doIt = (suit) => {
-        const fromEl = document.querySelector('button.card[data-cid="' + ordered[0].id + '"]');
+        const fromEl = document.querySelector('button.card[data-cid="' + ordered[0].id + '"][data-pi="' + pi + '"]');
         const fromRect = fromEl ? fromEl.getBoundingClientRect() : null;
         busy = true;
-        applyPlay(0, ordered, suit);
+        applyPlay(pi, ordered, suit);
         if(G && G.macaoaPending) startMacaoaTimer();
         renderAll();
         if(fromRect){
@@ -1820,37 +2075,41 @@
       if(selectionNeedsSuit(cards)) askSuit(doIt);
       else doIt(null);
     }
-    function humanDraw(){
-      if(humanBusy()) return;
+    function humanDraw(pi){
+      if(pi === undefined || pi === null || isNaN(pi)) pi = G ? G.turn : 0;
+      if(humanBusy(pi)) return;
       if(G.pendingAttack){
         busy = true;
-        resolveAttackDraw(0);
+        resolveAttackDraw(pi);
         proceed();
         return;
       }
       if(G.pendingSkip > 0 || G.drewCardId) return;
-      const drawn = drawCards(0, 1, "voluntary");
+      const drawn = drawCards(pi, 1, "voluntary");
       if(drawn.length){
         G.drewCardId = drawn[0].id;
         AU.slide();
-        logMsg("Ai tras o carte: " + cardLong(drawn[0]) + ".");
-        flyDrawTo(0, 1);
+        logMsg(G.players[pi].name + " a tras o carte: " + cardLong(drawn[0]) + ".");
+        flyDrawTo(pi, 1);
         if(matchesTop(drawn[0])) toast("Cartea trasă se potrivește — o poți pune sau termini tura.");
       }
       renderAll();
+      if(G.mode === "online") netBroadcast();
     }
-    function humanEndTurn(){
-      if(humanBusy() || !G.drewCardId) return;
+    function humanEndTurn(pi){
+      if(pi === undefined || pi === null || isNaN(pi)) pi = G ? G.turn : 0;
+      if(humanBusy(pi) || !G.drewCardId) return;
       G.drewCardId = null;
-      logMsg("Ți-ai încheiat tura.");
-      G.turn = nextIdx(0, 1);
+      logMsg(G.players[pi].name + " și-a încheiat tura.");
+      G.turn = nextIdx(pi, 1);
       proceed();
     }
-    function humanSkip(){
-      if(humanBusy() || G.pendingSkip <= 0 || G.pendingAttack) return;
+    function humanSkip(pi){
+      if(pi === undefined || pi === null || isNaN(pi)) pi = G ? G.turn : 0;
+      if(humanBusy(pi) || G.pendingSkip <= 0 || G.pendingAttack) return;
       SEL = new Set();
       busy = true;
-      acceptSkip(0);
+      acceptSkip(pi);
       proceed();
     }
 
@@ -1923,6 +2182,423 @@
       $("#confirmOverlay").classList.add("show");
     }
 
+    /* ================= ONLINE MULTIPLAYER (PeerJS / WebRTC) =================
+       Gazda rulează motorul de joc și trimite capturi de stare după fiecare acțiune.
+       Oaspeții trimit doar intenții (joacă cărțile X / trage / termină / MACAOA / culoare)
+       și își desenează masa din perspectiva lor: mâna proprie jos, restul pe dos. */
+    const NET = {
+      role:null, peer:null, code:null, hostConn:null, guests:[], lobbyPlayers:[],
+      seatCount:4, fillAI:true, myName:"", inGame:false, viewSelf:0,
+      endShown:false, joinTimer:null, codeRetries:0, lastTopId:null, wasMacMine:false
+    };
+    let selectedSeatCount = 4, selectedFillAI = true;
+    const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    /* cărțile primite prin rețea sunt înlocuite cu cele canonice din pachetul real (după id) —
+       un mesaj fals nu poate injecta ranguri/culori arbitrare în HTML */
+    const CARD_BY_ID = {};
+    buildDeck().forEach(c => { CARD_BY_ID[c.id] = c; });
+    function canonCard(c){
+      if(c && typeof c === "object" && CARD_BY_ID[c.id]) return CARD_BY_ID[c.id];
+      return { id:"spate", rank:"", suit:null, joker:null };
+    }
+    function genRoomCode(){ let s = ""; for(let i=0;i<5;i++) s += CODE_CHARS[rand(CODE_CHARS.length)]; return s; }
+    function sanitizeName(s){ return String(s || "").replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim().slice(0, 14); }
+    function netAvailable(){ return typeof window.Peer === "function" && navigator.onLine !== false; }
+    function onlineMsg(txt){
+      const a = $("#onlineMsg"), b = $("#lobbyMsg");
+      if(a) a.textContent = txt || "";
+      if(b) b.textContent = txt || "";
+    }
+    function rosterList(){
+      const list = [{ name: NET.myName || "Gazda", avatar:"😎", host:true }];
+      NET.guests.forEach(g => list.push({ name:g.name, avatar:g.avatar, host:false }));
+      return list;
+    }
+    function renderOnline(){
+      const avail = netAvailable();
+      const off = $("#onlineOffline");
+      if(off) off.style.display = avail ? "none" : "";
+      const inRoom = !!NET.role;
+      const main = $("#onlineMain"), lobby = $("#onlineLobby");
+      if(main) main.style.display = (!avail || inRoom) ? "none" : "";
+      if(lobby) lobby.style.display = (avail && inRoom) ? "" : "none";
+      if(inRoom) renderLobby();
+    }
+    function renderLobby(){
+      $("#lobbyCode").textContent = NET.code || "-----";
+      const list = NET.role === "host" ? rosterList() : (NET.lobbyPlayers || []);
+      const myIx = NET.role === "host" ? 0 : NET.viewSelf;
+      $("#lobbyPlayers").innerHTML = list.map((p, i) =>
+        '<div class="lobbyplayer"><span class="lav">' + escapeHtml(p.avatar) + "</span><span>" + escapeHtml(p.name) + "</span>"
+        + (p.host ? '<span class="ltag">Gazda</span>' : "")
+        + (i === myIx ? '<span class="ltag">Tu</span>' : "")
+        + "</div>").join("");
+      const startBtn = $("#lobbyStartBtn");
+      if(NET.role === "host"){
+        startBtn.style.display = "";
+        startBtn.disabled = NET.guests.length < 1;
+        $("#lobbyHint").textContent = "Spune-le prietenilor codul camerei. Masa are " + NET.seatCount + " locuri"
+          + (NET.fillAI ? " — locurile libere vor fi ocupate de roboți (dificultate Mediu)." : " — se joacă doar câți sunteți.")
+          + (NET.guests.length < 1 ? " Așteaptă să intre cel puțin un prieten." : " Când sunteți gata, apasă Start.");
+      } else {
+        startBtn.style.display = "none";
+        $("#lobbyHint").textContent = "Ești în cameră. Așteaptă ca gazda să apese Start — meciul începe automat pe telefonul tău.";
+      }
+    }
+    function broadcastLobby(){
+      const msg = { t:"lobby", players: rosterList() };
+      NET.guests.forEach(g => { try{ g.conn.send(msg); }catch(e){} });
+    }
+    function resetTableToHome(){
+      clearTimeout(aiTimer); stopMacaoaTimer();
+      G = null; busy = false;
+      document.body.classList.remove("tablemode");
+      $("#felt").classList.remove("tabletop");
+      for(let s=0;s<4;s++){ const el = $("#seat"+s); if(el) el.style.display = ""; }
+      showScreen("home");
+    }
+    function netShutdown(){
+      clearTimeout(NET.joinTimer);
+      stopGuestMacTick();
+      if(NET.role === "host"){
+        NET.guests.forEach(g => { try{ g.conn.send({ t:"hostdown" }); }catch(e){} });
+      } else if(NET.role === "guest" && NET.hostConn){
+        try{ NET.hostConn.send({ t:"leave" }); }catch(e){}
+      }
+      if(NET.peer){ try{ NET.peer.destroy(); }catch(e){} }
+      NET.role = null; NET.peer = null; NET.hostConn = null; NET.guests = []; NET.lobbyPlayers = [];
+      NET.inGame = false; NET.endShown = false; NET.lastTopId = null; NET.wasMacMine = false;
+    }
+
+    /* ---------- GAZDA: cameră, oaspeți, capturi de stare ---------- */
+    function createRoom(){
+      AU.init();
+      if(!netAvailable()){
+        const off = $("#onlineOffline"); if(off) off.style.display = "";
+        onlineMsg("📡 Nu ai conexiune la internet — modul online are nevoie de internet. Celelalte moduri merg fără.");
+        return;
+      }
+      NET.myName = sanitizeName($("#onlineName").value) || "Gazda";
+      NET.seatCount = selectedSeatCount; NET.fillAI = selectedFillAI;
+      NET.codeRetries = 0;
+      onlineMsg("Se deschide camera…");
+      makeHostPeer();
+    }
+    function makeHostPeer(){
+      const code = genRoomCode();
+      NET.code = code;
+      const peer = new Peer("macaua6-" + code);
+      NET.peer = peer;
+      clearTimeout(NET.joinTimer);
+      NET.joinTimer = setTimeout(() => {
+        if(!NET.role){ onlineMsg("📡 Nu am putut deschide camera — serviciul de jocuri nu răspunde. Verifică internetul și încearcă din nou."); netShutdown(); renderOnline(); }
+      }, 12000);
+      peer.on("open", () => { clearTimeout(NET.joinTimer); NET.role = "host"; onlineMsg(""); renderOnline(); toast("🌐 Camera " + code + " este deschisă!"); });
+      peer.on("connection", onGuestConn);
+      peer.on("disconnected", () => { try{ peer.reconnect(); }catch(e){} });
+      peer.on("error", (e) => {
+        if(e.type === "unavailable-id" && NET.codeRetries < 4){ NET.codeRetries++; try{ peer.destroy(); }catch(err){} makeHostPeer(); return; }
+        if(e.type === "network" || e.type === "server-error" || e.type === "socket-error" || e.type === "socket-closed"){
+          onlineMsg("📡 Conexiunea la internet a căzut. Verifică semnalul și încearcă din nou.");
+        }
+      });
+    }
+    const GUEST_AVATARS = ["🤠","😄","🥳","😺","🦊","🐼"];
+    function onGuestConn(conn){
+      conn.on("data", (d) => { if(d && typeof d === "object") onGuestData(conn, d); });
+      conn.on("close", () => onGuestGone(conn));
+      conn.on("error", () => onGuestGone(conn));
+    }
+    function findGuest(conn){ return NET.guests.find(g => g.conn === conn); }
+    function onGuestData(conn, d){
+      if(d.t === "join"){
+        if(findGuest(conn)) return;
+        if(NET.inGame){ try{ conn.send({ t:"error", msg:"Meciul a început deja — așteaptă să se termine sau cere gazdei o cameră nouă." }); }catch(e){} return; }
+        if(NET.guests.length >= NET.seatCount - 1){ try{ conn.send({ t:"full", msg:"Camera este plină (" + NET.seatCount + " locuri la masă)." }); }catch(e){} return; }
+        const g = { conn:conn, name: sanitizeName(d.name) || "Oaspete", avatar: GUEST_AVATARS[NET.guests.length % GUEST_AVATARS.length], pi:null };
+        NET.guests.push(g);
+        try{ conn.send({ t:"welcome", code: NET.code, you: NET.guests.length, players: rosterList() }); }catch(e){}
+        broadcastLobby();
+        renderLobby();
+        AU.chime();
+        toast("🌐 " + g.name + " a intrat în cameră!");
+        return;
+      }
+      const g = findGuest(conn);
+      if(!g) return;
+      if(d.t === "act") handleRemoteAction(g, d);
+      else if(d.t === "leave") onGuestGone(conn);
+    }
+    function onGuestGone(conn){
+      const ix = NET.guests.findIndex(g => g.conn === conn);
+      if(ix < 0) return;
+      const g = NET.guests[ix];
+      NET.guests.splice(ix, 1);
+      if(NET.inGame && G && G.mode === "online" && g.pi != null && G.players[g.pi] && G.players[g.pi].remote){
+        const pi = g.pi, p = G.players[pi];
+        p.remote = false; p.human = false; p.diff = "mediu";
+        logMsg("📡 " + p.name + " s-a deconectat — locul lui este preluat de un robot 🤖, meciul continuă.");
+        toast("📡 " + p.name + " a ieșit — un robot îi ține locul.");
+        if(G.over){ renderAll(); }
+        else if(G.macaoaPending && G.macaoaFor === pi){
+          G.macaoaPending = false; G.macaoaFor = -1; stopMacaoaTimer();
+          react(pi, "😬", "MACAOA! 📣");
+          proceed();
+        }
+        else if(G.turn === pi){ if(G.drewCardId) G.drewCardId = null; proceed(); }
+        else { renderAll(); netBroadcast(); }
+      } else if(!NET.inGame){ broadcastLobby(); renderLobby(); }
+    }
+    function startOnlineMatch(){
+      if(NET.role !== "host" || NET.guests.length < 1) return;
+      NET.inGame = true; NET.endShown = false;
+      NET.guests.forEach(g => { try{ g.conn.send({ t:"starting" }); }catch(e){} });
+      startGame("online", null, null);
+    }
+    function netSnapshotFor(guest){
+      const pi = guest.pi;
+      return {
+        t:"state", code: NET.code,
+        players: G.players.map(p => ({ name:p.name, avatar:p.avatar, mood:p.mood, count:p.hand.length, remote:!!p.remote, ai:!p.human, diff:p.diff })),
+        hand: pi != null ? G.players[pi].hand : [],
+        discard: G.discard.slice(-2),
+        drawCount: G.draw.length, suit: G.suit, turn: G.turn,
+        pa: G.pendingAttack, ps: G.pendingSkip,
+        drewId: (pi != null && G.turn === pi) ? G.drewCardId : null,
+        mac: { pending: !!G.macaoaPending, for: G.macaoaFor, ms: G.macaoaPending ? Math.max(0, macaoaDeadline - Date.now()) : 0 },
+        over: !!G.over, winner: G.winner,
+        rows: G.over ? G.players.map(p => p.hand.reduce((a,c) => a + cardPoints(c), 0)) : null,
+        hands: G.over ? G.players.map(p => p.hand) : null,
+        log: G.log.slice(-30).map(l => l.replace(/a tras o carte: .*/, "a tras o carte."))
+      };
+    }
+    function netBroadcast(){
+      if(!G || NET.role !== "host") return;
+      NET.guests.forEach(g => {
+        if(g.conn && g.conn.open){ try{ g.conn.send(netSnapshotFor(g)); }catch(e){} }
+      });
+    }
+    function handleRemoteAction(guest, d){
+      if(!G || G.mode !== "online" || G.over || !NET.inGame) return;
+      const pi = guest.pi;
+      if(pi == null || !G.players[pi] || !G.players[pi].remote) return;
+      if(d.act === "macaoa"){
+        if(G.macaoaPending && G.macaoaFor === pi) resolveMacaoa(true);
+        return;
+      }
+      if(G.turn !== pi || G.macaoaPending) return;
+      if(d.act === "play"){
+        const ids = Array.isArray(d.cards) ? d.cards : [];
+        const cards = ids.map(id => G.players[pi].hand.find(c => c.id === id)).filter(Boolean);
+        if(!cards.length || cards.length !== ids.length) return;
+        SEL = new Set(cards.map(c => c.id));
+        const chk = selectionCheck(pi);
+        if(!chk.ok){ SEL = new Set(); return; }
+        let suit = SUITS.includes(d.suit) ? d.suit : null;
+        if(selectionNeedsSuit(cards) && !suit){
+          const rest = G.players[pi].hand.filter(c => !cards.includes(c));
+          suit = majoritySuit(rest.length ? rest : G.players[pi].hand);
+        }
+        const ordered = cards.slice();
+        const ix = ordered.findIndex(c => matchesTop(c) || G.pendingAttack || G.pendingSkip > 0);
+        if(ix > 0){ const f = ordered.splice(ix,1)[0]; ordered.unshift(f); }
+        SEL = new Set();
+        const fromEl = seatEl(pi).querySelector(".avatar");
+        applyPlay(pi, ordered, suit);
+        if(G && G.macaoaPending) startMacaoaTimer();
+        renderAll();
+        flyCard(ordered[ordered.length-1], fromEl, $("#discardPile"), false);
+        proceed();
+      }
+      else if(d.act === "draw"){
+        if(G.pendingAttack){ resolveAttackDraw(pi); proceed(); return; }
+        if(G.pendingSkip > 0 || G.drewCardId) return;
+        const drawn = drawCards(pi, 1, "voluntary");
+        if(drawn.length){
+          G.drewCardId = drawn[0].id;
+          AU.slide();
+          logMsg(G.players[pi].name + " a tras o carte.");
+          flyDrawTo(pi, 1);
+        }
+        renderAll(); netBroadcast();
+      }
+      else if(d.act === "end"){
+        if(!G.drewCardId) return;
+        G.drewCardId = null;
+        logMsg(G.players[pi].name + " și-a încheiat tura.");
+        G.turn = nextIdx(pi, 1);
+        proceed();
+      }
+      else if(d.act === "skip"){
+        if(G.pendingSkip <= 0 || G.pendingAttack) return;
+        acceptSkip(pi);
+        proceed();
+      }
+    }
+
+    /* ---------- OASPETE: intrare în cameră, vedere proprie, acțiuni ---------- */
+    function joinRoom(){
+      AU.init();
+      if(!netAvailable()){
+        const off = $("#onlineOffline"); if(off) off.style.display = "";
+        onlineMsg("📡 Nu ai conexiune la internet — modul online are nevoie de internet.");
+        return;
+      }
+      const code = ($("#joinCode").value || "").trim().toUpperCase();
+      if(code.length !== 5){ onlineMsg("Codul camerei are 5 caractere — verifică-l și încearcă din nou."); return; }
+      NET.myName = sanitizeName($("#onlineName").value) || "Oaspete";
+      onlineMsg("Se conectează la camera " + code + "…");
+      const peer = new Peer();
+      NET.peer = peer;
+      NET.code = code;
+      peer.on("open", () => {
+        const conn = peer.connect("macaua6-" + code, { reliable:true });
+        NET.hostConn = conn;
+        conn.on("open", () => { try{ conn.send({ t:"join", name: NET.myName }); }catch(e){} });
+        conn.on("data", (d) => { if(d && typeof d === "object") onHostData(d); });
+        conn.on("close", () => onHostGone());
+        conn.on("error", () => onHostGone());
+        clearTimeout(NET.joinTimer);
+        NET.joinTimer = setTimeout(() => {
+          if(!NET.role){ onlineMsg("❌ Camera nu răspunde. Cod greșit sau gazda nu mai este online."); netShutdown(); renderOnline(); }
+        }, 15000);
+      });
+      peer.on("error", (e) => {
+        if(e.type === "peer-unavailable"){
+          clearTimeout(NET.joinTimer);
+          onlineMsg("❌ Cod greșit sau camera nu există. Verifică codul și încearcă din nou.");
+          netShutdown(); renderOnline();
+        } else if(e.type === "network" || e.type === "server-error"){
+          onlineMsg("📡 Nu ai conexiune la internet — încearcă din nou când ai semnal.");
+        }
+      });
+      peer.on("disconnected", () => { try{ peer.reconnect(); }catch(e){} });
+    }
+    function onHostData(d){
+      if(d.t === "welcome"){
+        clearTimeout(NET.joinTimer);
+        NET.role = "guest"; NET.viewSelf = d.you; NET.code = d.code; NET.lobbyPlayers = d.players || [];
+        onlineMsg("");
+        showScreen("online"); renderOnline();
+        toast("🌐 Ai intrat în camera " + d.code + "!");
+      }
+      else if(d.t === "lobby"){ NET.lobbyPlayers = d.players || []; if(!NET.inGame && NET.role === "guest") renderLobby(); }
+      else if(d.t === "starting"){ onlineMsg("Gazda a pornit meciul — se împart cărțile…"); }
+      else if(d.t === "state"){ NET.inGame = true; onStateSnapshot(d); }
+      else if(d.t === "full" || d.t === "error"){
+        clearTimeout(NET.joinTimer);
+        netShutdown(); showScreen("online"); renderOnline();
+        onlineMsg("❌ " + (d.msg || "Nu ai putut intra în cameră."));
+      }
+      else if(d.t === "hostdown"){ onHostGone(); }
+    }
+    function onHostGone(){
+      if(!NET.hostConn && !NET.role) return; // deja rezolvat
+      const wasInGame = NET.inGame;
+      netShutdown();
+      if(wasInGame){ $("#hostDownOverlay").classList.add("show"); }
+      else { showScreen("online"); renderOnline(); onlineMsg("📡 Gazda a închis camera."); }
+    }
+    let guestMacInt = null, guestMacDeadline = 0;
+    function startGuestMacTick(){
+      if(guestMacInt) return;
+      guestMacInt = setInterval(() => {
+        const left = guestMacDeadline - Date.now();
+        const bar = $("#macaoaBar");
+        if(bar) bar.style.width = Math.max(0, left/40) + "%";
+        if(left <= 0) stopGuestMacTick();
+      }, 50);
+    }
+    function stopGuestMacTick(){ if(guestMacInt){ clearInterval(guestMacInt); guestMacInt = null; } }
+    function onStateSnapshot(s){
+      const n = s.players.length, me = NET.viewSelf;
+      const rot = (i) => mod(i - me, n);
+      const players = [];
+      for(let i=0;i<n;i++){
+        const srcIx = mod(me + i, n);
+        const sp = s.players[srcIx];
+        let hand;
+        if(s.over && s.hands) hand = (s.hands[srcIx] || []).map(canonCard);
+        else if(i === 0) hand = (s.hand || []).map(canonCard);
+        else hand = Array.from({ length: Math.max(0, Math.min(54, sp.count | 0)) }, () => ({ id:"spate", rank:"", suit:null, joker:null }));
+        players.push({ name: sanitizeName(sp.name) || "Jucător", avatar: sp.avatar, mood: sp.mood, hand: hand, human: i === 0, diff: sp.ai ? (sp.diff || "mediu") : null, remote: i !== 0 && !sp.ai });
+      }
+      G = {
+        mode:"online", diff:null, round:null, players: players,
+        draw: Array.from({ length: Math.max(0, Math.min(54, s.drawCount | 0)) }, () => ({ id:"pachet", rank:"", suit:null, joker:null })),
+        discard: (s.discard || []).map(canonCard), suit: s.suit,
+        turn: rot(s.turn), pendingAttack: s.pa || null, pendingSkip: s.ps || 0,
+        drewCardId: s.drewId || null, over: !!s.over, winner: (s.winner != null && s.winner >= 0) ? rot(s.winner) : -1,
+        statsDone:true, weak:{}, discardIds:new Set(), lastPlay:null, dealing:false,
+        log: s.log || [], macaoaPending: !!(s.mac && s.mac.pending), macaoaFor: (s.mac && s.mac.pending) ? rot(s.mac.for) : -1,
+        champNote: s.over ? "🌐 Meci online — clasamentul solo nu se schimbă." : ""
+      };
+      document.body.classList.remove("tablemode");
+      $("#felt").classList.remove("tabletop");
+      if(!$("#screen-game").classList.contains("active")) showScreen("game");
+      $("#gameModeBadge").textContent = "🌐 Online · Camera " + NET.code;
+      $("#gameDiffBadge").textContent = "Ești oaspete la masă";
+      for(let sx=0;sx<4;sx++){
+        const used = players.some((p,pi) => seatOf(pi) === sx);
+        const el = $("#seat"+sx);
+        if(el) el.style.display = used ? "" : "none";
+      }
+      const myIds = new Set(players[0].hand.map(c => c.id));
+      SEL = new Set(Array.from(SEL).filter(id => myIds.has(id)));
+      if(G.turn !== 0) SEL = new Set();
+      busy = false;
+      renderAll();
+      const logEl = $("#log");
+      if(logEl){ logEl.innerHTML = (s.log || []).map(l => "<div>" + escapeHtml(l) + "</div>").join(""); logEl.scrollTop = logEl.scrollHeight; }
+      const topId = s.discard && s.discard.length ? s.discard[s.discard.length-1].id : null;
+      if(NET.lastTopId && topId && topId !== NET.lastTopId) AU.snap();
+      NET.lastTopId = topId;
+      if(G.macaoaPending && G.macaoaFor === 0){
+        if(!NET.wasMacMine) AU.fanfare();
+        NET.wasMacMine = true;
+        guestMacDeadline = Date.now() + ((s.mac && s.mac.ms) || 4000);
+        startGuestMacTick();
+      } else {
+        NET.wasMacMine = false;
+        stopGuestMacTick();
+        const bar = $("#macaoaBar"); if(bar) bar.style.width = "100%";
+      }
+      if(s.over){
+        if(!NET.endShown){
+          NET.endShown = true;
+          if(G.winner === 0) AU.winJingle(); else AU.lose();
+          const rows = players.map((p, i) => ({ p:p, i:i, pts: (s.rows || [])[mod(me + i, n)] || 0 }));
+          const wp = rows.reduce((a, r) => a + (r.i === G.winner ? 0 : r.pts), 0);
+          setTimeout(() => { if(G && G.over) showEndModal(rows, G.winner, wp); }, 650);
+        }
+      } else {
+        NET.endShown = false;
+        $("#endOverlay").classList.remove("show");
+      }
+    }
+    function isGuestView(){ return NET.role === "guest" && !!G && G.mode === "online"; }
+    function guestSend(o){ if(NET.hostConn && NET.hostConn.open){ try{ NET.hostConn.send(o); }catch(e){} } }
+    function guestPlay(){
+      if(!G || G.over || busy || G.turn !== 0 || G.macaoaPending) return;
+      const chk = selectionCheck(0);
+      if(!chk.ok){ toast(chk.msg || "Selecția nu e bună."); AU.buzz(); return; }
+      const cards = selectionCards(0);
+      const ids = cards.map(c => c.id);
+      const send = (suit) => { busy = true; SEL = new Set(); guestSend({ t:"act", act:"play", cards: ids, suit: suit || null }); renderAll(); };
+      if(selectionNeedsSuit(cards)) askSuit(send);
+      else send(null);
+    }
+    function guestDraw(){
+      if(!G || G.over || busy || G.turn !== 0 || G.macaoaPending) return;
+      if(!G.pendingAttack && (G.pendingSkip > 0 || G.drewCardId)) return;
+      busy = true; guestSend({ t:"act", act:"draw" });
+    }
+    function guestSimple(act){
+      if(act === "macaoa"){ guestSend({ t:"act", act:"macaoa" }); return; }
+      if(!G || G.over || busy || G.turn !== 0 || G.macaoaPending) return;
+      busy = true; guestSend({ t:"act", act: act });
+    }
+
     /* ================= WIRING ================= */
     function spawnDust(){
       const felt = $("#felt");
@@ -1950,20 +2626,53 @@
         AU.init(); AU.snap();
       }));
       $("#startQuickBtn").addEventListener("click", () => { AU.init(); startGame("quick", selectedDiff, null); });
-      $("#playBtn").addEventListener("click", humanPlay);
-      $("#drawBtn").addEventListener("click", humanDraw);
-      $("#endTurnBtn").addEventListener("click", humanEndTurn);
-      $("#skipBtn").addEventListener("click", humanSkip);
-      $("#macaoaBtn").addEventListener("click", () => { AU.fanfare(); resolveMacaoa(true); });
-      $("#drawPile").addEventListener("click", () => { if(G && G.turn === 0 && !G.pendingAttack) humanDraw(); });
-      $("#seat0").addEventListener("click", (e) => {
+      $$("#tcountGrid .tcount").forEach(b => b.addEventListener("click", () => {
+        selectedTCount = parseInt(b.dataset.tcount, 10);
+        $$("#tcountGrid .tcount").forEach(x => x.classList.toggle("sel", x === b));
+        AU.init(); AU.snap();
+      }));
+      $("#startTableBtn").addEventListener("click", () => { AU.init(); startGame("table", null, null, selectedTCount); });
+      $("#goOnlineBtn").addEventListener("click", () => { AU.init(); showScreen("online"); });
+      $$("#seatCountGrid .tcount").forEach(b => b.addEventListener("click", () => {
+        selectedSeatCount = parseInt(b.dataset.scount, 10);
+        $$("#seatCountGrid .tcount").forEach(x => x.classList.toggle("sel", x === b));
+        AU.init(); AU.snap();
+      }));
+      $("#fillYes").addEventListener("click", () => { selectedFillAI = true; NET.fillAI = true; $("#fillYes").classList.add("on"); $("#fillNo").classList.remove("on"); AU.init(); AU.snap(); });
+      $("#fillNo").addEventListener("click", () => { selectedFillAI = false; NET.fillAI = false; $("#fillNo").classList.add("on"); $("#fillYes").classList.remove("on"); AU.init(); AU.snap(); });
+      $("#createRoomBtn").addEventListener("click", createRoom);
+      $("#joinRoomBtn").addEventListener("click", joinRoom);
+      $("#joinCode").addEventListener("keydown", (e) => { if(e.key === "Enter") joinRoom(); });
+      $("#lobbyStartBtn").addEventListener("click", startOnlineMatch);
+      $("#lobbyLeaveBtn").addEventListener("click", () => { netShutdown(); onlineMsg(""); renderOnline(); });
+      $("#hostDownBtn").addEventListener("click", () => { $("#hostDownOverlay").classList.remove("show"); resetTableToHome(); });
+      $("#playBtn").addEventListener("click", () => { if(isGuestView()) guestPlay(); else humanPlay(0); });
+      $("#drawBtn").addEventListener("click", () => { if(isGuestView()) guestDraw(); else humanDraw(0); });
+      $("#endTurnBtn").addEventListener("click", () => { if(isGuestView()) guestSimple("end"); else humanEndTurn(0); });
+      $("#skipBtn").addEventListener("click", () => { if(isGuestView()) guestSimple("skip"); else humanSkip(0); });
+      $("#macaoaBtn").addEventListener("click", () => { AU.fanfare(); if(isGuestView()) guestSimple("macaoa"); else resolveMacaoa(true); });
+      $("#drawPile").addEventListener("click", () => {
+        if(isGuestView()){ if(G && G.turn === 0 && !G.pendingAttack) guestDraw(); return; }
+        if(G && G.players[G.turn].human && !G.pendingAttack && (G.mode !== "online" || G.turn === 0)) humanDraw(G.turn);
+      });
+      $("#felt").addEventListener("click", (e) => {
+        const pb = e.target.closest("button.pbtn");
+        if(pb){
+          const pi = parseInt(pb.dataset.pi, 10);
+          AU.init();
+          if(pb.dataset.act === "play") humanPlay(pi);
+          else if(pb.dataset.act === "draw") humanDraw(pi);
+          else if(pb.dataset.act === "end") humanEndTurn(pi);
+          else if(pb.dataset.act === "skip") humanSkip(pi);
+          else if(pb.dataset.act === "macaoa"){ AU.fanfare(); resolveMacaoa(true); }
+          return;
+        }
         const btn = e.target.closest("button.card");
-        if(btn) onCardTap(btn.dataset.cid);
+        if(btn) onCardTap(btn.dataset.cid, parseInt(btn.dataset.pi, 10));
       });
       $("#quitGameBtn").addEventListener("click", () => {
-        clearTimeout(aiTimer); stopMacaoaTimer();
-        G = null; busy = false;
-        showScreen("home");
+        if(NET.role) netShutdown();
+        resetTableToHome();
       });
       $("#muteBtn").addEventListener("click", () => { AU.init(); AU.setMuted(!AU.muted); });
       $("#resetChampBtn").addEventListener("click", () => askConfirm("Resetezi campionatul?", "Progresul din campionat (runde câștigate și starea de campion) va fi șters. Punctele din clasament rămân.", () => {
