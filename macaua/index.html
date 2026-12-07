@@ -1,0 +1,1990 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Macaua — Joc de Cărți Românesc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --felt:#0e6b3c; --felt-deep:#052e1b;
+        --gold:#d9a441; --gold-bright:#f5c860; --ink:#f4efe2; --ink-dim:#c9d4c6;
+        --red:#c0272d; --black:#20242e; --panel:#0b3520; --panel2:#0e4529;
+        --danger:#e2483d; --amber:#e8a33d;
+      }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+        background:#04170d radial-gradient(1200px 700px at 50% -10%, #0a3d22 0%, #04170d 60%);
+        color:var(--ink); min-height:100vh;
+      }
+      button{ font-family:inherit; }
+      button, [role="button"], select, summary{ min-height:2.25rem; }
+
+      /* ---------- Header ---------- */
+      header.topbar{
+        position:sticky; top:0; z-index:40;
+        display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;
+        padding:.5rem .8rem;
+        background:linear-gradient(180deg,#1a5a35 0%, #0d3a20 55%, #082a17 100%);
+        border-bottom:2px solid rgba(217,164,65,.75);
+        box-shadow:0 4px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,240,190,.28), inset 0 -6px 12px rgba(0,0,0,.35);
+      }
+      .brand{
+        font-family:"Playfair Display", Georgia, serif; font-weight:900; letter-spacing:.14em;
+        font-size:1.35rem; color:var(--gold-bright); margin-right:.4rem; white-space:nowrap;
+        text-shadow:0 2px 0 rgba(0,0,0,.45), 0 0 16px rgba(245,200,96,.4);
+      }
+      .brand small{ display:block; font-family:inherit; font-size:.52rem; letter-spacing:.3em; color:var(--ink-dim); font-weight:600;}
+      nav.mainnav{ display:flex; gap:.35rem; flex-wrap:wrap; margin-left:auto; align-items:center;}
+      .navbtn{
+        background:linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.04)); color:var(--ink);
+        border:1px solid rgba(217,164,65,.5);
+        border-radius:999px; padding:.38rem .85rem; cursor:pointer; font-weight:700; font-size:.9rem;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(0,0,0,.35);
+        transition:transform .13s ease, filter .13s ease, background .13s ease;
+      }
+      .navbtn:hover{ filter:brightness(1.18); transform:translateY(-1px); }
+      .navbtn:active{ transform:translateY(1px) scale(.97); }
+      .navbtn.on{ background:linear-gradient(180deg,#ffd97a,#e9b84a 55%,#cf942f); color:#231a05; border-color:#8a6420; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 8px rgba(0,0,0,.4); }
+      #muteBtn{ font-size:1.05rem; padding:.3rem .6rem; }
+
+      main{ max-width:1180px; margin:0 auto; padding:.7rem .7rem 2rem; }
+      .screen{ display:none; }
+      .screen.active{ display:block; animation:fadeIn .25s ease; }
+      @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+      h1,h2,h3{ font-family:"Playfair Display", Georgia, serif; }
+      .gold{ color:var(--gold-bright); }
+
+      /* ---------- Home (casino lobby) ---------- */
+      .hero{ position:relative; text-align:center; padding:1.4rem .5rem .4rem; }
+      .hero::before{ /* warm light pool over the lobby */
+        content:""; position:absolute; left:50%; top:-30px; transform:translateX(-50%);
+        width:min(680px,120%); height:340px; pointer-events:none;
+        background:radial-gradient(ellipse 50% 50% at 50% 42%, rgba(255,224,140,.20), rgba(255,224,140,.06) 55%, transparent 75%);
+      }
+      .hero::after{ /* soft light rays */
+        content:""; position:absolute; left:50%; top:-190px; transform:translateX(-50%);
+        width:560px; height:380px; pointer-events:none; opacity:.5;
+        background:conic-gradient(from 180deg at 50% 0%, transparent 0deg, rgba(255,238,180,.05) 14deg, transparent 30deg, transparent 52deg, rgba(255,238,180,.04) 66deg, transparent 84deg, transparent 96deg, rgba(255,238,180,.05) 110deg, transparent 126deg);
+      }
+      /* card fan behind the title */
+      .fan{ position:absolute; left:50%; top:2px; z-index:0; animation:fansway 7s ease-in-out infinite; }
+      @keyframes fansway{ 0%,100%{ transform:rotate(-1.4deg);} 50%{ transform:rotate(1.4deg);} }
+      .fancard{
+        position:absolute; left:-31px; top:0; width:62px; height:88px; border-radius:8px;
+        background:linear-gradient(160deg,#ffffff,#efe9d6); color:var(--black);
+        border:1px solid #b9b2a0; box-shadow:0 12px 24px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.5);
+        transform-origin:50% 92%; display:flex; flex-direction:column; align-items:center; padding-top:6px;
+        font-family:Georgia,"Times New Roman",serif; font-weight:700;
+      }
+      .fancard .fr{ font-size:1.15rem; line-height:1; }
+      .fancard .fs{ font-size:1.55rem; line-height:1.15; }
+      .fancard.red{ color:var(--red); }
+      .fancard.jok{ background:linear-gradient(160deg,#fffdf4,#f3e0ae); color:var(--red); }
+      .fancard.jok .fr{ font-size:.6rem; letter-spacing:.1em; margin-top:8px; }
+      .fancard.jok .fs{ font-size:1.7rem; }
+      .fancard.backc{ background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.16) 0 26%, transparent 27%), repeating-linear-gradient(45deg,#b3242e 0 6px,#83151f 6px 12px); border:2px solid #e9e2cd; }
+      .fc1{ transform:rotate(-27deg) translateY(12px); }
+      .fc2{ transform:rotate(-13deg) translateY(3px); }
+      .fc3{ transform:rotate(0deg) translateY(-3px); }
+      .fc4{ transform:rotate(13deg) translateY(3px); }
+      .fc5{ transform:rotate(27deg) translateY(12px); }
+      /* floating lobby chips + drifting cards */
+      .menuchip{ position:absolute; border-radius:50%; border:5px dashed rgba(255,255,255,.85); box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(0,0,0,.16); z-index:0; animation:bob 6s ease-in-out infinite; }
+      .mc1{ width:52px; height:52px; left:6%; top:14px; background:#b3242e; }
+      .mc2{ width:40px; height:40px; right:7%; top:178px; background:#2050a0; animation-delay:1.4s; }
+      .mc3{ width:34px; height:34px; left:12%; top:238px; background:#22242c; animation-delay:2.6s; }
+      .ambcard{
+        position:absolute; width:44px; height:62px; border-radius:6px; z-index:0; opacity:.85;
+        background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(239,233,214,.94));
+        border:1px solid rgba(185,178,160,.85); box-shadow:0 10px 20px rgba(0,0,0,.45);
+        color:var(--black); font-family:Georgia,serif; font-weight:700; font-size:.82rem;
+        display:flex; flex-direction:column; align-items:center; padding-top:4px;
+        animation:drift 11s ease-in-out infinite;
+      }
+      .ambcard.red{ color:var(--red); }
+      .ambcard .fs{ font-size:1.15rem; line-height:1.1; }
+      .am1{ left:3%; top:118px; rotate:-12deg; }
+      .am2{ right:4%; top:92px; rotate:10deg; animation-delay:2.5s; }
+      .am3{ right:11%; top:222px; width:36px; height:50px; font-size:.7rem; rotate:-7deg; animation-delay:5s; opacity:.55; }
+      @keyframes drift{ 0%,100%{ margin-top:0; } 50%{ margin-top:-15px; } }
+      .hero h1{
+        position:relative; z-index:1; font-size:clamp(2.6rem,9vw,4.6rem); margin:56px 0 .05rem; letter-spacing:.14em;
+        background:linear-gradient(180deg,#ffedb0 0%, #f5c860 40%, #d9a441 64%, #a37c26 100%);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        filter:drop-shadow(0 3px 0 rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(245,200,96,.38));
+      }
+      .hero p{ position:relative; z-index:1; color:var(--ink-dim); max-width:560px; margin:.3rem auto 0; }
+      .hero .suits{ position:relative; z-index:1; font-size:1.5rem; letter-spacing:.6em; margin-top:.45rem; text-shadow:0 2px 6px rgba(0,0,0,.5); }
+      .hero .suits .r{ color:#ff6b5e; } .hero .suits .b{ color:#e8e4d8; }
+      .diffgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.8rem; margin:1.1rem auto; max-width:820px;}
+      .diffcard{
+        text-align:center; cursor:pointer; border-radius:18px; padding:1.05rem 1.1rem 1.1rem; color:var(--ink);
+        background:linear-gradient(165deg,#125231,var(--panel) 75%); border:2px solid rgba(217,164,65,.3);
+        box-shadow:0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,240,190,.18);
+        transition:transform .16s ease, border-color .16s, box-shadow .16s;
+      }
+      .diffcard:hover{ transform:translateY(-4px); }
+      .diffcard:active{ transform:scale(.98); }
+      .diffcard.sel{ border-color:var(--gold-bright); transform:translateY(-4px); box-shadow:0 0 0 3px rgba(245,200,96,.4), 0 16px 32px rgba(0,0,0,.5), 0 0 26px rgba(245,200,96,.22), inset 0 1px 0 rgba(255,240,190,.3); }
+      .diffcard h3{ margin:.1rem 0 .3rem; font-size:1.35rem; color:var(--gold-bright); }
+      .diffcard p{ margin:0; color:var(--ink-dim); font-size:.9rem; line-height:1.45; }
+      /* difficulty = casino chip */
+      .diffcard .faces{
+        width:88px; height:88px; margin:.05rem auto .55rem; border-radius:50%;
+        display:grid; place-items:center; font-size:2.1rem;
+        border:7px dashed rgba(255,255,255,.92);
+        background:radial-gradient(circle at 35% 30%, #35c172, #0e7a3e 72%);
+        box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 0 0 5px rgba(0,0,0,.22), inset 0 -10px 16px rgba(0,0,0,.32), inset 0 8px 12px rgba(255,255,255,.28);
+        transition:transform .22s ease;
+      }
+      .diffcard[data-diff="mediu"] .faces{ background:radial-gradient(circle at 35% 30%, #d84a52, #8e1f27 72%); }
+      .diffcard[data-diff="greu"] .faces{ background:radial-gradient(circle at 35% 30%, #4c5262, #14171e 72%); border-color:var(--gold-bright); }
+      .diffcard:hover .faces{ transform:rotate(-10deg) scale(1.05); }
+      .diffcard.sel .faces{ transform:scale(1.13) rotate(-10deg); box-shadow:0 10px 22px rgba(0,0,0,.55), 0 0 22px rgba(245,200,96,.45), inset 0 0 0 5px rgba(0,0,0,.22), inset 0 -10px 16px rgba(0,0,0,.32), inset 0 8px 12px rgba(255,255,255,.3); }
+      .bigbtn{
+        display:inline-block; background:linear-gradient(180deg,#ffd97a 0%,#f0bd55 48%,#cf942f 100%); color:#241a04; font-weight:800;
+        border:1px solid #8a6420; border-radius:999px; padding:.8rem 2.3rem; font-size:1.08rem; cursor:pointer;
+        box-shadow:0 8px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -4px 8px rgba(146,102,22,.4);
+        transition:transform .14s ease, filter .14s ease, box-shadow .14s ease;
+      }
+      .bigbtn:hover{ filter:brightness(1.08); transform:translateY(-2px); box-shadow:0 12px 26px rgba(0,0,0,.55), 0 0 18px rgba(245,200,96,.3), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -4px 8px rgba(146,102,22,.4); }
+      .bigbtn:active{ transform:translateY(1px) scale(.97); box-shadow:0 3px 8px rgba(0,0,0,.5), inset 0 2px 6px rgba(120,84,16,.45); }
+      .bigbtn:disabled{ opacity:.45; cursor:not-allowed; }
+      .ghostbtn{
+        background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); color:var(--ink);
+        border:1px solid rgba(217,164,65,.5);
+        border-radius:999px; padding:.58rem 1.25rem; font-weight:700; cursor:pointer;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 3px 8px rgba(0,0,0,.35);
+        transition:transform .13s ease, filter .13s ease;
+      }
+      .ghostbtn:hover{ filter:brightness(1.16); transform:translateY(-1px); }
+      .ghostbtn:active{ transform:translateY(1px) scale(.97); }
+      .dangerbtn{ border-color:rgba(226,72,61,.6); color:#ffb3ab; }
+      .homecards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.8rem; max-width:820px; margin:1rem auto;}
+      .homecard{ position:relative; overflow:hidden; background:linear-gradient(165deg,#125231,var(--panel) 78%); border:1px solid rgba(217,164,65,.32); border-radius:16px; padding:1rem 1.1rem; box-shadow:0 10px 24px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,240,190,.14); transition:transform .16s ease, box-shadow .16s ease; }
+      .homecard::before{ content:""; position:absolute; left:8%; right:8%; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(245,200,96,.65), transparent); }
+      .homecard:hover{ transform:translateY(-3px); box-shadow:0 16px 30px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,240,190,.2); }
+      .homecard h3{ margin:.1rem 0 .35rem; color:var(--gold-bright); }
+      .homecard p{ margin:0 0 .7rem; color:var(--ink-dim); font-size:.92rem; line-height:1.45;}
+
+      /* ---------- Table ---------- */
+      .tablebar{ display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; margin-bottom:.5rem; }
+      .badge{ background:rgba(217,164,65,.16); border:1px solid rgba(217,164,65,.5); color:var(--gold-bright); border-radius:999px; padding:.18rem .7rem; font-size:.8rem; font-weight:700; }
+      .tablebar .spacer{ flex:1; }
+      .rail{
+        border-radius:110px / 84px; padding:13px;
+        background:linear-gradient(150deg,#6b4522,#3a2410 40%,#5f3c1c 70%,#2e1c0b);
+        box-shadow:0 22px 48px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,220,150,.4), inset 0 -4px 0 rgba(0,0,0,.55), inset 0 0 0 2px rgba(217,164,65,.22);
+      }
+      .felt{
+        position:relative; overflow:hidden; border-radius:96px / 72px;
+        background:
+          radial-gradient(ellipse 62% 52% at 50% 46%, rgba(255,236,170,.16) 0%, rgba(255,236,170,0) 60%),
+          radial-gradient(ellipse 90% 70% at 50% 38%, #17a457 0%, #0e6b3c 46%, #084c29 78%, #052f1a 100%);
+        box-shadow:inset 0 0 90px rgba(0,0,0,.55), inset 0 0 18px rgba(0,0,0,.6), inset 0 0 0 2px rgba(245,200,96,.14);
+        display:grid; gap:6px; padding:16px 14px 14px;
+        grid-template-areas:"top top top" "left center right" "bottom bottom bottom";
+        grid-template-columns:104px 1fr 104px;
+        grid-template-rows:auto 1fr auto;
+        min-height:520px;
+      }
+      /* oval trim ring + printed felt logo — the table's own identity */
+      .ovalring{
+        position:absolute; inset:15px 18px; border:2px solid rgba(245,200,96,.32); border-radius:50%;
+        box-shadow:inset 0 0 46px rgba(0,0,0,.16), 0 0 0 5px rgba(0,0,0,.05);
+        pointer-events:none; z-index:1;
+      }
+      .feltprint{
+        position:absolute; left:50%; top:63%; transform:translate(-50%,-50%) rotate(-4deg);
+        font-family:"Playfair Display", Georgia, serif; font-weight:900; letter-spacing:.34em;
+        font-size:clamp(1rem,4.5vw,1.8rem); color:rgba(255,244,200,.13);
+        pointer-events:none; z-index:1; white-space:nowrap;
+      }
+      .felt::before{ /* light sweep */
+        content:""; position:absolute; inset:-40%;
+        background:conic-gradient(from 0deg, transparent 0deg, rgba(255,240,190,.055) 24deg, transparent 60deg, transparent 180deg, rgba(255,240,190,.04) 210deg, transparent 250deg);
+        animation:sweep 26s linear infinite; pointer-events:none;
+      }
+      @keyframes sweep{ to{ transform:rotate(360deg);} }
+      .felt::after{ /* felt speckle */
+        content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+        background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.4px), radial-gradient(rgba(0,0,0,.10) 1px, transparent 1.4px);
+        background-size:7px 7px, 11px 11px; background-position:0 0, 3px 5px;
+      }
+      .dust{ position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(255,236,170,.85), rgba(255,236,170,0) 70%); pointer-events:none; animation:floaty linear infinite; z-index:1;}
+      @keyframes floaty{ 0%{ transform:translateY(0) translateX(0); opacity:0;} 12%{opacity:.8;} 88%{opacity:.7;} 100%{ transform:translateY(-46px) translateX(14px); opacity:0;} }
+      .chip-deco{ position:absolute; width:44px; height:44px; border-radius:50%; pointer-events:none; z-index:1; opacity:.85;
+        border:5px dashed rgba(255,255,255,.75); box-shadow:0 4px 10px rgba(0,0,0,.4), inset 0 0 0 3px rgba(0,0,0,.15);
+        animation:bob 5s ease-in-out infinite; }
+      @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-6px) rotate(24deg);} }
+
+      /* seats */
+      .seat{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; }
+      .seat-top{ grid-area:top; } .seat-left{ grid-area:left; justify-content:center;} .seat-right{ grid-area:right; justify-content:center;}
+      .seat-bottom{ grid-area:bottom; width:100%; }
+      .avatar{
+        width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-size:1.7rem;
+        background:radial-gradient(circle at 35% 30%, #fdf6dd, #e8cf8f 60%, #b98c3a);
+        border:3px solid #6d5320; position:relative; flex:0 0 auto;
+        box-shadow:0 0 0 2px #241a05, 0 0 0 4.5px rgba(217,164,65,.6), 0 7px 15px rgba(0,0,0,.55), inset 0 -6px 10px rgba(120,84,20,.35), inset 0 4px 7px rgba(255,255,255,.5);
+      }
+      .seat.active .avatar{ animation:ringpulse 1.1s ease-in-out infinite; border-color:var(--gold-bright); }
+      @keyframes ringpulse{ 0%,100%{ box-shadow:0 0 0 3px rgba(245,200,96,.85), 0 0 18px 4px rgba(245,200,96,.55);} 50%{ box-shadow:0 0 0 6px rgba(245,200,96,.35), 0 0 30px 10px rgba(245,200,96,.3);} }
+      .seat .pname{ font-weight:800; font-size:.92rem; text-shadow:0 2px 3px rgba(0,0,0,.6); text-align:center; line-height:1.15;
+        background:linear-gradient(180deg, rgba(6,26,15,.72), rgba(6,26,15,.5)); border:1px solid rgba(245,200,96,.4);
+        padding:.14rem .65rem; border-radius:999px; box-shadow:0 3px 8px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,240,190,.16); }
+      .seat .pcount{ font-size:.78rem; color:var(--ink-dim); font-weight:700; background:rgba(0,0,0,.35); padding:.05rem .55rem; border-radius:999px;}
+      .seat .diffbadge{ font-size:.62rem; letter-spacing:.08em; font-weight:800; color:#ffe9ad; background:rgba(0,0,0,.4); border:1px solid rgba(245,200,96,.4); padding:.05rem .45rem; border-radius:999px; text-transform:uppercase;}
+      .backs{ display:flex; align-items:center; height:36px; }
+      .miniback{ width:24px; height:35px; margin-left:-13px; border-radius:4px; border:1.5px solid #e8e2cf; box-shadow:0 2px 5px rgba(0,0,0,.4);
+        background:repeating-linear-gradient(45deg,#a31f27 0 5px,#7e141c 5px 10px); }
+      .miniback:first-child{ margin-left:0; }
+      .bubble{
+        position:absolute; top:-8px; left:50%; transform:translate(-50%,-100%) scale(.6); z-index:6;
+        background:#fffbe9; color:#33270a; font-weight:800; font-size:.85rem; padding:.3rem .65rem; border-radius:14px;
+        box-shadow:0 6px 16px rgba(0,0,0,.45); white-space:nowrap; opacity:0; pointer-events:none;
+      }
+      .bubble.show{ animation:bubblepop 2.6s ease forwards; }
+      @keyframes bubblepop{ 0%{opacity:0; transform:translate(-50%,-80%) scale(.6);} 10%{opacity:1; transform:translate(-50%,-100%) scale(1.08);} 18%{ transform:translate(-50%,-100%) scale(1);} 82%{opacity:1;} 100%{opacity:0; transform:translate(-50%,-115%) scale(.95);} }
+      .seat-left .bubble, .seat-right .bubble{ top:6px; }
+      .seat-left .backs{ transform:rotate(-7deg); }
+      .seat-right .backs{ transform:rotate(7deg); }
+
+      /* center */
+      .center{ grid-area:center; position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.45rem; min-width:0; padding:.2rem; }
+      .turntext{ font-weight:800; font-size:1.02rem; text-shadow:0 2px 4px rgba(0,0,0,.65); text-align:center; min-height:1.4em;}
+      .turntext.me{ color:var(--gold-bright); }
+      .piles{ display:flex; align-items:flex-start; gap:clamp(.7rem,4vw,1.6rem); }
+      .pilebox{ display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+      .pilelabel{ font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.75); text-shadow:0 1px 3px rgba(0,0,0,.6);}
+      .drawpile{ position:relative; cursor:pointer; }
+      .drawpile .count{
+        position:absolute; right:-10px; top:-10px; background:var(--gold); color:#241a04; font-weight:900; font-size:.8rem;
+        min-width:26px; height:26px; border-radius:999px; display:grid; place-items:center; border:2px solid #7c5c17; box-shadow:0 3px 8px rgba(0,0,0,.5); padding:0 .3rem;
+      }
+      .discardstack{ position:relative; width:calc(var(--cw-big) + 14px); height:calc(var(--cw-big) * 1.4 + 8px); }
+      .discardstack::before{ /* extra card at the bottom of the stack */
+        content:""; position:absolute; left:1px; top:8px; width:var(--cw-big); aspect-ratio:5/7;
+        border-radius:calc(var(--cw-big)*.11); transform:rotate(-16deg);
+        background:linear-gradient(165deg,#f8f5ec,#e6e1cf); border:1px solid #b0a88f;
+        box-shadow:0 5px 12px rgba(0,0,0,.4);
+      }
+      .discardstack .card{ position:absolute; left:7px; top:4px; }
+      .discardstack .under{ transform:rotate(-9deg); opacity:.94; box-shadow:0 6px 14px rgba(0,0,0,.48); }
+      .discardstack .topc{ transform:rotate(2.5deg); box-shadow:0 12px 22px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.55); }
+      /* draw pile: real stacked-deck depth */
+      .drawpile{ isolation:isolate; }
+      .drawpile::before, .drawpile::after{
+        content:""; position:absolute; left:0; top:0; width:var(--cw-big); aspect-ratio:5/7; z-index:-1;
+        border-radius:calc(var(--cw-big)*.11); border:2px solid #d9d2ba;
+        background:repeating-linear-gradient(45deg,#a31f27 0 6px,#7e141c 6px 12px);
+        box-shadow:0 7px 15px rgba(0,0,0,.45);
+      }
+      .drawpile::before{ transform:rotate(-5deg) translate(-4px,3px); }
+      .drawpile::after{ transform:rotate(3.5deg) translate(4px,5px); }
+      .drawpile .card.back{ box-shadow:3px 3px 0 rgba(233,226,205,.5), 6px 6px 0 rgba(0,0,0,.14), 12px 18px 26px rgba(0,0,0,.55); }
+      .drawpile:hover .card.back{ filter:brightness(1.07); }
+      .drawpile:active .card.back{ transform:translateY(2px); }
+      .suitmarker{
+        display:none; align-items:center; gap:.4rem; font-weight:800; font-size:.95rem;
+        background:rgba(0,0,0,.45); border:1.5px solid var(--gold); border-radius:999px; padding:.28rem .85rem;
+      }
+      .suitmarker.show{ display:inline-flex; }
+      .suitmarker .sym{ font-size:1.3rem; line-height:1; }
+      .banner{ display:none; font-weight:800; text-align:center; border-radius:12px; padding:.45rem .8rem; font-size:.95rem; max-width:430px; }
+      .banner.show{ display:block; }
+      .banner.attack{ background:linear-gradient(180deg,#8e1f16,#671209); border:1.5px solid #ff8a7a; color:#ffe3de; animation:bannerpulse .8s ease-in-out infinite; }
+      .banner.skipb{ background:linear-gradient(180deg,#8a5a10,#664106); border:1.5px solid var(--amber); color:#ffedbe; }
+      @keyframes bannerpulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.035);} }
+
+      /* ---------- Cards ---------- */
+      :root{ --cw-big:clamp(74px,17vw,108px); }
+      .card{
+        --cw:clamp(54px,13.5vw,84px);
+        width:var(--cw); aspect-ratio:5/7; flex:0 0 auto; position:relative; padding:0; cursor:default;
+        background:linear-gradient(165deg,#ffffff 0%,#f8f4e9 55%,#eae3cd 100%); border:1px solid #b0a88f; border-radius:calc(var(--cw)*.12);
+        box-shadow:0 4px 9px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.55), inset 0 0 10px rgba(90,70,20,.09); font-family:Georgia,"Times New Roman",serif; color:var(--black);
+        transition:transform .16s ease, box-shadow .16s ease, opacity .16s;
+        -webkit-tap-highlight-color:transparent; user-select:none;
+      }
+      .card.red{ color:var(--red); }
+      .card .corner{ position:absolute; display:flex; flex-direction:column; align-items:center; line-height:.95; font-weight:700; font-size:calc(var(--cw)*.21); }
+      .card .corner .s{ font-size:calc(var(--cw)*.2); }
+      .card .tl{ top:5%; left:7%; } .card .br{ bottom:5%; right:7%; transform:rotate(180deg); }
+      .card .pip{ position:absolute; inset:0; display:grid; place-items:center; font-size:calc(var(--cw)*.46); }
+      .card .face{ position:absolute; inset:0; display:grid; place-items:center; font-size:calc(var(--cw)*.34); font-weight:700; text-shadow:0 1px 0 rgba(255,255,255,.65), 0 0 12px rgba(0,0,0,.06); }
+      .card.joker{ background:linear-gradient(165deg,#fffdf4,#f3e9c8); }
+      .card.joker .jword{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-weight:900; letter-spacing:.08em; font-size:calc(var(--cw)*.17); }
+      .card.joker .jstar{ font-size:calc(var(--cw)*.4); line-height:1; }
+      .card.joker.jred{ color:var(--red); } .card.joker.jblack{ color:var(--black); }
+      .card.big{ --cw:var(--cw-big); cursor:default; }
+      .card.back{
+        background:
+          radial-gradient(circle at 50% 50%, rgba(255,255,255,.14) 0 26%, transparent 27%),
+          repeating-linear-gradient(45deg,#b3242e 0 6px,#83151f 6px 12px);
+        border:2px solid #e9e2cd;
+      }
+      button.card{ cursor:pointer; }
+      button.card.playable{ box-shadow:0 0 0 2px rgba(245,200,96,.9), 0 6px 14px rgba(0,0,0,.5); }
+      button.card.playable:hover{ transform:translateY(-7px); }
+      button.card.selected{ transform:translateY(-17px); box-shadow:0 0 0 3px var(--gold-bright), 0 14px 22px rgba(0,0,0,.55); }
+      button.card.notplay{ opacity:.72; }
+      button.card.shake{ animation:shake .38s ease; }
+      @keyframes shake{ 0%,100%{transform:translateX(0);} 20%{transform:translateX(-7px);} 40%{transform:translateX(6px);} 60%{transform:translateX(-5px);} 80%{transform:translateX(4px);} }
+
+      .flycard{ position:fixed; z-index:90; pointer-events:none; margin:0; }
+      .flybadge{
+        position:fixed; z-index:91; pointer-events:none; font-weight:900; font-size:1.3rem; color:#fff;
+        background:var(--danger); border:2px solid #fff; border-radius:999px; padding:.1rem .6rem; box-shadow:0 6px 16px rgba(0,0,0,.5);
+        transform:translate(-50%,-50%);
+      }
+
+      /* human hand */
+      .humaninfo{ display:flex; align-items:center; gap:.55rem; margin-bottom:2px; }
+      .hand{ display:flex; justify-content:center; align-items:flex-end; width:100%; min-height:calc(clamp(54px,13.5vw,84px)*1.4 + 20px); padding-top:20px; }
+      .hand .card{ margin-left:calc(var(--cw) * -0.34); }
+      .hand .card:first-child{ margin-left:0; }
+      .hand.tight .card{ margin-left:calc(var(--cw) * -0.52); }
+      .hand.tight .card:first-child{ margin-left:0; }
+      .hand.xtight .card{ --cw:clamp(42px,10.5vw,62px); margin-left:calc(var(--cw) * -0.55); }
+      .hand.xtight .card:first-child{ margin-left:0; }
+
+      /* controls + log */
+      .controls{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.6rem; }
+      .ctlbtn{
+        border-radius:999px; padding:.68rem 1.3rem; font-weight:800; cursor:pointer; font-size:.98rem;
+        background:linear-gradient(180deg,#1a8150,#0b4d2a); color:#eaf7ee; border:1.5px solid rgba(245,200,96,.65);
+        box-shadow:0 5px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -3px 6px rgba(0,0,0,.3);
+        transition:transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      }
+      .ctlbtn.primary{ background:linear-gradient(180deg,#ffd97a 0%,#f0bd55 48%,#cf942f 100%); color:#241a04; border-color:#8a6420;
+        box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -3px 6px rgba(146,102,22,.45); }
+      #drawBtn{ background:linear-gradient(180deg,#cd4250,#8e1f27 55%,#67121a); color:#ffe9e4; border-color:rgba(245,200,96,.75);
+        box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -3px 6px rgba(0,0,0,.35); }
+      .ctlbtn:disabled{ opacity:.4; cursor:not-allowed; }
+      .ctlbtn:not(:disabled):hover{ filter:brightness(1.12); transform:translateY(-1px); }
+      .ctlbtn:not(:disabled):active{ transform:translateY(1px) scale(.97); box-shadow:0 2px 6px rgba(0,0,0,.5), inset 0 2px 6px rgba(0,0,0,.35); }
+      .hintline{ font-size:.88rem; color:var(--ink-dim); min-height:1.2em; margin-top:.35rem; }
+      .hintline.err{ color:#ffb3ab; font-weight:700; }
+      #macaoaBtn{
+        display:none; position:relative; overflow:hidden; background:linear-gradient(180deg,#ff8266,#e0341f 55%,#a81c0c); color:#fff; border:2px solid #ffd9d2;
+        font-size:1.3rem; letter-spacing:.06em; padding:.75rem 2rem; animation:bannerpulse .5s ease-in-out infinite;
+        box-shadow:0 8px 22px rgba(226,72,61,.45), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -4px 8px rgba(90,10,0,.4);
+      }
+      #macaoaBtn.show{ display:inline-block; }
+      #macaoaBar{ position:absolute; left:0; bottom:0; height:5px; background:#ffe9ad; width:100%; }
+      .logwrap{ margin-top:.6rem; background:linear-gradient(180deg, rgba(4,20,11,.55), rgba(4,20,11,.38)); border:1px solid rgba(217,164,65,.35); border-radius:14px; padding:.5rem .75rem; box-shadow:inset 0 1px 0 rgba(255,240,190,.1), 0 8px 20px rgba(0,0,0,.3); }
+      .logwrap h4{ margin:.05rem 0 .3rem; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-bright); font-family:inherit; }
+      #log{ max-height:92px; overflow-y:auto; font-size:.86rem; line-height:1.5; }
+      #log div{ border-bottom:1px dashed rgba(255,255,255,.07); padding:.08rem 0; }
+      #log div:last-child{ border-bottom:none; }
+
+      /* ---------- Rules / board / champ ---------- */
+      .panel{ background:linear-gradient(165deg,#125231,var(--panel) 78%); border:1px solid rgba(217,164,65,.38); border-radius:18px; padding:1.1rem 1.2rem; margin:0 auto 1rem; max-width:860px; box-shadow:0 16px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,240,190,.14); }
+      .panel h2{ margin-top:.1rem; color:var(--gold-bright); }
+      .panel h3{ color:var(--gold-bright); margin-bottom:.3rem; }
+      .panel p, .panel li{ line-height:1.55; color:#e6ecdd; }
+      .spec{ display:flex; gap:.7rem; align-items:flex-start; background:rgba(0,0,0,.25); border-radius:12px; padding:.55rem .7rem; margin:.45rem 0; }
+      .spec .minicard{ flex:0 0 auto; }
+      .minicard{ --cw:44px; width:44px; aspect-ratio:5/7; }
+      .statgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.7rem; }
+      .statbox{ background:rgba(0,0,0,.28); border:1px solid rgba(217,164,65,.3); border-radius:14px; padding:.8rem; text-align:center; }
+      .statbox .num{ font-size:1.7rem; font-weight:900; color:var(--gold-bright); font-family:"Playfair Display",serif; }
+      .statbox .lbl{ font-size:.78rem; color:var(--ink-dim); font-weight:700; letter-spacing:.04em; }
+      table.score{ width:100%; border-collapse:collapse; margin:.5rem 0; }
+      table.score th, table.score td{ padding:.45rem .5rem; text-align:left; border-bottom:1px solid rgba(255,255,255,.12); vertical-align:top;}
+      table.score th{ color:var(--gold-bright); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; }
+      table.score tr.winner td{ background:rgba(217,164,65,.14); font-weight:800; }
+      .minifaces{ font-size:.82rem; letter-spacing:.06em; }
+      .minifaces .r{ color:#ff8d80; }
+      .ladder{ display:flex; flex-direction:column; gap:.6rem; }
+      .rung{ display:flex; align-items:center; gap:.8rem; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.13); border-radius:14px; padding:.7rem .9rem; flex-wrap:wrap;}
+      .rung.done{ border-color:rgba(120,220,140,.55); }
+      .rung.current{ border-color:var(--gold-bright); box-shadow:0 0 0 2px rgba(245,200,96,.3); }
+      .rung.locked{ opacity:.55; }
+      .rung .rno{ font-family:"Playfair Display",serif; font-weight:900; font-size:1.3rem; color:var(--gold-bright); min-width:2.2rem; text-align:center;}
+      .rung .rinfo{ flex:1; min-width:170px; }
+      .rung .rinfo b{ font-size:1.02rem; }
+      .rung .rinfo div{ color:var(--ink-dim); font-size:.85rem; }
+      .champbanner{ text-align:center; font-size:1.15rem; font-weight:900; color:var(--gold-bright); padding:.6rem; }
+
+      /* ---------- Modals / toast ---------- */
+      .overlay{ position:fixed; inset:0; z-index:80; background:rgba(2,12,6,.72); display:none; place-items:center; padding:1rem; backdrop-filter:blur(2px);}
+      .overlay.show{ display:grid; }
+      .modal{ position:relative; overflow:hidden; background:linear-gradient(165deg,#11512f,#08331c); border:2px solid var(--gold); border-radius:20px; padding:1.3rem 1.3rem 1.1rem; max-width:min(94vw,520px); width:100%; box-shadow:0 24px 60px rgba(0,0,0,.7); max-height:92vh; overflow-y:auto;}
+      .modal h2{ margin:.1rem 0 .5rem; color:var(--gold-bright); text-align:center; }
+      .modal .centerbtns{ display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:.9rem; }
+      .suitpick{ display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; margin-top:.6rem; }
+      .suitpick button{ font-size:2.3rem; padding:.75rem 0; border-radius:14px; border:2px solid rgba(245,200,96,.45); background:linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.24)); cursor:pointer; color:#fff;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 5px 12px rgba(0,0,0,.4); transition:transform .13s ease, border-color .13s, background .13s; }
+      .suitpick button:hover{ border-color:var(--gold-bright); background:linear-gradient(180deg, rgba(217,164,65,.32), rgba(217,164,65,.14)); transform:translateY(-2px); }
+      .suitpick button:active{ transform:scale(.95); }
+      .suitpick button.red{ color:#ff7a6e; }
+      .suitpick .sname{ display:block; font-size:.72rem; font-weight:800; letter-spacing:.05em; color:var(--ink-dim); margin-top:.15rem;}
+      #toast{
+        position:fixed; left:50%; bottom:22px; transform:translate(-50%,80px); z-index:120; max-width:min(92vw,480px);
+        background:#fffbe9; color:#4a3205; font-weight:800; padding:.6rem 1rem; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.55);
+        transition:transform .25s ease; text-align:center; font-size:.95rem;
+      }
+      #toast.show{ transform:translate(-50%,0); }
+      .confetti{ position:absolute; top:-16px; width:9px; height:15px; z-index:5; border-radius:2px; animation:cfall linear forwards; pointer-events:none;}
+      @keyframes cfall{ to{ transform:translateY(560px) rotate(720deg); opacity:.15; } }
+      .trophy{ font-size:3.4rem; text-align:center; animation:bob 1.6s ease-in-out infinite; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width:680px){
+        .felt{ grid-template-columns:66px 1fr 66px; padding:12px 8px 10px; min-height:480px; border-radius:52px / 44px;}
+        .rail{ border-radius:62px / 52px; padding:8px; }
+        .ovalring{ inset:10px 12px; }
+        .fancard{ width:50px; height:72px; left:-25px; border-radius:7px; }
+        .fancard .fr{ font-size:.95rem; } .fancard .fs{ font-size:1.25rem; }
+        .hero h1{ margin-top:44px; }
+        .mc3{ display:none; }
+        .am3{ display:none; }
+        .ambcard{ width:38px; height:54px; }
+        .avatar{ width:44px; height:44px; font-size:1.3rem; border-width:2px; }
+        .seat .pname{ font-size:.74rem; }
+        .seat .pcount{ font-size:.66rem; }
+        .seat .diffbadge{ display:none; }
+        .miniback{ width:19px; height:28px; margin-left:-11px; }
+        .backs{ height:29px; }
+        .brand{ font-size:1.1rem; }
+        .navbtn{ font-size:.8rem; padding:.3rem .55rem; }
+        .turntext{ font-size:.92rem; }
+        :root{ --cw-big:clamp(64px,19vw,92px); }
+      }
+      @media (max-width:480px){
+        /* narrow phones: drop the floating lobby decorations so the intro text stays fully readable */
+        .ambcard, .menuchip{ display:none; }
+      }
+      @media (max-height:480px) and (orientation:landscape){
+        .felt{ min-height:0; }
+        #log{ max-height:56px; }
+        .hand{ min-height:calc(clamp(46px,11vh,70px)*1.4 + 14px); }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .felt::before, .chip-deco, .dust, .fan, .ambcard, .menuchip{ animation:none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">MACAUA<small>JOC DE CĂRȚI ROMÂNESC</small></div>
+      <nav class="mainnav">
+        <button class="navbtn" data-nav="home">Joacă</button>
+        <button class="navbtn" data-nav="champ">Campionat</button>
+        <button class="navbtn" data-nav="rules">Cum se joacă</button>
+        <button class="navbtn" data-nav="board">Clasament</button>
+        <button class="navbtn" id="muteBtn" title="Sunet pornit/oprit" aria-label="Sunet pornit sau oprit">🔊</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ HOME ============ -->
+      <section id="screen-home" class="screen active">
+        <div class="hero">
+          <div class="fan" aria-hidden="true">
+            <div class="fancard fc1"><span class="fr">A</span><span class="fs">♠</span></div>
+            <div class="fancard fc2 jok"><span class="fr">JOKER</span><span class="fs">★</span></div>
+            <div class="fancard fc3 red"><span class="fr">A</span><span class="fs">♥</span></div>
+            <div class="fancard fc4 backc"></div>
+            <div class="fancard fc5"><span class="fr">A</span><span class="fs">♣</span></div>
+          </div>
+          <span class="menuchip mc1" aria-hidden="true"></span>
+          <span class="menuchip mc2" aria-hidden="true"></span>
+          <span class="menuchip mc3" aria-hidden="true"></span>
+          <div class="ambcard am1" aria-hidden="true"><span>K</span><span class="fs">♠</span></div>
+          <div class="ambcard am2 red" aria-hidden="true"><span>Q</span><span class="fs">♥</span></div>
+          <div class="ambcard am3" aria-hidden="true"><span>7</span><span class="fs">♣</span></div>
+          <h1>MACAUA</h1>
+          <div class="suits"><span class="b">♠</span><span class="r">♥</span><span class="b">♣</span><span class="r">♦</span></div>
+          <p>Clasicul joc românesc de cărți: scapă primul de toate cărțile, strigă <b>MACAOA!</b> la ultima carte și lasă-i pe ceilalți cu punctele de penalizare. Tu contra trei adversari, la masa verde.</p>
+        </div>
+        <h2 style="text-align:center;margin:.6rem 0 0;">Alege dificultatea și intră la masă</h2>
+        <div class="diffgrid" id="diffGrid">
+          <button class="diffcard" data-diff="usor">
+            <div class="faces">😌</div>
+            <h3>Ușor</h3>
+            <p>Adversari relaxați: joacă aproape la întâmplare, uită cărți bune în mână și își irosesc Jokerii devreme. Perfect ca să înveți jocul.</p>
+          </button>
+          <button class="diffcard sel" data-diff="mediu">
+            <div class="faces">😐</div>
+            <h3>Mediu</h3>
+            <p>Joacă corect și calculat: scapă întâi de cărțile grele, răspunde la atacuri și te lovește când ai puține cărți. O masă cinstită.</p>
+          </button>
+          <button class="diffcard" data-diff="greu">
+            <div class="faces">😈</div>
+            <h3>Greu</h3>
+            <p>Numără fiecare carte aruncată, îți ține minte slăbiciunile pe culori și își descarcă toate atacurile exact când ești la 2–3 cărți. Fără milă.</p>
+          </button>
+        </div>
+        <div style="text-align:center;">
+          <button class="bigbtn" id="startQuickBtn">🎴 Începe meciul</button>
+        </div>
+        <div class="homecards">
+          <div class="homecard">
+            <h3>🏆 Campionat</h3>
+            <p id="champTeaser">Urcă scara de 5 runde, de la mesele ușoare până la Finală. Fiecare rundă câștigată aduce puncte bonus.</p>
+            <button class="ghostbtn" data-nav="champ">Vezi campionatul</button>
+          </div>
+          <div class="homecard">
+            <h3>📖 Cum se joacă</h3>
+            <p>Regulile complete, pe înțelesul tuturor: cărțile speciale, atacurile care se adună, regula MACAOA! și punctajul.</p>
+            <button class="ghostbtn" data-nav="rules">Citește regulile</button>
+          </div>
+          <div class="homecard">
+            <h3>📊 Clasament</h3>
+            <p id="boardTeaser">Victoriile, punctele și recordurile tale, salvate pe acest dispozitiv.</p>
+            <button class="ghostbtn" data-nav="board">Vezi clasamentul</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="screen-game" class="screen">
+        <div class="tablebar">
+          <span class="badge" id="gameModeBadge">Meci rapid</span>
+          <span class="badge" id="gameDiffBadge">Dificultate: Mediu</span>
+          <span class="spacer"></span>
+          <button class="ghostbtn" id="quitGameBtn">Părăsește masa</button>
+        </div>
+        <div class="rail">
+          <div class="felt" id="felt">
+            <div class="ovalring" aria-hidden="true"></div>
+            <div class="feltprint" aria-hidden="true">MACAUA</div>
+            <div class="chip-deco" style="left:14px;bottom:12px;background:#b3242e;"></div>
+            <div class="chip-deco" style="right:16px;top:12px;background:#2050a0;animation-delay:1.2s;"></div>
+            <div class="chip-deco" style="right:22%;bottom:8px;background:#22242c;width:34px;height:34px;animation-delay:2s;"></div>
+            <div id="seat2" class="seat seat-top"></div>
+            <div id="seat1" class="seat seat-left"></div>
+            <div class="center">
+              <div class="turntext" id="turnText">Se împart cărțile…</div>
+              <div class="banner attack" id="attackBanner"></div>
+              <div class="banner skipb" id="skipBanner"></div>
+              <div class="piles">
+                <div class="pilebox">
+                  <div class="drawpile" id="drawPile" title="Pachetul de tras"></div>
+                  <div class="pilelabel">De tras</div>
+                </div>
+                <div class="pilebox">
+                  <div class="discardstack" id="discardPile"></div>
+                  <div class="pilelabel">Pe masă</div>
+                </div>
+              </div>
+              <div class="suitmarker" id="suitMarker"></div>
+            </div>
+            <div id="seat3" class="seat seat-right"></div>
+            <div id="seat0" class="seat seat-bottom"></div>
+          </div>
+        </div>
+        <div class="controls" id="controls">
+          <button class="ctlbtn primary" id="playBtn">Pune cărțile selectate</button>
+          <button class="ctlbtn" id="drawBtn">Trage o carte</button>
+          <button class="ctlbtn" id="endTurnBtn" style="display:none;">Termină tura</button>
+          <button class="ctlbtn" id="skipBtn" style="display:none;">Stai o tură</button>
+          <button class="ctlbtn" id="macaoaBtn">📣 MACAOA!<span id="macaoaBar"></span></button>
+        </div>
+        <div class="hintline" id="hintLine"></div>
+        <div class="logwrap"><h4>Jurnalul mesei</h4><div id="log"></div></div>
+      </section>
+
+      <!-- ============ CHAMPIONSHIP ============ -->
+      <section id="screen-champ" class="screen">
+        <div class="panel">
+          <h2>🏆 Campionatul de Macaua</h2>
+          <p>Cinci runde, mese din ce în ce mai grele. Câștigi mâna, avansezi. Pierzi, reîncerci aceeași rundă. Fiecare rundă câștigată îți aduce <b>punctele mâinii + un bonus de rundă</b>. Dacă iei și Finala, ești <b class="gold">CAMPION LA MACAUA</b>.</p>
+          <div id="champBanner"></div>
+          <div class="ladder" id="ladder"></div>
+          <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap;">
+            <button class="ghostbtn dangerbtn" id="resetChampBtn">Resetează campionatul</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RULES ============ -->
+      <section id="screen-rules" class="screen">
+        <div class="panel">
+          <h2>📖 Cum se joacă Macaua</h2>
+          <h3>Scopul jocului</h3>
+          <p>Macaua este un joc de „scăpat de cărți". Primul jucător care rămâne fără nicio carte în mână câștigă mâna. Ceilalți primesc puncte de penalizare pentru cărțile rămase, iar câștigătorul ia toate acele puncte. Simplu: scapă de cărți, dar nu oricum — cărțile speciale întorc jocul în orice moment.</p>
+          <h3>Pregătirea</h3>
+          <p>Se joacă în 4 jucători, cu un pachet de <b>54 de cărți</b> (52 obișnuite + Jokerul roșu + Jokerul negru). Fiecare primește câte <b>5 cărți</b>. O carte se întoarce cu fața în sus pe masă — dacă e o carte specială, se îngroapă sub pachet și se întoarce alta. Restul pachetului rămâne ca teanc de tras. Când teancul de tras se termină, cărțile de pe masă (mai puțin cea de deasupra) se amestecă și formează un teanc nou.</p>
+          <h3>Cum decurge o tură</h3>
+          <p>La tura ta, pui o carte care se potrivește cu cea de pe masă prin <b>culoare</b> (♠ ♥ ♦ ♣) sau prin <b>valoare</b> (ex.: orice 9 peste un 9). Poți pune și <b>mai multe cărți de aceeași valoare odată</b> („pe pachețele") — prima dintre ele trebuie să se potrivească. Dacă nu poți sau nu vrei să pui, <b>tragi o carte</b>; dacă tocmai cartea trasă se potrivește, o poți pune imediat sau îți poți încheia tura.</p>
+          <p>După un As sau un Joker, culoarea în vigoare este cea <b>numită de jucător</b>, nu cea tipărită pe carte — urmărește semnul „Culoarea cerută" de lângă teanc.</p>
+          <h3>Cărțile speciale</h3>
+          <div id="rulesSpecials"></div>
+          <h3>Regula MACAOA!</h3>
+          <p>Când o mutare te lasă cu <b>exact o carte</b> în mână, trebuie să strigi <b>„MACAOA!"</b>. În jocul de față ai la dispoziție aproximativ 4 secunde să apeși butonul mare roșu MACAOA!. Dacă nu strigi la timp, tragi <b>5 cărți de pedeapsă</b>. Dacă scapi de toate cărțile, ai câștigat — nu trebuie strigat nimic.</p>
+          <h3>Punctajul (la finalul mâinii)</h3>
+          <p>Fiecare carte rămasă în mână valorează puncte de penalizare: cărțile cu numere = valoarea lor (2–10), <b>As = 1</b>, <b>Valet (J) = 2</b>, <b>Damă (Q) = 3</b>, <b>Popă (K) = 4</b>, <b>7 = 25</b>, <b>Joker = 50</b>. Câștigătorul mâinii primește suma tuturor punctelor de penalizare ale adversarilor. De aceea un 7 sau un Joker prins în mână la final ustură rău!</p>
+          <h3>Un cuvânt despre reguli</h3>
+          <p>Macaua nu are o federație oficială, iar regulile diferă de la o regiune la alta și de la o casă la alta. Varianta din acest joc este cea mai jucată variantă românească online: <b>4 = stai o tură</b>, <b>7 = anulează atacul</b>, <b>Asul și Jokerul schimbă culoarea</b>. În unele zone, 7-le schimbă culoarea și Asul te face să stai o tură — aceea este o variantă diferită, care nu se aplică aici.</p>
+          <div style="text-align:center;margin-top:1rem;"><button class="bigbtn" data-nav="home">Hai la masă!</button></div>
+        </div>
+      </section>
+
+      <!-- ============ LEADERBOARD ============ -->
+      <section id="screen-board" class="screen">
+        <div class="panel">
+          <h2>📊 Clasamentul tău</h2>
+          <div class="statgrid" id="statGrid"></div>
+          <h3>Victorii pe dificultate</h3>
+          <div class="statgrid" id="diffStatGrid"></div>
+          <h3>Rezultate în campionat</h3>
+          <div id="champResults"></div>
+          <div style="margin-top:1rem;">
+            <button class="ghostbtn dangerbtn" id="resetStatsBtn">Șterge clasamentul</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Suit picker -->
+    <div class="overlay" id="suitOverlay">
+      <div class="modal">
+        <h2>Alege culoarea cerută</h2>
+        <p style="text-align:center;color:var(--ink-dim);margin:.2rem 0 0;">Următorul jucător va trebui să urmeze culoarea aleasă de tine.</p>
+        <div class="suitpick" id="suitPick"></div>
+      </div>
+    </div>
+
+    <!-- End of hand -->
+    <div class="overlay" id="endOverlay">
+      <div class="modal" id="endModal">
+        <div id="endConfetti"></div>
+        <div id="endContent"></div>
+      </div>
+    </div>
+
+    <!-- Confirm -->
+    <div class="overlay" id="confirmOverlay">
+      <div class="modal">
+        <h2 id="confirmTitle">Ești sigur?</h2>
+        <p id="confirmText" style="text-align:center;color:var(--ink-dim);"></p>
+        <div class="centerbtns">
+          <button class="ghostbtn" id="confirmNo">Nu, înapoi</button>
+          <button class="bigbtn" id="confirmYes">Da, continuă</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+    "use strict";
+    /* ================= UTILITIES & CARDS ================= */
+    const $ = (s, el) => (el || document).querySelector(s);
+    const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+    const mod = (a, n) => ((a % n) + n) % n;
+    const rand = (n) => Math.floor(Math.random() * n);
+    const pick = (arr) => arr[rand(arr.length)];
+    function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=rand(i+1); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+    const SUITS = ["S","H","D","C"];
+    const SUIT_SYM = { S:"♠", H:"♥", D:"♦", C:"♣" };
+    const SUIT_NAME = { S:"pică", H:"inimă", D:"romb", C:"treflă" };
+    const SUIT_RED = { H:true, D:true };
+    const RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+    const RANK_NAME = { A:"As", J:"Valet", Q:"Damă", K:"Popă" };
+
+    function buildDeck(){
+      const deck = [];
+      for(const s of SUITS) for(const r of RANKS) deck.push({ id:r+"-"+s, rank:r, suit:s, joker:null });
+      deck.push({ id:"JOK-R", rank:"JOKER", suit:null, joker:"red" });
+      deck.push({ id:"JOK-B", rank:"JOKER", suit:null, joker:"black" });
+      return deck; // exactly 54, no duplicates
+    }
+    function cardPoints(c){
+      if(c.joker) return 50;
+      if(c.rank === "7") return 25;
+      if(c.rank === "A") return 1;
+      if(c.rank === "J") return 2;
+      if(c.rank === "Q") return 3;
+      if(c.rank === "K") return 4;
+      return parseInt(c.rank, 10);
+    }
+    function cardShort(c){
+      if(c.joker) return c.joker === "red" ? "Joker roșu" : "Joker negru";
+      return c.rank + SUIT_SYM[c.suit];
+    }
+    function cardLong(c){
+      if(c.joker) return c.joker === "red" ? "Jokerul roșu" : "Jokerul negru";
+      const rn = RANK_NAME[c.rank] || c.rank;
+      return rn + " de " + SUIT_NAME[c.suit];
+    }
+    function attackValue(c){ // how much this card adds to a pending attack (0 = not an attack card)
+      if(c.joker) return c.joker === "red" ? 10 : 5;
+      if(c.rank === "2") return 2;
+      if(c.rank === "3") return 3;
+      if(c.rank === "K" && c.suit === "H") return 5;
+      if(c.rank === "K" && c.suit === "S") return 5;
+      return 0;
+    }
+    function isAnswerCard(c){ return !!c.joker || c.rank === "2" || c.rank === "3" || c.rank === "7"; }
+    function isSpecialStart(c){
+      if(c.joker) return true;
+      if(["2","3","4","7","A"].includes(c.rank)) return true;
+      if(c.rank === "K" && (c.suit === "H" || c.suit === "S")) return true;
+      return false;
+    }
+    function cardHTML(c, cls){
+      cls = cls || "";
+      if(c.joker){
+        const jc = c.joker === "red" ? "jred" : "jblack";
+        return '<div class="card joker '+jc+' '+cls+'" data-cid="'+c.id+'"><div class="jword"><span class="jstar">★</span><span>JOKER</span><span style="font-size:.62em;letter-spacing:.02em;">'+(c.joker==="red"?"ROȘU":"NEGRU")+'</span></div></div>';
+      }
+      const col = SUIT_RED[c.suit] ? "red" : "";
+      const sym = SUIT_SYM[c.suit];
+      const isFace = ["J","Q","K"].includes(c.rank);
+      const center = isFace ? '<span class="face">'+c.rank+'</span><span class="pip" style="font-size:calc(var(--cw)*.3);transform:translateY(58%);">'+sym+'</span>'
+                           : '<span class="pip">'+sym+'</span>';
+      return '<div class="card '+col+' '+cls+'" data-cid="'+c.id+'">'
+        + '<span class="corner tl"><span>'+c.rank+'</span><span class="s">'+sym+'</span></span>'
+        + center
+        + '<span class="corner br"><span>'+c.rank+'</span><span class="s">'+sym+'</span></span></div>';
+    }
+    function cardBackHTML(cls){ return '<div class="card back '+(cls||"")+'"></div>'; }
+
+    /* ================= PERSISTENCE ================= */
+    const LS_STATS = "macaua_stats", LS_CHAMP = "macaua_champ", LS_MUTE = "macaua_muted";
+    function loadJSON(key, fallback){
+      try{ const v = localStorage.getItem(key); return v ? Object.assign({}, fallback, JSON.parse(v)) : JSON.parse(JSON.stringify(fallback)); }
+      catch(e){ return JSON.parse(JSON.stringify(fallback)); }
+    }
+    function saveJSON(key, obj){ try{ localStorage.setItem(key, JSON.stringify(obj)); }catch(e){} }
+    const DEFAULT_STATS = { matches:0, wins:0, champPoints:0, titles:0, best:0, byDiff:{ usor:0, mediu:0, greu:0 } };
+    const DEFAULT_CHAMP = { next:0, finished:false, results:[null,null,null,null,null] };
+    let STATS = loadJSON(LS_STATS, DEFAULT_STATS);
+    if(!STATS.byDiff) STATS.byDiff = { usor:0, mediu:0, greu:0 };
+    let CHAMP = loadJSON(LS_CHAMP, DEFAULT_CHAMP);
+    if(!Array.isArray(CHAMP.results)) CHAMP.results = [null,null,null,null,null];
+
+    const DIFF_LABEL = { usor:"Ușor", mediu:"Mediu", greu:"Greu" };
+    const ROUNDS = [
+      { name:"Runda 1", diff:"usor", bonus:50 },
+      { name:"Runda 2", diff:"mediu", bonus:100 },
+      { name:"Runda 3", diff:"mediu", bonus:150, names:["Costel","Marioara","Vasile"], avatars:["🤠","👵","🧢"] },
+      { name:"Runda 4", diff:"greu", bonus:200, names:["Nea Costel","Marioara Vrăjitoarea","Gheorghe"], avatars:["🥸","👵","😤"] },
+      { name:"Finala", diff:"greu", bonus:300, names:["Nea Costel — Campionul","Marioara — Regina","Gheorghe — Asasinul"], avatars:["🕶️","👑","😤"] }
+    ];
+    const BASE_NAMES = ["Vasile","Marioara","Gheorghe"];
+    const BASE_AVATARS = ["🤠","👵","🧢"];
+
+    /* ================= AUDIO (WebAudio, no files) ================= */
+    const AU = {
+      ctx:null, master:null, musicGain:null, muted: localStorage.getItem(LS_MUTE) === "1",
+      started:false, schedTimer:null, step:0, nextTime:0,
+      init(){
+        if(this.ctx) { if(this.ctx.state === "suspended") this.ctx.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = this.muted ? 0 : 1;
+        this.master.connect(this.ctx.destination);
+        this.musicGain = this.ctx.createGain();
+        this.musicGain.gain.value = 0.16;
+        this.musicGain.connect(this.master);
+        // shared noise buffer
+        const len = this.ctx.sampleRate * 1;
+        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = this.noiseBuf.getChannelData(0);
+        for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+        if(!this.muted) this.startMusic();
+      },
+      setMuted(m){
+        this.muted = m;
+        try{ localStorage.setItem(LS_MUTE, m ? "1" : "0"); }catch(e){}
+        if(this.master) this.master.gain.value = m ? 0 : 1;
+        if(!m){ this.init(); this.startMusic(); }
+        updateMuteBtn();
+      },
+      /* --- music: jazzy lounge loop, Am7 – Fmaj7 – Cmaj7 – G7 --- */
+      mtof(m){ return 440 * Math.pow(2, (m-69)/12); },
+      startMusic(){
+        if(!this.ctx || this.schedTimer) return;
+        this.step = 0; this.nextTime = this.ctx.currentTime + 0.1;
+        this.schedTimer = setInterval(() => this.schedule(), 110);
+      },
+      schedule(){
+        if(!this.ctx) return;
+        const SPB = 0.29; // eighth-note step
+        while(this.nextTime < this.ctx.currentTime + 0.3){
+          this.playStep(this.step, this.nextTime);
+          this.nextTime += SPB;
+          this.step = (this.step + 1) % 64; // 4 chords x 16 steps
+        }
+      },
+      playStep(step, t){
+        const chords = [ [57,60,64,67], [53,57,60,65], [48,52,55,59], [55,59,62,65] ]; // Am7 Fmaj7 Cmaj7 G7
+        const bar = Math.floor(step/16), s = step % 16;
+        const chord = chords[bar];
+        if(s === 0){ // soft pad
+          chord.forEach(m => {
+            const o = this.ctx.createOscillator(), g = this.ctx.createGain(), f = this.ctx.createBiquadFilter();
+            o.type = "triangle"; o.frequency.value = this.mtof(m);
+            f.type = "lowpass"; f.frequency.value = 850;
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(0.05, t + 0.4);
+            g.gain.setValueAtTime(0.05, t + 3.6);
+            g.gain.linearRampToValueAtTime(0, t + 4.6);
+            o.connect(f); f.connect(g); g.connect(this.musicGain);
+            o.start(t); o.stop(t + 4.7);
+          });
+        }
+        if(s % 4 === 0){ // walking bass: root, fifth, octave-ish, approach
+          const walk = [0, 7, 12, 10];
+          const m = chord[0] - 12 + walk[s/4];
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = "sine"; o.frequency.value = this.mtof(m);
+          const o2 = this.ctx.createOscillator(), g2 = this.ctx.createGain();
+          o2.type = "triangle"; o2.frequency.value = this.mtof(m); g2.gain.value = 0.3;
+          g.gain.setValueAtTime(0.16, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+          o.connect(g); o2.connect(g2); g2.connect(g); g.connect(this.musicGain);
+          o.start(t); o.stop(t + 0.55); o2.start(t); o2.stop(t + 0.55);
+        }
+        if(s % 2 === 1){ // brushed hat tick
+          const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf;
+          const f = this.ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 6500;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.028, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          src.connect(f); f.connect(g); g.connect(this.musicGain);
+          src.start(t, Math.random()*0.5); src.stop(t + 0.09);
+        }
+        if(s === 14 && bar % 2 === 1){ // occasional soft ride ping
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = "sine"; o.frequency.value = this.mtof(chord[3] + 24);
+          g.gain.setValueAtTime(0.012, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
+          o.connect(g); g.connect(this.musicGain);
+          o.start(t); o.stop(t + 0.75);
+        }
+      },
+      /* --- SFX --- */
+      tone(freq, dur, type, vol, when, slideTo){
+        if(!this.ctx || this.muted) return;
+        const t = this.ctx.currentTime + (when || 0);
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+        if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+        g.gain.setValueAtTime(vol || 0.15, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(this.master);
+        o.start(t); o.stop(t + dur + 0.02);
+      },
+      noise(dur, freq, vol, when, sweepTo){
+        if(!this.ctx || this.muted) return;
+        const t = this.ctx.currentTime + (when || 0);
+        const src = this.ctx.createBufferSource(); src.buffer = this.noiseBuf; src.loop = true;
+        const f = this.ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.setValueAtTime(freq, t);
+        if(sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        src.connect(f); f.connect(g); g.connect(this.master);
+        src.start(t, Math.random()*0.4); src.stop(t + dur + 0.02);
+      },
+      snap(){ this.noise(0.06, 2100, 0.25); this.tone(340, 0.05, "triangle", 0.1); },
+      slide(){ this.noise(0.17, 700, 0.13, 0, 1600); },
+      thud(){ this.tone(130, 0.28, "sine", 0.5, 0, 46); this.noise(0.12, 300, 0.2); },
+      buzz(){ this.tone(138, 0.16, "square", 0.12); this.tone(138, 0.16, "square", 0.12, 0.2); },
+      chime(){ this.tone(880, 0.35, "sine", 0.14); this.tone(1318, 0.45, "sine", 0.12, 0.09); },
+      fanfare(){ [523,659,784,1047].forEach((f,i)=> this.tone(f, 0.22, "triangle", 0.16, i*0.09)); },
+      winJingle(){ [523,659,784,1047,988,1175,1319].forEach((f,i)=> this.tone(f, 0.3, "triangle", 0.16, i*0.11)); },
+      lose(){ [392,330,262].forEach((f,i)=> this.tone(f, 0.3, "triangle", 0.12, i*0.14)); }
+    };
+    function updateMuteBtn(){ $("#muteBtn").textContent = AU.muted ? "🔇" : "🔊"; }
+
+    /* ================= GAME STATE ================= */
+    let G = null;          // current game state
+    let SEL = new Set();   // human selected card ids
+    let busy = false;      // AI/animation lock
+    let aiTimer = null;
+    let macaoaInt = null, macaoaDeadline = 0;
+    let selectedDiff = "mediu";
+
+    function topCard(){ return G.discard[G.discard.length-1]; }
+    function suitInForce(){ return G.suit; }
+    function nextIdx(pi, dir){ return mod(pi + (dir || 1), 4); }
+
+    function newGameState(mode, diff, round){
+      const deck = shuffle(buildDeck());
+      const names = (mode === "champ" && ROUNDS[round].names) ? ROUNDS[round].names : BASE_NAMES;
+      const avatars = (mode === "champ" && ROUNDS[round].avatars) ? ROUNDS[round].avatars : BASE_AVATARS;
+      const players = [{ name:"Tu", avatar:"😎", mood:null, hand:[], human:true, diff:null }];
+      for(let i=0;i<3;i++) players.push({ name:names[i], avatar:avatars[i], mood:null, hand:[], human:false, diff:diff });
+      return {
+        mode, diff, round, players,
+        draw: deck, discard: [], suit: null,
+        turn: 0, pendingAttack: null, pendingSkip: 0,
+        drewCardId: null, over:false, winner:-1, statsDone:false,
+        weak: { 0:new Set(), 1:new Set(), 2:new Set(), 3:new Set() },
+        discardIds: new Set(), lastPlay: null, dealing: true,
+        log: [], macaoaPending:false
+      };
+    }
+    function sortHumanHand(){
+      const order = { S:0, H:1, D:2, C:3 };
+      G.players[0].hand.sort((a,b) => {
+        if(a.joker || b.joker) return a.joker ? 1 : -1;
+        if(a.suit !== b.suit) return order[a.suit] - order[b.suit];
+        return RANKS.indexOf(a.rank) - RANKS.indexOf(b.rank);
+      });
+    }
+    function logMsg(txt){
+      G.log.push(txt);
+      if(G.log.length > 60) G.log.shift();
+      const el = $("#log");
+      if(el){ el.innerHTML = G.log.map(l => "<div>"+l+"</div>").join(""); el.scrollTop = el.scrollHeight; }
+    }
+    function react(pi, mood, text){
+      const p = G.players[pi];
+      if(mood) p.mood = mood;
+      if(text){
+        const seat = $("#seat"+pi);
+        if(seat){
+          let b = seat.querySelector(".bubble");
+          if(!b){ b = document.createElement("div"); b.className = "bubble"; seat.appendChild(b); }
+          b.textContent = text;
+          b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
+        }
+      }
+      if(mood) setTimeout(() => { if(G && G.players[pi]){ G.players[pi].mood = null; renderSeats(); } }, 3200);
+    }
+
+    /* ================= SCREEN NAV ================= */
+    function showScreen(name){
+      $$(".screen").forEach(s => s.classList.remove("active"));
+      const map = { home:"screen-home", game:"screen-game", champ:"screen-champ", rules:"screen-rules", board:"screen-board" };
+      $("#"+map[name]).classList.add("active");
+      $$(".navbtn[data-nav]").forEach(b => b.classList.toggle("on", b.dataset.nav === name));
+      if(name === "champ") renderChamp();
+      if(name === "board") renderBoard();
+      if(name === "home") renderHomeTeasers();
+      window.scrollTo({ top:0 });
+    }
+    function renderHomeTeasers(){
+      const done = CHAMP.results.filter(Boolean).length;
+      $("#champTeaser").textContent = CHAMP.finished
+        ? "Ai câștigat campionatul! 🏆 Resetează-l din pagina Campionat ca să-l joci din nou."
+        : "Urcă scara de 5 runde, de la mesele ușoare până la Finală. Progres: " + done + " din 5 runde câștigate.";
+      $("#boardTeaser").textContent = STATS.matches
+        ? STATS.matches + " meciuri jucate · " + STATS.wins + " victorii · record într-un meci: " + STATS.best + " puncte."
+        : "Victoriile, punctele și recordurile tale, salvate pe acest dispozitiv.";
+    }
+
+    /* ================= START / DEAL ================= */
+    function startGame(mode, diff, round){
+      clearTimeout(aiTimer); stopMacaoaTimer();
+      SEL = new Set(); busy = true;
+      G = newGameState(mode, diff, round);
+      showScreen("game");
+      $("#gameModeBadge").textContent = mode === "champ" ? ("🏆 " + ROUNDS[round].name) : "Meci rapid";
+      $("#gameDiffBadge").textContent = "Dificultate: " + DIFF_LABEL[diff];
+      $("#log").innerHTML = "";
+      logMsg(mode === "champ" ? "🏆 " + ROUNDS[round].name + " — dificultate " + DIFF_LABEL[diff] + ". Baftă!" : "Meci nou — dificultate " + DIFF_LABEL[diff] + ". Baftă!");
+      renderAll();
+      dealSequence();
+    }
+    function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+    async function dealSequence(){
+      // cards fly from the deck to each player, one by one
+      for(let roundN = 0; roundN < 5; roundN++){
+        for(let pi = 0; pi < 4; pi++){
+          const c = G.draw.pop();
+          G.players[pi].hand.push(c);
+          if(pi === 0) sortHumanHand();
+          renderAll();
+          const fromEl = $("#drawPile"), toEl = pi === 0 ? $("#seat0 .hand") || $("#seat0") : $("#seat"+pi+" .avatar");
+          flyCard(null, fromEl, toEl, true);
+          AU.slide();
+          await sleep(85);
+        }
+      }
+      // start card: never a special card — bury specials under the draw pile
+      let start = G.draw.pop();
+      let guard = 0;
+      while(isSpecialStart(start) && guard++ < 60){ G.draw.unshift(start); start = G.draw.pop(); }
+      G.discard.push(start); G.discardIds.add(start.id);
+      G.suit = start.suit;
+      renderAll();
+      flyCard(start, $("#drawPile"), $("#discardPile"), false);
+      AU.snap();
+      logMsg("Prima carte pe masă: " + cardLong(start) + ".");
+      G.dealing = false; busy = false;
+      G.turn = 0;
+      proceed();
+    }
+    function reshuffleIfNeeded(){
+      if(G.draw.length > 0) return;
+      if(G.discard.length <= 1) return;
+      const top = G.discard.pop();
+      const rest = shuffle(G.discard);
+      G.discard = [top];
+      G.draw = rest;
+      logMsg("♻️ Teancul de tras s-a terminat — cărțile de pe masă au fost amestecate într-un teanc nou.");
+    }
+    function drawCards(pi, n, reason){
+      const p = G.players[pi];
+      if(reason === "voluntary" && G.suit) G.weak[pi].add(G.suit); // Greu AI watches who lacks the suit in force
+      const drawn = [];
+      for(let i=0;i<n;i++){
+        reshuffleIfNeeded();
+        if(!G.draw.length) break;
+        const c = G.draw.pop();
+        p.hand.push(c); drawn.push(c);
+      }
+      if(pi === 0) sortHumanHand();
+      return drawn;
+    }
+
+    /* ================= RENDER ================= */
+    function renderAll(){ renderSeats(); renderCenter(); renderControls(); }
+    function renderSeats(){
+      if(!G) return;
+      for(let pi=0; pi<4; pi++){
+        const seat = $("#seat"+pi);
+        if(!seat) continue;
+        const p = G.players[pi];
+        const active = G.turn === pi && !G.over;
+        let html = '<div class="bubble"></div>'
+          + '<div class="avatar">' + (p.mood || p.avatar) + "</div>"
+          + '<div class="pname">' + p.name + "</div>"
+          + (p.human ? "" : '<span class="diffbadge">' + DIFF_LABEL[p.diff] + "</span>")
+          + '<span class="pcount">' + p.hand.length + (p.hand.length === 1 ? " carte" : " cărți") + "</span>";
+        if(!p.human){
+          let backs = "";
+          const nb = Math.min(p.hand.length, 9);
+          for(let i=0;i<nb;i++) backs += '<div class="miniback"></div>';
+          html += '<div class="backs">' + backs + "</div>";
+        } else {
+          const n = p.hand.length;
+          const hcls = n > 13 ? "hand xtight" : (n > 8 ? "hand tight" : "hand");
+          html += '<div class="'+hcls+'">' + p.hand.map(c => humanCardHTML(c)).join("") + "</div>";
+        }
+        seat.innerHTML = html;
+        seat.classList.toggle("active", active);
+      }
+    }
+    function humanCardHTML(c){
+      const playable = G && !G.over && G.turn === 0 && !busy && !G.dealing && playableSet().has(c.id);
+      const sel = SEL.has(c.id);
+      let cls = "card" + (c.joker ? " joker " + (c.joker === "red" ? "jred" : "jblack") : (SUIT_RED[c.suit] ? " red" : ""));
+      cls += playable ? " playable" : " notplay";
+      if(sel) cls += " selected";
+      const inner = c.joker
+        ? '<div class="jword"><span class="jstar">★</span><span>JOKER</span><span style="font-size:.62em;">'+(c.joker==="red"?"ROȘU":"NEGRU")+'</span></div>'
+        : '<span class="corner tl"><span>'+c.rank+'</span><span class="s">'+SUIT_SYM[c.suit]+'</span></span>'
+          + (["J","Q","K"].includes(c.rank)
+              ? '<span class="face">'+c.rank+'</span><span class="pip" style="font-size:calc(var(--cw)*.3);transform:translateY(58%);">'+SUIT_SYM[c.suit]+'</span>'
+              : '<span class="pip">'+SUIT_SYM[c.suit]+'</span>')
+          + '<span class="corner br"><span>'+c.rank+'</span><span class="s">'+SUIT_SYM[c.suit]+'</span></span>';
+      return '<button type="button" class="'+cls+'" data-cid="'+c.id+'" aria-label="'+cardLong(c)+'">'+inner+"</button>";
+    }
+    function renderCenter(){
+      if(!G) return;
+      // draw pile
+      $("#drawPile").innerHTML = cardBackHTML("big") + '<span class="count">' + G.draw.length + "</span>";
+      // discard pile: under-card + top card
+      const d = G.discard;
+      let dh = "";
+      if(d.length > 1) dh += cardHTML(d[d.length-2], "big under");
+      if(d.length) dh += cardHTML(d[d.length-1], "big topc");
+      $("#discardPile").innerHTML = dh;
+      // suit in force marker (only meaningful when the top card is a wild that named a suit)
+      const top = topCard();
+      const sm = $("#suitMarker");
+      if(top && (top.joker || top.rank === "A") && G.suit){
+        sm.className = "suitmarker show";
+        sm.innerHTML = 'Culoarea cerută: <span class="sym" style="color:' + (SUIT_RED[G.suit] ? "#ff8d80" : "#fff") + '">' + SUIT_SYM[G.suit] + "</span> " + SUIT_NAME[G.suit];
+      } else sm.className = "suitmarker";
+      // banners
+      const ab = $("#attackBanner"), sb = $("#skipBanner");
+      if(G.pendingAttack && !G.over){
+        const target = G.players[G.turn];
+        ab.className = "banner attack show";
+        ab.textContent = "⚔️ Atac: +" + G.pendingAttack.total + " pentru " + (target.human ? "tine" : target.name) + " — răspunde cu 2, 3, Joker sau 7!";
+      } else ab.className = "banner attack";
+      if(G.pendingSkip > 0 && !G.pendingAttack && !G.over){
+        const target = G.players[G.turn];
+        sb.className = "banner skipb show";
+        sb.textContent = "⛔ " + (target.human ? "Tu ai" : target.name + " are") + " de stat " + G.pendingSkip + (G.pendingSkip === 1 ? " tură" : " ture") + " — un 4 dat mai departe scapă de stat!";
+      } else sb.className = "banner skipb";
+      // turn text
+      const tt = $("#turnText");
+      if(G.over){ tt.textContent = "Mâna s-a terminat."; tt.className = "turntext"; }
+      else if(G.dealing){ tt.textContent = "Se împart cărțile…"; tt.className = "turntext"; }
+      else if(G.macaoaPending){ tt.textContent = "📣 Strigă MACAOA! — repede!"; tt.className = "turntext me"; }
+      else if(G.turn === 0){ tt.textContent = G.pendingAttack ? "⚔️ Atacul vine spre tine!" : (G.pendingSkip > 0 ? "⛔ Ai de stat — sau dai un 4 mai departe!" : "🟢 Tura ta!"); tt.className = "turntext me"; }
+      else { tt.textContent = "Tura lui " + G.players[G.turn].name + "…"; tt.className = "turntext"; }
+    }
+    function renderControls(){
+      if(!G) return;
+      const myTurn = G.turn === 0 && !G.over && !busy && !G.dealing && !G.macaoaPending;
+      const playBtn = $("#playBtn"), drawBtn = $("#drawBtn"), endBtn = $("#endTurnBtn"), skipBtn = $("#skipBtn");
+      const chk = myTurn ? selectionCheck() : { ok:false };
+      playBtn.disabled = !(myTurn && chk.ok);
+      playBtn.textContent = G.pendingSkip > 0 && G.turn === 0 ? "Dă 4-ul mai departe" : "Pune cărțile selectate";
+      if(G.turn === 0 && G.pendingAttack && !G.over){
+        drawBtn.style.display = ""; drawBtn.textContent = "Trage cele " + G.pendingAttack.total + " cărți";
+        drawBtn.disabled = !myTurn;
+      } else {
+        drawBtn.style.display = ""; drawBtn.textContent = "Trage o carte";
+        drawBtn.disabled = !(myTurn && !G.drewCardId && !G.pendingSkip);
+      }
+      endBtn.style.display = (myTurn && G.drewCardId) ? "" : "none";
+      skipBtn.style.display = (myTurn && G.pendingSkip > 0 && !G.pendingAttack) ? "" : "none";
+      $("#macaoaBtn").classList.toggle("show", !!G.macaoaPending);
+      const hint = $("#hintLine");
+      if(G.turn === 0 && !G.over && !G.dealing){
+        if(G.pendingAttack) setHint("Ai un atac de +" + G.pendingAttack.total + " peste tine. Răspunde cu un 2, un 3, un Joker (adaugă) sau un 7 (anulează tot) — ori trage cărțile.", false);
+        else if(G.pendingSkip > 0) setHint("Selectează un 4 ca să dai statul mai departe, sau apasă «Stai o tură».", false);
+        else if(G.drewCardId) setHint("Ai tras o carte. O poți pune pe ea dacă se potrivește, sau apeși «Termină tura».", false);
+        else if(SEL.size && !chk.ok) setHint(chk.msg, true);
+        else if(SEL.size) setHint("Selecție bună — apasă «Pune cărțile selectate».", false);
+        else setHint("Atinge o carte luminată ca s-o selectezi. Cărțile de aceeași valoare se pot pune împreună.", false);
+      }
+    }
+    let hintTimer = null;
+    function setHint(msg, isErr){
+      const h = $("#hintLine");
+      h.textContent = msg; h.className = "hintline" + (isErr ? " err" : "");
+    }
+    function toast(msg){
+      const t = $("#toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    /* ================= CARD FLIGHT ANIMATION ================= */
+    function flyCard(cardObj, fromEl, toEl, faceDown){
+      if(!fromEl || !toEl) return;
+      const fr = fromEl.getBoundingClientRect(), tr = toEl.getBoundingClientRect();
+      if(!fr.width || !tr.width) return;
+      const el = document.createElement("div");
+      el.className = "flycard";
+      el.innerHTML = faceDown ? cardBackHTML("") : cardHTML(cardObj, "");
+      const inner = el.firstChild;
+      const w = Math.min(fr.width, 84);
+      inner.style.setProperty("--cw", w + "px");
+      el.style.left = (fr.left + fr.width/2 - w/2) + "px";
+      el.style.top = fr.top + "px";
+      el.style.transition = "transform .48s cubic-bezier(.25,.8,.35,1), opacity .48s";
+      document.body.appendChild(el);
+      const dx = (tr.left + tr.width/2) - (fr.left + fr.width/2);
+      const dy = (tr.top + tr.height/2) - (fr.top + (w*1.4)/2);
+      requestAnimationFrame(() => {
+        el.style.transform = "translate(" + dx + "px," + dy + "px) rotate(" + (rand(9)-4) + "deg)";
+      });
+      setTimeout(() => el.remove(), 540);
+    }
+    function flyBadge(text, toEl){
+      if(!toEl) return;
+      const tr = toEl.getBoundingClientRect();
+      const b = document.createElement("div");
+      b.className = "flybadge"; b.textContent = text;
+      b.style.left = (tr.left + tr.width/2) + "px";
+      b.style.top = (tr.top + 6) + "px";
+      b.style.transition = "transform .8s ease, opacity .8s ease";
+      document.body.appendChild(b);
+      requestAnimationFrame(() => { b.style.transform = "translate(-50%,-140%) scale(1.15)"; b.style.opacity = "0"; });
+      setTimeout(() => b.remove(), 850);
+    }
+    function flyDrawTo(pi, n){
+      const fromEl = $("#drawPile");
+      const toEl = pi === 0 ? $("#seat0") : $("#seat"+pi+" .avatar");
+      const count = Math.min(n, 5);
+      for(let i=0;i<count;i++) setTimeout(() => flyCard(null, fromEl, toEl, true), i*90);
+      if(n > 1) setTimeout(() => flyBadge("+" + n, toEl), 120);
+    }
+
+    /* ================= LEGALITY ================= */
+    function matchesTop(c){
+      if(c.joker || c.rank === "A") return true;
+      return c.suit === G.suit || c.rank === topCard().rank;
+    }
+    function isLegalSingle(pi, c){
+      if(G.pendingAttack) return isAnswerCard(c);
+      if(G.pendingSkip > 0) return c.rank === "4";
+      if(G.drewCardId && pi === G.turn) return c.id === G.drewCardId && matchesTop(c);
+      return matchesTop(c);
+    }
+    function playableSet(){
+      const set = new Set();
+      if(!G || G.turn !== 0) return set;
+      const hand = G.players[0].hand;
+      const legalSingles = hand.filter(c => isLegalSingle(0, c));
+      legalSingles.forEach(c => set.add(c.id));
+      // group extension: same rank as a legal single can join the "pachețel" (not after a voluntary draw)
+      if(!G.drewCardId){
+        const ranks = new Set(legalSingles.map(c => c.rank));
+        hand.forEach(c => { if(ranks.has(c.rank)) set.add(c.id); });
+      }
+      return set;
+    }
+    function selectionCards(){ return G.players[0].hand.filter(c => SEL.has(c.id)); }
+    function selectionCheck(){
+      const cards = selectionCards();
+      if(!cards.length) return { ok:false, msg:"" };
+      if(G.pendingAttack){
+        if(cards.some(c => !isAnswerCard(c))) return { ok:false, msg:"Ai un atac peste tine — poți răspunde doar cu 2, 3, Joker sau 7." };
+        if(cards.length > 1){
+          if(cards.some(c => c.rank === "7")) return { ok:false, msg:"Un singur 7 ajunge ca să anuleze atacul." };
+          if(!cards.every(c => c.rank === cards[0].rank)) return { ok:false, msg:"Ca răspuns la atac poți pune cărți de aceeași valoare (mai mulți de 2, mai mulți de 3)." };
+        }
+        return { ok:true };
+      }
+      if(G.pendingSkip > 0){
+        if(cards.some(c => c.rank !== "4")) return { ok:false, msg:"Ca să dai statul mai departe poți pune doar un 4." };
+        return { ok:true };
+      }
+      if(G.drewCardId){
+        if(cards.length === 1 && cards[0].id === G.drewCardId && matchesTop(cards[0])) return { ok:true };
+        return { ok:false, msg:"Ai tras deja — poți pune doar cartea trasă, dacă se potrivește." };
+      }
+      if(!cards.every(c => c.rank === cards[0].rank)) return { ok:false, msg:"Pe pachețele se pun doar cărți de aceeași valoare." };
+      if(!cards.some(c => matchesTop(c))) return { ok:false, msg:"Nu poți pune asta — trebuie aceeași culoare sau aceeași valoare." };
+      return { ok:true };
+    }
+    function selectionNeedsSuit(cards){
+      if(G.pendingAttack) return cards.some(c => c.joker); // a Joker answer also names the suit
+      return cards.some(c => c.joker || c.rank === "A");
+    }
+
+    /* ================= CORE PLAY RESOLUTION ================= */
+    function applyPlay(pi, cards, chosenSuit){
+      const p = G.players[pi];
+      const wasAttack = !!G.pendingAttack;
+      const answering7 = wasAttack && cards[0].rank === "7";
+      // move cards hand -> discard
+      cards.forEach(c => {
+        const ix = p.hand.findIndex(x => x.id === c.id);
+        if(ix >= 0) p.hand.splice(ix, 1);
+        G.discard.push(c); G.discardIds.add(c.id);
+      });
+      if(pi === 0) sortHumanHand();
+      const top = cards[cards.length-1];
+      G.lastPlay = { by: pi, wild: cards.some(c => c.joker || c.rank === "A"), suit: chosenSuit || top.suit, cards: cards.slice() };
+      let atk = 0, atkDir = 1, skips = 0, hasWild = false;
+      cards.forEach(c => {
+        atk += attackValue(c);
+        if(c.rank === "K" && c.suit === "S") atkDir = -1;
+        if(c.rank === "4") skips++;
+        if(c.joker || c.rank === "A") hasWild = true;
+      });
+      const names = p.name;
+      if(answering7){
+        const cancelled = G.pendingAttack.total;
+        G.pendingAttack = null;
+        G.suit = top.suit;
+        logMsg("🛡️ " + names + " a pus 7" + SUIT_SYM[top.suit] + " — atacul de +" + cancelled + " este ANULAT!");
+        react(pi, "😎", "Anulat! 🛡️");
+        AU.chime();
+      } else if(wasAttack){
+        G.pendingAttack.total += atk;
+        if(cards[0].joker && chosenSuit){ G.suit = chosenSuit; AU.chime(); }
+        else G.suit = top.suit;
+        logMsg("⚔️ " + names + " răspunde cu " + cards.map(cardShort).join(" + ") + " — atacul crește la +" + G.pendingAttack.total + "!");
+        AU.thud();
+      } else {
+        G.suit = hasWild && chosenSuit ? chosenSuit : top.suit;
+        if(atk > 0) G.pendingAttack = { total: atk, dir: atkDir };
+        if(skips > 0) G.pendingSkip += skips;
+        // narration
+        let extra = "";
+        if(atk > 0) extra = " — atac +" + atk + (atkDir < 0 ? " spre jucătorul din spate!" : "!");
+        if(skips > 0) extra = " — următorul stă " + skips + (skips === 1 ? " tură!" : " ture!");
+        if(hasWild && chosenSuit) extra = " — cere culoarea " + SUIT_SYM[chosenSuit] + " " + SUIT_NAME[chosenSuit] + "!";
+        logMsg(names + " a pus " + cards.map(cardShort).join(" + ") + extra);
+        if(atk > 0) AU.thud(); else if(hasWild) AU.chime(); else AU.snap();
+        if(cards.some(c => c.joker)) react(pi, "😈", "JOKER! 🃏");
+      }
+      // reactions: the attack target flinches
+      if(G.pendingAttack){
+        const target = nextIdx(pi, G.pendingAttack.dir);
+        if(target !== pi && G.players[target].hand.length){
+          setTimeout(() => { if(G && !G.over) react(target, "😱", "Au! +" + G.pendingAttack.total + "?!"); }, 350);
+        }
+      }
+      SEL = new Set();
+      G.drewCardId = null;
+      // win?
+      if(p.hand.length === 0){ endHand(pi); return; }
+      // MACAOA?
+      if(p.hand.length === 1){
+        if(pi === 0){
+          G.macaoaPending = true;
+          logMsg("📣 Ai rămas cu o singură carte — strigă MACAOA!");
+          AU.fanfare();
+        } else {
+          react(pi, "😬", "MACAOA! 📣");
+          logMsg("📣 " + p.name + " a strigat MACAOA! (o singură carte)");
+          AU.fanfare();
+        }
+      }
+      // advance the turn
+      if(G.pendingAttack) G.turn = nextIdx(pi, G.pendingAttack.dir);
+      else G.turn = nextIdx(pi, 1);
+    }
+    function acceptSkip(pi){
+      const p = G.players[pi];
+      G.pendingSkip = Math.max(0, G.pendingSkip - 1);
+      logMsg("⛔ " + p.name + " stă o tură." + (G.pendingSkip > 0 ? " (mai sunt " + G.pendingSkip + " de stat, trec mai departe)" : ""));
+      react(pi, "😴", "Stau o tură… 😴");
+      AU.buzz();
+      G.turn = nextIdx(pi, 1);
+    }
+    function resolveAttackDraw(pi){
+      const total = G.pendingAttack.total;
+      const dirBack = G.pendingAttack.dir < 0;
+      G.pendingAttack = null;
+      const drawn = drawCards(pi, total, "attack");
+      flyDrawTo(pi, drawn.length);
+      AU.thud();
+      logMsg("💥 " + G.players[pi].name + " nu a răspuns — trage " + total + " cărți!");
+      react(pi, "😖", "+" + total + " cărți! 😖");
+      G.turn = nextIdx(pi, 1); // play continues in normal direction from the drawer
+      return dirBack;
+    }
+
+    /* ================= TURN FLOW ================= */
+    function proceed(){
+      renderAll();
+      if(!G || G.over || G.dealing) return;
+      if(G.macaoaPending) { renderControls(); return; } // game pauses until the human calls MACAOA!
+      if(G.turn === 0){ busy = false; renderControls(); return; }
+      busy = true; renderControls();
+      const pi = G.turn;
+      clearTimeout(aiTimer);
+      aiTimer = setTimeout(() => { if(G && !G.over && G.turn === pi && !G.macaoaPending) aiAct(pi); }, 720 + rand(430));
+    }
+    function aiPlayAndProceed(pi, cards, suit){
+      const fromEl = $("#seat"+pi+" .avatar");
+      applyPlay(pi, cards, suit);
+      renderAll();
+      flyCard(cards[cards.length-1], fromEl, $("#discardPile"), false);
+      proceed();
+    }
+
+    /* ================= MACAOA (human) ================= */
+    function startMacaoaTimer(){
+      stopMacaoaTimer();
+      macaoaDeadline = Date.now() + 4000;
+      const bar = $("#macaoaBar");
+      macaoaInt = setInterval(() => {
+        const left = macaoaDeadline - Date.now();
+        if(bar) bar.style.width = Math.max(0, left/40) + "%";
+        if(left <= 0){ stopMacaoaTimer(); resolveMacaoa(false); }
+      }, 50);
+      renderControls();
+    }
+    function stopMacaoaTimer(){ if(macaoaInt){ clearInterval(macaoaInt); macaoaInt = null; } }
+    function resolveMacaoa(called){
+      if(!G || !G.macaoaPending) return;
+      G.macaoaPending = false;
+      stopMacaoaTimer();
+      if(called){
+        logMsg("📣 Ai strigat MACAOA! la timp. Bravo!");
+        toast("📣 MACAOA! Strigat la timp!");
+      } else {
+        const drawn = drawCards(0, 5, "penalty");
+        flyDrawTo(0, drawn.length);
+        AU.thud();
+        logMsg("😱 Nu ai strigat MACAOA! la timp — tragi 5 cărți de pedeapsă!");
+        toast("Ai uitat să strigi MACAOA! — 5 cărți de pedeapsă.");
+      }
+      proceed();
+    }
+
+    /* ================= END OF HAND ================= */
+    function endHand(winnerIdx){
+      G.over = true; G.winner = winnerIdx;
+      stopMacaoaTimer();
+      const rows = G.players.map((p, i) => ({ p, i, pts: p.hand.reduce((a,c) => a + cardPoints(c), 0) }));
+      const winnerPoints = rows.reduce((a, r) => a + (r.i === winnerIdx ? 0 : r.pts), 0);
+      const wName = G.players[winnerIdx].name;
+      logMsg("🏁 " + wName + " a scăpat de toate cărțile și câștigă mâna cu " + winnerPoints + " puncte!");
+      rows.forEach(r => { if(r.i !== winnerIdx && r.pts >= 40) react(r.i, "😭", null); });
+      react(winnerIdx, "🏆", null);
+      if(winnerIdx === 0) AU.winJingle(); else AU.lose();
+      // stats (once)
+      if(!G.statsDone){
+        G.statsDone = true;
+        STATS.matches++;
+        if(winnerIdx === 0){
+          STATS.wins++;
+          STATS.byDiff[G.diff] = (STATS.byDiff[G.diff] || 0) + 1;
+          if(winnerPoints > STATS.best) STATS.best = winnerPoints;
+        }
+        let champNote = "";
+        if(G.mode === "champ"){
+          const round = G.round, rd = ROUNDS[round];
+          if(winnerIdx === 0 && !CHAMP.results[round]){
+            const total = winnerPoints + rd.bonus;
+            CHAMP.results[round] = total;
+            STATS.champPoints += total;
+            if(round + 1 > CHAMP.next) CHAMP.next = Math.min(4, round + 1);
+            if(round === 4){ CHAMP.finished = true; STATS.titles++; }
+            saveJSON(LS_CHAMP, CHAMP);
+            champNote = "🏆 Ai câștigat " + rd.name + ": " + winnerPoints + " puncte + bonus " + rd.bonus + " = " + total + " puncte de campionat!";
+          } else if(winnerIdx === 0){
+            champNote = "Ai mai câștigat o dată această rundă (repetare — fără puncte noi de campionat).";
+          } else {
+            champNote = "Ai pierdut " + rd.name + ". O poți reîncerca oricând din pagina Campionat.";
+          }
+        }
+        saveJSON(LS_STATS, STATS);
+        G.champNote = champNote;
+      }
+      renderAll();
+      setTimeout(() => showEndModal(rows, winnerIdx, winnerPoints), 650);
+    }
+    function spawnConfetti(container){
+      const colors = ["#f5c860","#e2483d","#3fa7ff","#58d68a","#ff8ad8","#ffffff"];
+      for(let i=0;i<70;i++){
+        const s = document.createElement("span");
+        s.className = "confetti";
+        s.style.left = rand(100) + "%";
+        s.style.background = pick(colors);
+        s.style.animationDuration = (1.4 + Math.random()*1.6) + "s";
+        s.style.animationDelay = (Math.random()*0.5) + "s";
+        s.style.transform = "rotate(" + rand(360) + "deg)";
+        container.appendChild(s);
+        setTimeout(() => s.remove(), 3800);
+      }
+    }
+    function showEndModal(rows, winnerIdx, winnerPoints){
+      const humanWon = winnerIdx === 0;
+      const isChampFinal = G.mode === "champ" && G.round === 4 && humanWon;
+      let html = "";
+      if(isChampFinal) html += '<div class="trophy">🏆</div><h2 style="font-size:1.7rem;">CAMPION LA MACAUA!</h2>';
+      else html += "<h2>" + (humanWon ? "🎉 Ai câștigat mâna!" : "🏁 " + G.players[winnerIdx].name + " a câștigat mâna") + "</h2>";
+      html += '<p style="text-align:center;color:var(--ink-dim);margin:.1rem 0 .4rem;">' + G.players[winnerIdx].name + ' a scăpat primul de toate cărțile și ia <b class="gold">' + winnerPoints + ' puncte</b>.</p>';
+      if(G.champNote) html += '<p style="text-align:center;font-weight:700;">' + G.champNote + "</p>";
+      html += '<table class="score"><tr><th>Jucător</th><th>Cărți rămase</th><th>Puncte</th></tr>';
+      rows.slice().sort((a,b) => a.pts - b.pts).forEach(r => {
+        const faces = r.p.hand.length
+          ? '<span class="minifaces">' + r.p.hand.map(c => c.joker ? "🃏" : '<span class="' + (SUIT_RED[c.suit] ? "r" : "") + '">' + cardShort(c) + "</span>").join(" ") + "</span>"
+          : "— niciuna —";
+        html += '<tr class="' + (r.i === winnerIdx ? "winner" : "") + '"><td>' + (r.p.mood || r.p.avatar) + " " + r.p.name + (r.i === winnerIdx ? " 👑" : "") + "</td><td>" + faces + "</td><td>" + r.pts + "</td></tr>";
+      });
+      html += "</table>";
+      html += '<div class="centerbtns"><button class="bigbtn" id="againBtn">' + (G.mode === "champ" ? (humanWon && G.round < 4 ? "Joacă runda următoare" : "Joacă din nou") : "Joacă din nou") + '</button><button class="ghostbtn" id="menuBtn">Meniu principal</button></div>';
+      $("#endContent").innerHTML = html;
+      $("#endOverlay").classList.add("show");
+      if(humanWon) spawnConfetti($("#endConfetti"));
+      $("#againBtn").addEventListener("click", () => {
+        $("#endOverlay").classList.remove("show");
+        if(G.mode === "champ"){
+          if(humanWon && G.round < 4){ const nr = G.round + 1; startGame("champ", ROUNDS[nr].diff, nr); }
+          else startGame("champ", G.diff, G.round);
+        } else startGame("quick", G.diff, null);
+      });
+      $("#menuBtn").addEventListener("click", () => {
+        $("#endOverlay").classList.remove("show");
+        showScreen(G.mode === "champ" ? "champ" : "home");
+      });
+    }
+
+    /* ================= AI — SHARED HELPERS ================= */
+    function majoritySuit(hand){
+      const count = { S:0, H:0, D:0, C:0 };
+      hand.forEach(c => { if(c.suit) count[c.suit]++; });
+      return SUITS.slice().sort((a,b) => count[b] - count[a])[0];
+    }
+    function groupByRank(hand){
+      const m = {};
+      hand.forEach(c => { (m[c.rank] = m[c.rank] || []).push(c); });
+      return m;
+    }
+    function orderGroup(pi, cards, level){
+      // first card must match; last card sets the suit in force — Greu/Mediu end on their majority suit
+      if(cards.length < 2) return cards.slice();
+      const hand = G.players[pi].hand;
+      const rest = hand.filter(c => !cards.includes(c));
+      const wantSuit = level === "usor" ? null : majoritySuit(rest.length ? rest : hand);
+      const arr = cards.slice();
+      const firstIx = arr.findIndex(c => matchesTop(c));
+      if(firstIx > 0){ const f = arr.splice(firstIx,1)[0]; arr.unshift(f); }
+      if(wantSuit){
+        const lastIx = arr.findIndex((c,i) => i > 0 && c.suit === wantSuit);
+        if(lastIx > 0){ const l = arr.splice(lastIx,1)[0]; arr.push(l); }
+      }
+      return arr;
+    }
+    function normalOptions(pi){
+      const hand = G.players[pi].hand;
+      const legal = hand.filter(c => matchesTop(c));
+      const opts = legal.map(c => ({ cards:[c] }));
+      const byRank = groupByRank(hand);
+      Object.keys(byRank).forEach(r => {
+        const grp = byRank[r];
+        if(grp.length > 1 && grp.some(c => matchesTop(c))) opts.push({ cards: orderGroup(pi, grp, G.players[pi].diff) });
+      });
+      return opts;
+    }
+    function attackOptions(pi){
+      const hand = G.players[pi].hand;
+      const answers = hand.filter(c => isAnswerCard(c));
+      const opts = answers.map(c => ({ cards:[c] }));
+      const byRank = groupByRank(answers);
+      ["2","3","JOKER"].forEach(r => { if(byRank[r] && byRank[r].length > 1) opts.push({ cards: byRank[r].slice() }); });
+      return opts;
+    }
+    function optAttackTotal(opt){ return opt.cards.reduce((a,c) => a + attackValue(c), 0); }
+    function optIsCancel(opt){ return opt.cards[0].rank === "7"; }
+    function chooseSuitFor(pi, level, cards){
+      const p = G.players[pi];
+      const rest = p.hand.filter(c => !cards.includes(c));
+      if(level === "usor") return pick(SUITS);
+      if(level === "greu"){
+        // steer toward a suit the NEXT player (often the human) is weak in
+        const nxt = G.players[nextIdx(pi, G.pendingAttack ? G.pendingAttack.dir : 1)];
+        const npi = nextIdx(pi, G.pendingAttack ? G.pendingAttack.dir : 1);
+        const weak = Array.from(G.weak[npi] || []);
+        const held = weak.filter(s => rest.some(c => c.suit === s));
+        if(held.length) return held[0];
+        // otherwise: suit with most cards already discarded (deadest for opponents) among my majority suits
+        const maj = majoritySuit(rest.length ? rest : p.hand);
+        return maj;
+      }
+      return majoritySuit(rest.length ? rest : p.hand);
+    }
+    function finishAIPlay(pi, opt){
+      const needsSuit = opt.cards.some(c => c.joker || c.rank === "A");
+      aiPlayAndProceed(pi, opt.cards, needsSuit ? chooseSuitFor(pi, G.players[pi].diff, opt.cards) : null);
+    }
+
+    /* ================= AI — UȘOR (random, careless) ================= */
+    function easyAttack(pi){
+      const opts = attackOptions(pi).filter(o => !optIsCancel(o) || Math.random() < 0.5);
+      if(opts.length && Math.random() < 0.5) return { type:"play", opt: pick(opts) }; // often just draws anyway
+      if(attackOptions(pi).length && Math.random() < 0.35) return { type:"play", opt: pick(attackOptions(pi)) };
+      return { type:"draw" };
+    }
+    function easyNormal(pi){
+      const hand = G.players[pi].hand;
+      const legal = hand.filter(c => matchesTop(c));
+      if(!legal.length) return { type:"draw" };
+      if(Math.random() < 0.25) return { type:"draw" }; // "uită" — draws even with a playable card
+      const first = pick(legal);
+      if(Math.random() < 0.3){
+        const grp = hand.filter(c => c.rank === first.rank);
+        if(grp.length > 1) return { type:"play", opt:{ cards: orderGroup(pi, grp, "usor") } };
+      }
+      return { type:"play", opt:{ cards:[first] } };
+    }
+
+    /* ================= AI — MEDIU (sensible heuristics) ================= */
+    function medAttack(pi){
+      const opts = attackOptions(pi);
+      if(!opts.length) return { type:"draw" };
+      const total = G.pendingAttack.total;
+      const seven = opts.find(o => optIsCancel(o));
+      if(seven && total >= 8) return { type:"play", opt: seven }; // cancel only big stacks, keep the shield otherwise
+      const stacks = opts.filter(o => !optIsCancel(o)).sort((a,b) => optAttackTotal(a) - optAttackTotal(b));
+      if(stacks.length) return { type:"play", opt: stacks[0] }; // smallest addition that passes it on
+      return { type:"play", opt: seven };
+    }
+    function medScore(pi, opt){
+      const p = G.players[pi], nxt = G.players[nextIdx(pi, 1)];
+      let s = opt.cards.length * 14 + opt.cards.reduce((a,c) => a + cardPoints(c), 0) * 0.7;
+      if(optAttackTotal(opt) > 0 && nxt.hand.length <= 3) s += 42; // hit a player who is close to winning
+      if(opt.cards.some(c => c.rank === "4") && nxt.hand.length <= 2) s += 30; // skip the danger player
+      if(opt.cards.some(c => c.rank === "7")) s += 7; // shed the 25-point 7 when safe
+      if(opt.cards.every(c => c.joker) && p.hand.length > 4) s -= 5; // don't throw Jokers away for nothing
+      if(p.hand.length - opt.cards.length === 0) s += 1000;
+      return s;
+    }
+    function medNormal(pi){
+      const opts = normalOptions(pi);
+      if(!opts.length) return { type:"draw" };
+      opts.sort((a,b) => medScore(pi, b) - medScore(pi, a));
+      return { type:"play", opt: opts[0] };
+    }
+
+    /* ================= AI — GREU (card counting, suit tracking, targeting) ================= */
+    function hardAttack(pi){
+      const opts = attackOptions(pi);
+      if(!opts.length) return { type:"draw" };
+      const total = G.pendingAttack.total;
+      const dir = G.pendingAttack.dir;
+      const victim = G.players[nextIdx(pi, dir)];
+      const seven = opts.find(o => optIsCancel(o));
+      const stacks = opts.filter(o => !optIsCancel(o)).sort((a,b) => optAttackTotal(b) - optAttackTotal(a));
+      // victim is about to win → bury them under the maximum stack
+      if(victim.hand.length <= 3 && stacks.length) return { type:"play", opt: stacks[0] };
+      // cancel only genuinely big stacks
+      if(seven && total >= 5) return { type:"play", opt: seven };
+      if(stacks.length){
+        // conserve against big hands: pass with the smallest stack; unload max on weak victims (handled above)
+        const small = stacks.slice().sort((a,b) => optAttackTotal(a) - optAttackTotal(b))[0];
+        return { type:"play", opt: small };
+      }
+      if(seven) return { type:"play", opt: seven }; // small stack but no other answer — cancel rather than draw if it's our only card path... unless drawing is cheaper
+      return { type:"draw" };
+    }
+    function hardScore(pi, opt){
+      const p = G.players[pi];
+      const nxtIx = nextIdx(pi, 1), nxt = G.players[nxtIx];
+      const prev = G.players[nextIdx(pi, -1)];
+      let s = opt.cards.length * 16 + opt.cards.reduce((a,c) => a + cardPoints(c), 0) * 0.8;
+      const shed = optAttackTotal(opt);
+      const lastCard = opt.cards[opt.cards.length-1];
+      // suit steering: leave a suit the next player is weak in
+      if(lastCard.suit && G.weak[nxtIx] && G.weak[nxtIx].has(lastCard.suit)) s += 26;
+      // card counting: prefer leaving a suit that is mostly dead (few live cards left for opponents)
+      if(lastCard.suit){
+        let dead = 0;
+        G.discardIds.forEach(id => { if(id.endsWith("-" + lastCard.suit)) dead++; });
+        s += dead * 0.9;
+      }
+      // targeting: someone is about to win
+      const dangerNext = nxt.hand.length <= 2, dangerPrev = prev.hand.length <= 2;
+      if(shed > 0){
+        const hitsPrev = opt.cards.some(c => c.rank === "K" && c.suit === "S");
+        if(dangerNext && !hitsPrev) s += 90;
+        if(dangerPrev && hitsPrev) s += 90;
+        if(nxt.hand.length <= 3 && !hitsPrev) s += 45;
+        // hoard attack cards while the next player is fat — unless this sheds to a win/1 card
+        if(nxt.hand.length > 3 && p.hand.length - opt.cards.length > 1) s -= 55;
+      }
+      if(opt.cards.some(c => c.rank === "4")){
+        if(dangerNext) s += 70;
+        else if(nxt.hand.length > 4) s -= 10; // don't waste skips on fat hands
+      }
+      if(opt.cards.some(c => c.rank === "7") && !opt.cards.some(c => attackValue(c) > 0)) s += 12; // plain 7 = 25 pts, shed it early
+      if(opt.cards.some(c => c.rank === "A")){
+        // save Aces to override the human's suit change; small bonus only right after the human named a suit
+        if(G.lastPlay && G.lastPlay.by === 0 && G.lastPlay.wild) s += 34; else s -= 14;
+      }
+      if(p.hand.length - opt.cards.length === 0) s += 2000;
+      return s;
+    }
+    function hardNormal(pi){
+      const p = G.players[pi];
+      // override: the human just changed the suit with an Ace/Joker → answer with our own Ace and steal it back
+      if(G.lastPlay && G.lastPlay.by === 0 && G.lastPlay.wild){
+        const ace = p.hand.find(c => c.rank === "A");
+        if(ace && p.hand.length > 2) return { type:"play", opt:{ cards:[ace] } };
+      }
+      const opts = normalOptions(pi);
+      if(!opts.length) return { type:"draw" };
+      opts.sort((a,b) => hardScore(pi, b) - hardScore(pi, a));
+      return { type:"play", opt: opts[0] };
+    }
+
+    /* ================= AI — TURN DRIVER ================= */
+    function decideAttack(pi){
+      const lvl = G.players[pi].diff;
+      return lvl === "usor" ? easyAttack(pi) : (lvl === "mediu" ? medAttack(pi) : hardAttack(pi));
+    }
+    function decideSkip(pi){
+      const lvl = G.players[pi].diff;
+      const fours = G.players[pi].hand.filter(c => c.rank === "4");
+      if(!fours.length) return { type:"skip" };
+      if(lvl === "usor") return Math.random() < 0.5 ? { type:"play", opt:{ cards:[fours[0]] } } : { type:"skip" };
+      return { type:"play", opt:{ cards: orderGroup(pi, fours, lvl) } }; // mediu & greu pass ALL their 4s on
+    }
+    function decideNormal(pi){
+      const lvl = G.players[pi].diff;
+      return lvl === "usor" ? easyNormal(pi) : (lvl === "mediu" ? medNormal(pi) : hardNormal(pi));
+    }
+    function aiPlayDrawn(pi, drawn){
+      const lvl = G.players[pi].diff;
+      if(!drawn || !matchesTop(drawn)) return false;
+      if(lvl === "usor") return Math.random() < 0.5;
+      if(lvl === "greu"){
+        // hoarding: keep a drawn attack card in hand while the next player is fat
+        const nxt = G.players[nextIdx(pi, 1)];
+        if(attackValue(drawn) > 0 && nxt.hand.length > 3 && G.players[pi].hand.length > 2) return false;
+        return true;
+      }
+      return true;
+    }
+    function aiAct(pi){
+      if(!G || G.over || G.turn !== pi) return;
+      const p = G.players[pi];
+      // --- facing an attack ---
+      if(G.pendingAttack){
+        const a = decideAttack(pi);
+        if(a.type === "play"){ finishAIPlay(pi, a.opt); return; }
+        resolveAttackDraw(pi);
+        proceed();
+        return;
+      }
+      // --- facing a skip ---
+      if(G.pendingSkip > 0){
+        const a = decideSkip(pi);
+        if(a.type === "play"){ finishAIPlay(pi, a.opt); return; }
+        acceptSkip(pi);
+        proceed();
+        return;
+      }
+      // --- normal turn ---
+      const a = decideNormal(pi);
+      if(a.type === "play"){ finishAIPlay(pi, a.opt); return; }
+      // draw one card, then maybe play it
+      const drawn = drawCards(pi, 1, "voluntary");
+      renderAll();
+      flyDrawTo(pi, 1);
+      AU.slide();
+      logMsg(p.name + " a tras o carte.");
+      if(drawn.length && aiPlayDrawn(pi, drawn[0])){
+        const c = drawn[0];
+        setTimeout(() => {
+          if(!G || G.over) return;
+          const needsSuit = c.joker || c.rank === "A";
+          aiPlayAndProceed(pi, [c], needsSuit ? chooseSuitFor(pi, p.diff, [c]) : null);
+        }, 430);
+      } else {
+        G.turn = nextIdx(pi, 1);
+        setTimeout(() => proceed(), 260);
+      }
+    }
+
+    /* ================= HUMAN ACTIONS ================= */
+    function humanBusy(){ return !G || G.over || busy || G.dealing || G.turn !== 0 || G.macaoaPending; }
+    function onCardTap(id){
+      AU.init();
+      if(humanBusy()) return;
+      const el = document.querySelector('button.card[data-cid="' + id + '"]');
+      if(SEL.has(id)){ SEL.delete(id); renderAll(); return; }
+      if(!playableSet().has(id)){
+        if(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+        AU.buzz();
+        let msg = "Nu poți pune asta — trebuie aceeași culoare sau aceeași valoare.";
+        if(G.pendingAttack) msg = "Ai un atac peste tine — poți răspunde doar cu 2, 3, Joker sau 7.";
+        else if(G.pendingSkip > 0) msg = "Ai de stat — doar un 4 te scapă, dat mai departe.";
+        else if(G.drewCardId) msg = "Ai tras deja — poți pune doar cartea trasă.";
+        toast(msg); setHint(msg, true);
+        return;
+      }
+      const card = G.players[0].hand.find(c => c.id === id);
+      if(SEL.size){
+        const first = selectionCards()[0];
+        if(first && first.rank !== card.rank) SEL = new Set(); // switching rank starts a new selection
+      }
+      SEL.add(id);
+      AU.snap();
+      renderAll();
+    }
+    let pendingSuitResolve = null;
+    function askSuit(cb){
+      const pick = $("#suitPick");
+      pick.innerHTML = SUITS.map(s =>
+        '<button type="button" data-suit="' + s + '" class="' + (SUIT_RED[s] ? "red" : "") + '">' + SUIT_SYM[s] + '<span class="sname">' + SUIT_NAME[s] + "</span></button>"
+      ).join("");
+      $$("#suitPick button").forEach(b => b.addEventListener("click", () => {
+        $("#suitOverlay").classList.remove("show");
+        AU.chime();
+        const cbk = pendingSuitResolve; pendingSuitResolve = null;
+        if(cbk) cbk(b.dataset.suit);
+      }));
+      pendingSuitResolve = cb;
+      $("#suitOverlay").classList.add("show");
+    }
+    function humanPlay(){
+      if(humanBusy()) return;
+      const chk = selectionCheck();
+      if(!chk.ok){ toast(chk.msg || "Selecția nu e bună."); AU.buzz(); return; }
+      const cards = selectionCards();
+      // order: a matching card first, last tapped card on top
+      const ordered = cards.slice();
+      const ix = ordered.findIndex(c => matchesTop(c) || G.pendingAttack || G.pendingSkip > 0);
+      if(ix > 0){ const f = ordered.splice(ix,1)[0]; ordered.unshift(f); }
+      const doIt = (suit) => {
+        const fromEl = document.querySelector('button.card[data-cid="' + ordered[0].id + '"]');
+        const fromRect = fromEl ? fromEl.getBoundingClientRect() : null;
+        busy = true;
+        applyPlay(0, ordered, suit);
+        if(G && G.macaoaPending) startMacaoaTimer();
+        renderAll();
+        if(fromRect){
+          const fake = { getBoundingClientRect: () => fromRect };
+          flyCard(ordered[ordered.length-1], fake, $("#discardPile"), false);
+        }
+        proceed();
+      };
+      if(selectionNeedsSuit(cards)) askSuit(doIt);
+      else doIt(null);
+    }
+    function humanDraw(){
+      if(humanBusy()) return;
+      if(G.pendingAttack){
+        busy = true;
+        resolveAttackDraw(0);
+        proceed();
+        return;
+      }
+      if(G.pendingSkip > 0 || G.drewCardId) return;
+      const drawn = drawCards(0, 1, "voluntary");
+      if(drawn.length){
+        G.drewCardId = drawn[0].id;
+        AU.slide();
+        logMsg("Ai tras o carte: " + cardLong(drawn[0]) + ".");
+        flyDrawTo(0, 1);
+        if(matchesTop(drawn[0])) toast("Cartea trasă se potrivește — o poți pune sau termini tura.");
+      }
+      renderAll();
+    }
+    function humanEndTurn(){
+      if(humanBusy() || !G.drewCardId) return;
+      G.drewCardId = null;
+      logMsg("Ți-ai încheiat tura.");
+      G.turn = nextIdx(0, 1);
+      proceed();
+    }
+    function humanSkip(){
+      if(humanBusy() || G.pendingSkip <= 0 || G.pendingAttack) return;
+      SEL = new Set();
+      busy = true;
+      acceptSkip(0);
+      proceed();
+    }
+
+    /* ================= CHAMPIONSHIP & LEADERBOARD UI ================= */
+    function renderChamp(){
+      const banner = $("#champBanner");
+      banner.innerHTML = CHAMP.finished
+        ? '<div class="champbanner">🏆 CAMPION LA MACAUA! Titlul este al tău — este salvat în clasament. Felicitări!</div>'
+        : "";
+      const lad = $("#ladder");
+      lad.innerHTML = ROUNDS.map((r, i) => {
+        const res = CHAMP.results[i];
+        const state = res ? "done" : (i === CHAMP.next ? "current" : (i < CHAMP.next ? "current" : "locked"));
+        const canPlay = !res && i === CHAMP.next;
+        return '<div class="rung ' + state + '">'
+          + '<div class="rno">' + (i === 4 ? "🏆" : (i+1)) + "</div>"
+          + '<div class="rinfo"><b>' + r.name + "</b> · dificultate " + DIFF_LABEL[r.diff]
+          + "<div>Bonus de rundă: +" + r.bonus + " puncte" + (res ? " · ✅ Câștigată cu " + res + " puncte" : (canPlay ? " · te așteaptă la masă" : " · se deblochează după runda anterioară")) + "</div></div>"
+          + (canPlay ? '<button class="bigbtn" data-round="' + i + '">Joacă ' + r.name + "</button>" : (res ? '<button class="ghostbtn" data-round="' + i + '">Rejoacă (antrenament)</button>' : ""))
+          + "</div>";
+      }).join("");
+      $$("#ladder [data-round]").forEach(b => b.addEventListener("click", () => {
+        const i = parseInt(b.dataset.round, 10);
+        AU.init();
+        startGame("champ", ROUNDS[i].diff, i);
+      }));
+    }
+    function renderBoard(){
+      const items = [
+        { n: STATS.wins, l: "🏆 Victorii" },
+        { n: STATS.matches, l: "🎴 Meciuri jucate" },
+        { n: STATS.champPoints, l: "⭐ Puncte de campionat" },
+        { n: STATS.titles, l: "👑 Titluri de campion" },
+        { n: STATS.best, l: "🔥 Record puncte într-un meci" }
+      ];
+      $("#statGrid").innerHTML = items.map(x => '<div class="statbox"><div class="num">' + x.n + '</div><div class="lbl">' + x.l + "</div></div>").join("");
+      $("#diffStatGrid").innerHTML = ["usor","mediu","greu"].map(d =>
+        '<div class="statbox"><div class="num">' + (STATS.byDiff[d] || 0) + '</div><div class="lbl">Victorii la ' + DIFF_LABEL[d] + "</div></div>").join("");
+      const rows = ROUNDS.map((r, i) => {
+        const res = CHAMP.results[i];
+        return "<tr" + (res ? ' class="winner"' : "") + "><td>" + r.name + "</td><td>" + DIFF_LABEL[r.diff] + "</td><td>" + (res ? "✅ " + res + " puncte" : "— nejucată sau pierdută —") + "</td></tr>";
+      }).join("");
+      $("#champResults").innerHTML = '<table class="score"><tr><th>Rundă</th><th>Dificultate</th><th>Rezultat</th></tr>' + rows + "</table>";
+    }
+
+    /* ================= RULES PAGE: SPECIAL CARDS ================= */
+    function renderRulesSpecials(){
+      const demo = (c) => '<span class="minicard">' + cardHTML(c, "minicard") + "</span>";
+      const byId = (id) => buildDeck().find(c => c.id === id);
+      const rows = [
+        { c: byId("2-H"), t: "<b>2 — Atac +2.</b> Următorul jucător trage 2 cărți. Poate răspunde cu un 2, un 3 sau un Joker (atacul se adună și merge mai departe) ori cu un 7 (anulează tot)." },
+        { c: byId("3-S"), t: "<b>3 — Atac +3.</b> La fel ca 2-ul, dar cu 3 cărți. Atacurile se adună: un +3 peste un +2 înseamnă +5 pentru următorul!" },
+        { c: byId("7-D"), t: "<b>7 — Anulează atacul.</b> Pus ca răspuns, șterge complet atacul aflat în așteptare — nimeni nu trage nimic, iar 7-le rămâne pe masă cu culoarea lui. Pus normal, e o carte obișnuită. Atenție: prins în mână la final valorează 25 de puncte!" },
+        { c: byId("4-C"), t: "<b>4 — Stai o tură.</b> Următorul jucător își pierde tura. Dacă are și el un 4, îl poate da mai departe — iar staturile se adună (doi de 4 = două ture de stat, care se împart pe rând la jucătorii următori)." },
+        { c: byId("A-H"), t: "<b>As — Schimbă culoarea.</b> Poate fi pus peste orice carte (când nu răspunzi la un atac) și numești culoarea pe care trebuie s-o urmeze următorul jucător." },
+        { c: byId("JOK-B"), t: "<b>Joker negru — Atac +5 și schimbă culoarea.</b> Poate fi pus peste orice, îl obligă pe următorul să tragă 5 (dacă nu răspunde) și numești tu culoarea. Merge și ca răspuns la atac, adăugând +5." },
+        { c: byId("JOK-R"), t: "<b>Joker roșu — Atac +10 și schimbă culoarea.</b> Fratele mai mare al Jokerului negru: +10 cărți pentru următorul și culoarea o alegi tu. Prins în mână la final: 50 de puncte!" },
+        { c: byId("K-H"), t: "<b>Popă de inimă (K♥) — Atac +5.</b> Următorul jucător trage 5 cărți; atacul poate fi răspuns sau anulat ca orice atac." },
+        { c: byId("K-S"), t: "<b>Popă de pică (K♠) — Atac +5 înapoi.</b> Singura carte care lovește în spate: jucătorul DINAINTEA ta trage 5. El poate răspunde mai departe în spate sau poate anula cu un 7. K♦ și K♣ sunt cărți normale." }
+      ];
+      $("#rulesSpecials").innerHTML = rows.map(r => '<div class="spec">' + demo(r.c) + "<p style='margin:.15rem 0;'>" + r.t + "</p></div>").join("");
+    }
+
+    /* ================= CONFIRM DIALOG ================= */
+    let confirmCb = null;
+    function askConfirm(title, text, cb){
+      $("#confirmTitle").textContent = title;
+      $("#confirmText").textContent = text;
+      confirmCb = cb;
+      $("#confirmOverlay").classList.add("show");
+    }
+
+    /* ================= WIRING ================= */
+    function spawnDust(){
+      const felt = $("#felt");
+      for(let i=0;i<14;i++){
+        const d = document.createElement("span");
+        d.className = "dust";
+        const sz = 3 + Math.random()*6;
+        d.style.width = sz + "px"; d.style.height = sz + "px";
+        d.style.left = (4 + Math.random()*92) + "%";
+        d.style.top = (15 + Math.random()*75) + "%";
+        d.style.animationDuration = (7 + Math.random()*9) + "s";
+        d.style.animationDelay = (Math.random()*8) + "s";
+        felt.appendChild(d);
+      }
+    }
+    function init(){
+      spawnDust();
+      renderRulesSpecials();
+      renderHomeTeasers();
+      updateMuteBtn();
+      $$("[data-nav]").forEach(b => b.addEventListener("click", () => { AU.init(); showScreen(b.dataset.nav); }));
+      $$("#diffGrid .diffcard").forEach(card => card.addEventListener("click", () => {
+        selectedDiff = card.dataset.diff;
+        $$("#diffGrid .diffcard").forEach(x => x.classList.toggle("sel", x === card));
+        AU.init(); AU.snap();
+      }));
+      $("#startQuickBtn").addEventListener("click", () => { AU.init(); startGame("quick", selectedDiff, null); });
+      $("#playBtn").addEventListener("click", humanPlay);
+      $("#drawBtn").addEventListener("click", humanDraw);
+      $("#endTurnBtn").addEventListener("click", humanEndTurn);
+      $("#skipBtn").addEventListener("click", humanSkip);
+      $("#macaoaBtn").addEventListener("click", () => { AU.fanfare(); resolveMacaoa(true); });
+      $("#drawPile").addEventListener("click", () => { if(G && G.turn === 0 && !G.pendingAttack) humanDraw(); });
+      $("#seat0").addEventListener("click", (e) => {
+        const btn = e.target.closest("button.card");
+        if(btn) onCardTap(btn.dataset.cid);
+      });
+      $("#quitGameBtn").addEventListener("click", () => {
+        clearTimeout(aiTimer); stopMacaoaTimer();
+        G = null; busy = false;
+        showScreen("home");
+      });
+      $("#muteBtn").addEventListener("click", () => { AU.init(); AU.setMuted(!AU.muted); });
+      $("#resetChampBtn").addEventListener("click", () => askConfirm("Resetezi campionatul?", "Progresul din campionat (runde câștigate și starea de campion) va fi șters. Punctele din clasament rămân.", () => {
+        CHAMP = JSON.parse(JSON.stringify(DEFAULT_CHAMP));
+        saveJSON(LS_CHAMP, CHAMP);
+        renderChamp(); toast("Campionatul a fost resetat.");
+      }));
+      $("#resetStatsBtn").addEventListener("click", () => askConfirm("Ștergi clasamentul?", "Toate statisticile (victorii, meciuri, puncte, recorduri, titluri) vor fi șterse definitiv.", () => {
+        STATS = JSON.parse(JSON.stringify(DEFAULT_STATS));
+        saveJSON(LS_STATS, STATS);
+        renderBoard(); toast("Clasamentul a fost șters.");
+      }));
+      $("#confirmNo").addEventListener("click", () => { $("#confirmOverlay").classList.remove("show"); confirmCb = null; });
+      $("#confirmYes").addEventListener("click", () => {
+        $("#confirmOverlay").classList.remove("show");
+        const cb = confirmCb; confirmCb = null;
+        if(cb) cb();
+      });
+      document.addEventListener("pointerdown", () => AU.init(), { once:true });
+    }
+    init();
+    </script>
+  </body>
+</html>

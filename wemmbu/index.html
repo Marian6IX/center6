@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Wemmbu — Regele Mov</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --violet: #a62bff;
+        --violet-dark: #6d12b8;
+        --gold: #ffc81f;
+        --pink: #ff4fc3;
+        --goo: #59d93d;
+        --ink: #14092b;
+        --panel: #221243;
+        --panel-line: #4b2a8f;
+        --text: #f4ecff;
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: #0d0620;
+        color: var(--text);
+        font-family: "Nunito", system-ui, sans-serif;
+        overflow: hidden;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #game { position: fixed; inset: 0; display: block; }
+
+      /* ---------- HUD ---------- */
+      #hud {
+        position: fixed; top: 0; left: 0; right: 0;
+        display: none;
+        padding: calc(8px + env(safe-area-inset-top)) 72px 8px 12px;
+        pointer-events: none;
+        z-index: 5;
+      }
+      #hud.on { display: block; }
+      .hud-row { display: flex; align-items: flex-start; gap: 10px; }
+      .hud-box {
+        background: rgba(20, 9, 43, .82);
+        border: 3px solid var(--panel-line);
+        border-radius: 10px;
+        padding: 6px 10px;
+        box-shadow: 0 4px 0 rgba(0,0,0,.35);
+      }
+      .hud-label { font-family: "Press Start 2P", monospace; font-size: 9px; letter-spacing: .5px; color: #cdb2ff; text-transform: uppercase; }
+      .hpbar { width: min(210px, 34vw); height: 16px; background: #2c1657; border: 2px solid #0d0620; border-radius: 5px; overflow: hidden; margin-top: 5px; }
+      .hpfill { height: 100%; width: 100%; background: linear-gradient(90deg, #7d1fd1, #c65cff); transition: width .18s ease; }
+      .hpfill.low { background: linear-gradient(90deg, #d11f4e, #ff5c7a); }
+      .hud-big { font-family: "Press Start 2P", monospace; font-size: 17px; color: #fff; margin-top: 4px; }
+      .hud-big.gold { color: var(--gold); }
+      .totem-icons { display: flex; gap: 4px; margin-top: 5px; min-height: 22px; }
+      .totem-ico { width: 20px; height: 22px; }
+      .totem-ico.off { opacity: .22; filter: grayscale(1); }
+      #wave-banner {
+        position: fixed; left: 50%; top: 22%;
+        transform: translate(-50%, -50%) scale(.8);
+        font-family: "Press Start 2P", monospace;
+        font-size: clamp(20px, 5.5vw, 40px);
+        color: var(--gold);
+        text-shadow: 4px 4px 0 #4b2a00, 0 0 26px rgba(255,200,31,.5);
+        opacity: 0; pointer-events: none; z-index: 6;
+        transition: opacity .25s ease, transform .25s ease;
+        text-align: center; white-space: nowrap;
+      }
+      #wave-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+      /* ---------- Sound button ---------- */
+      #sound-btn {
+        position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 12px;
+        width: 48px; height: 48px; z-index: 30;
+        display: none; align-items: center; justify-content: center;
+        background: rgba(20, 9, 43, .85); border: 3px solid var(--panel-line);
+        border-radius: 12px; cursor: pointer; padding: 0;
+      }
+      #sound-btn.on { display: flex; }
+      #sound-btn svg { width: 26px; height: 26px; fill: #e9dcff; }
+      #sound-btn .wave { opacity: 1; }
+      #sound-btn.muted .wave { opacity: .15; }
+      #sound-btn.muted .slash { opacity: 1; }
+      #sound-btn .slash { opacity: 0; stroke: #ff5c7a; stroke-width: 3; }
+
+      /* ---------- Screens ---------- */
+      .screen {
+        position: fixed; inset: 0; z-index: 20;
+        display: none; align-items: center; justify-content: center;
+        padding: 18px; overflow-y: auto;
+        background: radial-gradient(1100px 600px at 50% 18%, rgba(166,43,255,.28), rgba(13,6,32,.92) 65%);
+      }
+      .screen.on { display: flex; }
+      .card {
+        width: min(560px, 100%);
+        background: var(--panel);
+        border: 4px solid var(--panel-line);
+        border-radius: 18px;
+        box-shadow: 0 10px 0 rgba(0,0,0,.4), 0 0 60px rgba(166,43,255,.25);
+        padding: clamp(18px, 4vw, 34px);
+        text-align: center;
+        margin: auto;
+      }
+      .game-title {
+        font-family: "Press Start 2P", monospace;
+        font-size: clamp(30px, 8vw, 52px);
+        color: var(--violet);
+        text-shadow: 4px 4px 0 #2c0a52, 0 0 30px rgba(166,43,255,.65);
+        margin: 4px 0 2px;
+        letter-spacing: 1px;
+      }
+      .game-sub { font-weight: 900; font-size: clamp(15px, 3.6vw, 19px); color: var(--gold); margin: 6px 0 4px; }
+      .hero-canvas { display: block; margin: 6px auto 2px; image-rendering: pixelated; }
+      .story-text { font-size: clamp(16px, 4vw, 19px); line-height: 1.55; font-weight: 700; color: #efe6ff; min-height: 96px; display: flex; align-items: center; justify-content: center; }
+      .story-dots { display: flex; gap: 8px; justify-content: center; margin: 10px 0 4px; }
+      .story-dots span { width: 12px; height: 12px; border-radius: 3px; background: #3d2275; }
+      .story-dots span.on { background: var(--gold); }
+      .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+      .btn {
+        font-family: "Nunito", sans-serif; font-weight: 900;
+        font-size: 18px; min-height: 54px; padding: 12px 26px;
+        border-radius: 14px; border: 3px solid #0d0620; cursor: pointer;
+        color: #fff; background: var(--violet-dark);
+        box-shadow: 0 5px 0 rgba(0,0,0,.45);
+        transition: transform .08s ease, box-shadow .08s ease;
+      }
+      .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.45); }
+      .btn.gold { background: linear-gradient(180deg, #ffd94d, #f5a623); color: #4b2a00; }
+      .btn.ghost { background: #2c1657; color: #cdb2ff; }
+      .controls-help { margin-top: 18px; font-size: 14px; line-height: 1.7; color: #cdb2ff; font-weight: 700; text-align: left; }
+      .controls-help b { color: #fff; background: #3d2275; border-radius: 6px; padding: 1px 7px; font-size: 13px; white-space: nowrap; }
+      .best-line { margin-top: 12px; font-family: "Press Start 2P", monospace; font-size: 11px; color: var(--gold); line-height: 1.8; }
+      .end-stats { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0 4px; }
+      .end-stat { background: #2c1657; border: 3px solid var(--panel-line); border-radius: 12px; padding: 10px 16px; min-width: 108px; }
+      .end-stat .v { font-family: "Press Start 2P", monospace; font-size: 20px; color: #fff; }
+      .end-stat .l { font-size: 12px; font-weight: 900; color: #cdb2ff; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+      .end-story { font-size: 16px; font-weight: 700; line-height: 1.55; color: #efe6ff; margin-top: 12px; }
+      .new-record { color: var(--gold); font-family: "Press Start 2P", monospace; font-size: 12px; margin-top: 10px; }
+
+      /* ---------- Touch controls ---------- */
+      #touch-ui { position: fixed; inset: 0; z-index: 8; pointer-events: none; display: none; }
+      #touch-ui.on { display: block; }
+      #stick-zone { position: absolute; left: 0; bottom: 0; width: 45%; height: 55%; pointer-events: auto; }
+      #stick-base {
+        position: absolute; width: 118px; height: 118px; border-radius: 50%;
+        border: 3px solid rgba(205,178,255,.5); background: rgba(34,18,67,.4);
+        display: none; transform: translate(-50%, -50%);
+      }
+      #stick-knob {
+        position: absolute; width: 54px; height: 54px; border-radius: 50%;
+        background: rgba(166,43,255,.75); border: 3px solid #e9dcff;
+        display: none; transform: translate(-50%, -50%);
+      }
+      .touch-btns { position: absolute; right: 14px; bottom: calc(20px + env(safe-area-inset-bottom)); display: flex; gap: 14px; align-items: flex-end; pointer-events: none; }
+      .tbtn {
+        pointer-events: auto; border-radius: 50%; border: 3px solid #0d0620;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        color: #fff; font-family: "Nunito", sans-serif; font-weight: 900;
+        box-shadow: 0 5px 0 rgba(0,0,0,.4); cursor: pointer; padding: 0;
+      }
+      .tbtn:active { transform: translateY(3px); }
+      .tbtn svg { width: 30px; height: 30px; fill: #fff; }
+      .tbtn span { font-size: 11px; margin-top: 2px; }
+      #btn-mace { width: 92px; height: 92px; background: rgba(166,43,255,.88); }
+      #btn-mace svg { width: 40px; height: 40px; }
+      #btn-grapple { width: 74px; height: 74px; background: rgba(245,166,35,.9); }
+      #yt-holder { position: fixed; width: 2px; height: 2px; left: -10px; top: -10px; overflow: hidden; opacity: .01; pointer-events: none; }
+
+      @media (max-width: 560px) {
+        .controls-help .pc-only { display: none; }
+        .hud-row { gap: 6px; }
+        .hud-box { padding: 4px 7px; border-width: 2px; }
+        .hud-label { font-size: 8px; }
+        .hpbar { width: 92px; height: 13px; }
+        .hud-big { font-size: 14px; }
+        .totem-ico { width: 15px; height: 17px; }
+        .totem-icons { min-height: 17px; gap: 3px; }
+      }
+      @media (min-width: 561px) {
+        .controls-help .touch-only { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-row">
+        <div class="hud-box">
+          <div class="hud-label">Viață</div>
+          <div class="hpbar"><div class="hpfill" id="hpfill"></div></div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Val</div>
+          <div class="hud-big gold" id="hud-wave">1</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Scor</div>
+          <div class="hud-big" id="hud-score">0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Toteme</div>
+          <div class="totem-icons" id="hud-totems"></div>
+        </div>
+      </div>
+    </div>
+    <div id="wave-banner"></div>
+
+    <button id="sound-btn" aria-label="Sunet pornit sau oprit">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9v6h4l5 5V4L7 9H3z"/>
+        <path class="wave" d="M16 8.8a4.4 4.4 0 0 1 0 6.4l-1.2-1.5a2.7 2.7 0 0 0 0-3.4L16 8.8zm2.2-3.4a8 8 0 0 1 0 13.2l-1.3-1.5a6.3 6.3 0 0 0 0-10.2l1.3-1.5z"/>
+        <line class="slash" x1="4" y1="4" x2="20" y2="20"/>
+      </svg>
+    </button>
+
+    <!-- Touch controls -->
+    <div id="touch-ui">
+      <div id="stick-zone">
+        <div id="stick-base"></div>
+        <div id="stick-knob"></div>
+      </div>
+      <div class="touch-btns">
+        <button class="tbtn" id="btn-grapple" aria-label="Undiță">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 2.6a1.5 1.5 0 0 0-2.1 0L6 15.1V9.5a1.5 1.5 0 1 0-3 0V21a1.5 1.5 0 0 0 3 0v-3.7L18.5 4.7a1.5 1.5 0 0 0 2.1-2.1zM20 12a5 5 0 0 1-5 5v-3a2 2 0 0 0 2-2h3z"/></svg>
+          <span>UNDIȚĂ</span>
+        </button>
+        <button class="tbtn" id="btn-mace" aria-label="Buzdugan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 10.8 19 5l2-2-1.5-1.5L18 3l-2 2-5.8 5.8a4.5 4.5 0 1 0 3 3zM7.5 13.2a2.5 2.5 0 1 1-3 3l3-3zM3 21l1.2-3.8 2 2L3 21zM21.5 8 23 6.5 21.5 5 20 6.5 21.5 8zM17 2.5 15.5 1 14 2.5 15.5 4 17 2.5z"/></svg>
+          <span>BUZDUGAN</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Story / menu screen -->
+    <div class="screen on" id="screen-story">
+      <div class="card">
+        <canvas class="hero-canvas" id="hero-preview" width="96" height="120"></canvas>
+        <h1 class="game-title">WEMMBU</h1>
+        <p class="game-sub">Regele Mov și Coroana de Aur</p>
+        <p class="story-text" id="story-text"></p>
+        <div class="story-dots" id="story-dots"></div>
+        <div class="btn-row">
+          <button class="btn ghost" id="btn-skip">Sari peste</button>
+          <button class="btn gold" id="btn-next">Mai departe</button>
+        </div>
+        <div class="controls-help">
+          <div class="pc-only"><b>WASD / Săgeți</b> mișcare &nbsp; <b>Click</b> sau <b>Spațiu</b> buzdugan &nbsp; <b>Click dreapta</b> sau <b>Shift</b> undiță</div>
+          <div class="touch-only"><b>Joystick</b> mișcare &nbsp; <b>Butoane</b> buzdugan și undiță &nbsp; <b>Atinge ecranul</b> undița zboară acolo</div>
+        </div>
+        <div class="best-line" id="best-line"></div>
+      </div>
+    </div>
+
+    <!-- Game over screen -->
+    <div class="screen" id="screen-end">
+      <div class="card">
+        <h1 class="game-title" style="font-size:clamp(22px,6vw,36px)">JOC TERMINAT</h1>
+        <p class="game-sub">Coroana rămâne la Wemmbu!</p>
+        <div class="end-stats">
+          <div class="end-stat"><div class="v" id="end-wave">1</div><div class="l">Val atins</div></div>
+          <div class="end-stat"><div class="v" id="end-score">0</div><div class="l">Scor</div></div>
+          <div class="end-stat"><div class="v" id="end-kills">0</div><div class="l">Monștri învinși</div></div>
+        </div>
+        <div class="new-record" id="new-record" style="display:none">★ RECORD NOU! ★</div>
+        <p class="end-story" id="end-story"></p>
+        <div class="btn-row">
+          <button class="btn gold" id="btn-again">Joacă din nou</button>
+        </div>
+        <div class="best-line" id="best-line-end"></div>
+      </div>
+    </div>
+
+    <div id="yt-holder"><div id="yt-player"></div></div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+    "use strict";
+    /* ============================================================
+       WEMMBU — Regele Mov
+       Erou mov cu coroană de aur, buzdugan uriaș, undiță-grapple
+       și totem care învie cu o explozie mov. Fără sânge: MÂZGĂ VERDE!
+       ============================================================ */
+
+    var canvas = document.getElementById("game");
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, DPR = 1;
+
+    function resize() {
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    /* ---------------- util ---------------- */
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function dist2(ax, ay, bx, by) { var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
+    function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+    /* ---------------- scor salvat local ---------------- */
+    var best = { wave: 0, score: 0 };
+    try {
+      var saved = localStorage.getItem("wemmbu-best");
+      if (saved) { var p = JSON.parse(saved); if (p) { best.wave = p.wave | 0; best.score = p.score | 0; } }
+    } catch (e) { /* stocare indisponibilă: ținem minte doar în sesiune */ }
+    function saveBest() {
+      try { localStorage.setItem("wemmbu-best", JSON.stringify(best)); } catch (e) {}
+    }
+
+    /* ============================================================
+       MUZICĂ — AZALI „BATTLE UNDER A BROKEN SKY" prin YouTube,
+       cu fallback synth generat în cod dacă embed-ul e blocat.
+       ============================================================ */
+    var music = {
+      mode: "none",        // "yt" | "synth"
+      muted: false,
+      yt: null,
+      ytReady: false,
+      ytPlaying: false,
+      ytFailed: false,
+      started: false,
+      ac: null,
+      synthTimer: null,
+      synthStep: 0,
+      master: null
+    };
+
+    window.onYouTubeIframeAPIReady = function () {
+      try {
+        music.yt = new YT.Player("yt-player", {
+          width: "2", height: "2",
+          videoId: "2M9UOPNQkUw",
+          playerVars: { autoplay: 0, loop: 1, playlist: "2M9UOPNQkUw", controls: 0, disablekb: 1, modestbranding: 1, playsinline: 1 },
+          events: {
+            onReady: function () { music.ytReady = true; if (music.started && !music.muted) tryPlayYT(); },
+            onStateChange: function (ev) {
+              if (ev.data === YT.PlayerState.PLAYING) { music.ytPlaying = true; music.mode = "yt"; stopSynth(); }
+              if (ev.data === YT.PlayerState.ENDED) { try { music.yt.playVideo(); } catch (e) {} }
+            },
+            onError: function () { music.ytFailed = true; if (music.started && !music.muted) startSynth(); }
+          }
+        });
+      } catch (e) { music.ytFailed = true; }
+    };
+
+    function tryPlayYT() {
+      if (!music.yt || !music.ytReady) return;
+      try { music.yt.setVolume(55); music.yt.playVideo(); } catch (e) {}
+    }
+
+    /* --- fallback: melodie synth eroică, generată în cod --- */
+    function ensureAudio() {
+      if (!music.ac) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        music.ac = new AC();
+        music.master = music.ac.createGain();
+        music.master.gain.value = 0.5;
+        music.master.connect(music.ac.destination);
+      }
+      if (music.ac.state === "suspended") music.ac.resume();
+      return true;
+    }
+    function tone(freq, t, dur, type, vol, dest) {
+      var o = music.ac.createOscillator(), g = music.ac.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(dest || music.master);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+    /* acorduri epice: Am – F – C – G, cu arpegii */
+    var CHORDS = [
+      [110.0, 220.0, 261.6, 329.6],
+      [87.3, 174.6, 220.0, 261.6],
+      [130.8, 196.0, 261.6, 329.6],
+      [98.0, 196.0, 246.9, 293.7]
+    ];
+    function synthTick() {
+      if (!music.ac || music.mode !== "synth") return;
+      var step = music.synthStep, bar = Math.floor(step / 8) % 4, inBar = step % 8;
+      var ch = CHORDS[bar], t = music.ac.currentTime + 0.03;
+      if (inBar === 0) { tone(ch[0], t, 1.6, "sawtooth", 0.16); tone(ch[0] / 2, t, 1.6, "triangle", 0.22); }
+      tone(ch[1 + (inBar % 3)], t, 0.34, "square", 0.07);
+      if (inBar % 2 === 0) tone(ch[3] * 2, t, 0.22, "triangle", 0.05);
+      music.synthStep++;
+    }
+    function startSynth() {
+      if (music.mode === "synth") return;
+      if (!ensureAudio()) return;
+      music.mode = "synth";
+      if (music.synthTimer) clearInterval(music.synthTimer);
+      music.synthTimer = setInterval(synthTick, 235);
+    }
+    function stopSynth() {
+      if (music.synthTimer) { clearInterval(music.synthTimer); music.synthTimer = null; }
+      if (music.mode === "synth") music.mode = music.ytPlaying ? "yt" : "none";
+    }
+    function startMusic() {
+      if (music.started) return;
+      music.started = true;
+      ensureAudio();
+      tryPlayYT();
+      /* dacă YouTube nu pornește în 5 secunde, trecem pe synth */
+      setTimeout(function () {
+        if (music.started && !music.muted && !music.ytPlaying) startSynth();
+      }, 5000);
+    }
+    function setMuted(m) {
+      music.muted = m;
+      document.getElementById("sound-btn").classList.toggle("muted", m);
+      if (m) {
+        if (music.yt && music.ytReady) { try { music.yt.pauseVideo(); } catch (e) {} }
+        stopSynth(); music.mode = "none";
+      } else if (music.started) {
+        if (music.ytPlaying || !music.ytFailed) { tryPlayYT(); setTimeout(function () { if (!music.ytPlaying) startSynth(); }, 2500); }
+        else startSynth();
+      }
+    }
+
+    /* efecte sonore mici, synth */
+    function sfx(kind) {
+      if (music.muted || !ensureAudio()) return;
+      var t = music.ac.currentTime;
+      if (kind === "swing") { tone(300, t, 0.12, "sawtooth", 0.05); tone(140, t + 0.03, 0.14, "sawtooth", 0.06); }
+      else if (kind === "hit") { tone(90, t, 0.16, "square", 0.14); tone(60, t, 0.2, "triangle", 0.16); }
+      else if (kind === "splat") { tone(rand(300, 420), t, 0.1, "sine", 0.1); tone(rand(140, 200), t + 0.04, 0.14, "sine", 0.1); }
+      else if (kind === "grapple") { tone(500, t, 0.2, "sine", 0.08); tone(880, t + 0.08, 0.2, "sine", 0.07); }
+      else if (kind === "boom") {
+        tone(55, t, 0.7, "sawtooth", 0.3); tone(40, t, 0.9, "triangle", 0.3);
+        tone(700, t, 0.3, "square", 0.06); tone(1200, t + 0.1, 0.35, "square", 0.05);
+      }
+      else if (kind === "hurt") { tone(200, t, 0.15, "square", 0.1); }
+      else if (kind === "wave") { tone(523, t, 0.15, "square", 0.08); tone(784, t + 0.12, 0.25, "square", 0.08); }
+    }
+
+    /* ============================================================
+       DESEN PERSONAJE (stil Minecraft, pătrățoase)
+       ============================================================ */
+    function drawWemmbu(c, x, y, s, opts) {
+      opts = opts || {};
+      var flip = opts.flip ? -1 : 1;
+      var bob = opts.bob || 0;
+      c.save();
+      c.translate(x, y + bob);
+      c.scale(flip * s, s);
+      c.imageSmoothingEnabled = false;
+      var hurt = opts.hurt ? "#ff7ad9" : null;
+      var body = hurt || "#a62bff";
+      var bodyDark = hurt || "#8a1de0";
+      /* picioare */
+      c.fillStyle = bodyDark; c.fillRect(-11, 22, 9, 16); c.fillRect(2, 22, 9, 16);
+      /* corp */
+      c.fillStyle = body; c.fillRect(-15, -6, 30, 29);
+      /* brațe */
+      var armSwing = opts.armSwing || 0;
+      c.fillStyle = body;
+      c.fillRect(-21, -6 + (armSwing < 0 ? armSwing : 0), 6, 24);
+      c.fillRect(15, -6 + (armSwing > 0 ? -armSwing : 0), 6, 24);
+      /* cap */
+      c.fillStyle = body; c.fillRect(-13, -34, 26, 28);
+      /* ochi */
+      c.fillStyle = "#2a0a4a";
+      c.fillRect(-9, -22, 4, 5); c.fillRect(5, -22, 4, 5);
+      /* zâmbet simplu */
+      c.fillRect(-6, -13, 3, 3); c.fillRect(3, -13, 3, 3); c.fillRect(-3, -11, 6, 3);
+      /* coroană de aur cu piatră roz */
+      c.fillStyle = "#ffc81f";
+      c.fillRect(-13, -40, 26, 6);
+      c.fillRect(-13, -44, 5, 5); c.fillRect(-3, -44, 6, 5); c.fillRect(8, -44, 5, 5);
+      c.fillStyle = "#e09c00";
+      c.fillRect(-13, -35, 26, 2);
+      c.fillStyle = "#ff4fc3";
+      c.fillRect(-3, -39, 6, 4);
+      c.restore();
+    }
+
+    function drawTotemIcon(c, x, y, s) {
+      c.save(); c.translate(x, y); c.scale(s, s);
+      c.fillStyle = "#37d67a"; c.fillRect(-6, -10, 12, 20);
+      c.fillStyle = "#ffc81f"; c.fillRect(-9, -13, 18, 6); c.fillRect(-9, 7, 18, 4);
+      c.fillStyle = "#2a0a4a"; c.fillRect(-4, -5, 3, 3); c.fillRect(2, -5, 3, 3);
+      c.fillStyle = "#ff4fc3"; c.fillRect(-2, 0, 4, 4);
+      c.restore();
+    }
+
+    function drawZombie(c, e) {
+      var s = e.size / 34, bob = Math.sin(e.animT * 10) * 2;
+      c.save(); c.translate(e.x, e.y + bob); c.scale(e.face * s, s);
+      if (e.flash > 0) { c.globalAlpha = 1; }
+      var skin = e.flash > 0 ? "#d8ffb0" : "#57b73e";
+      var shirt = e.flash > 0 ? "#e8e8e8" : "#2e7d8f";
+      c.fillStyle = "#3d5a80"; c.fillRect(-10, 20, 8, 15); c.fillRect(2, 20, 8, 15);
+      c.fillStyle = shirt; c.fillRect(-14, -6, 28, 27);
+      c.fillStyle = skin; c.fillRect(-24, -2, 10, 6); c.fillRect(14, -2, 10, 6);
+      c.fillStyle = skin; c.fillRect(-12, -32, 24, 26);
+      c.fillStyle = "#12330f"; c.fillRect(-8, -21, 4, 5); c.fillRect(4, -21, 4, 5);
+      c.fillRect(-4, -10, 8, 3);
+      c.restore();
+    }
+    function drawSkeleton(c, e) {
+      var s = e.size / 34, bob = Math.sin(e.animT * 8) * 1.5;
+      c.save(); c.translate(e.x, e.y + bob); c.scale(e.face * s, s);
+      var bone = e.flash > 0 ? "#ffe9a8" : "#f2f2f2";
+      var shade = e.flash > 0 ? "#ffd76e" : "#cfcfcf";
+      c.fillStyle = shade; c.fillRect(-10, 20, 7, 15); c.fillRect(3, 20, 7, 15);
+      c.fillStyle = bone; c.fillRect(-13, -4, 26, 24);
+      c.fillStyle = "#8a8a8a"; c.fillRect(-13, 2, 26, 3); c.fillRect(-13, 9, 26, 3);
+      c.fillStyle = bone; c.fillRect(-19, -4, 6, 20); c.fillRect(13, -4, 6, 20);
+      c.fillStyle = bone; c.fillRect(-12, -33, 24, 27);
+      c.fillStyle = "#1c1c1c"; c.fillRect(-8, -22, 5, 6); c.fillRect(3, -22, 5, 6); c.fillRect(-2, -12, 4, 3);
+      c.fillStyle = "#1c1c1c"; c.fillRect(-6, -8, 2, 4); c.fillRect(-1, -8, 2, 4); c.fillRect(4, -8, 2, 4);
+      c.restore();
+    }
+    function drawSlime(c, e) {
+      var squash = 1 + Math.sin(e.animT * 9) * 0.12;
+      c.save(); c.translate(e.x, e.y + e.size * 0.32);
+      c.scale(e.size / 30 * squash, e.size / 30 / squash);
+      c.globalAlpha = 0.92;
+      c.fillStyle = e.flash > 0 ? "#c9ff9e" : "#59d93d";
+      c.fillRect(-15, -14, 30, 16);
+      c.fillStyle = e.flash > 0 ? "#aef27e" : "#3fb327";
+      c.fillRect(-15, -4, 30, 6);
+      c.globalAlpha = 1;
+      c.fillStyle = "#0e3806";
+      c.fillRect(-8, -10, 4, 5); c.fillRect(4, -10, 4, 5);
+      c.restore();
+    }
+
+    /* previzualizare erou pe ecranul de poveste */
+    (function () {
+      var pc = document.getElementById("hero-preview").getContext("2d");
+      pc.clearRect(0, 0, 96, 120);
+      drawWemmbu(pc, 48, 62, 1.35, {});
+    })();
+
+    /* ============================================================
+       STAREA JOCULUI
+       ============================================================ */
+    var STATE = { MENU: 0, PLAY: 1, OVER: 2 };
+    var state = STATE.MENU;
+
+    var player, enemies, particles, puddles, projectiles, floaters;
+    var wave, score, kills, totems, maxTotems, waveState, spawnQueue, spawnTimer, betweenTimer, shake, slowmo;
+    var keys = {};
+    var mouse = { x: 0, y: 0, down: false };
+    var stick = { active: false, id: null, ox: 0, oy: 0, dx: 0, dy: 0 };
+
+    function resetGame() {
+      player = {
+        x: W / 2, y: H / 2, vx: 0, vy: 0, r: 20,
+        hp: 100, maxHp: 100, face: 1, aimA: 0,
+        swingT: 0, swingCd: 0, swingId: 0,
+        grapple: null, grappleCd: 0,
+        invuln: 0, hurtT: 0, animT: 0, moving: false
+      };
+      enemies = []; particles = []; puddles = []; projectiles = []; floaters = [];
+      wave = 0; score = 0; kills = 0;
+      totems = 1; maxTotems = 3;
+      waveState = "between"; betweenTimer = 1.2;
+      spawnQueue = 0; spawnTimer = 0;
+      shake = 0; slowmo = 0;
+    }
+
+    /* ---------------- particule & efecte ---------------- */
+    function burst(x, y, color, n, speed, life, size) {
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2, sp = rand(speed * 0.3, speed);
+        particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rand(life * 0.5, life), maxLife: life, color: color, size: rand(size * 0.5, size), grav: 0, ring: false });
+      }
+    }
+    function gooBurst(x, y, n, big) {
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2, sp = rand(40, big ? 300 : 190);
+        particles.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: rand(0.3, 0.7), maxLife: 0.7, color: Math.random() < 0.5 ? "#59d93d" : "#3fb327", size: rand(2.5, big ? 7 : 5), grav: 320, ring: false, goo: true });
+      }
+      addPuddle(x + rand(-8, 8), y + rand(2, 12), rand(10, big ? 30 : 20));
+    }
+    function ringFx(x, y, color, maxR, life, width) {
+      particles.push({ x: x, y: y, vx: 0, vy: 0, life: life, maxLife: life, color: color, size: width || 5, grav: 0, ring: true, maxR: maxR });
+    }
+    function addPuddle(x, y, r) {
+      if (puddles.length > 90) puddles.shift();
+      puddles.push({ x: x, y: y, r: r, life: rand(4, 7), maxLife: 7, wob: rand(0, 6) });
+    }
+    function floater(x, y, text, color) {
+      floaters.push({ x: x, y: y, text: text, color: color, life: 1, vy: -46 });
+    }
+
+    /* ---------------- valuri ---------------- */
+    function startWave() {
+      wave++;
+      document.getElementById("hud-wave").textContent = wave;
+      var banner = document.getElementById("wave-banner");
+      banner.textContent = "VALUL " + wave;
+      banner.classList.add("show");
+      setTimeout(function () { banner.classList.remove("show"); }, 1600);
+      sfx("wave");
+      spawnQueue = 4 + wave * 2;
+      spawnTimer = 0.5;
+      waveState = "spawning";
+      if (wave > 1 && wave % 3 === 1 && totems < maxTotems) {
+        totems++;
+        floater(player.x, player.y - 56, "+1 TOTEM!", "#ffc81f");
+        updateTotemHud();
+      }
+    }
+    function spawnEnemy() {
+      var side = Math.floor(rand(0, 4)), x, y, m = 46;
+      if (side === 0) { x = rand(0, W); y = -m; }
+      else if (side === 1) { x = rand(0, W); y = H + m; }
+      else if (side === 2) { x = -m; y = rand(0, H); }
+      else { x = W + m; y = rand(0, H); }
+      var roll = Math.random();
+      var type;
+      if (wave < 2) type = roll < 0.6 ? "slime" : "zombie";
+      else if (wave < 4) type = roll < 0.4 ? "slime" : (roll < 0.8 ? "zombie" : "skeleton");
+      else type = roll < 0.3 ? "slime" : (roll < 0.65 ? "zombie" : "skeleton");
+      var hpMul = 1 + (wave - 1) * 0.16;
+      var e = { x: x, y: y, vx: 0, vy: 0, face: 1, animT: rand(0, 6), flash: 0, hitCd: 0, shootCd: rand(1, 2.4), trailCd: 0, type: type };
+      if (type === "zombie") { e.hp = 42 * hpMul; e.maxHp = e.hp; e.speed = rand(62, 82) + wave * 2; e.dmg = 10; e.size = 34; e.r = 19; e.score = 50; }
+      if (type === "skeleton") { e.hp = 30 * hpMul; e.maxHp = e.hp; e.speed = rand(48, 62) + wave * 1.5; e.dmg = 8; e.size = 34; e.r = 18; e.score = 80; }
+      if (type === "slime") { e.hp = 24 * hpMul; e.maxHp = e.hp; e.speed = rand(84, 108) + wave * 2; e.dmg = 6; e.size = rand(24, 34); e.r = 15; e.score = 30; }
+      e.hp = Math.round(e.hp);
+      enemies.push(e);
+      burst(x, y, "#a62bff", 8, 120, 0.4, 4);
+    }
+
+    /* ---------------- arme ---------------- */
+    function swingMace() {
+      if (state !== STATE.PLAY || player.swingCd > 0 || player.grapple) return;
+      player.swingCd = 0.42;
+      player.swingT = 0.24;
+      player.swingId++;
+      sfx("swing");
+      var cx = player.x + Math.cos(player.aimA) * 58;
+      var cy = player.y + Math.sin(player.aimA) * 58;
+      var hitAny = false;
+      for (var i = 0; i < enemies.length; i++) {
+        var e = enemies[i];
+        if (dist2(e.x, e.y, cx, cy) < (78 + e.r) * (78 + e.r)) {
+          damageEnemy(e, 34, Math.cos(player.aimA), Math.sin(player.aimA), 340);
+          hitAny = true;
+        }
+      }
+      if (hitAny) {
+        sfx("hit");
+        shake = Math.max(shake, 5);
+        ringFx(cx, cy, "#c65cff", 74, 0.28, 5);
+        burst(cx, cy, "#c65cff", 12, 220, 0.35, 4);
+        burst(cx, cy, "#ff4fc3", 5, 160, 0.3, 3);
+      }
+    }
+    function fireGrapple(tx, ty) {
+      if (state !== STATE.PLAY || player.grappleCd > 0 || player.grapple) return;
+      var dx = tx - player.x, dy = ty - player.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 24) return;
+      var maxR = 430;
+      if (d > maxR) { tx = player.x + dx / d * maxR; ty = player.y + dy / d * maxR; d = maxR; }
+      player.grapple = { x: tx, y: ty, t: 0, dur: clamp(d / 1500, 0.1, 0.3), sx: player.x, sy: player.y };
+      player.grappleCd = 1.1;
+      player.aimA = Math.atan2(ty - player.y, tx - player.x);
+      player.face = tx >= player.x ? 1 : -1;
+      sfx("grapple");
+    }
+    function damageEnemy(e, dmg, kx, ky, power) {
+      e.hp -= dmg;
+      e.flash = 0.12;
+      e.vx += kx * power; e.vy += ky * power;
+      gooBurst(e.x, e.y, e.type === "slime" ? 10 : 6, false);
+      burst(e.x, e.y, "#c65cff", 4, 150, 0.3, 3);
+      if (e.hp <= 0 && !e.dead) {
+        e.dead = true;
+        kills++;
+        score += e.score;
+        gooBurst(e.x, e.y, e.type === "slime" ? 22 : 14, true);
+        burst(e.x, e.y, "#a62bff", 14, 240, 0.5, 5);
+        burst(e.x, e.y, "#ff4fc3", 6, 180, 0.45, 4);
+        floater(e.x, e.y - 30, "+" + e.score, "#e9dcff");
+        sfx("splat");
+        if (e.type === "slime" && e.size > 27 && wave >= 3) {
+          for (var j = 0; j < 2; j++) {
+            enemies.push({ x: e.x + rand(-16, 16), y: e.y + rand(-10, 10), vx: rand(-90, 90), vy: rand(-90, 90), face: 1, animT: rand(0, 6), flash: 0, hitCd: 0, shootCd: 2, trailCd: 0, type: "slime", hp: 12, maxHp: 12, speed: rand(100, 125), dmg: 5, size: 19, r: 11, score: 15 });
+          }
+        }
+      }
+    }
+
+    /* ---------------- totem / moarte ---------------- */
+    function hurtPlayer(dmg) {
+      if (player.invuln > 0 || player.grapple || state !== STATE.PLAY) return;
+      player.hp -= dmg;
+      player.hurtT = 0.25;
+      player.invuln = 0.7;
+      shake = Math.max(shake, 4);
+      burst(player.x, player.y, "#ff4fc3", 8, 170, 0.35, 4);
+      sfx("hurt");
+      if (player.hp <= 0) {
+        if (totems > 0) { reviveWithTotem(); }
+        else { gameOver(); }
+      }
+      updateHpHud();
+    }
+    function reviveWithTotem() {
+      totems--;
+      updateTotemHud();
+      player.hp = Math.round(player.maxHp * 0.6);
+      player.invuln = 2.2;
+      /* EXPLOZIE MOV uriașă */
+      shake = 16;
+      ringFx(player.x, player.y, "#a62bff", 250, 0.55, 9);
+      ringFx(player.x, player.y, "#ff4fc3", 190, 0.45, 6);
+      ringFx(player.x, player.y, "#ffffff", 120, 0.3, 4);
+      burst(player.x, player.y, "#a62bff", 46, 430, 0.8, 6);
+      burst(player.x, player.y, "#ff4fc3", 26, 340, 0.7, 5);
+      burst(player.x, player.y, "#ffc81f", 16, 300, 0.6, 4);
+      drawTotemFx(player.x, player.y - 70);
+      floater(player.x, player.y - 92, "TOTEMUL TE-A ÎNVIAT!", "#ffc81f");
+      sfx("boom");
+      for (var i = 0; i < enemies.length; i++) {
+        var e = enemies[i];
+        var d2 = dist2(e.x, e.y, player.x, player.y);
+        if (d2 < 250 * 250) {
+          var d = Math.sqrt(d2) || 1;
+          damageEnemy(e, 130, (e.x - player.x) / d, (e.y - player.y) / d, 620);
+        }
+      }
+    }
+    var totemFxT = 0;
+    function drawTotemFx(x, y) { totemFx = { x: x, y: y, t: 0.9 }; }
+    var totemFx = null;
+
+    function gameOver() {
+      state = STATE.OVER;
+      player.hp = 0;
+      updateHpHud();
+      burst(player.x, player.y, "#a62bff", 40, 320, 0.9, 6);
+      var isRecord = score > best.score;
+      if (wave > best.wave) best.wave = wave;
+      if (isRecord) best.score = score;
+      saveBest();
+      document.getElementById("end-wave").textContent = wave;
+      document.getElementById("end-score").textContent = score;
+      document.getElementById("end-kills").textContent = kills;
+      document.getElementById("new-record").style.display = isRecord && score > 0 ? "block" : "none";
+      var endStory;
+      if (wave <= 2) endStory = "Monștrii mâzgoși au fugit cu coada între picioare… de data asta. Wemmbu își șterge coroana, zâmbește și promite: „Data viitoare nu mai scăpați!“ Regatul e în siguranță — până la următorul val!";
+      else if (wave <= 5) endStory = "Ce luptă! Mâzga verde a zburat peste tot, dar Wemmbu a ținut coroana strâns pe cap. Monștrii s-au retras mormăind, iar regatul mov răsuflă ușurat. Regele nostru e un erou adevărat!";
+      else if (wave <= 9) endStory = "Legenda crește! Val după val, buzduganul a vâjâit și undița a zburat, iar monștrii mâzgoși n-au avut nicio șansă. În regat se spune acum: „Cât timp Wemmbu veghează, coroana e de neatins!“";
+      else endStory = "INCREIBIL! Wemmbu a devenit legenda regatului mov: niciun monstru, oricât de mâzgos, nu-i poate fura coroana de aur. Copiii din regat se joacă acum „de-a Wemmbu“ și visează să fie la fel de curajoși ca el!";
+      document.getElementById("end-story").textContent = endStory;
+      document.getElementById("best-line-end").textContent = "Record: Val " + best.wave + " · Scor " + best.score;
+      setTimeout(function () {
+        document.getElementById("hud").classList.remove("on");
+        document.getElementById("touch-ui").classList.remove("on");
+        document.getElementById("screen-end").classList.add("on");
+      }, 900);
+    }
+
+    /* ---------------- HUD ---------------- */
+    function updateHpHud() {
+      var f = document.getElementById("hpfill");
+      var pct = clamp(player.hp / player.maxHp * 100, 0, 100);
+      f.style.width = pct + "%";
+      f.classList.toggle("low", pct <= 30);
+    }
+    function updateTotemHud() {
+      var box = document.getElementById("hud-totems");
+      box.innerHTML = "";
+      for (var i = 0; i < maxTotems; i++) {
+        var cv = document.createElement("canvas");
+        cv.width = 20; cv.height = 22; cv.className = "totem-ico" + (i < totems ? "" : " off");
+        drawTotemIcon(cv.getContext("2d"), 10, 11, 0.85);
+        box.appendChild(cv);
+      }
+    }
+
+    /* ============================================================
+       UPDATE
+       ============================================================ */
+    function update(dt) {
+      if (state !== STATE.PLAY) { updateFx(dt); return; }
+
+      /* --- mișcare jucător --- */
+      var mx = 0, my = 0;
+      if (keys["arrowleft"] || keys["a"]) mx -= 1;
+      if (keys["arrowright"] || keys["d"]) mx += 1;
+      if (keys["arrowup"] || keys["w"]) mx += 0, my -= 1;
+      if (keys["arrowdown"] || keys["s"]) my += 1;
+      if (stick.active && (Math.abs(stick.dx) > 0.12 || Math.abs(stick.dy) > 0.12)) { mx = stick.dx; my = stick.dy; }
+      var ml = Math.sqrt(mx * mx + my * my);
+      if (ml > 1) { mx /= ml; my /= ml; }
+      player.moving = ml > 0.1;
+
+      if (player.grapple) {
+        var g = player.grapple;
+        g.t += dt;
+        var k = clamp(g.t / g.dur, 0, 1);
+        var ease = 1 - (1 - k) * (1 - k);
+        player.x = g.sx + (g.x - g.sx) * ease;
+        player.y = g.sy + (g.y - g.sy) * ease;
+        if (Math.random() < 0.8) particles.push({ x: player.x + rand(-8, 8), y: player.y + rand(-8, 8), vx: 0, vy: 0, life: 0.3, maxLife: 0.3, color: "#c65cff", size: rand(2, 5), grav: 0, ring: false });
+        if (k >= 1) { player.grapple = null; burst(player.x, player.y, "#a62bff", 8, 130, 0.3, 4); }
+      } else {
+        var spd = 268;
+        player.x += mx * spd * dt;
+        player.y += my * spd * dt;
+        if (player.moving) player.face = mx < -0.1 ? -1 : (mx > 0.1 ? 1 : player.face);
+      }
+      player.x = clamp(player.x, 24, W - 24);
+      player.y = clamp(player.y, 60, H - 24);
+
+      /* țintă / direcție privire */
+      if (!isTouchMode) {
+        player.aimA = Math.atan2(mouse.y - player.y, mouse.x - player.x);
+        if (!player.grapple) player.face = mouse.x >= player.x ? 1 : -1;
+      } else if (player.moving) {
+        player.aimA = Math.atan2(my, mx);
+      } else {
+        /* pe touch, fără mișcare: țintește cel mai apropiat inamic */
+        var nd = 1e12, ne = null;
+        for (var i = 0; i < enemies.length; i++) { var d2 = dist2(enemies[i].x, enemies[i].y, player.x, player.y); if (d2 < nd) { nd = d2; ne = enemies[i]; } }
+        if (ne) player.aimA = Math.atan2(ne.y - player.y, ne.x - player.x);
+      }
+
+      player.animT += dt * (player.moving || player.grapple ? 1.6 : 1);
+      if (player.swingCd > 0) player.swingCd -= dt;
+      if (player.swingT > 0) player.swingT -= dt;
+      if (player.grappleCd > 0) player.grappleCd -= dt;
+      if (player.invuln > 0) player.invuln -= dt;
+      if (player.hurtT > 0) player.hurtT -= dt;
+
+      /* --- valuri --- */
+      if (waveState === "between") {
+        betweenTimer -= dt;
+        if (betweenTimer <= 0) startWave();
+      } else if (waveState === "spawning") {
+        if (spawnQueue > 0) {
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) { spawnEnemy(); spawnQueue--; spawnTimer = clamp(1.15 - wave * 0.06, 0.35, 1.15); }
+        } else if (enemies.length === 0) {
+          var bonus = 100 + wave * 25;
+          score += bonus;
+          floater(player.x, player.y - 56, "VAL TERMINAT! +" + bonus, "#ffc81f");
+          player.hp = Math.min(player.maxHp, player.hp + 12);
+          updateHpHud();
+          waveState = "between";
+          betweenTimer = 2.4;
+        }
+      }
+      document.getElementById("hud-score").textContent = score;
+
+      /* --- inamici --- */
+      for (var i = enemies.length - 1; i >= 0; i--) {
+        var e = enemies[i];
+        if (e.dead) { enemies.splice(i, 1); continue; }
+        e.animT += dt;
+        if (e.flash > 0) e.flash -= dt;
+        if (e.hitCd > 0) e.hitCd -= dt;
+        var dx = player.x - e.x, dy = player.y - e.y;
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var want = e.type === "skeleton" ? 215 : 0;
+        var mvx = 0, mvy = 0;
+        if (d > want + 6) { mvx = dx / d; mvy = dy / d; }
+        else if (e.type === "skeleton" && d < want - 30) { mvx = -dx / d; mvy = -dy / d; }
+        e.x += (mvx * e.speed + e.vx) * dt;
+        e.y += (mvy * e.speed + e.vy) * dt;
+        e.vx *= Math.pow(0.0015, dt); e.vy *= Math.pow(0.0015, dt);
+        e.face = dx < 0 ? -1 : 1;
+        /* slime-ul lasă urmă de mâzgă */
+        if (e.type === "slime") {
+          e.trailCd -= dt;
+          if (e.trailCd <= 0 && (Math.abs(mvx) + Math.abs(mvy)) > 0) { addPuddle(e.x + rand(-6, 6), e.y + e.size * 0.3, rand(6, 11)); e.trailCd = 0.34; }
+        }
+        /* scheletul trage cu oase */
+        if (e.type === "skeleton") {
+          e.shootCd -= dt;
+          if (e.shootCd <= 0 && d < 330) {
+            e.shootCd = rand(2.1, 2.9);
+            projectiles.push({ x: e.x, y: e.y - 8, vx: dx / d * 235, vy: dy / d * 235, r: 7, life: 3.2, rot: 0 });
+          }
+        }
+        /* contact */
+        if (d < e.r + player.r && e.hitCd <= 0 && player.invuln <= 0 && !player.grapple) {
+          e.hitCd = 0.9;
+          hurtPlayer(e.dmg);
+          var push = 190;
+          player.x += dx / d * -0 + (player.x - e.x) / d * push * 0.12;
+          player.y += (player.y - e.y) / d * push * 0.12;
+        }
+      }
+
+      /* --- proiectile --- */
+      for (var j = projectiles.length - 1; j >= 0; j--) {
+        var pr = projectiles[j];
+        pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.rot += dt * 9; pr.life -= dt;
+        if (pr.life <= 0 || pr.x < -20 || pr.x > W + 20 || pr.y < -20 || pr.y > H + 20) { projectiles.splice(j, 1); continue; }
+        if (dist2(pr.x, pr.y, player.x, player.y) < (pr.r + player.r) * (pr.r + player.r)) {
+          projectiles.splice(j, 1);
+          hurtPlayer(8);
+        }
+      }
+      updateFx(dt);
+    }
+
+    function updateFx(dt) {
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.life -= dt;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        if (!p.ring) {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.vy += (p.grav || 0) * dt;
+          p.vx *= Math.pow(0.05, dt); p.vy *= Math.pow(p.grav ? 0.6 : 0.05, dt);
+          if (p.goo && p.vy > 0 && Math.random() < 0.06) { /* stropii cad în bălți */ }
+        }
+      }
+      for (var j = puddles.length - 1; j >= 0; j--) {
+        puddles[j].life -= dt;
+        if (puddles[j].life <= 0) puddles.splice(j, 1);
+      }
+      for (var k = floaters.length - 1; k >= 0; k--) {
+        floaters[k].y += floaters[k].vy * dt;
+        floaters[k].life -= dt * 0.8;
+        if (floaters[k].life <= 0) floaters.splice(k, 1);
+      }
+      if (totemFx) { totemFx.t -= dt; if (totemFx.t <= 0) totemFx = null; }
+      if (shake > 0) shake = Math.max(0, shake - dt * 26);
+    }
+
+    /* ============================================================
+       RENDER
+       ============================================================ */
+    function drawGround() {
+      ctx.fillStyle = "#1d0f3d";
+      ctx.fillRect(0, 0, W, H);
+      /* gresie de piatră, stil blocuri */
+      var tile = 56;
+      ctx.fillStyle = "rgba(255,255,255,0.03)";
+      for (var x = 0; x < W; x += tile) for (var y = 0; y < H; y += tile) {
+        if (((x / tile) + (y / tile)) % 2 === 0) ctx.fillRect(x, y, tile, tile);
+      }
+      ctx.strokeStyle = "rgba(120,70,220,0.14)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(10, 52, W - 20, H - 62);
+      /* cristale mov decorative în colțuri */
+      drawCrystal(30, H - 44); drawCrystal(W - 40, H - 50); drawCrystal(W - 34, 84); drawCrystal(36, 88);
+    }
+    function drawCrystal(x, y) {
+      ctx.save(); ctx.translate(x, y);
+      ctx.fillStyle = "#7d1fd1";
+      ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(8, 0); ctx.lineTo(3, 6); ctx.lineTo(-4, 4); ctx.lineTo(-8, -2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#c65cff";
+      ctx.beginPath(); ctx.moveTo(0, -20); ctx.lineTo(8, 0); ctx.lineTo(0, 2); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    function render() {
+      ctx.save();
+      if (shake > 0) ctx.translate(rand(-shake, shake), rand(-shake, shake));
+      drawGround();
+
+      /* bălți de mâzgă verde */
+      for (var i = 0; i < puddles.length; i++) {
+        var pd = puddles[i];
+        var a = clamp(pd.life / 2.2, 0, 1) * 0.55;
+        ctx.fillStyle = "rgba(89,217,61," + a.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.ellipse(pd.x, pd.y, pd.r * (1 + Math.sin(pd.wob) * 0.08), pd.r * 0.45, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(160,255,130," + (a * 0.7).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.ellipse(pd.x - pd.r * 0.25, pd.y - pd.r * 0.12, pd.r * 0.4, pd.r * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* proiectile (oase) */
+      for (var j = 0; j < projectiles.length; j++) {
+        var pr = projectiles[j];
+        ctx.save(); ctx.translate(pr.x, pr.y); ctx.rotate(pr.rot);
+        ctx.fillStyle = "#f2f2f2";
+        ctx.fillRect(-8, -3, 16, 6);
+        ctx.beginPath(); ctx.arc(-8, -3, 3.4, 0, 7); ctx.arc(-8, 3, 3.4, 0, 7); ctx.arc(8, -3, 3.4, 0, 7); ctx.arc(8, 3, 3.4, 0, 7); ctx.fill();
+        ctx.restore();
+      }
+
+      /* inamici sortați după y */
+      var sorted = enemies.slice().sort(function (a, b) { return a.y - b.y; });
+      /* umbră + corp */
+      for (var k = 0; k < sorted.length; k++) {
+        var e = sorted[k];
+        ctx.fillStyle = "rgba(0,0,0,0.3)";
+        ctx.beginPath(); ctx.ellipse(e.x, e.y + e.size * 0.55, e.r, e.r * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      /* desenăm jucătorul la rândul lui, după y */
+      var drewPlayer = false;
+      for (var m = 0; m < sorted.length; m++) {
+        var en = sorted[m];
+        if (!drewPlayer && player && en.y > player.y) { drawPlayer(); drewPlayer = true; }
+        if (en.type === "zombie") drawZombie(ctx, en);
+        else if (en.type === "skeleton") drawSkeleton(ctx, en);
+        else drawSlime(ctx, en);
+        /* bară de viață inamic */
+        if (en.hp < en.maxHp) {
+          ctx.fillStyle = "rgba(0,0,0,0.55)";
+          ctx.fillRect(en.x - 17, en.y - en.size - 16, 34, 6);
+          ctx.fillStyle = "#59d93d";
+          ctx.fillRect(en.x - 16, en.y - en.size - 15, 32 * clamp(en.hp / en.maxHp, 0, 1), 4);
+        }
+      }
+      if (!drewPlayer && player) drawPlayer();
+
+      /* particule */
+      for (var n = 0; n < particles.length; n++) {
+        var p = particles[n];
+        var al = clamp(p.life / p.maxLife, 0, 1);
+        if (p.ring) {
+          var rr = p.maxR * (1 - al * al);
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = al;
+          ctx.lineWidth = p.size * al + 1;
+          ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, Math.PI * 2); ctx.stroke();
+          ctx.globalAlpha = 1;
+        } else {
+          ctx.globalAlpha = al;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      /* totemul care învie (fulger scurt) */
+      if (totemFx) {
+        ctx.save();
+        ctx.globalAlpha = clamp(totemFx.t, 0, 1);
+        drawTotemIcon(ctx, totemFx.x, totemFx.y + Math.sin(totemFx.t * 14) * 4, 2.4);
+        ctx.restore();
+      }
+
+      /* texte plutitoare */
+      ctx.textAlign = "center";
+      for (var q = 0; q < floaters.length; q++) {
+        var f = floaters[q];
+        ctx.globalAlpha = clamp(f.life, 0, 1);
+        ctx.font = "900 15px Nunito, sans-serif";
+        ctx.fillStyle = f.color;
+        ctx.strokeStyle = "rgba(10,4,26,0.8)"; ctx.lineWidth = 4;
+        ctx.strokeText(f.text, f.x, f.y);
+        ctx.fillText(f.text, f.x, f.y);
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+
+      /* fulger roșu-mov la lovitură grea */
+      if (player && player.hurtT > 0.12 && state === STATE.PLAY) {
+        ctx.fillStyle = "rgba(255,79,195,0.10)";
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    function drawPlayer() {
+      if (!player) return;
+      var bob = player.moving && !player.grapple ? Math.sin(player.animT * 11) * 2.2 : Math.sin(player.animT * 3) * 1.2;
+      /* umbră */
+      ctx.fillStyle = "rgba(0,0,0,0.32)";
+      ctx.beginPath(); ctx.ellipse(player.x, player.y + 34, 20, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+      /* undița: linie + cârlig în zbor sau tras */
+      if (player.grapple) {
+        var g = player.grapple;
+        ctx.strokeStyle = "#e9dcff"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(player.x + 14 * player.face, player.y - 6); ctx.lineTo(g.x, g.y); ctx.stroke();
+        ctx.fillStyle = "#ffc81f";
+        ctx.fillRect(g.x - 4, g.y - 4, 8, 8);
+        /* undița în mână */
+        ctx.save(); ctx.translate(player.x + 16 * player.face, player.y - 4); ctx.rotate(player.face * 0.5);
+        ctx.fillStyle = "#8a5a2b"; ctx.fillRect(-2, -26, 4, 30);
+        ctx.restore();
+      }
+
+      /* strălucire la invulnerabilitate */
+      if (player.invuln > 0 && Math.floor(player.invuln * 12) % 2 === 0 && state === STATE.PLAY) ctx.globalAlpha = 0.45;
+      drawWemmbu(ctx, player.x, player.y, 1.12, { flip: player.face < 0, bob: bob, hurt: player.hurtT > 0 });
+      ctx.globalAlpha = 1;
+
+      /* buzduganul uriaș */
+      drawMace();
+    }
+
+    function drawMace() {
+      var cx = player.x + 16 * player.face, cy = player.y + 2;
+      var ang, prog = 0;
+      if (player.swingT > 0) {
+        prog = 1 - player.swingT / 0.24; /* 0..1 */
+        var sweep = Math.sin(prog * Math.PI);
+        ang = player.aimA - 1.9 + sweep * 2.6 * (player.aimA !== null ? 1 : 1);
+        /* arc de energie mov */
+        ctx.save();
+        ctx.globalAlpha = 0.35 * Math.sin(prog * Math.PI);
+        ctx.strokeStyle = "#c65cff"; ctx.lineWidth = 13; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(player.x, player.y, 62, player.aimA - 1.15, player.aimA + 1.15); ctx.stroke();
+        ctx.restore();
+      } else {
+        ang = player.aimA + Math.sin(player.animT * 2.2) * 0.08 + 0.55;
+      }
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(ang);
+      /* coadă */
+      ctx.fillStyle = "#6e4520"; ctx.fillRect(0, -3.5, 34, 7);
+      ctx.fillStyle = "#8a5a2b"; ctx.fillRect(0, -3.5, 34, 3);
+      /* capul uriaș al buzduganului */
+      ctx.fillStyle = "#5b21a8";
+      ctx.fillRect(30, -13, 24, 26);
+      ctx.fillStyle = "#7d1fd1";
+      ctx.fillRect(30, -13, 24, 8);
+      ctx.fillStyle = "#c65cff";
+      ctx.fillRect(38, -6, 8, 12);
+      /* țepi */
+      ctx.fillStyle = "#3d1470";
+      ctx.fillRect(38, -19, 8, 6); ctx.fillRect(38, 13, 8, 6); ctx.fillRect(54, -4, 6, 8);
+      ctx.restore();
+    }
+
+    /* ============================================================
+       BUCLa PRINCIPALĂ
+       ============================================================ */
+    var lastT = 0;
+    function loop(ts) {
+      var dt = Math.min((ts - lastT) / 1000 || 0.016, 0.05);
+      lastT = ts;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    /* ============================================================
+       CONTROALE
+       ============================================================ */
+    var isTouchMode = false;
+    window.addEventListener("keydown", function (ev) {
+      var k = ev.key.toLowerCase();
+      keys[k] = true;
+      if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].indexOf(k) >= 0) ev.preventDefault();
+      if (state === STATE.PLAY) {
+        if (k === " ") swingMace();
+        if (k === "shift") fireGrapple(mouse.x, mouse.y);
+      }
+    });
+    window.addEventListener("keyup", function (ev) { keys[ev.key.toLowerCase()] = false; });
+
+    canvas.addEventListener("mousemove", function (ev) { mouse.x = ev.clientX; mouse.y = ev.clientY; });
+    canvas.addEventListener("mousedown", function (ev) {
+      if (state !== STATE.PLAY) return;
+      mouse.x = ev.clientX; mouse.y = ev.clientY;
+      if (ev.button === 0) swingMace();
+      if (ev.button === 2) fireGrapple(mouse.x, mouse.y);
+    });
+    canvas.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+
+    /* --- touch: joystick + butoane + atingere = undiță --- */
+    var stickZone = document.getElementById("stick-zone");
+    var stickBase = document.getElementById("stick-base");
+    var stickKnob = document.getElementById("stick-knob");
+    stickZone.addEventListener("touchstart", function (ev) {
+      ev.preventDefault();
+      var t = ev.changedTouches[0];
+      stick.active = true; stick.id = t.identifier; stick.ox = t.clientX; stick.oy = t.clientY; stick.dx = 0; stick.dy = 0;
+      stickBase.style.display = "block"; stickKnob.style.display = "block";
+      stickBase.style.left = t.clientX + "px"; stickBase.style.top = t.clientY + "px";
+      stickKnob.style.left = t.clientX + "px"; stickKnob.style.top = t.clientY + "px";
+    }, { passive: false });
+    stickZone.addEventListener("touchmove", function (ev) {
+      ev.preventDefault();
+      for (var i = 0; i < ev.changedTouches.length; i++) {
+        var t = ev.changedTouches[i];
+        if (t.identifier !== stick.id) continue;
+        var dx = t.clientX - stick.ox, dy = t.clientY - stick.oy;
+        var d = Math.sqrt(dx * dx + dy * dy), max = 52;
+        if (d > max) { dx = dx / d * max; dy = dy / d * max; }
+        stick.dx = dx / max; stick.dy = dy / max;
+        stickKnob.style.left = (stick.ox + dx) + "px"; stickKnob.style.top = (stick.oy + dy) + "px";
+      }
+    }, { passive: false });
+    function stickEnd(ev) {
+      for (var i = 0; i < ev.changedTouches.length; i++) {
+        if (ev.changedTouches[i].identifier === stick.id) {
+          stick.active = false; stick.dx = 0; stick.dy = 0;
+          stickBase.style.display = "none"; stickKnob.style.display = "none";
+        }
+      }
+    }
+    stickZone.addEventListener("touchend", stickEnd);
+    stickZone.addEventListener("touchcancel", stickEnd);
+
+    /* atingere pe restul ecranului = undiță spre punctul atins */
+    canvas.addEventListener("touchstart", function (ev) {
+      isTouchMode = true;
+      if (state !== STATE.PLAY) return;
+      for (var i = 0; i < ev.changedTouches.length; i++) {
+        var t = ev.changedTouches[i];
+        if (t.clientX < W * 0.45 && t.clientY > H * 0.45) continue; /* zona joystick */
+        fireGrapple(t.clientX, t.clientY);
+      }
+    }, { passive: true });
+    window.addEventListener("touchstart", function () { isTouchMode = true; }, { passive: true });
+
+    function bindHold(id, fn) {
+      var el = document.getElementById(id);
+      el.addEventListener("touchstart", function (ev) { ev.preventDefault(); ev.stopPropagation(); isTouchMode = true; fn(); }, { passive: false });
+      el.addEventListener("mousedown", function (ev) { ev.preventDefault(); fn(); });
+    }
+    bindHold("btn-mace", function () { swingMace(); });
+    bindHold("btn-grapple", function () {
+      if (!player) return;
+      fireGrapple(player.x + Math.cos(player.aimA) * 380, player.y + Math.sin(player.aimA) * 380);
+    });
+
+    /* ============================================================
+       POVESTE + NAVIGARE ECRANE
+       ============================================================ */
+    var STORY = [
+      "A fost odată, într-un regat mov și vesel, un rege mic dar tare curajos: WEMMBU, cu coroana lui de aur și piatra roz care strălucește ca o bomboană.",
+      "Într-o dimineață, monștrii mâzgoși — zombi verzi, schelete zornăitoare și slime-uri lipicioase — au venit valuri-valuri să-i fure coroana! Pfui, ce mâzgă peste tot!",
+      "Dar Wemmbu nu se sperie! Are buzduganul lui URIAȘ, undița magică cu care zboară prin aer… și un totem străvechi care îl învie cu o explozie mov de zile mari.",
+      "Apără coroana, rege mov! Lovește monștrii, zboară cu undița și nu lăsa mâzga să câștige. Regatul te privește!"
+    ];
+    var storyPage = 0;
+    var storyText = document.getElementById("story-text");
+    var storyDots = document.getElementById("story-dots");
+    function showStoryPage() {
+      storyText.textContent = STORY[storyPage];
+      storyDots.innerHTML = "";
+      for (var i = 0; i < STORY.length; i++) {
+        var s = document.createElement("span");
+        if (i === storyPage) s.className = "on";
+        storyDots.appendChild(s);
+      }
+      document.getElementById("btn-next").textContent = storyPage === STORY.length - 1 ? "Joacă!" : "Mai departe";
+    }
+    showStoryPage();
+    if (best.score > 0) document.getElementById("best-line").textContent = "Record: Val " + best.wave + " · Scor " + best.score;
+
+    function startGame() {
+      document.getElementById("screen-story").classList.remove("on");
+      document.getElementById("screen-end").classList.remove("on");
+      document.getElementById("hud").classList.add("on");
+      document.getElementById("sound-btn").classList.add("on");
+      if (isTouchMode || "ontouchstart" in window) document.getElementById("touch-ui").classList.add("on");
+      resetGame();
+      updateHpHud();
+      updateTotemHud();
+      document.getElementById("hud-wave").textContent = "1";
+      document.getElementById("hud-score").textContent = "0";
+      state = STATE.PLAY;
+      startMusic();
+    }
+    document.getElementById("btn-next").addEventListener("click", function () {
+      if (storyPage < STORY.length - 1) { storyPage++; showStoryPage(); }
+      else startGame();
+    });
+    document.getElementById("btn-skip").addEventListener("click", startGame);
+    document.getElementById("btn-again").addEventListener("click", startGame);
+    document.getElementById("sound-btn").addEventListener("click", function () { setMuted(!music.muted); });
+
+    resetGame();
+    state = STATE.MENU;
+    </script>
+  </body>
+</html>
