@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Sticks and Swords — Creat de 6IX</title>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{--bg:#0d0b14;--panel:#1a1626;--panel2:#241e36;--gold:#f5c542;--red:#e63946;--blue:#3a86ff;--green:#2ec4b6;--text:#f1eef8;--muted:#a79fc0;--border:#3a3157}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-weight:700;cursor:pointer;font-size:15px}
+button:active{transform:scale(.97)}button.primary{background:var(--gold);color:#1a1400;border-color:var(--gold)}button.danger{background:var(--red);border-color:var(--red);color:#fff}button:disabled{opacity:.45}
+input,select{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:#120e1e;color:var(--text);font-size:16px;width:100%}
+.wrap{max-width:1280px;width:100%;margin:0 auto;padding:14px 18px}
+h1{font-size:34px;margin:6px 0 2px;letter-spacing:1px}.gold{color:var(--gold)}
+.wide-badge{display:inline-flex;align-items:center;gap:6px;background:#241e36;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sub{color:var(--muted);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.char{border:2px solid var(--border);border-radius:12px;padding:10px;background:var(--panel2);cursor:pointer;text-align:left;min-height:44px}
+.char.sel{border-color:var(--gold);box-shadow:0 0 0 2px #f5c54255}
+.char canvas{width:100%;height:74px;display:block}
+.char b{display:block;font-size:15px}.char small{color:var(--muted);display:block;line-height:1.35}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>.noflex{flex:0 0 auto}
+.pill{display:inline-block;background:#120e1e;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-weight:700}
+.hidden{display:none!important}
+#gameWrap{position:fixed;inset:0;width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;margin:0;background:#000;z-index:30;overflow:hidden;display:flex;align-items:center;justify-content:center}
+canvas#game{width:min(100vw,177.78vh);width:min(100dvw,177.78dvh);height:min(100vh,56.25vw);height:min(100dvh,56.25dvw);aspect-ratio:16/9;display:block;background:#171226;touch-action:none}
+.bar{height:14px;border-radius:7px;background:#0a0812;overflow:hidden;border:1px solid #000}.bar>i{display:block;height:100%;transition:width .15s}
+#hud{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));pointer-events:none}
+#hud .panel{background:rgba(10,8,18,.86);border:1px solid var(--border);border-radius:12px;padding:7px 12px;backdrop-filter:blur(4px)}
+#timer{font-size:26px;font-weight:900;text-align:center}.flash{color:var(--red);animation:bl .5s infinite alternate}@keyframes bl{from{opacity:1}to{opacity:.35}}
+#banner{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);background:rgba(8,6,14,.92);border:2px solid var(--gold);border-radius:16px;padding:18px 22px;text-align:center;max-width:88%;z-index:5}
+#banner .who{color:var(--gold);font-weight:900;letter-spacing:2px;font-size:13px}#banner .line{font-size:24px;font-weight:900;margin-top:4px}
+#toast{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:6}
+#toast div{background:rgba(10,8,18,.9);border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;animation:up 2.4s forwards}@keyframes up{0%{opacity:0;transform:translateY(10px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+#feed{position:absolute;top:120px;right:8px;text-align:right;font-size:12px;color:#ffd9a0;pointer-events:none;text-shadow:0 1px 3px #000}
+#touch{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));pointer-events:none;z-index:4}
+#touch .grp{display:flex;gap:10px;pointer-events:auto;align-items:flex-end}
+#touch .grp.right{gap:8px}
+.tbtn{width:62px;height:62px;min-height:62px;border-radius:50%;font-size:22px;padding:0;background:rgba(20,16,34,.88);border:2px solid rgba(255,255,255,.22);position:relative;flex:0 0 auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+.tbtn:active{background:var(--gold);color:#1a1400;transform:scale(.94)}
+.tbtn small{position:absolute;inset:auto 0 -2px;font-size:9px;color:var(--muted)}
+.tbtn .cd{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+.shopitem{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--panel2)}
+.shopitem b{font-size:16px}.price{color:var(--gold);font-weight:900}
+footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
+.kbd{background:#0a0812;border:1px solid var(--border);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:monospace}
+ul{line-height:1.6;padding-left:20px}li{margin-bottom:4px}
+.err{color:#ff8fa3;font-weight:700;min-height:22px}
+.seat{display:flex;justify-content:space-between;padding:7px 10px;border:1px solid var(--border);border-radius:9px;margin-bottom:6px;background:var(--panel2)}
+/* Touch controls: shown on touch devices in ANY width (landscape phones are >760px wide) */
+@media(pointer:coarse),(hover:none){#touch{display:flex}}
+@media(pointer:fine) and (hover:hover){#touch{display:none}}
+/* Landscape layout — menus, select & shop use the wide screen */
+@media(orientation:landscape){
+ .wrap{padding:12px 22px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
+ #howto ul{columns:2;column-gap:32px}
+ #howto li{break-inside:avoid}
+}
+@media(orientation:landscape) and (max-height:540px){
+ h1{font-size:25px;margin:2px 0 0}
+ .sub{margin-bottom:8px;font-size:14px}
+ .card{padding:10px 12px;margin-bottom:10px;border-radius:12px}
+ .char canvas{height:52px}
+ .char{padding:7px 9px}
+ .grid{gap:8px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+ button{min-height:38px}
+ #timer{font-size:21px}
+ #hud .panel{padding:5px 9px}
+ .bar{height:10px}
+ .tbtn{width:56px;height:56px;min-height:56px;font-size:19px}
+ #toast{bottom:96px}
+ #feed{top:96px}
+ footer{padding:8px}
+}
+/* Portrait blocker — widescreen only */
+#rotateOverlay{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 100% at 50% 0%,#241e36 0%,#0d0b14 62%);color:var(--text);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
+body.is-portrait #rotateOverlay{display:flex}
+#rotateOverlay .phone{width:62px;height:104px;border:4px solid var(--gold);border-radius:14px;position:relative;margin-bottom:22px;animation:rotPhone 2.2s ease-in-out infinite;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#rotateOverlay .phone::after{content:"";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:22px;height:4px;border-radius:99px;background:var(--gold);opacity:.9}
+#rotateOverlay .phone::before{content:"↻";position:absolute;right:-38px;top:38px;font-size:30px;color:var(--gold);font-weight:900}
+@keyframes rotPhone{0%,28%{transform:rotate(0deg)}55%,100%{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){#rotateOverlay .phone{animation:none;transform:rotate(90deg)}}
+@media(orientation:portrait){#rotateOverlay{display:flex}}
+#rotateOverlay h2{font-size:26px;line-height:1.15;margin:0 0 10px;letter-spacing:.02em}
+#rotateOverlay p{color:var(--muted);line-height:1.55;margin:0;max-width:34ch;font-size:15px}
+#rotateOverlay .hint{margin-top:18px;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="rotateOverlay" role="alert" aria-live="polite">
+  <div class="phone" aria-hidden="true"></div>
+  <h2>Rotește telefonul<br/>pentru a juca</h2>
+  <p>Sticks and Swords se joacă doar <b style="color:var(--text)">widescreen</b> — întoarce telefonul pe orizontală (landscape). Jocul e în pauză cât timp ecranul e pe verticală.</p>
+  <div class="hint">↻ Landscape · Ecran lat</div>
+</div>
+<div class="wrap" id="menu">
+  <div class="row" style="flex-wrap:nowrap;align-items:start"><div><h1>STICKS <span class="gold">AND SWORDS</span></h1><p class="sub">10 luptători. 3 minute de loot. Un singur învingător.</p></div><span class="wide-badge noflex">▭ Doar widescreen</span></div>
+  <div class="card">
+    <div class="row">
+      <div><label><b>Numele tău</b></label><input id="pname" maxlength="14" placeholder="Ex: 6IX" value="Jucător"/></div>
+      <div class="noflex" style="align-self:end"><span class="pill">🪙 <span id="tokBal">0</span> Jetoane Victorie</span></div>
+    </div>
+    <p style="margin:10px 0 4px"><b>Alege-ți luptătorul</b> <small style="color:var(--muted)">(mai mulți jucători pot alege același personaj — vă deosebiți după nume și inelul colorat)</small></p>
+    <div class="grid" id="charGrid"></div>
+    <div id="charDetail" style="margin-top:10px;color:var(--muted);font-size:14px;line-height:1.5"></div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <button class="primary" id="btnSolo">▶ JOACĂ SOLO (tu + 9 boți)</button>
+      <button id="btnShop">🛒 Magazin</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnCreate">🌐 Creează cameră online</button>
+      <div class="row" style="flex:2"><input id="joinCode" maxlength="5" placeholder="COD" style="text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:3px"/><button id="btnJoin" class="noflex">Intră</button></div>
+    </div>
+    <div class="err" id="netErr"></div>
+    <div id="lobby" class="hidden">
+      <p>Cod cameră: <span class="pill" id="roomCode" style="font-size:20px;letter-spacing:3px"></span> &nbsp; Locuri: <b id="seatCount">1/10</b></p>
+      <div id="seatList"></div>
+      <div class="row"><button class="primary hidden" id="btnStart">START MECI (gazda)</button><button id="btnLeave" class="danger noflex">Părăsește</button></div>
+      <p style="color:var(--muted);font-size:13px">Locurile goale sunt ocupate automat de boți la start. Până la 10 jucători în total.</p>
+    </div>
+  </div>
+  <div class="card" id="howto">
+    <h2 style="margin-top:0">Cum se joacă</h2>
+    <ul>
+      <li><b>Faza 1 — LOOT (3:00):</b> aleargă prin ruine și adună săbii, armuri, arme medievale și poțiuni. O armă/armură mai bună se echipează automat. Nivelurile: Lemn → Fier → Oțel → Aur. Lupta e închisă în faza asta — doar loot și XP!</li>
+      <li><b>Teleportarea:</b> la 0:00 toți jucătorii sunt teleportați în Tărâmul Arenă. Gardianul uriaș rostește legea: <i>„Doar unul poate fi învingător.”</i></li>
+      <li><b>Faza 2 — LUPTĂ PÂNĂ LA MOARTE:</b> free-for-all, fiecare pentru el. Ultimul stick în picioare câștigă <b>+20 🪙 Jetoane Victorie</b>. Morții devin fantome și privesc meciul.</li>
+      <li><b>Bare:</b> ❤️ Viață (HP) · 🔵 Mană (abilitățile costă mană, se regenerează) · ⭐ XP + Nivel (din loot, lovituri și ucideri; level-up = +HP și +atac).</li>
+      <li><b>Doar widescreen:</b> jocul se joacă numai în landscape. Pe telefon, rotește ecranul pe orizontală — în portret jocul intră în pauză.</li>
+      <li><b>Controale telefon (landscape):</b> degetele mari pe margini — stânga: ◀ ▶ mișcare, ⬆ săritură (de 2 ori = dublu salt); dreapta: ⚔️ atac, 1 / 2 abilități, 🧪 poțiune.</li>
+      <li><b>Controale PC:</b> <span class="kbd">A</span>/<span class="kbd">D</span> sau săgeți = mișcare · <span class="kbd">W</span>/<span class="kbd">Spațiu</span> = salt · <span class="kbd">J</span> = atac · <span class="kbd">K</span> = abilitatea 1 · <span class="kbd">L</span> = abilitatea 2 · <span class="kbd">H</span> = poțiune.</li>
+      <li><b>Magazin:</b> cu Jetoanele Victorie cumperi skinuri și bonusuri permanente (până la 3 bonusuri active odată). Bonusurile tale se aplică și online.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="shop" class="wrap hidden">
+  <div class="row"><h2 style="margin:6px 0">🛒 Magazin</h2><span class="pill noflex">🪙 <span id="tokBal2">0</span></span><button id="btnShopBack" class="noflex">← Înapoi</button></div>
+  <p class="sub">Câștigă +20 🪙 la fiecare victorie. Bonusuri active: <b id="bonusCount">0/3</b></p>
+  <h3>🎨 Skinuri și nebunii <small style="color:var(--muted)">(doar aspect)</small></h3>
+  <div class="grid" id="skinGrid"></div>
+  <h3>⚡ Bonusuri <small style="color:var(--muted)">(cu efect real în meci, max. 3 echipate)</small></h3>
+  <div class="grid" id="bonusGrid"></div>
+</div>
+
+<div id="gameWrap" class="hidden">
+  <canvas id="game" width="960" height="540"></canvas>
+  <div id="hud">
+    <div class="row" style="align-items:start;flex-wrap:nowrap">
+      <div class="panel" style="flex:1.4;min-width:170px">
+        <div style="font-weight:900;font-size:13px"><span id="hudName">—</span> · Nv. <span id="hudLvl">1</span> · <span id="hudGear" style="color:var(--gold)"></span></div>
+        <div class="bar"><i id="hpBar" style="background:#e63946"></i></div>
+        <div class="bar" style="margin-top:3px;height:10px"><i id="mpBar" style="background:#3a86ff"></i></div>
+        <div class="bar" style="margin-top:3px;height:8px"><i id="xpBar" style="background:#f5c542"></i></div>
+        <div style="font-size:11px;color:var(--muted)"><span id="hpTxt"></span> · 🧪 <span id="potTxt">0</span> · ⚔️ <span id="atkTxt"></span></div>
+      </div>
+      <div class="panel noflex" style="text-align:center;min-width:104px"><div id="timer">3:00</div><div id="phaseTxt" style="font-size:12px;font-weight:800;color:var(--gold)">LOOT</div><div style="font-size:12px">În viață: <b id="aliveTxt">10</b></div></div>
+      <div class="noflex"><button id="btnMute" style="pointer-events:auto">🔊</button> <button id="btnQuit" class="danger" style="pointer-events:auto">Ieși</button></div>
+    </div>
+  </div>
+  <div id="feed"></div>
+  <div id="banner" class="hidden"><div class="who">⚔️ GARDIANUL ARENEI ⚔️</div><div class="line" id="bannerLine">Doar unul poate fi învingător.</div></div>
+  <div id="toast"></div>
+  <div id="touch" aria-label="Controale tactile landscape">
+    <div class="grp left"><button class="tbtn" data-k="left" aria-label="Stânga">◀</button><button class="tbtn" data-k="right" aria-label="Dreapta">▶</button><button class="tbtn" data-k="jump" aria-label="Salt">⬆<small>SALT</small></button></div>
+    <div class="grp right"><button class="tbtn" data-k="pot" aria-label="Poțiune">🧪</button><button class="tbtn" data-k="s2" aria-label="Abilitate 2">2<small>ULT</small><span class="cd hidden"></span></button><button class="tbtn" data-k="s1" aria-label="Abilitate 1">1<small>SKILL</small><span class="cd hidden"></span></button><button class="tbtn" data-k="atk" aria-label="Atac">⚔️</button></div>
+  </div>
+  <div id="endScreen" class="hidden" style="position:absolute;inset:0;background:rgba(6,4,12,.88);display:flex;align-items:center;justify-content:center;z-index:8">
+    <div style="text-align:center;padding:20px;max-width:90%">
+      <div style="font-size:52px" id="endEmoji">🏆</div>
+      <h2 id="endTitle" style="font-size:30px;margin:6px 0"></h2>
+      <p id="endSub" style="color:var(--muted)"></p>
+      <p id="endTokens" class="gold" style="font-weight:900;font-size:19px"></p>
+      <div class="row" style="max-width:340px;margin:14px auto 0"><button class="primary" id="btnAgain">Joacă din nou</button><button id="btnMenu">Meniu</button></div>
+    </div>
+  </div>
+</div>
+<footer>Creat de 6IX · © 2026 6IX</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---------- PERSISTENCE / SHOP ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let tokens=LS.get("sa_tokens",0), owned=LS.get("sa_owned",[]), equipped=LS.get("sa_equipped",[]), mySkin=LS.get("sa_skin","none");
+const SKINS=[
+ {id:"crown",name:"Coroană regală",price:100,desc:"O coroană de aur pe cap."},
+ {id:"horns",name:"Coarne de demon",price:150,desc:"Coarne roșii, stil iad."},
+ {id:"cape",name:"Pelerină roșie",price:250,desc:"Pelerină care flutură la alergare."},
+ {id:"gold",name:"Stick de Aur",price:250,desc:"Tot corpul auriu, strălucitor."},
+ {id:"shadow",name:"Stick Umbră",price:300,desc:"Negru total, ochi roșii."},
+ {id:"rainbow",name:"Traseu curcubeu",price:400,desc:"Lași un curcubeu în urmă."},
+ {id:"wings",name:"Aripi de înger",price:400,desc:"Aripi albe pe spate."},
+ {id:"fireaura",name:"Aura de foc",price:600,desc:"Flăcări în jurul corpului."},
+ {id:"iceaura",name:"Aura de gheață",price:600,desc:"Cristale reci în jurul corpului."}];
+const BONUSES=[
+ {id:"amulet",name:"Amuletă de viață",price:100,desc:"+10% HP maxim",fx:{hp:1.10}},
+ {id:"boots",name:"Cizme rapide",price:100,desc:"+8% viteză",fx:{spd:1.08}},
+ {id:"ring",name:"Inel de forță",price:150,desc:"+8% atac",fx:{atk:1.08}},
+ {id:"charm",name:"Farmec de mană",price:150,desc:"+15% regenerare mană",fx:{mpRegen:1.15}},
+ {id:"shield",name:"Scut mic",price:250,desc:"−5% damage primit",fx:{def:0.95}},
+ {id:"dragon",name:"Inimă de dragon",price:1000,desc:"+20% HP maxim",fx:{hp:1.20}}];
+function bonusFx(){const f={hp:1,spd:1,atk:1,mpRegen:1,def:1};equipped.forEach(id=>{const b=BONUSES.find(x=>x.id===id);if(b)for(const k in b.fx)f[k]*=b.fx[k]});return f}
+function saveMeta(){LS.set("sa_tokens",tokens);LS.set("sa_owned",owned);LS.set("sa_equipped",equipped);LS.set("sa_skin",mySkin)}
+function refreshTokens(){$("tokBal").textContent=tokens;$("tokBal2").textContent=tokens;$("bonusCount").textContent=equipped.length+"/3"}
+function renderShop(){
+ const sg=$("skinGrid");sg.innerHTML="";
+ [{id:"none",name:"Aspect clasic",price:0,desc:"Fără skin."}].concat(SKINS).forEach(it=>{
+   const own=it.price===0||owned.includes(it.id), act=mySkin===it.id;
+   const d=document.createElement("div");d.className="shopitem";
+   d.innerHTML="<b>"+esc(it.name)+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(it.desc)+"</div>"+(it.price?"<div class='price'>🪙 "+it.price+"</div>":"<div class='price'>GRATIS</div>");
+   const b=document.createElement("button");b.style="width:100%;margin-top:8px";
+   if(act){b.textContent="✓ Echipat";b.disabled=true}
+   else if(own){b.textContent="Echipează";b.onclick=()=>{mySkin=it.id;saveMeta();renderShop()}}
+   else{b.textContent="Cumpără";b.onclick=()=>{if(tokens<it.price){b.textContent="Nu ai destule jetoane!";setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);mySkin=it.id;saveMeta();refreshTokens();renderShop()}}
+   d.appendChild(b);sg.appendChild(d);});
+ const bg=$("bonusGrid");bg.innerHTML="";
+ BONUSES.forEach(it=>{
+   const own=owned.includes(it.id), act=equipped.includes(it.id);
+   const d=document.createElement("div");d.className="shopitem";
+   d.innerHTML="<b>"+esc(it.name)+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(it.desc)+"</div><div class='price'>🪙 "+it.price+"</div>";
+   const b=document.createElement("button");b.style="width:100%;margin-top:8px";
+   if(act){b.textContent="✓ Echipat (apasă = scoate)";b.onclick=()=>{equipped=equipped.filter(x=>x!==it.id);saveMeta();refreshTokens();renderShop()}}
+   else if(own){b.textContent="Echipează";b.onclick=()=>{if(equipped.length>=3){b.textContent="Max. 3 bonusuri!";setTimeout(renderShop,1100);return}equipped.push(it.id);saveMeta();refreshTokens();renderShop()}}
+   else{b.textContent="Cumpără";b.onclick=()=>{if(tokens<it.price){b.textContent="Nu ai destule jetoane!";setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);saveMeta();refreshTokens();renderShop()}}
+   d.appendChild(b);bg.appendChild(d);});
+ refreshTokens();
+}
+/* ---------- CHARACTERS ---------- */
+const CHARS=[
+ {name:"CAVALER",color:"#e8e8f0",acc:"plume",hp:120,spd:3.1,atk:11,basic:"melee",desc:"Sabie și scut. Echilibrat și dur.",s1:{n:"Lovitură de scut",mana:20,cd:6,kind:"stun"},s2:{n:"Zid de scuturi",mana:35,cd:14,kind:"shield"}},
+ {name:"MAG DE FOC",color:"#ff6b35",acc:"hood",hp:85,spd:3.0,atk:10,basic:"proj",pc:"#ff7b2e",desc:"Bile de foc de la distanță.",s1:{n:"Minge de foc",mana:25,cd:5,kind:"bigproj"},s2:{n:"Ploaie de meteori",mana:50,cd:16,kind:"meteor"}},
+ {name:"MAG DE GHEAȚĂ",color:"#7fd8ff",acc:"hood",hp:88,spd:3.0,atk:9,basic:"proj",pc:"#9be7ff",desc:"Cioburi de gheață care încetinesc.",s1:{n:"Îngheț",mana:30,cd:9,kind:"freeze"},s2:{n:"Furtună de gheață",mana:50,cd:16,kind:"icestorm"}},
+ {name:"ARCAȘ",color:"#7bc950",acc:"cap",hp:92,spd:3.5,atk:9,basic:"proj",pc:"#d8c26a",desc:"Săgeți rapide, pași ușori.",s1:{n:"Săgeți triple",mana:20,cd:5,kind:"triple"},s2:{n:"Ploaie de săgeți",mana:45,cd:15,kind:"arrowrain"}},
+ {name:"ASASIN",color:"#9d4edd",acc:"mask",hp:80,spd:3.9,atk:9,basic:"melee",desc:"Două pumnale. Cel mai rapid, HP mic.",s1:{n:"Pas de umbră",mana:25,cd:7,kind:"dash"},s2:{n:"Lovitură fatală",mana:45,cd:14,kind:"crit"}},
+ {name:"BARBAR",color:"#c0392b",acc:"horns",hp:160,spd:2.7,atk:14,basic:"melee",desc:"Topor uriaș. Cel mai mult HP, lent.",s1:{n:"Vârtej",mana:25,cd:7,kind:"spin"},s2:{n:"Furie",mana:40,cd:16,kind:"rage"}},
+ {name:"PALADIN",color:"#ffd93d",acc:"halo",hp:125,spd:2.9,atk:11,basic:"melee",desc:"Buzdugan sfânt. Se poate vindeca.",s1:{n:"Vindecare",mana:30,cd:10,kind:"heal"},s2:{n:"Lumină sfântă",mana:50,cd:16,kind:"holy"}},
+ {name:"NECROMANT",color:"#5ee06e",acc:"skull",hp:90,spd:3.0,atk:10,basic:"proj",pc:"#7dff6a",desc:"Gloanțe negre care fură viață.",s1:{n:"Drenaj de viață",mana:25,cd:8,kind:"drain"},s2:{n:"Explozie de oase",mana:45,cd:15,kind:"bone"}},
+ {name:"LĂNCIER",color:"#4cc9f0",acc:"plume",hp:105,spd:3.3,atk:12,basic:"melee",desc:"Lance lungă — lovește de departe.",s1:{n:"Aruncarea lăncii",mana:20,cd:5,kind:"spear"},s2:{n:"Șarjă",mana:40,cd:13,kind:"charge"}},
+ {name:"CĂLUGĂR",color:"#f4a261",acc:"band",hp:100,spd:3.7,atk:8,basic:"melee",desc:"Pumni fulger, combo-uri rapide.",s1:{n:"Rafală de pumni",mana:20,cd:5,kind:"flurry"},s2:{n:"Undă chi",mana:40,cd:12,kind:"wave"}}];
+const RING=["#ff595e","#ffca3a","#8ac926","#1982c4","#6a4c93","#ff924c","#4cc9f0","#f15bb5","#00f5d4","#e0aaff"];
+const BOTNAMES=["Vlad","Dragoș","Mihai","Rareș","Andrei","Tudor","Ștefan","Bogdan","Ionuț","Cosmin","Florin","Darius"];
+let selChar=0;
+function drawMini(cv,c,skin){const x=cv.getContext("2d");cv.width=120;cv.height=74;x.clearRect(0,0,120,74);drawStick(x,60,66,1,c,skin||"none",0,false,0,performance.now()/300,true)}
+function renderChars(){
+ const g=$("charGrid");g.innerHTML="";
+ CHARS.forEach((c,i)=>{const d=document.createElement("div");d.className="char"+(i===selChar?" sel":"");const cv=document.createElement("canvas");d.appendChild(cv);
+  const b=document.createElement("b");b.textContent=(i+1)+". "+c.name;b.style.color=c.color;d.appendChild(b);
+  const s=document.createElement("small");s.textContent="HP "+c.hp+" · Viteză "+c.spd.toFixed(1)+" · Atac "+c.atk;d.appendChild(s);
+  d.onclick=()=>{selChar=i;renderChars()};g.appendChild(d);drawMini(cv,c,mySkin);});
+ const c=CHARS[selChar];
+ $("charDetail").innerHTML="<b style='color:"+c.color+"'>"+esc(c.name)+"</b> — "+esc(c.desc)+"<br>⚔️ Atac de bază · <b>K / 1:</b> "+esc(c.s1.n)+" (mană "+c.s1.mana+") · <b>L / 2:</b> "+esc(c.s2.n)+" (mană "+c.s2.mana+")";
+}
+/* ---------- AUDIO ---------- */
+let AC=null,muted=false;
+function beep(f,d,type,g){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain();o.type=type||"square";o.frequency.value=f;v.gain.value=g||0.05;o.connect(v);v.connect(AC.destination);o.start();v.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+(d||0.08));o.stop(AC.currentTime+(d||0.08))}catch(e){}}
+const sHit=()=>beep(180,0.06,"square",0.04),sPick=()=>{beep(660,0.07,"sine",0.06);setTimeout(()=>beep(990,0.09,"sine",0.06),60)},sSkill=()=>beep(320,0.15,"sawtooth",0.05),sDie=()=>beep(90,0.4,"sawtooth",0.07),sWin=()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,0.22,"triangle",0.07),i*140))};
+</script>
+<script>
+/* ================= GAME ENGINE ================= */
+const cv=$("game"),ctx=cv.getContext("2d");
+const GRAV=0.55;
+const LOOT_PLAT=[{x:0,y:500,w:2600,h:40},{x:150,y:400,w:220,h:16},{x:480,y:320,w:200,h:16},{x:800,y:410,w:240,h:16},{x:1150,y:300,w:200,h:16},{x:1450,y:400,w:220,h:16},{x:1780,y:315,w:200,h:16},{x:2080,y:405,w:240,h:16},{x:620,y:200,w:180,h:16},{x:1600,y:195,w:180,h:16},{x:1050,y:180,w:220,h:16}];
+const ARENA_PLAT=[{x:0,y:500,w:1200,h:40},{x:120,y:390,w:200,h:16},{x:880,y:390,w:200,h:16},{x:480,y:300,w:240,h:16},{x:300,y:170,w:160,h:16},{x:740,y:170,w:160,h:16}];
+const WT=[{n:"Lemn",m:1,c:"#b08968"},{n:"Fier",m:1.3,c:"#adb5bd"},{n:"Oțel",m:1.65,c:"#e0e7ff"},{n:"Aur",m:2.2,c:"#f5c542"}];
+const AT=[{n:"Piele",hp:0,c:"#a9714b"},{n:"Fier",hp:25,c:"#adb5bd"},{n:"Oțel",hp:55,c:"#e0e7ff"},{n:"Aur",hp:100,c:"#f5c542"}];
+let G=null; // game state
+function toast(t){const d=document.createElement("div");d.textContent=t;$("toast").appendChild(d);setTimeout(()=>d.remove(),2450)}
+function feed(t){const f=$("feed");const d=document.createElement("div");d.textContent=t;f.appendChild(d);setTimeout(()=>d.remove(),4200);while(f.children.length>5)f.firstChild.remove()}
+function makePlayer(name,charId,ring,isBot,fx,skin,remote){
+ const c=CHARS[charId],f=fx||{hp:1,spd:1,atk:1,mpRegen:1,def:1};
+ return {name:name,charId:charId,ring:ring,isBot:!!isBot,remote:!!remote,skin:skin||"none",fx:f,
+  x:0,y:0,vx:0,vy:0,face:1,onGround:false,jumps:0,alive:true,ghost:false,
+  maxhp:Math.round(c.hp*f.hp),hp:0,mp:100,maxmp:100,mpRegen:f.mpRegen,lvl:1,xp:0,xpNext:40,
+  atkMul:1,wt:0,at:0,potions:0,defMul:f.def,atkBuffT:0,shieldT:0,slowT:0,freezeT:0,stunT:0,
+  cd1:0,cd2:0,atkCd:0,animT:0,swingT:0,hurtT:0,deadT:0,kills:0,
+  input:{left:false,right:false,jump:false,atk:false,s1:false,s2:false,pot:false},botT:0,botTx:0,botLoot:null,botEnemy:null};
+}
+function atkOf(p){return Math.round(CHARS[p.charId].atk*p.fx.atk*WT[p.wt].m*(p.atkBuffT>0?1.4:1)*p.atkMul)}
+function gainXP(p,n){if(!p.alive)return;p.xp+=n;while(p.xp>=p.xpNext){p.xp-=p.xpNext;p.lvl++;p.xpNext=Math.round(p.xpNext*1.45);p.maxhp+=12;p.hp=Math.min(p.maxhp,p.hp+30);p.atkMul+=0.06;burst(p.x,p.y-30,"#f5c542",16);if(p===G.me){toast("⭐ NIVEL "+p.lvl+"! +HP +Atac");beep(880,0.15,"triangle",0.06)}}}
+function burst(x,y,color,n){for(let i=0;i<(n||8);i++)G.parts.push({x:x,y:y,vx:rnd(-2.4,2.4),vy:rnd(-3.4,0.4),life:rnd(14,30),c:color,r:rnd(1.5,3.5)})}
+function dmgNum(x,y,t,c){G.texts.push({x:x,y:y,t:String(t),c:c||"#fff",life:42})}
+function spawnLoot(plat,arena){
+ const kind=Math.random();let it;
+ if(kind<0.42){const t=Math.random()<0.45?0:(Math.random()<0.6?1:(Math.random()<0.7?2:3));it={type:"weapon",tier:t}}
+ else if(kind<0.8){const t=Math.random()<0.45?0:(Math.random()<0.6?1:(Math.random()<0.7?2:3));it={type:"armor",tier:t}}
+ else it={type:"potion",tier:0};
+ const pl=plat[Math.floor(Math.random()*plat.length)];
+ it.x=clamp(pl.x+rnd(20,Math.max(30,pl.w-20)),20,(arena?1180:2580));it.y=pl.y-14;it.bob=Math.random()*6;return it;
+}
+function startMatch(roster,online){
+ if(typeof tryLandscape==="function")tryLandscape();
+ // roster: [{name,charId,ring,isBot,fx,skin,remote,peerId}]
+ const players=roster.map((r,i)=>{const p=makePlayer(r.name,r.charId,r.ring,r.isBot,r.fx,r.skin,r.remote);p.peerId=r.peerId||null;p.hp=p.maxhp;
+   p.x=120+i*230;p.y=430;return p});
+ G={players:players,me:players.find(p=>!p.isBot&&!p.remote)||players[0],phase:"loot",timer:180,arenaT:0,over:false,
+    plats:LOOT_PLAT,worldW:2600,projs:[],parts:[],texts:[],loots:[],shake:0,camX:0,time:0,winner:null,online:!!online,guardianT:0};
+ for(let i=0;i<26;i++)G.loots.push(spawnLoot(LOOT_PLAT,false));
+ $("menu").classList.add("hidden");$("shop").classList.add("hidden");$("gameWrap").classList.remove("hidden");$("endScreen").classList.add("hidden");
+ $("hudName").textContent=G.me.name;$("hudName").style.color=RING[G.me.ring];
+ toast("Faza de LOOT — 3 minute! Adună arme și armuri!");
+ if(G.online&&NET.role==="host")broadcast({t:"start",roster:roster.map(r=>({name:r.name,charId:r.charId,ring:r.ring,isBot:r.isBot,fx:r.fx,skin:r.skin,peerId:r.peerId}))});
+ if(!window._rafOn){window._rafOn=true;requestAnimationFrame(loop)}
+}
+function teleport(){
+ G.phase="guardian";G.plats=ARENA_PLAT;G.worldW=1200;G.loots=[];G.projs=[];
+ G.players.forEach((p,i)=>{if(p.alive){const a=(i/G.players.filter(q=>q.alive).length)*Math.PI*2;p.x=600+Math.cos(a)*330;p.y=430;p.vx=0;p.vy=0;burst(p.x,p.y-20,"#b388ff",20)}});
+ G.shake=14;beep(140,0.5,"sawtooth",0.08);setTimeout(()=>beep(70,0.7,"sine",0.09),200);
+ $("banner").classList.remove("hidden");$("bannerLine").textContent="Doar unul poate fi învingător.";
+ G.guardianT=200;
+ setTimeout(()=>{if(!G||G.phase!=="guardian")return;$("bannerLine").textContent="LUPTAȚI!";beep(520,0.3,"square",0.08)},3400);
+ setTimeout(()=>{if(!G)return;$("banner").classList.add("hidden");if(G.phase==="guardian"){G.phase="fight";G.players.forEach(p=>{if(p.alive)for(let i=0;i<5;i++)G.loots.push(spawnLoot(ARENA_PLAT,true))})}},4600);
+}
+function hurt(att,tgt,dmg,opts){
+ opts=opts||{};if(!tgt.alive||G.phase==="loot"||G.phase==="guardian")return;if(tgt.shieldT>0){dmgNum(tgt.x,tgt.y-58,"BLOCAT","#9be7ff");return}
+ dmg=Math.max(1,Math.round(dmg*tgt.defMul));tgt.hp-=dmg;tgt.hurtT=8;tgt.vx+=(att?Math.sign(tgt.x-att.x)||1:0)*2.2;tgt.vy=-2.4;
+ dmgNum(tgt.x+rnd(-8,8),tgt.y-58,"-"+dmg,opts.c||"#ffd9a0");burst(tgt.x,tgt.y-26,"#e63946",5);sHit();
+ if(att&&att.charId===8)att.hp=Math.min(att.maxhp,att.hp+dmg*0.25);
+ if(opts.slow)tgt.slowT=Math.max(tgt.slowT,150);if(opts.freeze)tgt.freezeT=Math.max(tgt.freezeT,110);if(opts.stun)tgt.stunT=Math.max(tgt.stunT,80);
+ if(att)gainXP(att,3);
+ if(tgt.hp<=0)kill(att,tgt);
+}
+function kill(att,tgt){
+ tgt.alive=false;tgt.ghost=true;tgt.hp=0;tgt.deadT=40;sDie();burst(tgt.x,tgt.y-24,"#ffffff",22);G.shake=Math.max(G.shake,7);
+ feed("💀 "+tgt.name+(att?" a fost eliminat de "+att.name:" a căzut"));
+ if(att&&att!==tgt){att.kills++;gainXP(att,30)}
+ if(tgt===G.me)toast("Ai murit! Privești ca fantomă 👻");
+ checkWin();
+}
+function checkWin(){
+ if(!G||G.over||G.phase==="loot"||G.phase==="guardian")return;
+ const alive=G.players.filter(p=>p.alive);
+ if(alive.length<=1){G.over=true;G.winner=alive[0]||null;setTimeout(showEnd,900)}
+}
+function showEnd(){
+ const w=G.winner,me=G.me,iWon=!!w&&w===me;
+ let tokMsg="";
+ if(iWon){tokens+=20;saveMeta();refreshTokens();tokMsg="+20 Jetoane Victorie 🪙 (sold: "+tokens+")";sWin()}
+ $("endEmoji").textContent=iWon?"🏆":"💀";
+ $("endTitle").textContent=w?("🏆 "+w.name+" ("+CHARS[w.charId].name+") câștigă!"):"Remiză!";
+ $("endSub").textContent="Ucideri: "+me.kills+" · Nivel atins: "+me.lvl+" · XP câștigat în meci. "+(me.alive?"":"Ai privit finalul ca fantomă.");
+ $("endTokens").textContent=tokMsg;
+ $("endScreen").classList.remove("hidden");
+ if(G.online&&NET.role==="host")broadcast({t:"end",winner:w?w.name:null});
+}
+/* ---------- SKILLS ---------- */
+function proj(p,dx,dy,spd,dmg,color,r,opts){G.projs.push(Object.assign({x:p.x,y:p.y-34,vx:dx*spd,vy:dy*spd,dmg:dmg,owner:p,c:color,r:r||4,life:110,grav:0},opts||{}))}
+function nearestEnemy(p,range){let best=null,bd=range||9999;G.players.forEach(q=>{if(q!==p&&q.alive){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=q}}});return best}
+function useSkill(p,which){
+ const c=CHARS[p.charId],sk=which===1?c.s1:c.s2,cdk=which===1?"cd1":"cd2";
+ if(!p.alive||G.phase==="loot"||G.phase==="guardian")return;
+ if(p[cdk]>0||p.mp<sk.mana)return;
+ if(p===G.me&&p.mp<sk.mana)toast("Mană insuficientă!");
+ p.mp-=sk.mana;p[cdk]=sk.cd*60;sSkill();p.swingT=14;
+ const D=atkOf(p),E=nearestEnemy(p);
+ switch(sk.kind){
+  case "stun":{const t=nearestEnemy(p,80);if(t)hurt(p,t,D*0.7,{stun:true});burst(p.x+p.face*30,p.y-30,"#ffe66d",8);break}
+  case "shield":p.shieldT=200;burst(p.x,p.y-30,"#9be7ff",12);break;
+  case "bigproj":proj(p,p.face,0,8,D*1.8,c.pc,8);break;
+  case "meteor":for(let i=0;i<7;i++){const t=G.players.filter(q=>q!==p&&q.alive);const tg=t.length?t[Math.floor(Math.random()*t.length)]:null;const tx=tg?tg.x+rnd(-40,40):p.x+rnd(-200,200);G.projs.push({x:tx+rnd(-30,30),y:-20,vx:rnd(-0.5,0.5),vy:6,dmg:D*1.1,owner:p,c:"#ff7b2e",r:7,life:120,grav:0})}G.shake=Math.max(G.shake,6);break;
+  case "freeze":{const t=nearestEnemy(p,240);if(t){hurt(p,t,D*0.6,{freeze:true});burst(t.x,t.y-30,"#9be7ff",14)}break}
+  case "icestorm":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.abs(q.x-p.x)<190)hurt(p,q,D*1.1,{slow:true,c:"#9be7ff"})});burst(p.x,p.y-30,"#9be7ff",26);G.shake=Math.max(G.shake,5);break;
+  case "triple":for(let i=-1;i<=1;i++)proj(p,p.face,i*0.16,9,D*0.8,c.pc,3);break;
+  case "arrowrain":for(let i=0;i<9;i++)G.projs.push({x:p.x+p.face*rnd(60,260)+rnd(-24,24),y:-10,vx:0,vy:7,dmg:D*0.8,owner:p,c:"#d8c26a",r:3,life:110,grav:0});break;
+  case "dash":{const t=nearestEnemy(p,420);if(t){p.x=t.x-t.face*36;p.y=t.y;p.face=t.face;burst(p.x,p.y-26,"#9d4edd",14);hurt(p,t,D*0.8)}else{p.x+=p.face*110;burst(p.x,p.y-26,"#9d4edd",10)}break}
+  case "crit":{const t=nearestEnemy(p,78);if(t)hurt(p,t,D*2.6,{c:"#ff4d6d"});break}
+  case "spin":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<78)hurt(p,q,D*1.2)});burst(p.x,p.y-28,"#ff924c",20);break;
+  case "rage":p.atkBuffT=480;burst(p.x,p.y-30,"#ff595e",14);if(p===G.me)toast("FURIE! +atac și viteză 8s");break;
+  case "heal":p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.3);burst(p.x,p.y-30,"#7dff6a",16);dmgNum(p.x,p.y-58,"+VINDECARE","#7dff6a");break;
+  case "holy":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<130)hurt(p,q,D*1.4,{c:"#ffd93d"})});p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.15);burst(p.x,p.y-30,"#ffd93d",24);G.shake=Math.max(G.shake,5);break;
+  case "drain":{const t=nearestEnemy(p,230);if(t){hurt(p,t,D*1.1);p.hp=Math.min(p.maxhp,p.hp+D*0.8)}break}
+  case "bone":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<110)hurt(p,q,D*1.5,{c:"#e8e8f0"})});burst(p.x,p.y-26,"#e8e8f0",22);G.shake=Math.max(G.shake,6);break;
+  case "spear":proj(p,p.face,0,11,D*1.5,"#d8dee9",4);break;
+  case "charge":p.vx=p.face*13;p.vy=-1;{const t=nearestEnemy(p,150);if(t&&Math.sign(t.x-p.x)===p.face)hurt(p,t,D*1.6)}burst(p.x,p.y-26,"#4cc9f0",10);break;
+  case "flurry":for(let i=0;i<4;i++){const t=nearestEnemy(p,70);if(t)setTimeout(((pp,tt,dd)=>()=>{if(G&&tt.alive)hurt(pp,tt,dd)})(p,t,D*0.4),i*90)}break;
+  case "wave":proj(p,p.face,0,7,D*1.7,"#ffd9a0",9);break;
+ }
+}
+function basicAttack(p){
+ if(!p.alive||p.atkCd>0)return;const c=CHARS[p.charId];
+ p.atkCd=c.basic==="proj"?26:(p.charId===4||p.charId===9?15:24);p.swingT=12;
+ if(G.phase==="loot"||G.phase==="guardian")return;
+ if(c.basic==="proj"){proj(p,p.face,0,9,atkOf(p)*(p.charId===8?1:1),c.pc,4);beep(500,0.04,"square",0.02)}
+ else{const reach=p.charId===8?86:62;const t=nearestEnemy(p,9999);
+   if(t&&Math.abs(t.y-p.y)<52&&Math.sign(t.x-p.x)===p.face&&Math.abs(t.x-p.x)<=reach)hurt(p,t,atkOf(p));
+   burst(p.x+p.face*reach*0.7,p.y-32,"#ffffff",3)}
+}
+function usePotion(p){if(p.alive&&p.potions>0&&p.hp<p.maxhp){p.potions--;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.4);burst(p.x,p.y-30,"#ff8fab",12);dmgNum(p.x,p.y-58,"+POȚIUNE","#ff8fab");beep(740,0.12,"sine",0.05)}}
+</script>
+<script>
+/* ---------- UPDATE ---------- */
+function stepPlayer(p,dt){
+ const c=CHARS[p.charId];
+ if(p.cd1>0)p.cd1--;if(p.cd2>0)p.cd2--;if(p.atkCd>0)p.atkCd--;if(p.swingT>0)p.swingT--;if(p.hurtT>0)p.hurtT--;
+ if(p.shieldT>0)p.shieldT--;if(p.slowT>0)p.slowT--;if(p.freezeT>0)p.freezeT--;if(p.stunT>0)p.stunT--;if(p.atkBuffT>0)p.atkBuffT--;
+ if(p.deadT>0)p.deadT--;
+ if(!p.alive)return;
+ p.mp=Math.min(p.maxmp,p.mp+0.055*p.mpRegen);
+ const frozen=p.freezeT>0||p.stunT>0;
+ const spd=c.spd*p.fx.spd*(p.slowT>0?0.55:1)*(p.atkBuffT>0?1.25:1);
+ const inp=p.input;
+ if(!frozen){
+  if(inp.left){p.vx=-spd;p.face=-1}else if(inp.right){p.vx=spd;p.face=1}else p.vx*=0.6;
+  if(inp.jump&&!p._jp){if(p.onGround){p.vy=-11.5;p.jumps=1}else if(p.jumps<2){p.vy=-10.5;p.jumps=2;burst(p.x,p.y,"#cfc6ee",6)}p._jp=true}
+  if(!inp.jump)p._jp=false;
+  if(inp.atk)basicAttack(p);
+  if(inp.s1&&!p._s1){useSkill(p,1);p._s1=true} if(!inp.s1)p._s1=false;
+  if(inp.s2&&!p._s2){useSkill(p,2);p._s2=true} if(!inp.s2)p._s2=false;
+  if(inp.pot&&!p._pp){usePotion(p);p._pp=true} if(!inp.pot)p._pp=false;
+ } else p.vx*=0.7;
+ p.vy+=GRAV;if(p.vy>15)p.vy=15;
+ p.x+=p.vx;p.y+=p.vy;p.x=clamp(p.x,16,G.worldW-16);
+ p.onGround=false;
+ G.plats.forEach(pl=>{if(p.x>pl.x-10&&p.x<pl.x+pl.w+10){const feet=p.y,prev=feet-p.vy;
+   if(p.vy>=0&&prev<=pl.y+8&&feet>=pl.y){p.y=pl.y;p.vy=0;p.onGround=true;p.jumps=0}}});
+ if(p.y>620){p.y=620;p.vy=0;p.onGround=true;p.jumps=0}
+ if(Math.abs(p.vx)>0.4&&p.onGround)p.animT+=Math.abs(p.vx)*0.06;else if(p.onGround)p.animT*=0.9;
+}
+function botThink(p){
+ p.botT--;const inp=p.input;inp.left=inp.right=inp.jump=inp.atk=inp.s1=inp.s2=inp.pot=false;
+ if(!p.alive)return;
+ if(p.hp<p.maxhp*0.3&&p.potions>0){inp.pot=true}
+ if(G.phase==="loot"){
+   if(!p.botLoot||p.botT<=0){let best=null,bd=1e9;G.loots.forEach(l=>{const d=Math.abs(l.x-p.x)+Math.abs(l.y-p.y)*1.4;if(d<bd){bd=d;best=l}});p.botLoot=best;p.botT=40}
+   const t=p.botLoot;if(!t)return;
+   if(t.x<p.x-14)inp.left=true;else if(t.x>p.x+14)inp.right=true;
+   if(t.y<p.y-46&&Math.random()<0.06)inp.jump=true;if(t.y>p.y+30&&Math.random()<0.03)inp.jump=true;
+   return;
+ }
+ if(G.phase!=="fight")return;
+ const e=nearestEnemy(p);if(!e)return;
+ const lowHp=p.hp<p.maxhp*0.25;
+ if(lowHp){let pot=null,bd=1e9;G.loots.forEach(l=>{if(l.type==="potion"){const d=Math.abs(l.x-p.x);if(d<bd){bd=d;pot=l}}});
+   if(pot){if(pot.x<p.x-12)inp.left=true;else if(pot.x>p.x+12)inp.right=true;if(pot.y<p.y-46&&Math.random()<0.05)inp.jump=true;return}}
+ const dx=e.x-p.x,reach=CHARS[p.charId].basic==="proj"?230:56;
+ if(Math.abs(dx)>reach){if(dx<0)inp.left=true;else inp.right=true;if(e.y<p.y-50&&Math.random()<0.05)inp.jump=true}
+ else{p.face=Math.sign(dx)||1;if(Math.random()<0.55)inp.atk=true;
+   if(p.mp>CHARS[p.charId].s2.mana&&p.cd2<=0&&Math.random()<0.25)inp.s2=true;
+   else if(p.mp>CHARS[p.charId].s1.mana&&p.cd1<=0&&Math.random()<0.3)inp.s1=true;
+   if(Math.random()<0.02)inp.jump=true}
+}
+function pickupCheck(p){
+ for(let i=G.loots.length-1;i>=0;i--){const l=G.loots[i];
+  if(Math.abs(l.x-p.x)<24&&Math.abs(l.y-(p.y-20))<44){
+   if(l.type==="potion"){p.potions++;if(p===G.me){toast("🧪 Poțiune adăugată (H)");sPick()}gainXP(p,4)}
+   else if(l.type==="weapon"){if(l.tier>p.wt){if(p===G.me){toast("⚔️ Sabie de "+WT[l.tier].n+"! Atac x"+WT[l.tier].m);sPick()}p.wt=l.tier;gainXP(p,10)}else{gainXP(p,3);if(p===G.me)toast("Armă mai slabă — +XP")}}
+   else{if(l.tier>p.at){const old=p.maxhp;p.at=l.tier;p.maxhp+=AT[l.tier].hp-(p.at>0?0:0);p.maxhp=Math.round(CHARS[p.charId].hp*p.fx.hp)+AT[p.at].hp+(p.lvl-1)*12;p.hp=Math.min(p.maxhp,p.hp+(p.maxhp-old));if(p===G.me){toast("🛡️ Armură de "+AT[l.tier].n+"! +HP");sPick()}gainXP(p,10)}else gainXP(p,3)}
+   G.loots.splice(i,1);burst(l.x,l.y-6,"#f5c542",8);
+  }}
+}
+let lootSpawnT=0,snapT=0;
+function update(){
+ if(!G||G.over&&G.phase==="done")return;G.time++;
+ const isHostSim=!G.online||NET.role==="host"||NET.role==="solo";
+ if(G.phase==="loot"){G.timer-=1/60;if(G.timer<=0){G.timer=0;teleport()}
+   lootSpawnT--;if(lootSpawnT<=0&&G.loots.length<34){G.loots.push(spawnLoot(LOOT_PLAT,false));lootSpawnT=50}}
+ if(G.phase==="guardian"&&G.guardianT>0)G.guardianT--;
+ if(isHostSim){
+  G.players.forEach(p=>{if(p.isBot)botThink(p);stepPlayer(p);if(p.alive)pickupCheck(p)});
+  // projectiles
+  for(let i=G.projs.length-1;i>=0;i--){const pr=G.projs[i];pr.x+=pr.vx;pr.y+=pr.vy;pr.vy+=pr.grav;pr.life--;
+   let dead=pr.life<=0||pr.x<0||pr.x>G.worldW||pr.y>560;
+   if(!dead&&G.phase==="fight")for(const q of G.players){if(q!==pr.owner&&q.alive&&Math.abs(q.x-pr.x)<16&&Math.abs((q.y-28)-pr.y)<34){hurt(pr.owner,q,pr.dmg,{slow:pr.owner.charId===2});dead=true;break}}
+   if(dead)G.projs.splice(i,1)}
+ } else {
+  // guest: apply snapshot interpolation (positions set by net), still animate local timers lightly
+  G.players.forEach(p=>{if(p!==G.me)stepVisual(p)});
+  stepPlayer(G.me); // local movement feel; host snapshot corrects
+ }
+ G.parts.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.12;pt.life--});G.parts=G.parts.filter(pt=>pt.life>0);
+ G.texts.forEach(t=>{t.y-=0.7;t.life--});G.texts=G.texts.filter(t=>t.life>0);
+ if(G.shake>0)G.shake*=0.88;
+ const focus=G.me.alive?G.me:(G.players.find(p=>p.alive)||G.me);
+ G.camX=clamp(focus.x-480,0,Math.max(0,G.worldW-960));
+ if(G.online&&NET.role==="host"){snapT--;if(snapT<=0){sendSnapshot();snapT=5}}
+ if(G.online&&NET.role==="guest")sendInput();
+ updateHUD();
+}
+function stepVisual(p){p.animT+=Math.abs(p.vx||0)*0.05;if(p.swingT>0)p.swingT--;if(p.hurtT>0)p.hurtT--;if(p.deadT>0)p.deadT--}
+/* ---------- DRAW ---------- */
+function drawStick(x,px,py,face,c,skin,animT,swing,hurtT,time,ghost){
+ const col=skin==="gold"?"#f5c542":skin==="shadow"?"#14101f":c.color;
+ const sw=Math.sin(animT)*7,run=Math.abs(Math.sin(animT))>0.05;
+ const legA=run?sw:3,legB=run?-sw:-3,hipY=py-24,shY=py-40;
+ x.save();x.translate(px,py);if(ghost)x.globalAlpha=0.35;
+ if(skin==="rainbow"){for(let i=1;i<5;i++){x.strokeStyle=["#ff595e","#ffca3a","#8ac926","#1982c4"][i-1];x.lineWidth=3;x.beginPath();x.moveTo(-face*i*7,hipY-py+4);x.lineTo(-face*i*7-4,hipY-py+12);x.stroke()}}
+ if(skin==="cape"){x.strokeStyle="#c1121f";x.lineWidth=5;x.beginPath();x.moveTo(0,shY-py+2);x.quadraticCurveTo(-face*16,shY-py+16,-face*13,py-py-2);x.stroke()}
+ if(skin==="wings"){x.strokeStyle="#f1faee";x.lineWidth=3;x.beginPath();x.moveTo(0,shY-py);x.quadraticCurveTo(-face*18,shY-py-12,-face*20,shY-py+6);x.moveTo(0,shY-py);x.quadraticCurveTo(face*6,shY-py-14,face*12,shY-py-2);x.stroke()}
+ if(skin==="fireaura"||skin==="iceaura"){x.strokeStyle=skin==="fireaura"?"rgba(255,110,40,.7)":"rgba(140,220,255,.7)";x.lineWidth=2;for(let i=0;i<5;i++){const a=time*3+i*1.3;x.beginPath();x.arc(Math.cos(a)*17,-26+Math.sin(a)*22,3.4,0,7);x.stroke()}}
+ x.strokeStyle=hurtT>0?"#ff4d6d":col;x.lineWidth=4;x.lineCap="round";
+ x.beginPath();x.arc(0,-50,8,0,7);x.stroke(); // head
+ x.beginPath();x.moveTo(0,shY-py);x.lineTo(0,hipY-py);x.stroke(); // torso
+ x.beginPath();x.moveTo(0,hipY-py);x.lineTo(legA,0);x.moveTo(0,hipY-py);x.lineTo(legB,0);x.stroke(); // legs
+ const swA=swing>0?-1.9+ (14-swing)*0.16:Math.sin(animT)*0.5;
+ x.beginPath();x.moveTo(0,shY-py+3);x.lineTo(face*13,shY-py+3+Math.cos(swA)*10);x.stroke(); // weapon arm
+ x.beginPath();x.moveTo(0,shY-py+3);x.lineTo(-face*10,shY-py+13);x.stroke(); // back arm
+ // weapon
+ x.save();x.translate(face*13,shY-py+3+Math.cos(swA)*10);x.rotate(face*(swing>0?-0.9:0.5));
+ x.strokeStyle="#d8dee9";x.lineWidth=3;x.beginPath();
+ if(c.basic==="proj"&&c.name==="ARCAȘ"){x.strokeStyle="#b08968";x.arc(0,0,11,-1.2,1.2);x.stroke()}
+ else if(c.name==="MAG DE FOC"||c.name==="MAG DE GHEAȚĂ"||c.name==="NECROMANT"){x.moveTo(0,0);x.lineTo(face*4,-16);x.stroke();x.fillStyle=c.pc||"#fff";x.beginPath();x.arc(face*4,-18,3.6,0,7);x.fill()}
+ else if(c.name==="CĂLUGĂR"){/* fists */}
+ else{x.moveTo(0,0);x.lineTo(0,-20);x.stroke()}
+ x.restore();
+ // accessory
+ x.strokeStyle=col;x.fillStyle=col;x.lineWidth=2.4;
+ if(c.acc==="plume"){x.beginPath();x.moveTo(0,-57);x.quadraticCurveTo(face*9,-64,face*13,-56);x.stroke()}
+ if(c.acc==="hood"){x.beginPath();x.arc(0,-50,10.5,Math.PI,0);x.stroke()}
+ if(c.acc==="cap"){x.beginPath();x.moveTo(-8,-54);x.lineTo(face*13,-54);x.stroke()}
+ if(c.acc==="mask"){x.fillRect(-7,-53,14,5)}
+ if(c.acc==="horns"){x.beginPath();x.moveTo(-6,-56);x.lineTo(-10,-64);x.moveTo(6,-56);x.lineTo(10,-64);x.stroke()}
+ if(c.acc==="halo"){x.strokeStyle="#ffd93d";x.beginPath();x.ellipse(0,-61,7,2.4,0,0,7);x.stroke()}
+ if(c.acc==="skull"){x.strokeStyle="#e8e8f0";x.beginPath();x.arc(0,-50,4.5,0,7);x.stroke()}
+ if(c.acc==="band"){x.strokeStyle="#c1121f";x.beginPath();x.moveTo(-8,-53);x.lineTo(8,-53);x.stroke()}
+ if(skin==="crown"){x.fillStyle="#f5c542";x.fillRect(-7,-63,14,5);x.fillRect(-7,-66,3,4);x.fillRect(-1.5,-66,3,4);x.fillRect(4,-66,3,4)}
+ if(skin==="horns"){x.strokeStyle="#e63946";x.beginPath();x.moveTo(-6,-56);x.lineTo(-11,-65);x.moveTo(6,-56);x.lineTo(11,-65);x.stroke()}
+ if(skin==="shadow"){x.fillStyle="#ff3355";x.beginPath();x.arc(face*3,-51,1.7,0,7);x.fill()}
+ x.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,960,540);if(!G)return;
+ const t=G.time,arena=G.phase!=="loot";
+ const grd=ctx.createLinearGradient(0,0,0,540);
+ if(arena){grd.addColorStop(0,"#0a0618");grd.addColorStop(1,"#241536")}else{grd.addColorStop(0,"#2b2140");grd.addColorStop(0.6,"#4a3050");grd.addColorStop(1,"#6b3a3a")}
+ ctx.fillStyle=grd;ctx.fillRect(0,0,960,540);
+ ctx.save();if(G.shake>0.4)ctx.translate(rnd(-G.shake,G.shake),rnd(-G.shake,G.shake));
+ ctx.translate(-G.camX,0);
+ // background silhouettes
+ ctx.fillStyle=arena?"#170d2a":"#241a38";
+ for(let i=0;i<14;i++){const bx=i*210+((i*37)%60);ctx.fillRect(bx,arena?300:250,26,290)}
+ if(arena){ // stone circle + guardian
+  ctx.strokeStyle="#3d2b5c";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(600,505,330,26,0,0,7);ctx.stroke();
+  const bob=Math.sin(t*0.02)*4;
+  ctx.save();ctx.globalAlpha=G.phase==="guardian"?1:0.55;
+  drawStick(ctx,600,470+bob,1,{color:"#cdbcf5",acc:"hood",basic:"melee",name:"GARDIAN"}, "none",0,0,0,t,true);
+  ctx.restore();
+  ctx.save();ctx.translate(600,470+bob);ctx.scale(3.1,3.1);ctx.restore();
+  // draw guardian big manually:
+  ctx.save();ctx.translate(600,468+bob);ctx.scale(2.6,2.6);ctx.translate(-600,-468);
+  drawStick(ctx,600,468,1,{color:"#e6dcff",acc:"hood",basic:"proj",pc:"#b388ff",name:"G"}, "none",0,0,0,t,false);ctx.restore();
+  ctx.fillStyle="#e6dcff";ctx.font="bold 15px system-ui";ctx.textAlign="center";ctx.fillText("GARDIANUL",600,150+bob);
+ }
+ // platforms
+ G.plats.forEach(pl=>{ctx.fillStyle=arena?"#33244f":"#3d2c22";ctx.fillRect(pl.x,pl.y,pl.w,pl.h);ctx.fillStyle=arena?"#57407f":"#6d5138";ctx.fillRect(pl.x,pl.y,pl.w,5)});
+ // loots
+ G.loots.forEach(l=>{const bobY=Math.sin(t*0.06+l.bob)*3;ctx.save();ctx.translate(l.x,l.y+bobY);
+  if(l.type==="potion"){ctx.fillStyle="#e63946";ctx.fillRect(-5,-12,10,13);ctx.fillStyle="#ffd9a0";ctx.fillRect(-2,-16,4,4)}
+  else if(l.type==="weapon"){ctx.strokeStyle=WT[l.tier].c;ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(-7,2);ctx.lineTo(7,-13);ctx.stroke();ctx.strokeStyle="#8a5a2b";ctx.beginPath();ctx.moveTo(-9,-1);ctx.lineTo(-4,4);ctx.stroke()}
+  else{ctx.fillStyle=AT[l.tier].c;ctx.fillRect(-8,-13,16,15);ctx.fillStyle="#0d0b14";ctx.fillRect(-2,-13,4,15)}
+  ctx.restore();
+  ctx.fillStyle="rgba(245,197,66,.25)";ctx.beginPath();ctx.arc(l.x,l.y-6+bobY,13,0,7);ctx.fill()});
+ // projectiles
+ G.projs.forEach(pr=>{ctx.fillStyle=pr.c;ctx.beginPath();ctx.arc(pr.x,pr.y,pr.r,0,7);ctx.fill();ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.arc(pr.x,pr.y,pr.r*0.4,0,7);ctx.fill()});
+ // players
+ const sorted=G.players.slice().sort((a,b)=>(a.alive===b.alive)?0:a.alive?1:-1);
+ sorted.forEach(p=>{const c=CHARS[p.charId];
+  // ring
+  ctx.strokeStyle=RING[p.ring];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y+2,15,4.5,0,0,7);ctx.stroke();
+  if(p.shieldT>0){ctx.strokeStyle="rgba(120,200,255,.75)";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(p.x,p.y-30,27,0,7);ctx.stroke()}
+  if(p.freezeT>0){ctx.fillStyle="rgba(140,220,255,.4)";ctx.fillRect(p.x-14,p.y-62,28,64)}
+  drawStick(ctx,p.x,p.y,p.face,c,p.skin,p.animT,p.swingT,p.hurtT,t,!p.alive);
+  // name + bars
+  ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.fillStyle=p===G.me?"#f5c542":"#fff";
+  ctx.fillText((p.isBot?"🤖 ":"")+p.name+" ·"+p.lvl,p.x,p.y-72);
+  ctx.fillStyle="#0a0812";ctx.fillRect(p.x-20,p.y-68,40,5);
+  ctx.fillStyle="#e63946";ctx.fillRect(p.x-20,p.y-68,40*clamp(p.hp/p.maxhp,0,1),5);
+  ctx.fillStyle="#0a0812";ctx.fillRect(p.x-20,p.y-62,40,3.4);
+  ctx.fillStyle="#3a86ff";ctx.fillRect(p.x-20,p.y-62,40*clamp(p.mp/100,0,1),3.4);
+ });
+ // particles & texts
+ G.parts.forEach(pt=>{ctx.globalAlpha=clamp(pt.life/22,0,1);ctx.fillStyle=pt.c;ctx.fillRect(pt.x-pt.r/2,pt.y-pt.r/2,pt.r,pt.r)});ctx.globalAlpha=1;
+ ctx.font="bold 14px system-ui";ctx.textAlign="center";
+ G.texts.forEach(tx=>{ctx.globalAlpha=clamp(tx.life/30,0,1);ctx.fillStyle=tx.c;ctx.fillText(tx.t,tx.x,tx.y)});ctx.globalAlpha=1;
+ ctx.restore();
+ // vignette in arena
+ if(arena){const v=ctx.createRadialGradient(480,270,220,480,270,560);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.5)");ctx.fillStyle=v;ctx.fillRect(0,0,960,540)}
+}
+function updateHUD(){
+ if(!G)return;const me=G.me;
+ $("hpBar").style.width=clamp(me.hp/me.maxhp*100,0,100)+"%";
+ $("mpBar").style.width=clamp(me.mp,0,100)+"%";
+ $("xpBar").style.width=clamp(me.xp/me.xpNext*100,0,100)+"%";
+ $("hpTxt").textContent="❤️ "+Math.ceil(me.hp)+"/"+me.maxhp+" · 🔵 "+Math.floor(me.mp);
+ $("potTxt").textContent=me.potions;$("atkTxt").textContent=atkOf(me)+" ("+WT[me.wt].n+"/"+AT[me.at].n+")";
+ $("hudLvl").textContent=me.lvl;$("hudGear").textContent=WT[me.wt].n+" · "+AT[me.at].n;
+ $("aliveTxt").textContent=G.players.filter(p=>p.alive).length;
+ const tm=$("timer");
+ if(G.phase==="loot"){const s=Math.max(0,Math.ceil(G.timer));tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");tm.className=s<=10?"flash":"";$("phaseTxt").textContent="FAZA DE LOOT"}
+ else if(G.phase==="guardian"){tm.textContent="⚔️";tm.className="";$("phaseTxt").textContent="GARDIANUL VORBEȘTE…"}
+ else{tm.textContent="💀";tm.className="";$("phaseTxt").textContent="LUPTĂ PÂNĂ LA MOARTE"}
+ // skill cooldown overlays on touch buttons
+ document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k,ov=b.querySelector(".cd");if(!ov)return;
+  const cd=k==="s1"?me.cd1:k==="s2"?me.cd2:0,max=k==="s1"?CHARS[me.charId].s1.cd*60:CHARS[me.charId].s2.cd*60;
+  if(cd>0){ov.classList.remove("hidden");ov.textContent=Math.ceil(cd/60)}else ov.classList.add("hidden")});
+}
+/* ---------- WIDESCREEN ONLY / ORIENTATION ---------- */
+function checkPortrait(){
+ var portrait=false;
+ try{portrait=window.matchMedia("(orientation: portrait)").matches}catch(e){portrait=window.innerHeight>window.innerWidth}
+ window._portraitBlocked=!!portrait;
+ document.body.classList.toggle("is-portrait",!!portrait);
+}
+checkPortrait();
+addEventListener("resize",checkPortrait);
+addEventListener("orientationchange",function(){setTimeout(checkPortrait,60)});
+function tryLandscape(){
+ checkPortrait();
+ try{var el=document.documentElement;if(el.requestFullscreen&&window.matchMedia("(pointer: coarse)").matches){var p=el.requestFullscreen({navigationUI:"hide"});if(p&&p.catch)p.catch(function(){})}}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock){var q=screen.orientation.lock("landscape");if(q&&q.catch)q.catch(function(){})}}catch(e){}
+}
+let lastT=0;
+function loop(ts){if(!G){window._rafOn=false;return}draw();if(!window._portraitBlocked)update();requestAnimationFrame(loop)}
+</script>
+<script>
+/* ---------- INPUT ---------- */
+const keys={};
+function bindInput(){
+ const map={KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",KeyW:"jump",ArrowUp:"jump",Space:"jump",KeyJ:"atk",KeyK:"s1",KeyL:"s2",KeyH:"pot"};
+ addEventListener("keydown",e=>{const k=map[e.code];if(k){keys[k]=true;if(G)G.me.input[k]=true;if(e.code==="Space")e.preventDefault()}});
+ addEventListener("keyup",e=>{const k=map[e.code];if(k){keys[k]=false;if(G)G.me.input[k]=false}});
+ document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k;
+  const on=e=>{e.preventDefault();keys[k]=true;if(G)G.me.input[k]=true};
+  const off=e=>{e.preventDefault();keys[k]=false;if(G)G.me.input[k]=false};
+  b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);});
+}
+/* ---------- NETWORK (PeerJS, host-authoritative) ---------- */
+const NET={role:"solo",peer:null,conns:{},hostConn:null,code:null,guests:[],lastSnap:0,lastHb:0,snapSeq:0,inputSeq:0,watch:null};
+function netErr(m){$("netErr").textContent=m||""}
+function randCode(){const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function broadcast(msg){Object.values(NET.conns).forEach(c=>{try{if(c.open)c.send(msg)}catch(e){}})}
+function myJoinData(){return {name:($("pname").value||"Jucător").slice(0,14),charId:selChar,fx:bonusFx(),skin:mySkin}}
+function renderLobby(){
+ const list=[myJoinData()].concat(NET.guests.map(g=>g.data));
+ $("seatCount").textContent=list.length+"/10";
+ $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(CHARS[g.charId].name)+"</span></div>").join("")+Array.from({length:Math.max(0,10-list.length)},()=>"<div class='seat' style='opacity:.5'><span>Loc liber</span><span>🤖 bot la start</span></div>").join("");
+ $("lobby").classList.remove("hidden");
+ $("btnStart").classList.toggle("hidden",NET.role!=="host");
+}
+function hostCreate(){
+ if(!navigator.onLine){netErr("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.");return}
+ if(typeof Peer==="undefined"){netErr("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.");return}
+ netErr("Se creează camera…");
+ NET.code=randCode();NET.role="host";NET.guests=[];
+ NET.peer=new Peer("stick6-"+NET.code);
+ NET.peer.on("open",()=>{netErr("");$("roomCode").textContent=NET.code;renderLobby();
+   NET.hbTimer=setInterval(()=>broadcast({t:"hb",ts:Date.now()}),2000);});
+ NET.peer.on("connection",conn=>{
+   conn.on("open",()=>{NET.conns[conn.peer]=conn});
+   conn.on("data",msg=>{
+     if(msg.t==="join"){
+       if(NET.guests.length>=9){conn.send({t:"error",msg:"Camera este plină (10/10)."});setTimeout(()=>conn.close(),300);return}
+       NET.guests.push({peerId:conn.peer,data:msg.data});renderLobby();
+       broadcast({t:"lobby",list:[myJoinData()].concat(NET.guests.map(g=>g.data))});
+     }
+     if(msg.t==="input"&&G){const p=G.players.find(q=>q.peerId===conn.peer);if(p)p.input=msg.input}
+     if(msg.t==="resync"&&G)sendSnapshot();
+   });
+   conn.on("close",()=>{delete NET.conns[conn.peer];NET.guests=NET.guests.filter(g=>g.peerId!==conn.peer);renderLobby();if(G)feed("Un jucător a ieșit")});
+ });
+ NET.peer.on("error",e=>{netErr("Eroare de rețea: "+(e.type==="unavailable-id"?"cod ocupat, încearcă din nou":e.type))});
+}
+function guestJoin(code){
+ if(!navigator.onLine){netErr("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.");return}
+ if(typeof Peer==="undefined"){netErr("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.");return}
+ code=(code||"").trim().toUpperCase();
+ if(code.length!==5){netErr("Codul trebuie să aibă 5 caractere.");return}
+ netErr("Se conectează…");NET.role="guest";NET.code=code;
+ NET.peer=new Peer();
+ NET.peer.on("open",()=>{
+   const conn=NET.peer.connect("stick6-"+code,{reliable:true});NET.hostConn=conn;
+   conn.on("open",()=>{conn.send({t:"join",data:myJoinData()});NET.lastSnap=Date.now();NET.lastHb=Date.now();
+     $("roomCode").textContent=code;renderLobby();
+     NET.watch=setInterval(()=>{const now=Date.now();
+       if(G&&now-NET.lastSnap>4000){try{conn.send({t:"resync"})}catch(e){}}
+       if(now-NET.lastHb>10000){clearInterval(NET.watch);hostGone()}},1000);});
+   conn.on("data",msg=>{
+     if(msg.t==="hb"){NET.lastHb=Date.now()}
+     if(msg.t==="error"){netErr(msg.msg);leaveOnline()}
+     if(msg.t==="lobby"){NET.guests=msg.list.slice(1).map(d=>({data:d}));renderLobbyGuest(msg.list)}
+     if(msg.t==="start")guestStart(msg.roster);
+     if(msg.t==="snap"){NET.lastSnap=Date.now();applySnapshot(msg)}
+     if(msg.t==="feed")feed(msg.msg);
+     if(msg.t==="end"&&G&&!G.over){/* winner comes via snapshot */}
+   });
+   conn.on("close",()=>hostGone());
+ });
+ NET.peer.on("error",e=>{if(e.type==="peer-unavailable")netErr("Cod greșit sau camera nu mai există.");else netErr("Eroare de rețea: "+e.type)});
+}
+function renderLobbyGuest(list){
+ $("seatCount").textContent=list.length+"/10";
+ $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(CHARS[g.charId].name)+"</span></div>").join("");
+ $("lobby").classList.remove("hidden");$("btnStart").classList.add("hidden");netErr("Conectat! Așteaptă ca gazda să dea START…");
+}
+function hostGone(){if(!G||G.over){netErr("Gazda s-a deconectat. Camera s-a închis.")}else{netErr("Conexiunea cu gazda s-a pierdut.");toast("Gazda s-a deconectat")}leaveOnline(true)}
+function leaveOnline(keepGame){
+ clearInterval(NET.watch);clearInterval(NET.hbTimer);
+ try{if(NET.peer)NET.peer.destroy()}catch(e){}
+ NET.peer=null;NET.conns={};NET.guests=[];NET.hostConn=null;
+ if(!keepGame)$("lobby").classList.add("hidden");
+ if(NET.role!=="guest")NET.role="solo";
+}
+function buildRoster(){
+ const me=myJoinData();
+ const roster=[{name:me.name,charId:me.charId,ring:0,isBot:false,fx:me.fx,skin:me.skin,peerId:"host"}];
+ NET.guests.forEach((g,i)=>roster.push({name:g.data.name,charId:g.data.charId,ring:(i+1)%10,isBot:false,fx:g.data.fx,skin:g.data.skin,peerId:g.peerId}));
+ const usedNames=roster.map(r=>r.name);let bi=0;
+ while(roster.length<10){let nm=BOTNAMES[bi%BOTNAMES.length];if(usedNames.includes(nm))nm=nm+(bi+2);usedNames.push(nm);
+   roster.push({name:nm,charId:Math.floor(Math.random()*10),ring:roster.length%10,isBot:true,fx:{hp:1,spd:1,atk:1,mpRegen:1,def:1},skin:"none",peerId:null});bi++}
+ return roster;
+}
+function guestStart(roster){
+ const myId=NET.peer.id;
+ const r=roster.map(x=>Object.assign({},x,{remote:x.peerId!==myId,isBot:x.isBot}));
+ startMatch(r,true);
+ // fix me: the non-bot non-remote player matching my peer id
+ const mine=G.players.find(p=>p.peerId===myId);if(mine)G.me=mine;
+ $("hudName").textContent=G.me.name;$("hudName").style.color=RING[G.me.ring];
+}
+function sendSnapshot(){
+ if(!G)return;NET.snapSeq++;
+ const msg={t:"snap",seq:NET.snapSeq,phase:G.phase,timer:G.timer,over:G.over,
+  winner:G.winner?G.players.indexOf(G.winner):-1,
+  loots:G.loots,projs:G.projs.map(p=>({x:p.x,y:p.y,c:p.c,r:p.r})),
+  players:G.players.map(p=>({x:Math.round(p.x),y:Math.round(p.y),vx:+p.vx.toFixed(2),face:p.face,hp:Math.round(p.hp),maxhp:p.maxhp,mp:Math.round(p.mp),lvl:p.lvl,xp:p.xp,xpNext:p.xpNext,alive:p.alive,wt:p.wt,at:p.at,potions:p.potions,cd1:p.cd1,cd2:p.cd2,animT:p.animT,swingT:p.swingT,hurtT:p.hurtT,shieldT:p.shieldT,freezeT:p.freezeT,kills:p.kills,atkMul:p.atkMul}))};
+ broadcast(msg);
+}
+let inputT=0;
+function sendInput(){
+ if(!NET.hostConn||!G)return;inputT--;if(inputT>0)return;inputT=3;NET.inputSeq++;
+ try{NET.hostConn.send({t:"input",seq:NET.inputSeq,input:Object.assign({},G.me.input)})}catch(e){}
+}
+function applySnapshot(m){
+ if(!G)return;
+ if(m.seq&&NET.lastSeq&&m.seq<NET.lastSeq)return;NET.lastSeq=m.seq;
+ G.phase=m.phase;G.timer=m.timer;G.loots=m.loots||G.loots;
+ G.projs=(m.projs||[]).map(p=>({x:p.x,y:p.y,c:p.c,r:p.r,vx:0,vy:0,life:2,owner:null,dmg:0}));
+ if(m.phase!=="loot"&&G.plats!==ARENA_PLAT&&(m.phase==="fight"||m.phase==="guardian")){G.plats=ARENA_PLAT;G.worldW=1200;
+   if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent="Doar unul poate fi învingător.";setTimeout(()=>{if(G)$("bannerLine").textContent="LUPTAȚI!"},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}}
+ m.players.forEach((s,i)=>{const p=G.players[i];if(!p)return;
+   if(p===G.me){p.x+=(s.x-p.x)*0.4;p.y+=(s.y-p.y)*0.4}
+   else{p.x=s.x;p.y=s.y;p.vx=s.vx}
+   p.face=s.face;p.hp=s.hp;p.maxhp=s.maxhp;p.mp=s.mp;p.lvl=s.lvl;p.xp=s.xp;p.xpNext=s.xpNext;p.alive=s.alive;p.wt=s.wt;p.at=s.at;p.potions=s.potions;p.cd1=s.cd1;p.cd2=s.cd2;p.animT=s.animT;p.swingT=s.swingT;p.hurtT=s.hurtT;p.shieldT=s.shieldT;p.freezeT=s.freezeT;p.kills=s.kills;p.atkMul=s.atkMul;});
+ if(m.over&&!G.over){G.over=true;G.winner=m.winner>=0?G.players[m.winner]:null;setTimeout(showEnd,600)}
+}
+/* ---------- WIRING ---------- */
+function soloRoster(){
+ const me=myJoinData();const roster=[{name:me.name||"Jucător",charId:me.charId,ring:0,isBot:false,fx:me.fx,skin:me.skin,peerId:"me"}];
+ for(let i=1;i<10;i++)roster.push({name:BOTNAMES[(i-1)%BOTNAMES.length],charId:Math.floor(Math.random()*10),ring:i%10,isBot:true,fx:{hp:1,spd:1,atk:1,mpRegen:1,def:1},skin:"none",peerId:null});
+ return roster;
+}
+$("btnSolo").onclick=()=>{NET.role="solo";beep(520,0.08,"triangle",0.05);startMatch(soloRoster(),false)};
+$("btnCreate").onclick=hostCreate;
+$("btnJoin").onclick=()=>guestJoin($("joinCode").value);
+$("btnStart").onclick=()=>{if(NET.role==="host"){const r=buildRoster();startMatch(r,true)}};
+$("btnLeave").onclick=()=>{leaveOnline();netErr("")};
+$("btnShop").onclick=()=>{$("menu").classList.add("hidden");$("shop").classList.remove("hidden");renderShop()};
+$("btnShopBack").onclick=()=>{$("shop").classList.add("hidden");$("menu").classList.remove("hidden");renderChars()};
+$("btnMute").onclick=()=>{muted=!muted;$("btnMute").textContent=muted?"🔇":"🔊"};
+$("btnQuit").onclick=()=>quitToMenu();
+$("btnMenu").onclick=()=>quitToMenu();
+$("btnAgain").onclick=()=>{if(G&&G.online&&NET.role==="host"){$("endScreen").classList.add("hidden");startMatch(buildRoster(),true)}else if(G&&G.online){toast("Așteaptă ca gazda să repornească meciul")}else startMatch(soloRoster(),false)};
+function quitToMenu(){G=null;$("gameWrap").classList.add("hidden");$("menu").classList.remove("hidden");if(NET.role==="guest"||NET.role==="host")leaveOnline();renderChars();refreshTokens()}
+$("pname").value=LS.get("sa_name","6IX");
+$("pname").addEventListener("change",()=>LS.set("sa_name",$("pname").value));
+bindInput();renderChars();renderShop();refreshTokens();
+addEventListener("online",()=>netErr(""));
+addEventListener("offline",()=>{if(NET.role!=="solo")netErr("Nu ai conexiune la internet")});
+</script>
+</body>
+</html>
