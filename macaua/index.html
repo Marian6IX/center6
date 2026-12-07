@@ -492,6 +492,43 @@
       .ghostbtn.on{ background:linear-gradient(180deg,#ffd97a,#cf942f); color:#231a05; border-color:#8a6420; }
       .fillrow{ display:flex; gap:.5rem; flex-wrap:wrap; margin:.3rem 0 .8rem; }
 
+      /* ---------- Chat scris + chat vocal (online) ---------- */
+      #chatFab{
+        position:fixed; right:14px; bottom:14px; z-index:110;
+        background:linear-gradient(180deg,#ffd97a,#cf942f); color:#241a04; font-weight:800; font-size:.95rem;
+        border:1.5px solid #8a6420; border-radius:999px; padding:.6rem 1.1rem; cursor:pointer;
+        box-shadow:0 8px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.7);
+      }
+      #chatFab:active{ transform:scale(.96); }
+      #chatBadge{
+        position:absolute; top:-7px; right:-5px; min-width:22px; height:22px; border-radius:999px;
+        background:var(--danger); color:#fff; font-size:.74rem; font-weight:900; display:grid; place-items:center;
+        border:2px solid #fff; padding:0 .25rem; box-shadow:0 3px 8px rgba(0,0,0,.5);
+      }
+      #chatPanel{
+        position:fixed; right:14px; bottom:66px; z-index:115; width:min(92vw,344px); max-height:min(74vh,560px);
+        display:none; flex-direction:column; overflow:hidden;
+        background:linear-gradient(165deg,#125231,#0b3520 80%); border:2px solid var(--gold); border-radius:16px;
+        box-shadow:0 20px 46px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,240,190,.16);
+      }
+      #chatPanel.open{ display:flex; }
+      .chathead{ display:flex; align-items:center; gap:.5rem; padding:.55rem .7rem; border-bottom:1px solid rgba(217,164,65,.4); font-weight:800; color:var(--gold-bright); }
+      .chathead .spacer{ flex:1; }
+      #chatClose{ background:rgba(0,0,0,.3); color:var(--ink); border:1px solid rgba(217,164,65,.5); border-radius:8px; min-height:2rem; width:2rem; cursor:pointer; font-weight:900; }
+      .voicebar{ display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; padding:.5rem .6rem; border-bottom:1px solid rgba(217,164,65,.35); background:rgba(0,0,0,.18); }
+      .voicebar .ghostbtn{ padding:.42rem .8rem; font-size:.85rem; }
+      #voiceStatus{ width:100%; font-size:.78rem; color:var(--ink-dim); line-height:1.35; }
+      #chatMsgs{ overflow-y:auto; padding:.55rem .6rem; display:flex; flex-direction:column; gap:.32rem; min-height:110px; }
+      .cmsg{ background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:.32rem .55rem; font-size:.88rem; line-height:1.4; overflow-wrap:break-word; }
+      .cmsg b{ color:var(--gold-bright); }
+      .cmsg.mine{ background:rgba(217,164,65,.2); }
+      .cmsg.mine b{ color:#ffe9ad; }
+      .cempty{ color:var(--ink-dim); font-size:.86rem; text-align:center; padding:.6rem .3rem; line-height:1.45; }
+      .chatinputrow{ display:flex; gap:.4rem; padding:.5rem .6rem; border-top:1px solid rgba(217,164,65,.4); }
+      #chatInput{ flex:1; min-width:0; padding:.55rem .7rem; border-radius:10px; border:1.5px solid rgba(217,164,65,.55); background:rgba(0,0,0,.35); color:var(--ink); font-size:1rem; font-family:inherit; }
+      #chatInput:focus{ outline:2px solid var(--gold-bright); outline-offset:1px; }
+      #chatSend{ background:linear-gradient(180deg,#ffd97a,#cf942f); color:#241a04; font-weight:800; border:1px solid #8a6420; border-radius:10px; padding:.5rem .9rem; cursor:pointer; }
+
       /* ---------- Responsive ---------- */
       @media (max-width:680px){
         .felt.tabletop{ grid-template-columns:104px 1fr 104px; min-height:620px; }
@@ -678,7 +715,7 @@
       <section id="screen-online" class="screen">
         <div class="panel">
           <h2>🌐 Macaua online — fiecare pe telefonul lui</h2>
-          <p>Nu mai trebuie să stați în jurul aceluiași telefon: gazda creează o cameră și primește un <b>cod</b>, prietenii intră cu codul de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile — exact aceleași ca la masă: 54 de cărți, atacuri care se adună, 7 anulează, 4 = stai o tură, MACAOA! la ultima carte.</p>
+          <p>Nu mai trebuie să stați în jurul aceluiași telefon: gazda creează o cameră și primește un <b>cod</b>, prietenii intră cu codul de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile — exact aceleași ca la masă: 54 de cărți, atacuri care se adună, 7 anulează, 4 = stai o tură, MACAOA! la ultima carte. În cameră și în timpul meciului, butonul <b>💬 Chat</b> din colțul ecranului deschide chatul scris și chatul vocal cu microfon, ca să vorbiți între voi ca la masa adevărată.</p>
           <div id="onlineOffline" class="onlineoff" style="display:none;">📡 Nu ai conexiune la internet acum. Modul online are nevoie de internet — celelalte moduri (singur, campionat, la masă) merg perfect și fără.</div>
           <div id="onlineMain">
             <label class="fld">Numele tău la masă
@@ -820,6 +857,23 @@
         </div>
       </div>
     </div>
+
+    <!-- Chat scris + vocal (doar online) -->
+    <button id="chatFab" type="button" style="display:none;">💬 Chat<span id="chatBadge" style="display:none;">0</span></button>
+    <div id="chatPanel">
+      <div class="chathead"><span>💬 Chat la masă</span><span class="spacer"></span><button id="chatClose" type="button" aria-label="Închide chatul">✕</button></div>
+      <div class="voicebar">
+        <button class="ghostbtn" id="voiceToggle" type="button">🎙️ Pornește vocea</button>
+        <button class="ghostbtn" id="voiceMute" type="button" disabled>🔇 Mut</button>
+        <div id="voiceStatus">Vocea e oprită. Pornește-o ca să vorbești cu ceilalți jucători.</div>
+      </div>
+      <div id="chatMsgs"></div>
+      <div class="chatinputrow">
+        <input id="chatInput" type="text" maxlength="300" placeholder="Scrie un mesaj…" autocomplete="off" />
+        <button id="chatSend" type="button">Trimite</button>
+      </div>
+    </div>
+    <div id="voiceAudios" style="display:none;"></div>
 
     <div id="toast"></div>
 
@@ -2189,7 +2243,10 @@
     const NET = {
       role:null, peer:null, code:null, hostConn:null, guests:[], lobbyPlayers:[],
       seatCount:4, fillAI:true, myName:"", inGame:false, viewSelf:0,
-      endShown:false, joinTimer:null, codeRetries:0, lastTopId:null, wasMacMine:false
+      endShown:false, joinTimer:null, codeRetries:0, lastTopId:null, wasMacMine:false,
+      seq:0, lastSeq:null, lastStateAt:0,
+      chat:[], chatUnread:0, voicePeers:[],
+      voice:{ on:false, muted:false, stream:null, calls:{}, audios:{} }
     };
     let selectedSeatCount = 4, selectedFillAI = true;
     const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -2223,6 +2280,7 @@
       if(main) main.style.display = (!avail || inRoom) ? "none" : "";
       if(lobby) lobby.style.display = (avail && inRoom) ? "" : "none";
       if(inRoom) renderLobby();
+      syncCommsUI();
     }
     function renderLobby(){
       $("#lobbyCode").textContent = NET.code || "-----";
@@ -2246,8 +2304,8 @@
       }
     }
     function broadcastLobby(){
-      const msg = { t:"lobby", players: rosterList() };
-      NET.guests.forEach(g => { try{ g.conn.send(msg); }catch(e){} });
+      const players = rosterList();
+      NET.guests.forEach((g, i) => { try{ g.conn.send({ t:"lobby", players: players, you: i + 1 }); }catch(e){} });
     }
     function resetTableToHome(){
       clearTimeout(aiTimer); stopMacaoaTimer();
@@ -2260,6 +2318,9 @@
     function netShutdown(){
       clearTimeout(NET.joinTimer);
       stopGuestMacTick();
+      stopHostBeat();
+      stopGuestWatch();
+      voiceStop(false);
       if(NET.role === "host"){
         NET.guests.forEach(g => { try{ g.conn.send({ t:"hostdown" }); }catch(e){} });
       } else if(NET.role === "guest" && NET.hostConn){
@@ -2268,6 +2329,11 @@
       if(NET.peer){ try{ NET.peer.destroy(); }catch(e){} }
       NET.role = null; NET.peer = null; NET.hostConn = null; NET.guests = []; NET.lobbyPlayers = [];
       NET.inGame = false; NET.endShown = false; NET.lastTopId = null; NET.wasMacMine = false;
+      NET.seq = 0; NET.lastSeq = null; NET.lastStateAt = 0;
+      NET.chat = []; NET.chatUnread = 0; NET.voicePeers = [];
+      const cpEl = $("#chatPanel"); if(cpEl) cpEl.classList.remove("open");
+      const vaEl = $("#voiceAudios"); if(vaEl) vaEl.innerHTML = "";
+      syncCommsUI();
     }
 
     /* ---------- GAZDA: cameră, oaspeți, capturi de stare ---------- */
@@ -2295,6 +2361,7 @@
       }, 12000);
       peer.on("open", () => { clearTimeout(NET.joinTimer); NET.role = "host"; onlineMsg(""); renderOnline(); toast("🌐 Camera " + code + " este deschisă!"); });
       peer.on("connection", onGuestConn);
+      wireVoiceCalls(peer);
       peer.on("disconnected", () => { try{ peer.reconnect(); }catch(e){} });
       peer.on("error", (e) => {
         if(e.type === "unavailable-id" && NET.codeRetries < 4){ NET.codeRetries++; try{ peer.destroy(); }catch(err){} makeHostPeer(); return; }
@@ -2327,9 +2394,34 @@
       const g = findGuest(conn);
       if(!g) return;
       if(d.t === "act") handleRemoteAction(g, d);
+      else if(d.t === "sync"){ if(G && G.mode === "online") netSendSnapshotTo(g); }
+      else if(d.t === "chat"){
+        /* chatul trece prin gazdă: oaspetele trimite doar textul, gazda îl arată la ea
+           și îl dă mai departe celorlalți oaspeți, cu numele real al expeditorului */
+        const text = String(d.text == null ? "" : d.text).trim().slice(0, 300);
+        if(text){
+          appendChat(g.name, text, false);
+          NET.guests.forEach(o => { if(o !== g){ try{ o.conn.send({ t:"chat", from: g.name, text: text }); }catch(e){} } });
+        }
+      }
+      else if(d.t === "voice-join"){
+        if(conn.peer && !NET.voicePeers.includes(conn.peer)) NET.voicePeers.push(conn.peer);
+        broadcastVoiceList();
+        voiceSyncCalls();
+      }
+      else if(d.t === "voice-leave"){
+        if(conn.peer) NET.voicePeers = NET.voicePeers.filter(id => id !== conn.peer);
+        voiceClosePeer(conn.peer);
+        broadcastVoiceList();
+      }
       else if(d.t === "leave") onGuestGone(conn);
     }
     function onGuestGone(conn){
+      if(conn.peer && NET.voicePeers.includes(conn.peer)){
+        NET.voicePeers = NET.voicePeers.filter(id => id !== conn.peer);
+        voiceClosePeer(conn.peer);
+        broadcastVoiceList();
+      }
       const ix = NET.guests.findIndex(g => g.conn === conn);
       if(ix < 0) return;
       const g = NET.guests[ix];
@@ -2352,13 +2444,15 @@
     function startOnlineMatch(){
       if(NET.role !== "host" || NET.guests.length < 1) return;
       NET.inGame = true; NET.endShown = false;
+      startHostBeat();
       NET.guests.forEach(g => { try{ g.conn.send({ t:"starting" }); }catch(e){} });
       startGame("online", null, null);
+      syncCommsUI();
     }
     function netSnapshotFor(guest){
       const pi = guest.pi;
       return {
-        t:"state", code: NET.code,
+        t:"state", code: NET.code, you: pi,
         players: G.players.map(p => ({ name:p.name, avatar:p.avatar, mood:p.mood, count:p.hand.length, remote:!!p.remote, ai:!p.human, diff:p.diff })),
         hand: pi != null ? G.players[pi].hand : [],
         discard: G.discard.slice(-2),
@@ -2372,12 +2466,29 @@
         log: G.log.slice(-30).map(l => l.replace(/a tras o carte: .*/, "a tras o carte."))
       };
     }
+    /* fiecare captură poartă un număr de ordine (seq) și locul real al oaspetelui (you) —
+       o captură pierdută sau o vedere rămasă în urmă se repară singură, fără blocaje de tură */
+    function netSendSnapshotTo(g){
+      if(!G || !g || g.pi == null || !g.conn || !g.conn.open) return;
+      NET.seq++;
+      const snap = netSnapshotFor(g);
+      snap.seq = NET.seq;
+      try{ g.conn.send(snap); }catch(e){}
+    }
     function netBroadcast(){
       if(!G || NET.role !== "host") return;
-      NET.guests.forEach(g => {
-        if(g.conn && g.conn.open){ try{ g.conn.send(netSnapshotFor(g)); }catch(e){} }
-      });
+      NET.guests.forEach(g => netSendSnapshotTo(g));
     }
+    /* pulsul gazdei: la fiecare 4 secunde retrimite starea curentă, ca orice captură
+       pierdută pe drum să fie înlocuită de una proaspătă în câteva secunde */
+    let hostBeatInt = null;
+    function startHostBeat(){
+      if(hostBeatInt) return;
+      hostBeatInt = setInterval(() => {
+        if(NET.role === "host" && NET.inGame && G && G.mode === "online" && !G.over) netBroadcast();
+      }, 4000);
+    }
+    function stopHostBeat(){ if(hostBeatInt){ clearInterval(hostBeatInt); hostBeatInt = null; } }
     function handleRemoteAction(guest, d){
       if(!G || G.mode !== "online" || G.over || !NET.inGame) return;
       const pi = guest.pi;
@@ -2386,14 +2497,16 @@
         if(G.macaoaPending && G.macaoaFor === pi) resolveMacaoa(true);
         return;
       }
-      if(G.turn !== pi || G.macaoaPending) return;
+      /* dacă vederea oaspetelui a rămas în urmă (altă tură decât la gazdă), nu-l lăsa
+         blocat: trimite-i starea reală, ca ambele telefoane să arate aceeași tură */
+      if(G.turn !== pi || G.macaoaPending){ netSendSnapshotTo(guest); return; }
       if(d.act === "play"){
         const ids = Array.isArray(d.cards) ? d.cards : [];
         const cards = ids.map(id => G.players[pi].hand.find(c => c.id === id)).filter(Boolean);
-        if(!cards.length || cards.length !== ids.length) return;
+        if(!cards.length || cards.length !== ids.length){ netSendSnapshotTo(guest); return; }
         SEL = new Set(cards.map(c => c.id));
         const chk = selectionCheck(pi);
-        if(!chk.ok){ SEL = new Set(); return; }
+        if(!chk.ok){ SEL = new Set(); netSendSnapshotTo(guest); return; }
         let suit = SUITS.includes(d.suit) ? d.suit : null;
         if(selectionNeedsSuit(cards) && !suit){
           const rest = G.players[pi].hand.filter(c => !cards.includes(c));
@@ -2412,7 +2525,7 @@
       }
       else if(d.act === "draw"){
         if(G.pendingAttack){ resolveAttackDraw(pi); proceed(); return; }
-        if(G.pendingSkip > 0 || G.drewCardId) return;
+        if(G.pendingSkip > 0 || G.drewCardId){ netSendSnapshotTo(guest); return; }
         const drawn = drawCards(pi, 1, "voluntary");
         if(drawn.length){
           G.drewCardId = drawn[0].id;
@@ -2423,14 +2536,14 @@
         renderAll(); netBroadcast();
       }
       else if(d.act === "end"){
-        if(!G.drewCardId) return;
+        if(!G.drewCardId){ netSendSnapshotTo(guest); return; }
         G.drewCardId = null;
         logMsg(G.players[pi].name + " și-a încheiat tura.");
         G.turn = nextIdx(pi, 1);
         proceed();
       }
       else if(d.act === "skip"){
-        if(G.pendingSkip <= 0 || G.pendingAttack) return;
+        if(G.pendingSkip <= 0 || G.pendingAttack){ netSendSnapshotTo(guest); return; }
         acceptSkip(pi);
         proceed();
       }
@@ -2451,6 +2564,7 @@
       const peer = new Peer();
       NET.peer = peer;
       NET.code = code;
+      wireVoiceCalls(peer);
       peer.on("open", () => {
         const conn = peer.connect("macaua6-" + code, { reliable:true });
         NET.hostConn = conn;
@@ -2482,9 +2596,15 @@
         showScreen("online"); renderOnline();
         toast("🌐 Ai intrat în camera " + d.code + "!");
       }
-      else if(d.t === "lobby"){ NET.lobbyPlayers = d.players || []; if(!NET.inGame && NET.role === "guest") renderLobby(); }
-      else if(d.t === "starting"){ onlineMsg("Gazda a pornit meciul — se împart cărțile…"); }
+      else if(d.t === "lobby"){ NET.lobbyPlayers = d.players || []; if(typeof d.you === "number") NET.viewSelf = d.you; if(!NET.inGame && NET.role === "guest") renderLobby(); }
+      else if(d.t === "starting"){ NET.lastSeq = null; NET.lastStateAt = Date.now(); startGuestWatch(); onlineMsg("Gazda a pornit meciul — se împart cărțile…"); }
       else if(d.t === "state"){ NET.inGame = true; onStateSnapshot(d); }
+      else if(d.t === "chat"){ appendChat(sanitizeName(d.from) || "Jucător", d.text, false); }
+      else if(d.t === "voice-list"){
+        NET.voicePeers = Array.isArray(d.ids) ? d.ids.filter(x => typeof x === "string") : [];
+        voiceSyncCalls();
+        updateVoiceUI();
+      }
       else if(d.t === "full" || d.t === "error"){
         clearTimeout(NET.joinTimer);
         netShutdown(); showScreen("online"); renderOnline();
@@ -2499,6 +2619,20 @@
       if(wasInGame){ $("#hostDownOverlay").classList.add("show"); }
       else { showScreen("online"); renderOnline(); onlineMsg("📡 Gazda a închis camera."); }
     }
+    let guestWatchInt = null;
+    /* câinele de pază al oaspetelui: dacă capturile de stare se opresc (una s-a pierdut
+       pe drum), cere gazdei una proaspătă — vederea se repară singură în câteva secunde */
+    function startGuestWatch(){
+      if(guestWatchInt) return;
+      guestWatchInt = setInterval(() => {
+        if(NET.role !== "guest" || !NET.inGame || !NET.hostConn) return;
+        if(Date.now() - (NET.lastStateAt || 0) > 4000){
+          NET.lastStateAt = Date.now();
+          guestSend({ t:"sync" });
+        }
+      }, 2000);
+    }
+    function stopGuestWatch(){ if(guestWatchInt){ clearInterval(guestWatchInt); guestWatchInt = null; } }
     let guestMacInt = null, guestMacDeadline = 0;
     function startGuestMacTick(){
       if(guestMacInt) return;
@@ -2511,6 +2645,15 @@
     }
     function stopGuestMacTick(){ if(guestMacInt){ clearInterval(guestMacInt); guestMacInt = null; } }
     function onStateSnapshot(s){
+      if(typeof s.seq === "number"){
+        if(NET.lastSeq != null && s.seq <= NET.lastSeq) return; // captură veche sau dublură — vederea mai nouă rămâne
+        NET.lastSeq = s.seq;
+      }
+      NET.lastStateAt = Date.now();
+      startGuestWatch();
+      /* locul meu real la masă vine de la gazdă în fiecare captură — dacă lista de
+         oaspeți s-a schimbat în hol, rotația mesei rămâne tot corectă */
+      if(typeof s.you === "number" && s.you >= 0 && s.you < s.players.length) NET.viewSelf = s.you;
       const n = s.players.length, me = NET.viewSelf;
       const rot = (i) => mod(i - me, n);
       const players = [];
@@ -2538,6 +2681,7 @@
       if(!$("#screen-game").classList.contains("active")) showScreen("game");
       $("#gameModeBadge").textContent = "🌐 Online · Camera " + NET.code;
       $("#gameDiffBadge").textContent = "Ești oaspete la masă";
+      syncCommsUI();
       for(let sx=0;sx<4;sx++){
         const used = players.some((p,pi) => seatOf(pi) === sx);
         const el = $("#seat"+sx);
@@ -2599,6 +2743,206 @@
       busy = true; guestSend({ t:"act", act: act });
     }
 
+    /* ================= CHAT SCRIS + CHAT VOCAL (doar online) =================
+       Chatul scris merge prin gazdă: oaspeții trimit textul la gazdă, gazda îl arată
+       la ea și îl dă mai departe tuturor. Vocea e o plasă de apeluri audio PeerJS
+       între jucătorii care și-au pornit microfonul — gazda ține lista lor de id-uri
+       și o trimite tuturor, ca fiecare să știe pe cine să sune. */
+    let chatOpen = false;
+    function syncCommsUI(){
+      const show = !!NET.role;
+      const fab = $("#chatFab");
+      if(fab) fab.style.display = show ? "" : "none";
+      if(!show){
+        chatOpen = false;
+        const p = $("#chatPanel"); if(p) p.classList.remove("open");
+      }
+      updateChatBadge();
+      updateVoiceUI();
+    }
+    function updateChatBadge(){
+      const b = $("#chatBadge");
+      if(!b) return;
+      b.textContent = NET.chatUnread > 9 ? "9+" : String(NET.chatUnread);
+      b.style.display = (NET.chatUnread > 0 && !chatOpen) ? "" : "none";
+    }
+    function toggleChat(force){
+      chatOpen = typeof force === "boolean" ? force : !chatOpen;
+      const p = $("#chatPanel");
+      if(p) p.classList.toggle("open", chatOpen);
+      if(chatOpen){
+        NET.chatUnread = 0;
+        renderChatMsgs();
+        const inp = $("#chatInput"); if(inp) inp.focus();
+      }
+      updateChatBadge();
+    }
+    function renderChatMsgs(){
+      const el = $("#chatMsgs");
+      if(!el) return;
+      el.innerHTML = NET.chat.length
+        ? NET.chat.map(m => '<div class="cmsg' + (m.mine ? " mine" : "") + '"><b>' + escapeHtml(m.from) + ":</b> " + escapeHtml(m.text) + "</div>").join("")
+        : '<div class="cempty">Niciun mesaj încă. Scrie primul mesaj la masă — ceilalți îl văd imediat. 👋</div>';
+      el.scrollTop = el.scrollHeight;
+    }
+    function appendChat(from, text, mine){
+      const t = String(text == null ? "" : text).trim().slice(0, 300);
+      if(!t) return; // mesajele goale nu trec
+      NET.chat.push({ from: String(from || "Jucător"), text: t, mine: !!mine });
+      if(NET.chat.length > 50) NET.chat.splice(0, NET.chat.length - 50); // doar în memorie, ultimele ~50
+      if(chatOpen) renderChatMsgs();
+      else { NET.chatUnread++; updateChatBadge(); }
+    }
+    function chatSendFromInput(){
+      const inp = $("#chatInput");
+      if(!inp || !NET.role) return;
+      const text = inp.value.trim().slice(0, 300);
+      if(!text) return;
+      inp.value = "";
+      if(NET.role === "host"){
+        appendChat(NET.myName, text, true);
+        NET.guests.forEach(g => { try{ g.conn.send({ t:"chat", from: NET.myName, text: text }); }catch(e){} });
+      } else if(NET.role === "guest"){
+        appendChat(NET.myName, text, true);
+        guestSend({ t:"chat", text: text });
+      }
+    }
+
+    /* --- voce: apeluri audio între jucători (plasă completă, 2–4 telefoane) --- */
+    function wireVoiceCalls(peer){
+      peer.on("call", (call) => {
+        // răspundem doar dacă vocea e pornită la noi; altfel închidem politicos
+        if(!NET.voice.on || !NET.voice.stream){ try{ call.close(); }catch(e){} return; }
+        try{ call.answer(NET.voice.stream); }catch(e){ return; }
+        voiceTrackCall(call);
+      });
+    }
+    function voiceTrackCall(call){
+      const pid = call.peer;
+      if(NET.voice.calls[pid]){ try{ NET.voice.calls[pid].close(); }catch(e){} }
+      NET.voice.calls[pid] = call;
+      call.on("stream", (rs) => { voiceAttachAudio(pid, rs); updateVoiceUI(); });
+      call.on("close", () => voiceDetachPeer(pid));
+      call.on("error", () => voiceDetachPeer(pid));
+    }
+    function voiceAttachAudio(pid, stream){
+      voiceDetachAudio(pid);
+      const box = $("#voiceAudios");
+      if(!box) return;
+      const a = document.createElement("audio");
+      a.autoplay = true;
+      a.setAttribute("playsinline", "");
+      a.srcObject = stream;
+      NET.voice.audios[pid] = a;
+      box.appendChild(a);
+      const pr = a.play();
+      if(pr && pr.catch) pr.catch(() => {});
+    }
+    function voiceDetachAudio(pid){
+      const a = NET.voice.audios[pid];
+      if(a){ try{ a.srcObject = null; }catch(e){} if(a.remove) a.remove(); delete NET.voice.audios[pid]; }
+    }
+    function voiceDetachPeer(pid){
+      if(NET.voice.calls[pid]) delete NET.voice.calls[pid];
+      voiceDetachAudio(pid);
+      updateVoiceUI();
+    }
+    function voiceClosePeer(pid){
+      if(!pid) return;
+      const c = NET.voice.calls[pid];
+      if(c){ try{ c.close(); }catch(e){} }
+      voiceDetachPeer(pid);
+    }
+    function voiceSyncCalls(){
+      if(!NET.voice.on || !NET.voice.stream || !NET.peer || !NET.peer.id) return;
+      const myId = NET.peer.id;
+      NET.voicePeers.forEach(pid => {
+        if(pid === myId || NET.voice.calls[pid]) return;
+        if(myId < pid){ // sună o singură parte din fiecare pereche, ca apelurile să nu se ciocnească
+          try{ const call = NET.peer.call(pid, NET.voice.stream); if(call) voiceTrackCall(call); }catch(e){}
+        }
+      });
+    }
+    function broadcastVoiceList(){
+      if(NET.role !== "host") return;
+      NET.guests.forEach(g => { try{ g.conn.send({ t:"voice-list", ids: NET.voicePeers.slice() }); }catch(e){} });
+    }
+    async function voiceStart(){
+      AU.init();
+      if(!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function"){
+        toast("🎙️ Microfonul nu e disponibil pe acest dispozitiv.");
+        setVoiceStatus("Microfonul nu e disponibil pe acest dispozitiv sau în acest browser.");
+        return;
+      }
+      let stream = null;
+      try{ stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+      catch(e){
+        toast("🎙️ Microfonul nu e disponibil — verifică permisiunea de microfon.");
+        setVoiceStatus("Microfonul nu e disponibil — permisiunea a fost refuzată sau telefonul nu are microfon accesibil.");
+        return;
+      }
+      NET.voice.stream = stream;
+      NET.voice.on = true;
+      NET.voice.muted = false;
+      if(NET.role === "host"){
+        if(NET.peer && NET.peer.id && !NET.voicePeers.includes(NET.peer.id)) NET.voicePeers.push(NET.peer.id);
+        broadcastVoiceList();
+      } else if(NET.role === "guest"){
+        guestSend({ t:"voice-join" });
+      }
+      voiceSyncCalls();
+      updateVoiceUI();
+      toast("🎙️ Vocea e pornită — vorbești cu toată masa.");
+    }
+    function voiceStop(notify){
+      Object.keys(NET.voice.calls).forEach(pid => { try{ NET.voice.calls[pid].close(); }catch(e){} });
+      NET.voice.calls = {};
+      Object.keys(NET.voice.audios).forEach(pid => voiceDetachAudio(pid));
+      if(NET.voice.stream){
+        NET.voice.stream.getTracks().forEach(t => { try{ t.stop(); }catch(e){} });
+        NET.voice.stream = null;
+      }
+      const wasOn = NET.voice.on;
+      NET.voice.on = false;
+      NET.voice.muted = false;
+      if(notify && wasOn){
+        if(NET.role === "host"){
+          if(NET.peer) NET.voicePeers = NET.voicePeers.filter(id => id !== NET.peer.id);
+          broadcastVoiceList();
+        } else if(NET.role === "guest"){
+          guestSend({ t:"voice-leave" });
+        }
+      }
+      updateVoiceUI();
+    }
+    function voiceToggleMute(){
+      if(!NET.voice.on || !NET.voice.stream) return;
+      NET.voice.muted = !NET.voice.muted;
+      NET.voice.stream.getAudioTracks().forEach(t => { t.enabled = !NET.voice.muted; });
+      updateVoiceUI();
+    }
+    function setVoiceStatus(txt){
+      const s = $("#voiceStatus");
+      if(s) s.textContent = txt;
+    }
+    function updateVoiceUI(){
+      const tg = $("#voiceToggle"), mb = $("#voiceMute"), st = $("#voiceStatus");
+      if(!tg || !mb) return;
+      const v = NET.voice;
+      tg.textContent = v.on ? "🔴 Oprește vocea" : "🎙️ Pornește vocea";
+      tg.classList.toggle("on", !!v.on);
+      mb.disabled = !v.on;
+      mb.textContent = v.muted ? "🔊 Scoate de pe mut" : "🔇 Mut";
+      if(st){
+        if(!v.on) st.textContent = "Vocea e oprită. Pornește-o ca să vorbești cu ceilalți jucători.";
+        else {
+          const n = Object.keys(v.audios).length;
+          st.textContent = "🎙️ Vocea e pornită" + (v.muted ? " — ești pe mut, ceilalți nu te aud." : " — ceilalți te aud.")
+            + (n ? " Auzi " + n + (n === 1 ? " jucător" : " jucători") + "." : " Așteaptă să-și pornească și ceilalți vocea.");
+        }
+      }
+    }
+
     /* ================= WIRING ================= */
     function spawnDust(){
       const felt = $("#felt");
@@ -2644,6 +2988,12 @@
       $("#joinRoomBtn").addEventListener("click", joinRoom);
       $("#joinCode").addEventListener("keydown", (e) => { if(e.key === "Enter") joinRoom(); });
       $("#lobbyStartBtn").addEventListener("click", startOnlineMatch);
+      $("#chatFab").addEventListener("click", () => { AU.init(); toggleChat(); });
+      $("#chatClose").addEventListener("click", () => toggleChat(false));
+      $("#chatSend").addEventListener("click", chatSendFromInput);
+      $("#chatInput").addEventListener("keydown", (e) => { if(e.key === "Enter") chatSendFromInput(); });
+      $("#voiceToggle").addEventListener("click", () => { if(NET.voice.on) voiceStop(true); else voiceStart(); });
+      $("#voiceMute").addEventListener("click", voiceToggleMute);
       $("#lobbyLeaveBtn").addEventListener("click", () => { netShutdown(); onlineMsg(""); renderOnline(); });
       $("#hostDownBtn").addEventListener("click", () => { $("#hostDownOverlay").classList.remove("show"); resetTableToHome(); });
       $("#playBtn").addEventListener("click", () => { if(isGuestView()) guestPlay(); else humanPlay(0); });
@@ -2692,6 +3042,8 @@
         if(cb) cb();
       });
       document.addEventListener("pointerdown", () => AU.init(), { once:true });
+      renderChatMsgs();
+      syncCommsUI();
     }
     init();
     </script>
