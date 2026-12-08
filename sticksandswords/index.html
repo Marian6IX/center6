@@ -16,6 +16,11 @@ input,select{min-height:40px;padding:8px 12px;border-radius:10px;border:1px soli
 .wrap{max-width:1280px;width:100%;margin:0 auto;padding:14px 18px}
 h1{font-size:34px;margin:6px 0 2px;letter-spacing:1px}.gold{color:var(--gold)}
 .wide-badge{display:inline-flex;align-items:center;gap:6px;background:#241e36;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.lang-toggle{display:inline-flex;border:1px solid var(--gold);border-radius:10px;overflow:hidden;flex:0 0 auto}
+.lang-toggle button{border:0;border-radius:0;min-height:36px;padding:6px 13px;background:var(--panel2);color:var(--muted);font-weight:900;letter-spacing:.05em}
+.lang-toggle button.on{background:var(--gold);color:#1a1400}
+.menuHead{flex-wrap:nowrap}
+@media(max-width:620px){.menuHead{flex-wrap:wrap}h1{font-size:27px}}
 .sub{color:var(--muted);margin:0 0 14px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -97,18 +102,18 @@ body.is-portrait #rotateOverlay{display:flex}
 <body>
 <div id="rotateOverlay" role="alert" aria-live="polite">
   <div class="phone" aria-hidden="true"></div>
-  <h2>Rotește telefonul<br/>pentru a juca</h2>
-  <p>Sticks and Swords se joacă doar <b style="color:var(--text)">widescreen</b> — întoarce telefonul pe orizontală (landscape). Jocul e în pauză cât timp ecranul e pe verticală.</p>
-  <div class="hint">↻ Landscape · Ecran lat</div>
+  <h2 id="rotTitle">Rotește telefonul<br/>pentru a juca</h2>
+  <p id="rotText">Sticks and Swords se joacă doar <b style="color:var(--text)">widescreen</b> — întoarce telefonul pe orizontală (landscape). Jocul e în pauză cât timp ecranul e pe verticală.</p>
+  <div class="hint" id="rotHint">↻ Landscape · Ecran lat</div>
 </div>
 <div class="wrap" id="menu">
-  <div class="row" style="flex-wrap:nowrap;align-items:start"><div><h1>STICKS <span class="gold">AND SWORDS</span></h1><p class="sub">10 luptători. 3 minute de loot. Un singur învingător.</p></div><span class="wide-badge noflex">▭ Doar widescreen</span></div>
+  <div class="row menuHead" style="align-items:start"><div style="flex:1 1 180px;min-width:0"><h1>STICKS <span class="gold">AND SWORDS</span></h1><p class="sub" id="menuSub">10 luptători. 3 minute de loot. Un singur învingător.</p></div><span class="wide-badge noflex" id="wideBadge">▭ Doar widescreen</span><div class="lang-toggle noflex" role="group" aria-label="Language / Limbă"><button id="langRo" type="button" class="on">RO</button><button id="langEn" type="button">EN</button></div></div>
   <div class="card">
     <div class="row">
-      <div><label><b>Numele tău</b></label><input id="pname" maxlength="14" placeholder="Ex: 6IX" value="Jucător"/></div>
-      <div class="noflex" style="align-self:end"><span class="pill">🪙 <span id="tokBal">0</span> Jetoane Victorie</span></div>
+      <div><label><b id="nameLabel">Numele tău</b></label><input id="pname" maxlength="14" placeholder="Ex: 6IX" value="Jucător"/></div>
+      <div class="noflex" style="align-self:end"><span class="pill">🪙 <span id="tokBal">0</span> <span id="tokLabel">Jetoane Victorie</span></span></div>
     </div>
-    <p style="margin:10px 0 4px"><b>Alege-ți luptătorul</b> <small style="color:var(--muted)">(mai mulți jucători pot alege același personaj — vă deosebiți după nume și inelul colorat)</small></p>
+    <p style="margin:10px 0 4px"><b id="chooseLabel">Alege-ți luptătorul</b> <small style="color:var(--muted)" id="chooseNote">(mai mulți jucători pot alege același personaj — vă deosebiți după nume și inelul colorat)</small></p>
     <div class="grid" id="charGrid"></div>
     <div id="charDetail" style="margin-top:10px;color:var(--muted);font-size:14px;line-height:1.5"></div>
   </div>
@@ -123,15 +128,15 @@ body.is-portrait #rotateOverlay{display:flex}
     </div>
     <div class="err" id="netErr"></div>
     <div id="lobby" class="hidden">
-      <p>Cod cameră: <span class="pill" id="roomCode" style="font-size:20px;letter-spacing:3px"></span> &nbsp; Locuri: <b id="seatCount">1/10</b></p>
+      <p><span id="roomCodeLabel">Cod cameră:</span> <span class="pill" id="roomCode" style="font-size:20px;letter-spacing:3px"></span> &nbsp; <span id="seatsLabel">Locuri:</span> <b id="seatCount">1/10</b></p>
       <div id="seatList"></div>
       <div class="row"><button class="primary hidden" id="btnStart">START MECI (gazda)</button><button id="btnLeave" class="danger noflex">Părăsește</button></div>
-      <p style="color:var(--muted);font-size:13px">Locurile goale sunt ocupate automat de boți la start. Până la 10 jucători în total.</p>
+      <p style="color:var(--muted);font-size:13px" id="lobbyNote">Locurile goale sunt ocupate automat de boți la start. Până la 10 jucători în total.</p>
     </div>
   </div>
   <div class="card" id="howto">
-    <h2 style="margin-top:0">Cum se joacă</h2>
-    <ul>
+    <h2 style="margin-top:0" id="howtoTitle">Cum se joacă</h2>
+    <ul id="howtoList">
       <li><b>Faza 1 — LOOT (3:00):</b> aleargă prin ruine și adună săbii, armuri, arme medievale și poțiuni. O armă/armură mai bună se echipează automat. Nivelurile: Lemn → Fier → Oțel → Aur. Lupta e închisă în faza asta — doar loot și XP!</li>
       <li><b>Teleportarea:</b> la 0:00 toți jucătorii sunt teleportați într-o arenă URIAȘĂ, ca în Welcome to 6: pavaj întunecat, ceață, și în spate Porțile Însângerate cu semnul «6», păzite de Gardianul uriaș, care rostește legea: <i>„Doar unul poate fi învingător.”</i> Ai loc de alergat, sărit și luptat pe platforme la toate înălțimile.</li>
       <li><b>Echipament vizibil:</b> sabia, toporul, lancea, arcul, pumnalele, buzduganul sau toiagul se văd în mâna luptătorului, iar casca și platoșa pe corp — lemnul arată a lemn, oțelul strălucește, iar aurul LUMINEAZĂ. Se vede dintr-o privire ce echipament are fiecare.</li>
@@ -146,11 +151,11 @@ body.is-portrait #rotateOverlay{display:flex}
 </div>
 
 <div id="shop" class="wrap hidden">
-  <div class="row"><h2 style="margin:6px 0">🛒 Magazin</h2><span class="pill noflex">🪙 <span id="tokBal2">0</span></span><button id="btnShopBack" class="noflex">← Înapoi</button></div>
-  <p class="sub">Câștigă +20 🪙 la fiecare victorie. Bonusuri active: <b id="bonusCount">0/3</b></p>
-  <h3>🎨 Skinuri și nebunii <small style="color:var(--muted)">(doar aspect)</small></h3>
+  <div class="row"><h2 style="margin:6px 0" id="shopTitle">🛒 Magazin</h2><span class="pill noflex">🪙 <span id="tokBal2">0</span></span><button id="btnShopBack" class="noflex">← Înapoi</button></div>
+  <p class="sub"><span id="shopSubPre">Câștigă +20 🪙 la fiecare victorie. Bonusuri active: </span><b id="bonusCount">0/3</b></p>
+  <h3 id="skinsTitle">🎨 Skinuri și nebunii <small style="color:var(--muted)">(doar aspect)</small></h3>
   <div class="grid" id="skinGrid"></div>
-  <h3>⚡ Bonusuri <small style="color:var(--muted)">(cu efect real în meci, max. 3 echipate)</small></h3>
+  <h3 id="bonusesTitle">⚡ Bonusuri <small style="color:var(--muted)">(cu efect real în meci, max. 3 echipate)</small></h3>
   <div class="grid" id="bonusGrid"></div>
 </div>
 
@@ -159,22 +164,22 @@ body.is-portrait #rotateOverlay{display:flex}
   <div id="hud">
     <div class="row" style="align-items:start;flex-wrap:nowrap">
       <div class="panel" style="flex:1.4;min-width:170px">
-        <div style="font-weight:900;font-size:13px"><span id="hudName">—</span> · Nv. <span id="hudLvl">1</span> · <span id="hudGear" style="color:var(--gold)"></span></div>
+        <div style="font-weight:900;font-size:13px"><span id="hudName">—</span> · <span id="lvlLabel">Nv.</span> <span id="hudLvl">1</span> · <span id="hudGear" style="color:var(--gold)"></span></div>
         <div class="bar"><i id="hpBar" style="background:#e63946"></i></div>
         <div class="bar" style="margin-top:3px;height:10px"><i id="mpBar" style="background:#3a86ff"></i></div>
         <div class="bar" style="margin-top:3px;height:8px"><i id="xpBar" style="background:#f5c542"></i></div>
         <div style="font-size:11px;color:var(--muted)"><span id="hpTxt"></span> · 🧪 <span id="potTxt">0</span> · ⚔️ <span id="atkTxt"></span></div>
       </div>
-      <div class="panel noflex" style="text-align:center;min-width:104px"><div id="timer">3:00</div><div id="phaseTxt" style="font-size:12px;font-weight:800;color:var(--gold)">LOOT</div><div style="font-size:12px">În viață: <b id="aliveTxt">10</b></div></div>
+      <div class="panel noflex" style="text-align:center;min-width:104px"><div id="timer">3:00</div><div id="phaseTxt" style="font-size:12px;font-weight:800;color:var(--gold)">LOOT</div><div style="font-size:12px"><span id="aliveLabel">În viață:</span> <b id="aliveTxt">10</b></div></div>
       <div class="noflex"><button id="btnMute" style="pointer-events:auto">🔊</button> <button id="btnQuit" class="danger" style="pointer-events:auto">Ieși</button></div>
     </div>
   </div>
   <div id="feed"></div>
-  <div id="banner" class="hidden"><div class="who">⚔️ GARDIANUL ARENEI ⚔️</div><div class="line" id="bannerLine">Doar unul poate fi învingător.</div></div>
+  <div id="banner" class="hidden"><div class="who" id="bannerWho">⚔️ GARDIANUL ARENEI ⚔️</div><div class="line" id="bannerLine">Doar unul poate fi învingător.</div></div>
   <div id="toast"></div>
   <div id="touch" aria-label="Controale tactile landscape">
     <div class="grp left"><div id="stick" aria-label="Stick analog de mișcare"><div id="stickKnob"></div></div></div>
-    <div class="grp right"><button class="tbtn" data-k="jump" aria-label="Salt">⬆<small>SALT</small></button><button class="tbtn" data-k="pot" aria-label="Poțiune">🧪</button><button class="tbtn" data-k="s2" aria-label="Abilitate 2">2<small>ULT</small><span class="cd hidden"></span></button><button class="tbtn" data-k="s1" aria-label="Abilitate 1">1<small>SKILL</small><span class="cd hidden"></span></button><button class="tbtn" data-k="atk" aria-label="Atac">⚔️</button></div>
+    <div class="grp right"><button class="tbtn" data-k="jump" aria-label="Salt">⬆<small id="jumpLbl">SALT</small></button><button class="tbtn" data-k="pot" aria-label="Poțiune">🧪</button><button class="tbtn" data-k="s2" aria-label="Abilitate 2">2<small>ULT</small><span class="cd hidden"></span></button><button class="tbtn" data-k="s1" aria-label="Abilitate 1">1<small>SKILL</small><span class="cd hidden"></span></button><button class="tbtn" data-k="atk" aria-label="Atac">⚔️</button></div>
   </div>
   <div id="endScreen" class="hidden" style="position:absolute;inset:0;background:rgba(6,4,12,.88);display:flex;align-items:center;justify-content:center;z-index:8">
     <div style="text-align:center;padding:20px;max-width:90%">
@@ -186,7 +191,7 @@ body.is-portrait #rotateOverlay{display:flex}
     </div>
   </div>
 </div>
-<footer>Creat de 6IX · © 2026 6IX</footer>
+<footer id="footerTxt">Creat de 6IX · © 2026 6IX</footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -196,61 +201,72 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* ---------- PERSISTENCE / SHOP ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tokens=LS.get("sa_tokens",0), owned=LS.get("sa_owned",[]), equipped=LS.get("sa_equipped",[]), mySkin=LS.get("sa_skin","none");
+/* ---------- LANGUAGE (RO default / EN) ---------- */
+let lang=LS.get("sa_lang","ro");if(lang!=="en")lang="ro";
+function EN(){return lang==="en"}
+function L(ro,en){return EN()?en:ro}
+function cName(c){return EN()&&c.en?c.en.name:c.name}
+function cDesc(c){return EN()&&c.en?c.en.desc:c.desc}
+function skName(c,w){return EN()&&c.en?(w===1?c.en.s1:c.en.s2):(w===1?c.s1.n:c.s2.n)}
+function itName(it){return EN()&&it.en?it.en.name:it.name}
+function itDesc(it){return EN()&&it.en?it.en.desc:it.desc}
+function wtName(t){return EN()?["Wood","Iron","Steel","Gold"][t]:WT[t].n}
+function atName(t){return EN()?["Leather","Iron","Steel","Gold"][t]:AT[t].n}
 const SKINS=[
- {id:"crown",name:"Coroană regală",price:100,desc:"O coroană de aur pe cap."},
- {id:"horns",name:"Coarne de demon",price:150,desc:"Coarne roșii, stil iad."},
- {id:"cape",name:"Pelerină roșie",price:250,desc:"Pelerină care flutură la alergare."},
- {id:"gold",name:"Stick de Aur",price:250,desc:"Tot corpul auriu, strălucitor."},
- {id:"shadow",name:"Stick Umbră",price:300,desc:"Negru total, ochi roșii."},
- {id:"rainbow",name:"Traseu curcubeu",price:400,desc:"Lași un curcubeu în urmă."},
- {id:"wings",name:"Aripi de înger",price:400,desc:"Aripi albe pe spate."},
- {id:"fireaura",name:"Aura de foc",price:600,desc:"Flăcări în jurul corpului."},
- {id:"iceaura",name:"Aura de gheață",price:600,desc:"Cristale reci în jurul corpului."}];
+ {id:"crown",name:"Coroană regală",price:100,desc:"O coroană de aur pe cap.",en:{name:"Royal Crown",desc:"A gold crown on your head."}},
+ {id:"horns",name:"Coarne de demon",price:150,desc:"Coarne roșii, stil iad.",en:{name:"Demon Horns",desc:"Red horns, hell style."}},
+ {id:"cape",name:"Pelerină roșie",price:250,desc:"Pelerină care flutură la alergare.",en:{name:"Red Cape",desc:"A cape that flutters as you run."}},
+ {id:"gold",name:"Stick de Aur",price:250,desc:"Tot corpul auriu, strălucitor.",en:{name:"Golden Stick",desc:"Whole body gold and shiny."}},
+ {id:"shadow",name:"Stick Umbră",price:300,desc:"Negru total, ochi roșii.",en:{name:"Shadow Stick",desc:"All black, red eyes."}},
+ {id:"rainbow",name:"Traseu curcubeu",price:400,desc:"Lași un curcubeu în urmă.",en:{name:"Rainbow Trail",desc:"You leave a rainbow behind you."}},
+ {id:"wings",name:"Aripi de înger",price:400,desc:"Aripi albe pe spate.",en:{name:"Angel Wings",desc:"White wings on your back."}},
+ {id:"fireaura",name:"Aura de foc",price:600,desc:"Flăcări în jurul corpului.",en:{name:"Fire Aura",desc:"Flames around your body."}},
+ {id:"iceaura",name:"Aura de gheață",price:600,desc:"Cristale reci în jurul corpului.",en:{name:"Ice Aura",desc:"Cold crystals around your body."}}];
 const BONUSES=[
- {id:"amulet",name:"Amuletă de viață",price:100,desc:"+10% HP maxim",fx:{hp:1.10}},
- {id:"boots",name:"Cizme rapide",price:100,desc:"+8% viteză",fx:{spd:1.08}},
- {id:"ring",name:"Inel de forță",price:150,desc:"+8% atac",fx:{atk:1.08}},
- {id:"charm",name:"Farmec de mană",price:150,desc:"+15% regenerare mană",fx:{mpRegen:1.15}},
- {id:"shield",name:"Scut mic",price:250,desc:"−5% damage primit",fx:{def:0.95}},
- {id:"dragon",name:"Inimă de dragon",price:1000,desc:"+20% HP maxim",fx:{hp:1.20}}];
+ {id:"amulet",name:"Amuletă de viață",price:100,desc:"+10% HP maxim",fx:{hp:1.10},en:{name:"Life Amulet",desc:"+10% max HP"}},
+ {id:"boots",name:"Cizme rapide",price:100,desc:"+8% viteză",fx:{spd:1.08},en:{name:"Swift Boots",desc:"+8% speed"}},
+ {id:"ring",name:"Inel de forță",price:150,desc:"+8% atac",fx:{atk:1.08},en:{name:"Strength Ring",desc:"+8% attack"}},
+ {id:"charm",name:"Farmec de mană",price:150,desc:"+15% regenerare mană",fx:{mpRegen:1.15},en:{name:"Mana Charm",desc:"+15% mana regeneration"}},
+ {id:"shield",name:"Scut mic",price:250,desc:"−5% damage primit",fx:{def:0.95},en:{name:"Small Shield",desc:"−5% damage taken"}},
+ {id:"dragon",name:"Inimă de dragon",price:1000,desc:"+20% HP maxim",fx:{hp:1.20},en:{name:"Dragon Heart",desc:"+20% max HP"}}];
 function bonusFx(){const f={hp:1,spd:1,atk:1,mpRegen:1,def:1};equipped.forEach(id=>{const b=BONUSES.find(x=>x.id===id);if(b)for(const k in b.fx)f[k]*=b.fx[k]});return f}
 function saveMeta(){LS.set("sa_tokens",tokens);LS.set("sa_owned",owned);LS.set("sa_equipped",equipped);LS.set("sa_skin",mySkin)}
 function refreshTokens(){$("tokBal").textContent=tokens;$("tokBal2").textContent=tokens;$("bonusCount").textContent=equipped.length+"/3"}
 function renderShop(){
  const sg=$("skinGrid");sg.innerHTML="";
- [{id:"none",name:"Aspect clasic",price:0,desc:"Fără skin."}].concat(SKINS).forEach(it=>{
+ [{id:"none",name:"Aspect clasic",price:0,desc:"Fără skin.",en:{name:"Classic Look",desc:"No skin."}}].concat(SKINS).forEach(it=>{
    const own=it.price===0||owned.includes(it.id), act=mySkin===it.id;
    const d=document.createElement("div");d.className="shopitem";
-   d.innerHTML="<b>"+esc(it.name)+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(it.desc)+"</div>"+(it.price?"<div class='price'>🪙 "+it.price+"</div>":"<div class='price'>GRATIS</div>");
+   d.innerHTML="<b>"+esc(itName(it))+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(itDesc(it))+"</div>"+(it.price?"<div class='price'>🪙 "+it.price+"</div>":"<div class='price'>"+L("GRATIS","FREE")+"</div>");
    const b=document.createElement("button");b.style="width:100%;margin-top:8px";
-   if(act){b.textContent="✓ Echipat";b.disabled=true}
-   else if(own){b.textContent="Echipează";b.onclick=()=>{mySkin=it.id;saveMeta();renderShop()}}
-   else{b.textContent="Cumpără";b.onclick=()=>{if(tokens<it.price){b.textContent="Nu ai destule jetoane!";setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);mySkin=it.id;saveMeta();refreshTokens();renderShop()}}
+   if(act){b.textContent="✓ "+L("Echipat","Equipped");b.disabled=true}
+   else if(own){b.textContent=L("Echipează","Equip");b.onclick=()=>{mySkin=it.id;saveMeta();renderShop()}}
+   else{b.textContent=L("Cumpără","Buy");b.onclick=()=>{if(tokens<it.price){b.textContent=L("Nu ai destule jetoane!","Not enough tokens!");setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);mySkin=it.id;saveMeta();refreshTokens();renderShop()}}
    d.appendChild(b);sg.appendChild(d);});
  const bg=$("bonusGrid");bg.innerHTML="";
  BONUSES.forEach(it=>{
    const own=owned.includes(it.id), act=equipped.includes(it.id);
    const d=document.createElement("div");d.className="shopitem";
-   d.innerHTML="<b>"+esc(it.name)+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(it.desc)+"</div><div class='price'>🪙 "+it.price+"</div>";
+   d.innerHTML="<b>"+esc(itName(it))+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(itDesc(it))+"</div><div class='price'>🪙 "+it.price+"</div>";
    const b=document.createElement("button");b.style="width:100%;margin-top:8px";
-   if(act){b.textContent="✓ Echipat (apasă = scoate)";b.onclick=()=>{equipped=equipped.filter(x=>x!==it.id);saveMeta();refreshTokens();renderShop()}}
-   else if(own){b.textContent="Echipează";b.onclick=()=>{if(equipped.length>=3){b.textContent="Max. 3 bonusuri!";setTimeout(renderShop,1100);return}equipped.push(it.id);saveMeta();refreshTokens();renderShop()}}
-   else{b.textContent="Cumpără";b.onclick=()=>{if(tokens<it.price){b.textContent="Nu ai destule jetoane!";setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);saveMeta();refreshTokens();renderShop()}}
+   if(act){b.textContent="✓ "+L("Echipat (apasă = scoate)","Equipped (tap = remove)");b.onclick=()=>{equipped=equipped.filter(x=>x!==it.id);saveMeta();refreshTokens();renderShop()}}
+   else if(own){b.textContent=L("Echipează","Equip");b.onclick=()=>{if(equipped.length>=3){b.textContent=L("Max. 3 bonusuri!","Max. 3 bonuses!");setTimeout(renderShop,1100);return}equipped.push(it.id);saveMeta();refreshTokens();renderShop()}}
+   else{b.textContent=L("Cumpără","Buy");b.onclick=()=>{if(tokens<it.price){b.textContent=L("Nu ai destule jetoane!","Not enough tokens!");setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);saveMeta();refreshTokens();renderShop()}}
    d.appendChild(b);bg.appendChild(d);});
  refreshTokens();
 }
 /* ---------- CHARACTERS ---------- */
 const CHARS=[
- {name:"CAVALER",color:"#e8e8f0",acc:"plume",hp:120,spd:3.1,atk:11,basic:"melee",desc:"Sabie și scut. Echilibrat și dur.",s1:{n:"Lovitură de scut",mana:20,cd:6,kind:"stun"},s2:{n:"Zid de scuturi",mana:35,cd:14,kind:"shield"}},
- {name:"MAG DE FOC",color:"#ff6b35",acc:"hood",hp:85,spd:3.0,atk:10,basic:"proj",pc:"#ff7b2e",desc:"Bile de foc de la distanță.",s1:{n:"Minge de foc",mana:25,cd:5,kind:"bigproj"},s2:{n:"Ploaie de meteori",mana:50,cd:16,kind:"meteor"}},
- {name:"MAG DE GHEAȚĂ",color:"#7fd8ff",acc:"hood",hp:88,spd:3.0,atk:9,basic:"proj",pc:"#9be7ff",desc:"Cioburi de gheață care încetinesc.",s1:{n:"Îngheț",mana:30,cd:9,kind:"freeze"},s2:{n:"Furtună de gheață",mana:50,cd:16,kind:"icestorm"}},
- {name:"ARCAȘ",color:"#7bc950",acc:"cap",hp:92,spd:3.5,atk:9,basic:"proj",pc:"#d8c26a",desc:"Săgeți rapide, pași ușori.",s1:{n:"Săgeți triple",mana:20,cd:5,kind:"triple"},s2:{n:"Ploaie de săgeți",mana:45,cd:15,kind:"arrowrain"}},
- {name:"ASASIN",color:"#9d4edd",acc:"mask",hp:80,spd:3.9,atk:9,basic:"melee",desc:"Două pumnale. Cel mai rapid, HP mic.",s1:{n:"Pas de umbră",mana:25,cd:7,kind:"dash"},s2:{n:"Lovitură fatală",mana:45,cd:14,kind:"crit"}},
- {name:"BARBAR",color:"#c0392b",acc:"horns",hp:160,spd:2.7,atk:14,basic:"melee",desc:"Topor uriaș. Cel mai mult HP, lent.",s1:{n:"Vârtej",mana:25,cd:7,kind:"spin"},s2:{n:"Furie",mana:40,cd:16,kind:"rage"}},
- {name:"PALADIN",color:"#ffd93d",acc:"halo",hp:125,spd:2.9,atk:11,basic:"melee",desc:"Buzdugan sfânt. Se poate vindeca.",s1:{n:"Vindecare",mana:30,cd:10,kind:"heal"},s2:{n:"Lumină sfântă",mana:50,cd:16,kind:"holy"}},
- {name:"NECROMANT",color:"#5ee06e",acc:"skull",hp:90,spd:3.0,atk:10,basic:"proj",pc:"#7dff6a",desc:"Gloanțe negre care fură viață.",s1:{n:"Drenaj de viață",mana:25,cd:8,kind:"drain"},s2:{n:"Explozie de oase",mana:45,cd:15,kind:"bone"}},
- {name:"LĂNCIER",color:"#4cc9f0",acc:"plume",hp:105,spd:3.3,atk:12,basic:"melee",desc:"Lance lungă — lovește de departe.",s1:{n:"Aruncarea lăncii",mana:20,cd:5,kind:"spear"},s2:{n:"Șarjă",mana:40,cd:13,kind:"charge"}},
- {name:"CĂLUGĂR",color:"#f4a261",acc:"band",hp:100,spd:3.7,atk:8,basic:"melee",desc:"Pumni fulger, combo-uri rapide.",s1:{n:"Rafală de pumni",mana:20,cd:5,kind:"flurry"},s2:{n:"Undă chi",mana:40,cd:12,kind:"wave"}}];
+ {name:"CAVALER",color:"#e8e8f0",acc:"plume",hp:120,spd:3.1,atk:11,basic:"melee",desc:"Sabie și scut. Echilibrat și dur.",s1:{n:"Lovitură de scut",mana:20,cd:6,kind:"stun"},s2:{n:"Zid de scuturi",mana:35,cd:14,kind:"shield"},en:{name:"KNIGHT",desc:"Sword and shield. Balanced and tough.",s1:"Shield Bash",s2:"Shield Wall"}},
+ {name:"MAG DE FOC",color:"#ff6b35",acc:"hood",hp:85,spd:3.0,atk:10,basic:"proj",pc:"#ff7b2e",desc:"Bile de foc de la distanță.",s1:{n:"Minge de foc",mana:25,cd:5,kind:"bigproj"},s2:{n:"Ploaie de meteori",mana:50,cd:16,kind:"meteor"},en:{name:"FIRE MAGE",desc:"Fireballs from a distance.",s1:"Fireball",s2:"Meteor Rain"}},
+ {name:"MAG DE GHEAȚĂ",color:"#7fd8ff",acc:"hood",hp:88,spd:3.0,atk:9,basic:"proj",pc:"#9be7ff",desc:"Cioburi de gheață care încetinesc.",s1:{n:"Îngheț",mana:30,cd:9,kind:"freeze"},s2:{n:"Furtună de gheață",mana:50,cd:16,kind:"icestorm"},en:{name:"ICE MAGE",desc:"Ice shards that slow enemies down.",s1:"Freeze",s2:"Ice Storm"}},
+ {name:"ARCAȘ",color:"#7bc950",acc:"cap",hp:92,spd:3.5,atk:9,basic:"proj",pc:"#d8c26a",desc:"Săgeți rapide, pași ușori.",s1:{n:"Săgeți triple",mana:20,cd:5,kind:"triple"},s2:{n:"Ploaie de săgeți",mana:45,cd:15,kind:"arrowrain"},en:{name:"ARCHER",desc:"Fast arrows, light steps.",s1:"Triple Arrows",s2:"Arrow Rain"}},
+ {name:"ASASIN",color:"#9d4edd",acc:"mask",hp:80,spd:3.9,atk:9,basic:"melee",desc:"Două pumnale. Cel mai rapid, HP mic.",s1:{n:"Pas de umbră",mana:25,cd:7,kind:"dash"},s2:{n:"Lovitură fatală",mana:45,cd:14,kind:"crit"},en:{name:"ASSASSIN",desc:"Two daggers. The fastest, low HP.",s1:"Shadow Step",s2:"Fatal Strike"}},
+ {name:"BARBAR",color:"#c0392b",acc:"horns",hp:160,spd:2.7,atk:14,basic:"melee",desc:"Topor uriaș. Cel mai mult HP, lent.",s1:{n:"Vârtej",mana:25,cd:7,kind:"spin"},s2:{n:"Furie",mana:40,cd:16,kind:"rage"},en:{name:"BARBARIAN",desc:"Giant axe. The most HP, slow.",s1:"Whirlwind",s2:"Rage"}},
+ {name:"PALADIN",color:"#ffd93d",acc:"halo",hp:125,spd:2.9,atk:11,basic:"melee",desc:"Buzdugan sfânt. Se poate vindeca.",s1:{n:"Vindecare",mana:30,cd:10,kind:"heal"},s2:{n:"Lumină sfântă",mana:50,cd:16,kind:"holy"},en:{name:"PALADIN",desc:"Holy mace. Can heal himself.",s1:"Heal",s2:"Holy Light"}},
+ {name:"NECROMANT",color:"#5ee06e",acc:"skull",hp:90,spd:3.0,atk:10,basic:"proj",pc:"#7dff6a",desc:"Gloanțe negre care fură viață.",s1:{n:"Drenaj de viață",mana:25,cd:8,kind:"drain"},s2:{n:"Explozie de oase",mana:45,cd:15,kind:"bone"},en:{name:"NECROMANCER",desc:"Dark bolts that steal life.",s1:"Life Drain",s2:"Bone Explosion"}},
+ {name:"LĂNCIER",color:"#4cc9f0",acc:"plume",hp:105,spd:3.3,atk:12,basic:"melee",desc:"Lance lungă — lovește de departe.",s1:{n:"Aruncarea lăncii",mana:20,cd:5,kind:"spear"},s2:{n:"Șarjă",mana:40,cd:13,kind:"charge"},en:{name:"SPEARMAN",desc:"Long spear — hits from far away.",s1:"Spear Throw",s2:"Charge"}},
+ {name:"CĂLUGĂR",color:"#f4a261",acc:"band",hp:100,spd:3.7,atk:8,basic:"melee",desc:"Pumni fulger, combo-uri rapide.",s1:{n:"Rafală de pumni",mana:20,cd:5,kind:"flurry"},s2:{n:"Undă chi",mana:40,cd:12,kind:"wave"},en:{name:"MONK",desc:"Lightning fists, fast combos.",s1:"Fist Flurry",s2:"Chi Wave"}}];
 const RING=["#ff595e","#ffca3a","#8ac926","#1982c4","#6a4c93","#ff924c","#4cc9f0","#f15bb5","#00f5d4","#e0aaff"];
 const BOTNAMES=["Vlad","Dragoș","Mihai","Rareș","Andrei","Tudor","Ștefan","Bogdan","Ionuț","Cosmin","Florin","Darius"];
 let selChar=0;
@@ -258,11 +274,11 @@ function drawMini(cv,c,skin){const x=cv.getContext("2d");cv.width=120;cv.height=
 function renderChars(){
  const g=$("charGrid");g.innerHTML="";
  CHARS.forEach((c,i)=>{const d=document.createElement("div");d.className="char"+(i===selChar?" sel":"");const cv=document.createElement("canvas");d.appendChild(cv);
-  const b=document.createElement("b");b.textContent=(i+1)+". "+c.name;b.style.color=c.color;d.appendChild(b);
-  const s=document.createElement("small");s.textContent="HP "+c.hp+" · Viteză "+c.spd.toFixed(1)+" · Atac "+c.atk;d.appendChild(s);
+  const b=document.createElement("b");b.textContent=(i+1)+". "+cName(c);b.style.color=c.color;d.appendChild(b);
+  const s=document.createElement("small");s.textContent="HP "+c.hp+" · "+L("Viteză","Speed")+" "+c.spd.toFixed(1)+" · "+L("Atac","Attack")+" "+c.atk;d.appendChild(s);
   d.onclick=()=>{selChar=i;renderChars()};g.appendChild(d);drawMini(cv,c,mySkin);});
  const c=CHARS[selChar];
- $("charDetail").innerHTML="<b style='color:"+c.color+"'>"+esc(c.name)+"</b> — "+esc(c.desc)+"<br>⚔️ Atac de bază · <b>K / 1:</b> "+esc(c.s1.n)+" (mană "+c.s1.mana+") · <b>L / 2:</b> "+esc(c.s2.n)+" (mană "+c.s2.mana+")";
+ $("charDetail").innerHTML="<b style='color:"+c.color+"'>"+esc(cName(c))+"</b> — "+esc(cDesc(c))+"<br>⚔️ "+L("Atac de bază","Basic attack")+" · <b>K / 1:</b> "+esc(skName(c,1))+" ("+L("mană","mana")+" "+c.s1.mana+") · <b>L / 2:</b> "+esc(skName(c,2))+" ("+L("mană","mana")+" "+c.s2.mana+")";
 }
 /* ---------- AUDIO ---------- */
 let AC=null,muted=false;
@@ -291,7 +307,7 @@ function makePlayer(name,charId,ring,isBot,fx,skin,remote){
   input:{left:false,right:false,ax:null,jump:false,atk:false,s1:false,s2:false,pot:false},botT:0,botTx:0,botLoot:null,botEnemy:null};
 }
 function atkOf(p){return Math.round(CHARS[p.charId].atk*p.fx.atk*WT[p.wt].m*(p.atkBuffT>0?1.4:1)*p.atkMul)}
-function gainXP(p,n){if(!p.alive)return;p.xp+=n;while(p.xp>=p.xpNext){p.xp-=p.xpNext;p.lvl++;p.xpNext=Math.round(p.xpNext*1.45);p.maxhp+=12;p.hp=Math.min(p.maxhp,p.hp+30);p.atkMul+=0.06;burst(p.x,p.y-30,"#f5c542",16);if(p===G.me){toast("⭐ NIVEL "+p.lvl+"! +HP +Atac");beep(880,0.15,"triangle",0.06)}}}
+function gainXP(p,n){if(!p.alive)return;p.xp+=n;while(p.xp>=p.xpNext){p.xp-=p.xpNext;p.lvl++;p.xpNext=Math.round(p.xpNext*1.45);p.maxhp+=12;p.hp=Math.min(p.maxhp,p.hp+30);p.atkMul+=0.06;burst(p.x,p.y-30,"#f5c542",16);if(p===G.me){toast(L("⭐ NIVEL ","⭐ LEVEL ")+p.lvl+L("! +HP +Atac","! +HP +Attack"));beep(880,0.15,"triangle",0.06)}}}
 function burst(x,y,color,n){for(let i=0;i<(n||8);i++)G.parts.push({x:x,y:y,vx:rnd(-2.4,2.4),vy:rnd(-3.4,0.4),life:rnd(14,30),c:color,r:rnd(1.5,3.5)})}
 function dmgNum(x,y,t,c){G.texts.push({x:x,y:y,t:String(t),c:c||"#fff",life:42})}
 function spawnLoot(plat,arena){
@@ -312,7 +328,7 @@ function startMatch(roster,online){
  for(let i=0;i<26;i++)G.loots.push(spawnLoot(LOOT_PLAT,false));
  $("menu").classList.add("hidden");$("shop").classList.add("hidden");$("gameWrap").classList.remove("hidden");$("endScreen").classList.add("hidden");
  $("hudName").textContent=G.me.name;$("hudName").style.color=RING[G.me.ring];
- toast("Faza de LOOT — 3 minute! Adună arme și armuri!");
+ toast(L("Faza de LOOT — 3 minute! Adună arme și armuri!","LOOT phase — 3 minutes! Collect weapons and armour!"));
  if(G.online&&NET.role==="host")broadcast({t:"start",roster:roster.map(r=>({name:r.name,charId:r.charId,ring:r.ring,isBot:r.isBot,fx:r.fx,skin:r.skin,peerId:r.peerId}))});
  if(!window._rafOn){window._rafOn=true;requestAnimationFrame(loop)}
 }
@@ -320,13 +336,13 @@ function teleport(){
  G.phase="guardian";G.plats=ARENA_PLAT;G.worldW=ARENA_W;G.loots=[];G.projs=[];
  G.players.forEach((p,i)=>{if(p.alive){const a=(i/G.players.filter(q=>q.alive).length)*Math.PI*2;p.x=1300+Math.cos(a)*390;p.y=430;p.vx=0;p.vy=0;burst(p.x,p.y-20,"#b388ff",20)}});
  G.shake=14;beep(140,0.5,"sawtooth",0.08);setTimeout(()=>beep(70,0.7,"sine",0.09),200);
- $("banner").classList.remove("hidden");$("bannerLine").textContent="Doar unul poate fi învingător.";
+ $("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.");
  G.guardianT=200;
- setTimeout(()=>{if(!G||G.phase!=="guardian")return;$("bannerLine").textContent="LUPTAȚI!";beep(520,0.3,"square",0.08)},3400);
+ setTimeout(()=>{if(!G||G.phase!=="guardian")return;$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!");beep(520,0.3,"square",0.08)},3400);
  setTimeout(()=>{if(!G)return;$("banner").classList.add("hidden");if(G.phase==="guardian"){G.phase="fight";G.players.forEach(p=>{if(p.alive)for(let i=0;i<5;i++)G.loots.push(spawnLoot(ARENA_PLAT,true))})}},4600);
 }
 function hurt(att,tgt,dmg,opts){
- opts=opts||{};if(!tgt.alive||G.phase==="loot"||G.phase==="guardian")return;if(tgt.shieldT>0){dmgNum(tgt.x,tgt.y-58,"BLOCAT","#9be7ff");return}
+ opts=opts||{};if(!tgt.alive||G.phase==="loot"||G.phase==="guardian")return;if(tgt.shieldT>0){dmgNum(tgt.x,tgt.y-58,L("BLOCAT","BLOCKED"),"#9be7ff");return}
  dmg=Math.max(1,Math.round(dmg*tgt.defMul));tgt.hp-=dmg;tgt.hurtT=8;tgt.vx+=(att?Math.sign(tgt.x-att.x)||1:0)*2.2;tgt.vy=-2.4;
  dmgNum(tgt.x+rnd(-8,8),tgt.y-58,"-"+dmg,opts.c||"#ffd9a0");burst(tgt.x,tgt.y-26,"#e63946",10);burst(tgt.x,tgt.y-26,"#ffffff",5);burst(tgt.x,tgt.y-26,"#ff9f1c",4);G.shake=Math.max(G.shake,3);sHit();
  if(att&&att.charId===8)att.hp=Math.min(att.maxhp,att.hp+dmg*0.25);
@@ -336,9 +352,9 @@ function hurt(att,tgt,dmg,opts){
 }
 function kill(att,tgt){
  tgt.alive=false;tgt.ghost=true;tgt.hp=0;tgt.deadT=40;sDie();burst(tgt.x,tgt.y-24,"#ffffff",22);G.shake=Math.max(G.shake,7);
- feed("💀 "+tgt.name+(att?" a fost eliminat de "+att.name:" a căzut"));
+ feed("💀 "+tgt.name+(att?L(" a fost eliminat de "," was eliminated by ")+att.name:L(" a căzut"," fell")));
  if(att&&att!==tgt){att.kills++;gainXP(att,30)}
- if(tgt===G.me)toast("Ai murit! Privești ca fantomă 👻");
+ if(tgt===G.me)toast(L("Ai murit! Privești ca fantomă 👻","You died! You are watching as a ghost 👻"));
  checkWin();
 }
 function checkWin(){
@@ -349,10 +365,10 @@ function checkWin(){
 function showEnd(){
  const w=G.winner,me=G.me,iWon=!!w&&w===me;
  let tokMsg="";
- if(iWon){tokens+=20;saveMeta();refreshTokens();tokMsg="+20 Jetoane Victorie 🪙 (sold: "+tokens+")";sWin()}
+ if(iWon){tokens+=20;saveMeta();refreshTokens();tokMsg=L("+20 Jetoane Victorie 🪙 (sold: ","+20 Victory Tokens 🪙 (balance: ")+tokens+")";sWin()}
  $("endEmoji").textContent=iWon?"🏆":"💀";
- $("endTitle").textContent=w?("🏆 "+w.name+" ("+CHARS[w.charId].name+") câștigă!"):"Remiză!";
- $("endSub").textContent="Ucideri: "+me.kills+" · Nivel atins: "+me.lvl+" · XP câștigat în meci. "+(me.alive?"":"Ai privit finalul ca fantomă.");
+ $("endTitle").textContent=w?("🏆 "+w.name+" ("+cName(CHARS[w.charId])+") "+L("câștigă!","wins!")):L("Remiză!","Draw!");
+ $("endSub").textContent=L("Ucideri: ","Kills: ")+me.kills+L(" · Nivel atins: "," · Level reached: ")+me.lvl+L(" · XP câștigat în meci. "," · XP earned in the match. ")+(me.alive?"":L("Ai privit finalul ca fantomă.","You watched the ending as a ghost."));
  $("endTokens").textContent=tokMsg;
  $("endScreen").classList.remove("hidden");
  if(G.online&&NET.role==="host")broadcast({t:"end",winner:w?w.name:null});
@@ -364,7 +380,7 @@ function useSkill(p,which){
  const c=CHARS[p.charId],sk=which===1?c.s1:c.s2,cdk=which===1?"cd1":"cd2";
  if(!p.alive||G.phase==="loot"||G.phase==="guardian")return;
  if(p[cdk]>0||p.mp<sk.mana)return;
- if(p===G.me&&p.mp<sk.mana)toast("Mană insuficientă!");
+ if(p===G.me&&p.mp<sk.mana)toast(L("Mană insuficientă!","Not enough mana!"));
  p.mp-=sk.mana;p[cdk]=sk.cd*60;sSkill();p.swingT=14;
  const D=atkOf(p),E=nearestEnemy(p);
  switch(sk.kind){
@@ -379,8 +395,8 @@ function useSkill(p,which){
   case "dash":{const t=nearestEnemy(p,420);if(t){p.x=t.x-t.face*36;p.y=t.y;p.face=t.face;burst(p.x,p.y-26,"#9d4edd",14);hurt(p,t,D*0.8)}else{p.x+=p.face*110;burst(p.x,p.y-26,"#9d4edd",10)}break}
   case "crit":{const t=nearestEnemy(p,78);if(t)hurt(p,t,D*2.6,{c:"#ff4d6d"});break}
   case "spin":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<78)hurt(p,q,D*1.2)});burst(p.x,p.y-28,"#ff924c",20);break;
-  case "rage":p.atkBuffT=480;burst(p.x,p.y-30,"#ff595e",14);if(p===G.me)toast("FURIE! +atac și viteză 8s");break;
-  case "heal":p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.3);burst(p.x,p.y-30,"#7dff6a",16);dmgNum(p.x,p.y-58,"+VINDECARE","#7dff6a");break;
+  case "rage":p.atkBuffT=480;burst(p.x,p.y-30,"#ff595e",14);if(p===G.me)toast(L("FURIE! +atac și viteză 8s","RAGE! +attack and speed for 8s"));break;
+  case "heal":p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.3);burst(p.x,p.y-30,"#7dff6a",16);dmgNum(p.x,p.y-58,L("+VINDECARE","+HEALING"),"#7dff6a");break;
   case "holy":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<130)hurt(p,q,D*1.4,{c:"#ffd93d"})});p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.15);burst(p.x,p.y-30,"#ffd93d",24);G.shake=Math.max(G.shake,5);break;
   case "drain":{const t=nearestEnemy(p,230);if(t){hurt(p,t,D*1.1);p.hp=Math.min(p.maxhp,p.hp+D*0.8)}break}
   case "bone":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<110)hurt(p,q,D*1.5,{c:"#e8e8f0"})});burst(p.x,p.y-26,"#e8e8f0",22);G.shake=Math.max(G.shake,6);break;
@@ -399,7 +415,7 @@ function basicAttack(p){
    if(t&&Math.abs(t.y-p.y)<52&&Math.sign(t.x-p.x)===p.face&&Math.abs(t.x-p.x)<=reach)hurt(p,t,atkOf(p));
    burst(p.x+p.face*reach*0.7,p.y-32,"#ffffff",7);burst(p.x+p.face*reach*0.7,p.y-32,WT[p.wt].c,4)}
 }
-function usePotion(p){if(p.alive&&p.potions>0&&p.hp<p.maxhp){p.potions--;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.4);burst(p.x,p.y-30,"#ff8fab",12);dmgNum(p.x,p.y-58,"+POȚIUNE","#ff8fab");beep(740,0.12,"sine",0.05)}}
+function usePotion(p){if(p.alive&&p.potions>0&&p.hp<p.maxhp){p.potions--;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.4);burst(p.x,p.y-30,"#ff8fab",12);dmgNum(p.x,p.y-58,L("+POȚIUNE","+POTION"),"#ff8fab");beep(740,0.12,"sine",0.05)}}
 </script>
 <script>
 /* ---------- UPDATE ---------- */
@@ -457,9 +473,9 @@ function botThink(p){
 function pickupCheck(p){
  for(let i=G.loots.length-1;i>=0;i--){const l=G.loots[i];
   if(Math.abs(l.x-p.x)<24&&Math.abs(l.y-(p.y-20))<44){
-   if(l.type==="potion"){p.potions++;if(p===G.me){toast("🧪 Poțiune adăugată (H)");sPick()}gainXP(p,4)}
-   else if(l.type==="weapon"){if(l.tier>p.wt){if(p===G.me){toast("⚔️ Sabie de "+WT[l.tier].n+"! Atac x"+WT[l.tier].m);sPick()}p.wt=l.tier;gainXP(p,10)}else{gainXP(p,3);if(p===G.me)toast("Armă mai slabă — +XP")}}
-   else{if(l.tier>p.at){const old=p.maxhp;p.at=l.tier;p.maxhp+=AT[l.tier].hp-(p.at>0?0:0);p.maxhp=Math.round(CHARS[p.charId].hp*p.fx.hp)+AT[p.at].hp+(p.lvl-1)*12;p.hp=Math.min(p.maxhp,p.hp+(p.maxhp-old));if(p===G.me){toast("🛡️ Armură de "+AT[l.tier].n+"! +HP");sPick()}gainXP(p,10)}else gainXP(p,3)}
+   if(l.type==="potion"){p.potions++;if(p===G.me){toast(L("🧪 Poțiune adăugată (H)","🧪 Potion added (H)"));sPick()}gainXP(p,4)}
+   else if(l.type==="weapon"){if(l.tier>p.wt){if(p===G.me){toast(EN()?("⚔️ "+wtName(l.tier)+" Sword! Attack x"+WT[l.tier].m):("⚔️ Sabie de "+WT[l.tier].n+"! Atac x"+WT[l.tier].m));sPick()}p.wt=l.tier;gainXP(p,10)}else{gainXP(p,3);if(p===G.me)toast(L("Armă mai slabă — +XP","Weaker weapon — +XP"))}}
+   else{if(l.tier>p.at){const old=p.maxhp;p.at=l.tier;p.maxhp+=AT[l.tier].hp-(p.at>0?0:0);p.maxhp=Math.round(CHARS[p.charId].hp*p.fx.hp)+AT[p.at].hp+(p.lvl-1)*12;p.hp=Math.min(p.maxhp,p.hp+(p.maxhp-old));if(p===G.me){toast(EN()?("🛡️ "+atName(l.tier)+" Armour! +HP"):("🛡️ Armură de "+AT[l.tier].n+"! +HP"));sPick()}gainXP(p,10)}else gainXP(p,3)}
    G.loots.splice(i,1);burst(l.x,l.y-6,"#f5c542",8);
   }}
 }
@@ -605,7 +621,7 @@ function draw(){
   const bob=Math.sin(t*0.02)*4;
   ctx.save();ctx.translate(1300,498+bob);ctx.scale(2.6,2.6);ctx.translate(-1300,-498);ctx.globalAlpha=G.phase==="guardian"?1:0.6;
   drawStick(ctx,1300,498,1,{color:"#e6dcff",acc:"hood",basic:"proj",pc:"#b388ff",name:"GARDIAN"},"none",0,0,0,t,false,3,3);ctx.restore();
-  ctx.fillStyle="#e6dcff";ctx.font="bold 16px system-ui";ctx.textAlign="center";ctx.fillText("⚔ GARDIANUL ⚔",1300,296+bob);
+  ctx.fillStyle="#e6dcff";ctx.font="bold 16px system-ui";ctx.textAlign="center";ctx.fillText(L("⚔ GARDIANUL ⚔","⚔ THE GUARDIAN ⚔"),1300,296+bob);
  }
  // platforms
  G.plats.forEach(pl=>{ctx.fillStyle=arena?"#33244f":"#3d2c22";ctx.fillRect(pl.x,pl.y,pl.w,pl.h);ctx.fillStyle=arena?"#57407f":"#6d5138";ctx.fillRect(pl.x,pl.y,pl.w,5)});
@@ -657,13 +673,13 @@ function updateHUD(){
  $("mpBar").style.width=clamp(me.mp,0,100)+"%";
  $("xpBar").style.width=clamp(me.xp/me.xpNext*100,0,100)+"%";
  $("hpTxt").textContent="❤️ "+Math.ceil(me.hp)+"/"+me.maxhp+" · 🔵 "+Math.floor(me.mp);
- $("potTxt").textContent=me.potions;$("atkTxt").textContent=atkOf(me)+" ("+WT[me.wt].n+"/"+AT[me.at].n+")";
- $("hudLvl").textContent=me.lvl;$("hudGear").textContent=WT[me.wt].n+" · "+AT[me.at].n;
+ $("potTxt").textContent=me.potions;$("atkTxt").textContent=atkOf(me)+" ("+wtName(me.wt)+"/"+atName(me.at)+")";
+ $("hudLvl").textContent=me.lvl;$("hudGear").textContent=wtName(me.wt)+" · "+atName(me.at);
  $("aliveTxt").textContent=G.players.filter(p=>p.alive).length;
  const tm=$("timer");
- if(G.phase==="loot"){const s=Math.max(0,Math.ceil(G.timer));tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");tm.className=s<=10?"flash":"";$("phaseTxt").textContent="FAZA DE LOOT"}
- else if(G.phase==="guardian"){tm.textContent="⚔️";tm.className="";$("phaseTxt").textContent="GARDIANUL VORBEȘTE…"}
- else{tm.textContent="💀";tm.className="";$("phaseTxt").textContent="LUPTĂ PÂNĂ LA MOARTE"}
+ if(G.phase==="loot"){const s=Math.max(0,Math.ceil(G.timer));tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");tm.className=s<=10?"flash":"";$("phaseTxt").textContent=L("FAZA DE LOOT","LOOT PHASE")}
+ else if(G.phase==="guardian"){tm.textContent="⚔️";tm.className="";$("phaseTxt").textContent=L("GARDIANUL VORBEȘTE…","THE GUARDIAN SPEAKS…")}
+ else{tm.textContent="💀";tm.className="";$("phaseTxt").textContent=L("LUPTĂ PÂNĂ LA MOARTE","FIGHT TO THE DEATH")}
  // skill cooldown overlays on touch buttons
  document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k,ov=b.querySelector(".cd");if(!ov)return;
   const cd=k==="s1"?me.cd1:k==="s2"?me.cd2:0,max=k==="s1"?CHARS[me.charId].s1.cd*60:CHARS[me.charId].s2.cd*60;
@@ -715,18 +731,18 @@ const NET={role:"solo",peer:null,conns:{},hostConn:null,code:null,guests:[],last
 function netErr(m){$("netErr").textContent=m||""}
 function randCode(){const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
 function broadcast(msg){Object.values(NET.conns).forEach(c=>{try{if(c.open)c.send(msg)}catch(e){}})}
-function myJoinData(){return {name:($("pname").value||"Jucător").slice(0,14),charId:selChar,fx:bonusFx(),skin:mySkin}}
+function myJoinData(){return {name:($("pname").value||L("Jucător","Player")).slice(0,14),charId:selChar,fx:bonusFx(),skin:mySkin}}
 function renderLobby(){
  const list=[myJoinData()].concat(NET.guests.map(g=>g.data));
  $("seatCount").textContent=list.length+"/10";
- $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(CHARS[g.charId].name)+"</span></div>").join("")+Array.from({length:Math.max(0,10-list.length)},()=>"<div class='seat' style='opacity:.5'><span>Loc liber</span><span>🤖 bot la start</span></div>").join("");
+ $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(cName(CHARS[g.charId]))+"</span></div>").join("")+Array.from({length:Math.max(0,10-list.length)},()=>"<div class='seat' style='opacity:.5'><span>"+L("Loc liber","Empty seat")+"</span><span>"+L("🤖 bot la start","🤖 bot at start")+"</span></div>").join("");
  $("lobby").classList.remove("hidden");
  $("btnStart").classList.toggle("hidden",NET.role!=="host");
 }
 function hostCreate(){
- if(!navigator.onLine){netErr("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.");return}
- if(typeof Peer==="undefined"){netErr("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.");return}
- netErr("Se creează camera…");
+ if(!navigator.onLine){netErr(L("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.","No internet connection — ONLINE mode won't work. SOLO works."));return}
+ if(typeof Peer==="undefined"){netErr(L("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.","The network didn't load. Check your internet or play SOLO."));return}
+ netErr(L("Se creează camera…","Creating the room…"));
  NET.code=randCode();NET.role="host";NET.guests=[];
  NET.peer=new Peer("stick6-"+NET.code);
  NET.peer.on("open",()=>{netErr("");$("roomCode").textContent=NET.code;renderLobby();
@@ -735,23 +751,23 @@ function hostCreate(){
    conn.on("open",()=>{NET.conns[conn.peer]=conn});
    conn.on("data",msg=>{
      if(msg.t==="join"){
-       if(NET.guests.length>=9){conn.send({t:"error",msg:"Camera este plină (10/10)."});setTimeout(()=>conn.close(),300);return}
+       if(NET.guests.length>=9){conn.send({t:"error",code:"full",msg:"Camera este plină (10/10)."});setTimeout(()=>conn.close(),300);return}
        NET.guests.push({peerId:conn.peer,data:msg.data});renderLobby();
        broadcast({t:"lobby",list:[myJoinData()].concat(NET.guests.map(g=>g.data))});
      }
      if(msg.t==="input"&&G){const p=G.players.find(q=>q.peerId===conn.peer);if(p)p.input=msg.input}
      if(msg.t==="resync"&&G)sendSnapshot();
    });
-   conn.on("close",()=>{delete NET.conns[conn.peer];NET.guests=NET.guests.filter(g=>g.peerId!==conn.peer);renderLobby();if(G)feed("Un jucător a ieșit")});
+   conn.on("close",()=>{delete NET.conns[conn.peer];NET.guests=NET.guests.filter(g=>g.peerId!==conn.peer);renderLobby();if(G)feed(L("Un jucător a ieșit","A player left"))});
  });
- NET.peer.on("error",e=>{netErr("Eroare de rețea: "+(e.type==="unavailable-id"?"cod ocupat, încearcă din nou":e.type))});
+ NET.peer.on("error",e=>{netErr(L("Eroare de rețea: ","Network error: ")+(e.type==="unavailable-id"?L("cod ocupat, încearcă din nou","code taken, try again"):e.type))});
 }
 function guestJoin(code){
- if(!navigator.onLine){netErr("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.");return}
- if(typeof Peer==="undefined"){netErr("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.");return}
+ if(!navigator.onLine){netErr(L("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.","No internet connection — ONLINE mode won't work. SOLO works."));return}
+ if(typeof Peer==="undefined"){netErr(L("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.","The network didn't load. Check your internet or play SOLO."));return}
  code=(code||"").trim().toUpperCase();
- if(code.length!==5){netErr("Codul trebuie să aibă 5 caractere.");return}
- netErr("Se conectează…");NET.role="guest";NET.code=code;
+ if(code.length!==5){netErr(L("Codul trebuie să aibă 5 caractere.","The code must have 5 characters."));return}
+ netErr(L("Se conectează…","Connecting…"));NET.role="guest";NET.code=code;
  NET.peer=new Peer();
  NET.peer.on("open",()=>{
    const conn=NET.peer.connect("stick6-"+code,{reliable:true});NET.hostConn=conn;
@@ -762,7 +778,7 @@ function guestJoin(code){
        if(now-NET.lastHb>10000){clearInterval(NET.watch);hostGone()}},1000);});
    conn.on("data",msg=>{
      if(msg.t==="hb"){NET.lastHb=Date.now()}
-     if(msg.t==="error"){netErr(msg.msg);leaveOnline()}
+     if(msg.t==="error"){netErr(msg.code==="full"?L("Camera este plină (10/10).","The room is full (10/10)."):msg.msg);leaveOnline()}
      if(msg.t==="lobby"){NET.guests=msg.list.slice(1).map(d=>({data:d}));renderLobbyGuest(msg.list)}
      if(msg.t==="start")guestStart(msg.roster);
      if(msg.t==="snap"){NET.lastSnap=Date.now();applySnapshot(msg)}
@@ -771,14 +787,14 @@ function guestJoin(code){
    });
    conn.on("close",()=>hostGone());
  });
- NET.peer.on("error",e=>{if(e.type==="peer-unavailable")netErr("Cod greșit sau camera nu mai există.");else netErr("Eroare de rețea: "+e.type)});
+ NET.peer.on("error",e=>{if(e.type==="peer-unavailable")netErr(L("Cod greșit sau camera nu mai există.","Wrong code or the room no longer exists."));else netErr(L("Eroare de rețea: ","Network error: ")+e.type)});
 }
 function renderLobbyGuest(list){
  $("seatCount").textContent=list.length+"/10";
- $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(CHARS[g.charId].name)+"</span></div>").join("");
- $("lobby").classList.remove("hidden");$("btnStart").classList.add("hidden");netErr("Conectat! Așteaptă ca gazda să dea START…");
+ $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(cName(CHARS[g.charId]))+"</span></div>").join("");
+ $("lobby").classList.remove("hidden");$("btnStart").classList.add("hidden");netErr(L("Conectat! Așteaptă ca gazda să dea START…","Connected! Wait for the host to press START…"));
 }
-function hostGone(){if(!G||G.over){netErr("Gazda s-a deconectat. Camera s-a închis.")}else{netErr("Conexiunea cu gazda s-a pierdut.");toast("Gazda s-a deconectat")}leaveOnline(true)}
+function hostGone(){if(!G||G.over){netErr(L("Gazda s-a deconectat. Camera s-a închis.","The host disconnected. The room has closed."))}else{netErr(L("Conexiunea cu gazda s-a pierdut.","The connection to the host was lost."));toast(L("Gazda s-a deconectat","The host disconnected"))}leaveOnline(true)}
 function leaveOnline(keepGame){
  clearInterval(NET.watch);clearInterval(NET.hbTimer);
  try{if(NET.peer)NET.peer.destroy()}catch(e){}
@@ -822,16 +838,76 @@ function applySnapshot(m){
  G.phase=m.phase;G.timer=m.timer;G.loots=m.loots||G.loots;
  G.projs=(m.projs||[]).map(p=>({x:p.x,y:p.y,c:p.c,r:p.r,vx:0,vy:0,life:2,owner:null,dmg:0}));
  if(m.phase!=="loot"&&G.plats!==ARENA_PLAT&&(m.phase==="fight"||m.phase==="guardian")){G.plats=ARENA_PLAT;G.worldW=ARENA_W;
-   if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent="Doar unul poate fi învingător.";setTimeout(()=>{if(G)$("bannerLine").textContent="LUPTAȚI!"},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}}
+   if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.");setTimeout(()=>{if(G)$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!")},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}}
  m.players.forEach((s,i)=>{const p=G.players[i];if(!p)return;
    if(p===G.me){p.x+=(s.x-p.x)*0.4;p.y+=(s.y-p.y)*0.4}
    else{p.x=s.x;p.y=s.y;p.vx=s.vx}
    p.face=s.face;p.hp=s.hp;p.maxhp=s.maxhp;p.mp=s.mp;p.lvl=s.lvl;p.xp=s.xp;p.xpNext=s.xpNext;p.alive=s.alive;p.wt=s.wt;p.at=s.at;p.potions=s.potions;p.cd1=s.cd1;p.cd2=s.cd2;p.animT=s.animT;p.swingT=s.swingT;p.hurtT=s.hurtT;p.shieldT=s.shieldT;p.freezeT=s.freezeT;p.kills=s.kills;p.atkMul=s.atkMul;});
  if(m.over&&!G.over){G.over=true;G.winner=m.winner>=0?G.players[m.winner]:null;setTimeout(showEnd,600)}
 }
+/* ---------- LANGUAGE SWITCH ---------- */
+const HOWTO_EN="<li><b>Phase 1 — LOOT (3:00):</b> run through the ruins and collect swords, armour, medieval weapons and potions. A better weapon or armour equips automatically. Tiers: Wood → Iron → Steel → Gold. Fighting is locked in this phase — loot and XP only!</li>"
++"<li><b>The Teleport:</b> at 0:00 every player is teleported into a HUGE arena, like in Welcome to 6: dark paving, fog, and behind you the Bloody Gates with the «6» sign, guarded by the giant Guardian, who speaks the law: <i>“Only one can be a winner.”</i> You have room to run, jump and fight on platforms at every height.</li>"
++"<li><b>Visible gear:</b> the sword, axe, spear, bow, daggers, mace or staff show in the fighter's hand, and the helmet and breastplate on the body — wood looks like wood, steel shines, and gold GLOWS. You can see everyone's gear at a glance.</li>"
++"<li><b>Phase 2 — FIGHT TO THE DEATH:</b> free-for-all, every stick for himself. The last stick standing wins <b>+20 🪙 Victory Tokens</b>. The dead become ghosts and watch the match.</li>"
++"<li><b>Bars:</b> ❤️ Health (HP) · 🔵 Mana (skills cost mana, it regenerates) · ⭐ XP + Level (from loot, hits and kills; level-up = +HP and +attack).</li>"
++"<li><b>Widescreen only:</b> the game is played only in landscape. On a phone, rotate the screen sideways — in portrait the game pauses.</li>"
++"<li><b>Phone controls (landscape):</b> left: <b>analogue stick</b> — drag it to move; push a little = walk, push hard = run. Right: ⬆ jump (twice = double jump), ⚔️ attack, 1 / 2 skills, 🧪 potion. No arrow buttons.</li>"
++"<li><b>PC controls:</b> <span class=\"kbd\">A</span>/<span class=\"kbd\">D</span> or arrow keys = move · <span class=\"kbd\">W</span>/<span class=\"kbd\">Space</span> = jump · <span class=\"kbd\">J</span> = attack · <span class=\"kbd\">K</span> = skill 1 · <span class=\"kbd\">L</span> = skill 2 · <span class=\"kbd\">H</span> = potion.</li>"
++"<li><b>Shop:</b> with Victory Tokens you buy skins and permanent bonuses (up to 3 active bonuses at once). Your bonuses apply online too.</li>";
+let _howtoRO=null;
+function S(id,txt){const e=$(id);if(e)e.textContent=txt}
+function SH(id,html){const e=$(id);if(e)e.innerHTML=html}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.title=L("Sticks and Swords — Creat de 6IX","Sticks and Swords — Created by 6IX");
+ const lr=$("langRo"),le=$("langEn");if(lr)lr.classList.toggle("on",!EN());if(le)le.classList.toggle("on",EN());
+ SH("rotTitle",L("Rotește telefonul<br/>pentru a juca","Rotate your phone<br/>to play"));
+ SH("rotText",L("Sticks and Swords se joacă doar <b style=\"color:var(--text)\">widescreen</b> — întoarce telefonul pe orizontală (landscape). Jocul e în pauză cât timp ecranul e pe verticală.","Sticks and Swords is played only in <b style=\"color:var(--text)\">widescreen</b> — turn your phone sideways (landscape). The game stays paused while the screen is in portrait."));
+ S("rotHint",L("↻ Landscape · Ecran lat","↻ Landscape · Wide screen"));
+ S("menuSub",L("10 luptători. 3 minute de loot. Un singur învingător.","10 fighters. 3 minutes of loot. Only one winner."));
+ S("wideBadge",L("▭ Doar widescreen","▭ Widescreen only"));
+ S("nameLabel",L("Numele tău","Your name"));
+ S("tokLabel",L("Jetoane Victorie","Victory Tokens"));
+ S("chooseLabel",L("Alege-ți luptătorul","Choose your fighter"));
+ S("chooseNote",L("(mai mulți jucători pot alege același personaj — vă deosebiți după nume și inelul colorat)","(several players can pick the same character — you are told apart by name and the coloured ring)"));
+ S("btnSolo",L("▶ JOACĂ SOLO (tu + 9 boți)","▶ PLAY SOLO (you + 9 bots)"));
+ S("btnShop",L("🛒 Magazin","🛒 Shop"));
+ S("btnCreate",L("🌐 Creează cameră online","🌐 Create online room"));
+ S("btnJoin",L("Intră","Join"));
+ S("roomCodeLabel",L("Cod cameră:","Room code:"));
+ S("seatsLabel",L("Locuri:","Seats:"));
+ S("btnStart",L("START MECI (gazda)","START MATCH (host)"));
+ S("btnLeave",L("Părăsește","Leave"));
+ S("lobbyNote",L("Locurile goale sunt ocupate automat de boți la start. Până la 10 jucători în total.","Empty seats are filled automatically by bots at the start. Up to 10 players in total."));
+ S("howtoTitle",L("Cum se joacă","How to play"));
+ const hl=$("howtoList");if(hl){if(_howtoRO===null)_howtoRO=hl.innerHTML;hl.innerHTML=EN()?HOWTO_EN:_howtoRO}
+ S("shopTitle",L("🛒 Magazin","🛒 Shop"));
+ S("btnShopBack",L("← Înapoi","← Back"));
+ S("shopSubPre",L("Câștigă +20 🪙 la fiecare victorie. Bonusuri active: ","Win +20 🪙 for every victory. Active bonuses: "));
+ SH("skinsTitle",L("🎨 Skinuri și nebunii <small style=\"color:var(--muted)\">(doar aspect)</small>","🎨 Skins &amp; extras <small style=\"color:var(--muted)\">(looks only)</small>"));
+ SH("bonusesTitle",L("⚡ Bonusuri <small style=\"color:var(--muted)\">(cu efect real în meci, max. 3 echipate)</small>","⚡ Bonuses <small style=\"color:var(--muted)\">(real effect in the match, max. 3 equipped)</small>"));
+ S("lvlLabel",L("Nv.","Lv."));
+ S("aliveLabel",L("În viață:","Alive:"));
+ S("btnQuit",L("Ieși","Quit"));
+ S("bannerWho",L("⚔️ GARDIANUL ARENEI ⚔️","⚔️ THE ARENA GUARDIAN ⚔️"));
+ S("jumpLbl",L("SALT","JUMP"));
+ S("btnAgain",L("Joacă din nou","Play again"));
+ S("btnMenu",L("Meniu","Menu"));
+ S("footerTxt",L("Creat de 6IX · © 2026 6IX","Created by 6IX · © 2026 6IX"));
+ const jc=$("joinCode");if(jc)jc.placeholder=L("COD","CODE");
+ const st=$("stick");if(st)st.setAttribute("aria-label",L("Stick analog de mișcare","Analogue movement stick"));
+ const tc=$("touch");if(tc)tc.setAttribute("aria-label",L("Controale tactile landscape","Landscape touch controls"));
+ document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k;b.setAttribute("aria-label",k==="jump"?L("Salt","Jump"):k==="pot"?L("Poțiune","Potion"):k==="s1"?L("Abilitate 1","Skill 1"):k==="s2"?L("Abilitate 2","Skill 2"):L("Atac","Attack"))});
+ if(typeof renderChars==="function")renderChars();
+ if(typeof renderShop==="function")renderShop();
+ const lb=$("lobby");if(lb&&!lb.classList.contains("hidden")&&(NET.role==="host"||NET.role==="guest"))renderLobby();
+ if(G)updateHUD();
+}
+function setLang(l){lang=l==="en"?"en":"ro";LS.set("sa_lang",lang);applyLang()}
 /* ---------- WIRING ---------- */
 function soloRoster(){
- const me=myJoinData();const roster=[{name:me.name||"Jucător",charId:me.charId,ring:0,isBot:false,fx:me.fx,skin:me.skin,peerId:"me"}];
+ const me=myJoinData();const roster=[{name:me.name||L("Jucător","Player"),charId:me.charId,ring:0,isBot:false,fx:me.fx,skin:me.skin,peerId:"me"}];
  for(let i=1;i<10;i++)roster.push({name:BOTNAMES[(i-1)%BOTNAMES.length],charId:Math.floor(Math.random()*10),ring:i%10,isBot:true,fx:{hp:1,spd:1,atk:1,mpRegen:1,def:1},skin:"none",peerId:null});
  return roster;
 }
@@ -845,13 +921,15 @@ $("btnShopBack").onclick=()=>{$("shop").classList.add("hidden");$("menu").classL
 $("btnMute").onclick=()=>{muted=!muted;$("btnMute").textContent=muted?"🔇":"🔊"};
 $("btnQuit").onclick=()=>quitToMenu();
 $("btnMenu").onclick=()=>quitToMenu();
-$("btnAgain").onclick=()=>{if(G&&G.online&&NET.role==="host"){$("endScreen").classList.add("hidden");startMatch(buildRoster(),true)}else if(G&&G.online){toast("Așteaptă ca gazda să repornească meciul")}else startMatch(soloRoster(),false)};
+$("btnAgain").onclick=()=>{if(G&&G.online&&NET.role==="host"){$("endScreen").classList.add("hidden");startMatch(buildRoster(),true)}else if(G&&G.online){toast(L("Așteaptă ca gazda să repornească meciul","Wait for the host to restart the match"))}else startMatch(soloRoster(),false)};
 function quitToMenu(){G=null;$("gameWrap").classList.add("hidden");$("menu").classList.remove("hidden");if(NET.role==="guest"||NET.role==="host")leaveOnline();renderChars();refreshTokens()}
 $("pname").value=LS.get("sa_name","6IX");
 $("pname").addEventListener("change",()=>LS.set("sa_name",$("pname").value));
-bindInput();renderChars();renderShop();refreshTokens();
+$("langRo").onclick=()=>setLang("ro");
+$("langEn").onclick=()=>setLang("en");
+bindInput();renderChars();renderShop();refreshTokens();applyLang();
 addEventListener("online",()=>netErr(""));
-addEventListener("offline",()=>{if(NET.role!=="solo")netErr("Nu ai conexiune la internet")});
+addEventListener("offline",()=>{if(NET.role!=="solo")netErr(L("Nu ai conexiune la internet","No internet connection"))});
 </script>
 </body>
 </html>
