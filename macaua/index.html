@@ -53,6 +53,10 @@
       .navbtn:active{ transform:translateY(1px) scale(.97); }
       .navbtn.on{ background:linear-gradient(180deg,#ffd97a,#e9b84a 55%,#cf942f); color:#231a05; border-color:#8a6420; box-shadow:inset 0 1px 0 rgba(255,255,255,.65), 0 3px 8px rgba(0,0,0,.4); }
       #muteBtn{ font-size:1.05rem; padding:.3rem .6rem; }
+      .langtoggle{ display:inline-flex; border:1px solid rgba(217,164,65,.6); border-radius:999px; overflow:hidden; margin-left:.2rem; }
+      .langtoggle button{ background:rgba(255,255,255,.06); color:var(--ink); border:0; padding:.38rem .65rem; font-weight:900; font-size:.85rem; cursor:pointer; min-height:2.25rem; }
+      .langtoggle button.on{ background:linear-gradient(180deg,#ffd97a,#cf942f); color:#231a05; }
+      .langtoggle button + button{ border-left:1px solid rgba(217,164,65,.5); }
 
       main{ max-width:1180px; margin:0 auto; padding:.7rem .7rem 2rem; }
       .screen{ display:none; }
@@ -63,7 +67,7 @@
       .gold{ color:var(--gold-bright); }
 
       /* ---------- Home (casino lobby) ---------- */
-      .hero{ position:relative; text-align:center; padding:1.4rem .5rem .4rem; }
+      .hero{ position:relative; text-align:center; padding:1.4rem .5rem .4rem; overflow:hidden; }
       .hero::before{ /* warm light pool over the lobby */
         content:""; position:absolute; left:50%; top:-30px; transform:translateX(-50%);
         width:min(680px,120%); height:340px; pointer-events:none;
@@ -571,14 +575,15 @@
   </head>
   <body>
     <header class="topbar">
-      <div class="brand">MACAUA<small>JOC DE CĂRȚI ROMÂNESC</small></div>
+      <div class="brand">MACAUA<small data-i18n="brand_sub">JOC DE CĂRȚI ROMÂNESC</small></div>
       <nav class="mainnav">
-        <button class="navbtn" data-nav="home">Joacă</button>
+        <button class="navbtn" data-nav="home" data-i18n="nav_play">Joacă</button>
         <button class="navbtn" data-nav="online">Online</button>
-        <button class="navbtn" data-nav="champ">Campionat</button>
-        <button class="navbtn" data-nav="rules">Cum se joacă</button>
-        <button class="navbtn" data-nav="board">Clasament</button>
-        <button class="navbtn" id="muteBtn" title="Sunet pornit/oprit" aria-label="Sunet pornit sau oprit">🔊</button>
+        <button class="navbtn" data-nav="champ" data-i18n="nav_champ">Campionat</button>
+        <button class="navbtn" data-nav="rules" data-i18n="nav_rules">Cum se joacă</button>
+        <button class="navbtn" data-nav="board" data-i18n="nav_board">Clasament</button>
+        <button class="navbtn" id="muteBtn" title="Sunet pornit/oprit" aria-label="Sound on or off">🔊</button>
+        <span class="langtoggle" role="group" aria-label="Language / Limbă"><button type="button" id="langRo" class="on">RO</button><button type="button" id="langEn">EN</button></span>
       </nav>
     </header>
 
@@ -601,64 +606,64 @@
           <div class="ambcard am3" aria-hidden="true"><span>7</span><span class="fs">♣</span></div>
           <h1>MACAUA</h1>
           <div class="suits"><span class="b">♠</span><span class="r">♥</span><span class="b">♣</span><span class="r">♦</span></div>
-          <p>Clasicul joc românesc de cărți: scapă primul de toate cărțile, strigă <b>MACAOA!</b> la ultima carte și lasă-i pe ceilalți cu punctele de penalizare. Joacă singur contra adversarilor, sau la masă cu prietenii, pe același telefon.</p>
+          <p data-i18n-html="hero_text">Clasicul joc românesc de cărți: scapă primul de toate cărțile, strigă <b>MACAOA!</b> la ultima carte și lasă-i pe ceilalți cu punctele de penalizare. Joacă singur contra adversarilor, sau la masă cu prietenii, pe același telefon.</p>
         </div>
-        <h2 style="text-align:center;margin:.6rem 0 0;">Alege dificultatea și intră la masă</h2>
+        <h2 style="text-align:center;margin:.6rem 0 0;" data-i18n="choose_diff">Alege dificultatea și intră la masă</h2>
         <div class="diffgrid" id="diffGrid">
           <button class="diffcard" data-diff="usor">
             <div class="faces">😌</div>
-            <h3>Ușor</h3>
-            <p>Adversari relaxați: joacă aproape la întâmplare, uită cărți bune în mână și își irosesc Jokerii devreme. Perfect ca să înveți jocul.</p>
+            <h3 data-i18n="diff_easy">Ușor</h3>
+            <p data-i18n="diff_easy_desc">Adversari relaxați: joacă aproape la întâmplare, uită cărți bune în mână și își irosesc Jokerii devreme. Perfect ca să înveți jocul.</p>
           </button>
           <button class="diffcard sel" data-diff="mediu">
             <div class="faces">😐</div>
-            <h3>Mediu</h3>
-            <p>Joacă corect și calculat: scapă întâi de cărțile grele, răspunde la atacuri și te lovește când ai puține cărți. O masă cinstită.</p>
+            <h3 data-i18n="diff_med">Mediu</h3>
+            <p data-i18n="diff_med_desc">Joacă corect și calculat: scapă întâi de cărțile grele, răspunde la atacuri și te lovește când ai puține cărți. O masă cinstită.</p>
           </button>
           <button class="diffcard" data-diff="greu">
             <div class="faces">😈</div>
-            <h3>Greu</h3>
-            <p>Numără fiecare carte aruncată, îți ține minte slăbiciunile pe culori și își descarcă toate atacurile exact când ești la 2–3 cărți. Fără milă.</p>
+            <h3 data-i18n="diff_hard">Greu</h3>
+            <p data-i18n="diff_hard_desc">Numără fiecare carte aruncată, îți ține minte slăbiciunile pe culori și își descarcă toate atacurile exact când ești la 2–3 cărți. Fără milă.</p>
           </button>
         </div>
         <div style="text-align:center;">
-          <button class="bigbtn" id="startQuickBtn">🎴 Începe meciul (singur, contra roboților)</button>
+          <button class="bigbtn" id="startQuickBtn" data-i18n="start_quick">🎴 Începe meciul (singur, contra roboților)</button>
         </div>
         <div class="tablebox">
-          <h3>👥 La masă — 2, 3 sau 4 jucători, același telefon</h3>
-          <p>Pune telefonul <b>plat pe masă</b>, fiecare jucător stă pe o latură. Fiecare își vede mâna și butoanele pe latura lui, <b>rotite spre el</b> — adversarul de vizavi le vede cu susul în jos, exact ca la masa reală. Pachetul și cartea de pe masă rămân în centru, pentru toată lumea. Fără dat telefonul din mână în mână, fără ecrane de acoperire.</p>
+          <h3 data-i18n="table_title">👥 La masă — 2, 3 sau 4 jucători, același telefon</h3>
+          <p data-i18n-html="table_desc">Pune telefonul <b>plat pe masă</b>, fiecare jucător stă pe o latură. Fiecare își vede mâna și butoanele pe latura lui, <b>rotite spre el</b> — adversarul de vizavi le vede cu susul în jos, exact ca la masa reală. Pachetul și cartea de pe masă rămân în centru, pentru toată lumea. Fără dat telefonul din mână în mână, fără ecrane de acoperire.</p>
           <div class="tcountgrid" id="tcountGrid">
-            <button class="tcount sel" data-tcount="2">2<small>JUCĂTORI</small></button>
-            <button class="tcount" data-tcount="3">3<small>JUCĂTORI</small></button>
-            <button class="tcount" data-tcount="4">4<small>JUCĂTORI</small></button>
+            <button class="tcount sel" data-tcount="2">2<small data-i18n="players_word">JUCĂTORI</small></button>
+            <button class="tcount" data-tcount="3">3<small data-i18n="players_word">JUCĂTORI</small></button>
+            <button class="tcount" data-tcount="4">4<small data-i18n="players_word">JUCĂTORI</small></button>
           </div>
           <div style="text-align:center;">
-            <button class="bigbtn" id="startTableBtn">🪑 Așază-te la masă</button>
+            <button class="bigbtn" id="startTableBtn" data-i18n="start_table">🪑 Așază-te la masă</button>
           </div>
-          <p style="margin:.6rem auto 0;font-size:.82rem;">Jucătorul 1 jos · Jucătorul 2 vizavi (sus, rotit 180°) · la 3–4 jucători, ceilalți pe laturile stânga și dreapta, fiecare rotit spre exterior.</p>
+          <p style="margin:.6rem auto 0;font-size:.82rem;" data-i18n="table_note">Jucătorul 1 jos · Jucătorul 2 vizavi (sus, rotit 180°) · la 3–4 jucători, ceilalți pe laturile stânga și dreapta, fiecare rotit spre exterior.</p>
         </div>
         <div class="tablebox">
-          <h3>🌐 Online — fiecare pe telefonul lui, de oriunde</h3>
-          <p>Gazda creează o cameră și primește un <b>cod de 5 caractere</b>; prietenii intră cu codul de pe telefoanele lor și toată lumea stă la aceeași masă, fiecare cu cărțile lui, fiecare pe latura lui. 2–4 jucători, iar locurile libere pot fi umplute de roboți. E nevoie de conexiune la internet.</p>
+          <h3 data-i18n="online_box_title">🌐 Online — fiecare pe telefonul lui, de oriunde</h3>
+          <p data-i18n-html="online_box_desc">Gazda creează o cameră și primește un <b>cod de 5 caractere</b>; prietenii intră cu codul de pe telefoanele lor și toată lumea stă la aceeași masă, fiecare cu cărțile lui, fiecare pe latura lui. 2–4 jucători, iar locurile libere pot fi umplute de roboți. E nevoie de conexiune la internet.</p>
           <div style="text-align:center;">
-            <button class="bigbtn" id="goOnlineBtn">🌐 Joacă online</button>
+            <button class="bigbtn" id="goOnlineBtn" data-i18n="go_online">🌐 Joacă online</button>
           </div>
         </div>
         <div class="homecards">
           <div class="homecard">
-            <h3>🏆 Campionat</h3>
+            <h3 data-i18n="home_champ_title">🏆 Campionat</h3>
             <p id="champTeaser">Urcă scara de 5 runde, de la mesele ușoare până la Finală. Fiecare rundă câștigată aduce puncte bonus.</p>
-            <button class="ghostbtn" data-nav="champ">Vezi campionatul</button>
+            <button class="ghostbtn" data-nav="champ" data-i18n="home_champ_btn">Vezi campionatul</button>
           </div>
           <div class="homecard">
-            <h3>📖 Cum se joacă</h3>
-            <p>Regulile complete, pe înțelesul tuturor: cărțile speciale, atacurile care se adună, regula MACAOA! și punctajul.</p>
-            <button class="ghostbtn" data-nav="rules">Citește regulile</button>
+            <h3 data-i18n="home_rules_title">📖 Cum se joacă</h3>
+            <p data-i18n="home_rules_desc">Regulile complete, pe înțelesul tuturor: cărțile speciale, atacurile care se adună, regula MACAOA! și punctajul.</p>
+            <button class="ghostbtn" data-nav="rules" data-i18n="home_rules_btn">Citește regulile</button>
           </div>
           <div class="homecard">
-            <h3>📊 Clasament</h3>
+            <h3 data-i18n="home_board_title">📊 Clasament</h3>
             <p id="boardTeaser">Victoriile, punctele și recordurile tale, salvate pe acest dispozitiv.</p>
-            <button class="ghostbtn" data-nav="board">Vezi clasamentul</button>
+            <button class="ghostbtn" data-nav="board" data-i18n="home_board_btn">Vezi clasamentul</button>
           </div>
         </div>
       </section>
@@ -666,10 +671,10 @@
       <!-- ============ GAME ============ -->
       <section id="screen-game" class="screen">
         <div class="tablebar">
-          <span class="badge" id="gameModeBadge">Meci rapid</span>
+          <span class="badge" id="gameModeBadge" data-i18n="badge_quick">Meci rapid</span>
           <span class="badge" id="gameDiffBadge">Dificultate: Mediu</span>
           <span class="spacer"></span>
-          <button class="ghostbtn" id="quitGameBtn">Părăsește masa</button>
+          <button class="ghostbtn" id="quitGameBtn" data-i18n="quit_table">Părăsește masa</button>
         </div>
         <div class="rail">
           <div class="felt" id="felt">
@@ -681,17 +686,17 @@
             <div id="seat2" class="seat seat-top"></div>
             <div id="seat1" class="seat seat-left"></div>
             <div class="center">
-              <div class="turntext" id="turnText">Se împart cărțile…</div>
+              <div class="turntext" id="turnText" data-i18n="dealing">Se împart cărțile…</div>
               <div class="banner attack" id="attackBanner"></div>
               <div class="banner skipb" id="skipBanner"></div>
               <div class="piles">
                 <div class="pilebox">
-                  <div class="drawpile" id="drawPile" title="Pachetul de tras"></div>
-                  <div class="pilelabel">De tras</div>
+                  <div class="drawpile" id="drawPile" title="Pachetul de tras" data-i18n-title="pile_draw"></div>
+                  <div class="pilelabel" data-i18n="pile_draw">De tras</div>
                 </div>
                 <div class="pilebox">
                   <div class="discardstack" id="discardPile"></div>
-                  <div class="pilelabel">Pe masă</div>
+                  <div class="pilelabel" data-i18n="pile_table">Pe masă</div>
                 </div>
               </div>
               <div class="suitmarker" id="suitMarker"></div>
@@ -703,59 +708,59 @@
         <div class="controls" id="controls">
           <button class="ctlbtn primary" id="playBtn">Pune cărțile selectate</button>
           <button class="ctlbtn" id="drawBtn">Trage o carte</button>
-          <button class="ctlbtn" id="endTurnBtn" style="display:none;">Termină tura</button>
-          <button class="ctlbtn" id="skipBtn" style="display:none;">Stai o tură</button>
+          <button class="ctlbtn" id="endTurnBtn" style="display:none;" data-i18n="btn_end">Termină tura</button>
+          <button class="ctlbtn" id="skipBtn" style="display:none;" data-i18n="btn_skip">Stai o tură</button>
           <button class="ctlbtn" id="macaoaBtn">📣 MACAOA!<span id="macaoaBar"></span></button>
         </div>
         <div class="hintline" id="hintLine"></div>
-        <div class="logwrap"><h4>Jurnalul mesei</h4><div id="log"></div></div>
+        <div class="logwrap"><h4 data-i18n="log_title">Jurnalul mesei</h4><div id="log"></div></div>
       </section>
 
       <!-- ============ ONLINE ============ -->
       <section id="screen-online" class="screen">
         <div class="panel">
-          <h2>🌐 Macaua online — fiecare pe telefonul lui</h2>
-          <p>Nu mai trebuie să stați în jurul aceluiași telefon: gazda creează o cameră și primește un <b>cod</b>, prietenii intră cu codul de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile — exact aceleași ca la masă: 54 de cărți, atacuri care se adună, 7 anulează, 4 = stai o tură, MACAOA! la ultima carte. În cameră și în timpul meciului, butonul <b>💬 Chat</b> din colțul ecranului deschide chatul scris și chatul vocal cu microfon, ca să vorbiți între voi ca la masa adevărată.</p>
-          <div id="onlineOffline" class="onlineoff" style="display:none;">📡 Nu ai conexiune la internet acum. Modul online are nevoie de internet — celelalte moduri (singur, campionat, la masă) merg perfect și fără.</div>
+          <h2 data-i18n="online_title">🌐 Macaua online — fiecare pe telefonul lui</h2>
+          <p data-i18n-html="online_desc">Nu mai trebuie să stați în jurul aceluiași telefon: gazda creează o cameră și primește un <b>cod</b>, prietenii intră cu codul de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile — exact aceleași ca la masă: 54 de cărți, atacuri care se adună, 7 anulează, 4 = stai o tură, MACAOA! la ultima carte. În cameră și în timpul meciului, butonul <b>💬 Chat</b> din colțul ecranului deschide chatul scris și chatul vocal cu microfon, ca să vorbiți între voi ca la masa adevărată.</p>
+          <div id="onlineOffline" class="onlineoff" style="display:none;" data-i18n="online_offline">📡 Nu ai conexiune la internet acum. Modul online are nevoie de internet — celelalte moduri (singur, campionat, la masă) merg perfect și fără.</div>
           <div id="onlineMain">
-            <label class="fld">Numele tău la masă
-              <input id="onlineName" class="txtin" type="text" maxlength="14" placeholder="ex.: Marian" autocomplete="off" />
+            <label class="fld"><span data-i18n="your_name">Numele tău la masă</span>
+              <input id="onlineName" class="txtin" type="text" maxlength="14" placeholder="ex.: Marian" data-i18n-ph="name_ph" autocomplete="off" />
             </label>
             <div class="onlinecols">
               <div class="onlinecard">
-                <h3>👑 Creează o cameră</h3>
-                <p>Primești un cod de 5 caractere pe care îl spui prietenilor. Tu apeși Start când toată lumea e înăuntru.</p>
-                <div class="fld" style="margin-bottom:.2rem;">Locuri la masă</div>
+                <h3 data-i18n="create_title">👑 Creează o cameră</h3>
+                <p data-i18n="create_desc">Primești un cod de 5 caractere pe care îl spui prietenilor. Tu apeși Start când toată lumea e înăuntru.</p>
+                <div class="fld" style="margin-bottom:.2rem;" data-i18n="seats_label">Locuri la masă</div>
                 <div class="tcountgrid" id="seatCountGrid" style="justify-content:flex-start;margin:.2rem 0 .6rem;">
                   <button class="tcount small" data-scount="2" type="button">2</button>
                   <button class="tcount small" data-scount="3" type="button">3</button>
                   <button class="tcount small sel" data-scount="4" type="button">4</button>
                 </div>
-                <div class="fld" style="margin-bottom:.2rem;">Locurile libere</div>
+                <div class="fld" style="margin-bottom:.2rem;" data-i18n="fill_label">Locurile libere</div>
                 <div class="fillrow">
-                  <button class="ghostbtn on" id="fillYes" type="button">🤖 Le umplu roboții</button>
-                  <button class="ghostbtn" id="fillNo" type="button">Doar oameni</button>
+                  <button class="ghostbtn on" id="fillYes" type="button" data-i18n="fill_yes">🤖 Le umplu roboții</button>
+                  <button class="ghostbtn" id="fillNo" type="button" data-i18n="fill_no">Doar oameni</button>
                 </div>
-                <button class="bigbtn" id="createRoomBtn" type="button">Creează cameră</button>
+                <button class="bigbtn" id="createRoomBtn" type="button" data-i18n="create_btn">Creează cameră</button>
               </div>
               <div class="onlinecard">
-                <h3>🚪 Intră cu cod</h3>
-                <p>Un prieten a creat deja o cameră? Scrie codul primit de la el și intră la masă.</p>
-                <label class="fld">Codul camerei
+                <h3 data-i18n="join_title">🚪 Intră cu cod</h3>
+                <p data-i18n="join_desc">Un prieten a creat deja o cameră? Scrie codul primit de la el și intră la masă.</p>
+                <label class="fld"><span data-i18n="join_code_label">Codul camerei</span>
                   <input id="joinCode" class="txtin codein" type="text" maxlength="5" placeholder="•••••" autocomplete="off" />
                 </label>
-                <button class="bigbtn" id="joinRoomBtn" type="button">Intră în cameră</button>
+                <button class="bigbtn" id="joinRoomBtn" type="button" data-i18n="join_btn">Intră în cameră</button>
               </div>
             </div>
             <p class="onlinemsg" id="onlineMsg"></p>
           </div>
           <div id="onlineLobby" style="display:none;">
-            <h3 style="text-align:center;margin-bottom:.2rem;">Camera <span class="roomcode" id="lobbyCode">-----</span></h3>
+            <h3 style="text-align:center;margin-bottom:.2rem;"><span data-i18n="room_word">Camera</span> <span class="roomcode" id="lobbyCode">-----</span></h3>
             <p id="lobbyHint" style="text-align:center;color:var(--ink-dim);"></p>
             <div class="lobbyplayers" id="lobbyPlayers"></div>
             <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
-              <button class="bigbtn" id="lobbyStartBtn" type="button">▶ Start meci</button>
-              <button class="ghostbtn dangerbtn" id="lobbyLeaveBtn" type="button">Părăsește camera</button>
+              <button class="bigbtn" id="lobbyStartBtn" type="button" data-i18n="lobby_start">▶ Start meci</button>
+              <button class="ghostbtn dangerbtn" id="lobbyLeaveBtn" type="button" data-i18n="lobby_leave">Părăsește camera</button>
             </div>
             <p class="onlinemsg" id="lobbyMsg"></p>
           </div>
@@ -765,12 +770,12 @@
       <!-- ============ CHAMPIONSHIP ============ -->
       <section id="screen-champ" class="screen">
         <div class="panel">
-          <h2>🏆 Campionatul de Macaua</h2>
-          <p>Cinci runde, mese din ce în ce mai grele. Câștigi mâna, avansezi. Pierzi, reîncerci aceeași rundă. Fiecare rundă câștigată îți aduce <b>punctele mâinii + un bonus de rundă</b>. Dacă iei și Finala, ești <b class="gold">CAMPION LA MACAUA</b>.</p>
+          <h2 data-i18n="champ_title">🏆 Campionatul de Macaua</h2>
+          <p data-i18n-html="champ_desc">Cinci runde, mese din ce în ce mai grele. Câștigi mâna, avansezi. Pierzi, reîncerci aceeași rundă. Fiecare rundă câștigată îți aduce <b>punctele mâinii + un bonus de rundă</b>. Dacă iei și Finala, ești <b class="gold">CAMPION LA MACAUA</b>.</p>
           <div id="champBanner"></div>
           <div class="ladder" id="ladder"></div>
           <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap;">
-            <button class="ghostbtn dangerbtn" id="resetChampBtn">Resetează campionatul</button>
+            <button class="ghostbtn dangerbtn" id="resetChampBtn" data-i18n="reset_champ">Resetează campionatul</button>
           </div>
         </div>
       </section>
@@ -778,41 +783,41 @@
       <!-- ============ RULES ============ -->
       <section id="screen-rules" class="screen">
         <div class="panel">
-          <h2>📖 Cum se joacă Macaua</h2>
-          <h3>Scopul jocului</h3>
-          <p>Macaua este un joc de „scăpat de cărți". Primul jucător care rămâne fără nicio carte în mână câștigă mâna. Ceilalți primesc puncte de penalizare pentru cărțile rămase, iar câștigătorul ia toate acele puncte. Simplu: scapă de cărți, dar nu oricum — cărțile speciale întorc jocul în orice moment.</p>
-          <h3>Pregătirea</h3>
-          <p>Se joacă în 4 jucători, cu un pachet de <b>54 de cărți</b> (52 obișnuite + Jokerul roșu + Jokerul negru). Fiecare primește câte <b>5 cărți</b>. O carte se întoarce cu fața în sus pe masă — dacă e o carte specială, se îngroapă sub pachet și se întoarce alta. Restul pachetului rămâne ca teanc de tras. Când teancul de tras se termină, cărțile de pe masă (mai puțin cea de deasupra) se amestecă și formează un teanc nou.</p>
-          <h3>Cum decurge o tură</h3>
-          <p>La tura ta, pui o carte care se potrivește cu cea de pe masă prin <b>culoare</b> (♠ ♥ ♦ ♣) sau prin <b>valoare</b> (ex.: orice 9 peste un 9). Poți pune și <b>mai multe cărți de aceeași valoare odată</b> („pe pachețele") — prima dintre ele trebuie să se potrivească. Dacă nu poți sau nu vrei să pui, <b>tragi o carte</b>; dacă tocmai cartea trasă se potrivește, o poți pune imediat sau îți poți încheia tura.</p>
-          <p>După un As sau un Joker, culoarea în vigoare este cea <b>numită de jucător</b>, nu cea tipărită pe carte — urmărește semnul „Culoarea cerută" de lângă teanc.</p>
-          <h3>Cărțile speciale</h3>
+          <h2 data-i18n="rules_title">📖 Cum se joacă Macaua</h2>
+          <h3 data-i18n="rules_goal_t">Scopul jocului</h3>
+          <p data-i18n="rules_goal">Macaua este un joc de „scăpat de cărți". Primul jucător care rămâne fără nicio carte în mână câștigă mâna. Ceilalți primesc puncte de penalizare pentru cărțile rămase, iar câștigătorul ia toate acele puncte. Simplu: scapă de cărți, dar nu oricum — cărțile speciale întorc jocul în orice moment.</p>
+          <h3 data-i18n="rules_prep_t">Pregătirea</h3>
+          <p data-i18n-html="rules_prep">Se joacă în 4 jucători, cu un pachet de <b>54 de cărți</b> (52 obișnuite + Jokerul roșu + Jokerul negru). Fiecare primește câte <b>5 cărți</b>. O carte se întoarce cu fața în sus pe masă — dacă e o carte specială, se îngroapă sub pachet și se întoarce alta. Restul pachetului rămâne ca teanc de tras. Când teancul de tras se termină, cărțile de pe masă (mai puțin cea de deasupra) se amestecă și formează un teanc nou.</p>
+          <h3 data-i18n="rules_turn_t">Cum decurge o tură</h3>
+          <p data-i18n-html="rules_turn1">La tura ta, pui o carte care se potrivește cu cea de pe masă prin <b>culoare</b> (♠ ♥ ♦ ♣) sau prin <b>valoare</b> (ex.: orice 9 peste un 9). Poți pune și <b>mai multe cărți de aceeași valoare odată</b> („pe pachețele") — prima dintre ele trebuie să se potrivească. Dacă nu poți sau nu vrei să pui, <b>tragi o carte</b>; dacă tocmai cartea trasă se potrivește, o poți pune imediat sau îți poți încheia tura.</p>
+          <p data-i18n-html="rules_turn2">După un As sau un Joker, culoarea în vigoare este cea <b>numită de jucător</b>, nu cea tipărită pe carte — urmărește semnul „Culoarea cerută" de lângă teanc.</p>
+          <h3 data-i18n="rules_special_t">Cărțile speciale</h3>
           <div id="rulesSpecials"></div>
-          <h3>Regula MACAOA!</h3>
-          <p>Când o mutare te lasă cu <b>exact o carte</b> în mână, trebuie să strigi <b>„MACAOA!"</b>. În jocul de față ai la dispoziție aproximativ 4 secunde să apeși butonul mare roșu MACAOA!. Dacă nu strigi la timp, tragi <b>5 cărți de pedeapsă</b>. Dacă scapi de toate cărțile, ai câștigat — nu trebuie strigat nimic.</p>
-          <h3>Punctajul (la finalul mâinii)</h3>
-          <p>Fiecare carte rămasă în mână valorează puncte de penalizare: cărțile cu numere = valoarea lor (2–10), <b>As = 1</b>, <b>Valet (J) = 2</b>, <b>Damă (Q) = 3</b>, <b>Popă (K) = 4</b>, <b>7 = 25</b>, <b>Joker = 50</b>. Câștigătorul mâinii primește suma tuturor punctelor de penalizare ale adversarilor. De aceea un 7 sau un Joker prins în mână la final ustură rău!</p>
-          <h3>Modul „La masă" (2–4 jucători, același telefon)</h3>
-          <p>Alege numărul de jucători din ecranul principal și pune telefonul plat pe masă. Fiecare jucător stă pe o latură: mâna lui și butoanele lui (<b>Pune cărțile</b>, <b>Trage o carte</b>, <b>MACAOA!</b>) apar pe latura respectivă, rotite spre el — jos normal, sus rotit la 180°, iar pe laterale rotit spre exterior. Doar jucătorul la rând are cărțile luminate și butoanele active; ceilalți își văd mâna, dar nu pot muta. Regulile, atacurile și punctajul sunt exact aceleași ca în jocul singur. Nu există ecran de trecere a telefonului: fiecare își vede cărțile doar din locul lui, ca la o masă adevărată.</p>
-          <h3>Modul „Online" (fiecare pe telefonul lui)</h3>
-          <p>Din ecranul principal, apasă <b>Joacă online</b>: gazda creează o cameră și primește un cod de 5 caractere, iar ceilalți intră cu codul, de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile pentru toată lumea, iar fiecare jucător își vede mâna jos, pe latura lui. Dacă un jucător se deconectează în timpul meciului, un robot îi ține locul și jocul merge mai departe; dacă se deconectează gazda, meciul se încheie pentru toți. Modul online are nevoie de conexiune la internet.</p>
-          <h3>Un cuvânt despre reguli</h3>
-          <p>Macaua nu are o federație oficială, iar regulile diferă de la o regiune la alta și de la o casă la alta. Varianta din acest joc este cea mai jucată variantă românească online: <b>4 = stai o tură</b>, <b>7 = anulează atacul</b>, <b>Asul și Jokerul schimbă culoarea</b>. În unele zone, 7-le schimbă culoarea și Asul te face să stai o tură — aceea este o variantă diferită, care nu se aplică aici.</p>
-          <div style="text-align:center;margin-top:1rem;"><button class="bigbtn" data-nav="home">Hai la masă!</button></div>
+          <h3 data-i18n="rules_macaoa_t">Regula MACAOA!</h3>
+          <p data-i18n-html="rules_macaoa">Când o mutare te lasă cu <b>exact o carte</b> în mână, trebuie să strigi <b>„MACAOA!"</b>. În jocul de față ai la dispoziție aproximativ 4 secunde să apeși butonul mare roșu MACAOA!. Dacă nu strigi la timp, tragi <b>5 cărți de pedeapsă</b>. Dacă scapi de toate cărțile, ai câștigat — nu trebuie strigat nimic.</p>
+          <h3 data-i18n="rules_score_t">Punctajul (la finalul mâinii)</h3>
+          <p data-i18n-html="rules_score">Fiecare carte rămasă în mână valorează puncte de penalizare: cărțile cu numere = valoarea lor (2–10), <b>As = 1</b>, <b>Valet (J) = 2</b>, <b>Damă (Q) = 3</b>, <b>Popă (K) = 4</b>, <b>7 = 25</b>, <b>Joker = 50</b>. Câștigătorul mâinii primește suma tuturor punctelor de penalizare ale adversarilor. De aceea un 7 sau un Joker prins în mână la final ustură rău!</p>
+          <h3 data-i18n="rules_table_t">Modul „La masă" (2–4 jucători, același telefon)</h3>
+          <p data-i18n-html="rules_table">Alege numărul de jucători din ecranul principal și pune telefonul plat pe masă. Fiecare jucător stă pe o latură: mâna lui și butoanele lui (<b>Pune cărțile</b>, <b>Trage o carte</b>, <b>MACAOA!</b>) apar pe latura respectivă, rotite spre el — jos normal, sus rotit la 180°, iar pe laterale rotit spre exterior. Doar jucătorul la rând are cărțile luminate și butoanele active; ceilalți își văd mâna, dar nu pot muta. Regulile, atacurile și punctajul sunt exact aceleași ca în jocul singur. Nu există ecran de trecere a telefonului: fiecare își vede cărțile doar din locul lui, ca la o masă adevărată.</p>
+          <h3 data-i18n="rules_online_t">Modul „Online" (fiecare pe telefonul lui)</h3>
+          <p data-i18n-html="rules_online">Din ecranul principal, apasă <b>Joacă online</b>: gazda creează o cameră și primește un cod de 5 caractere, iar ceilalți intră cu codul, de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile pentru toată lumea, iar fiecare jucător își vede mâna jos, pe latura lui. Dacă un jucător se deconectează în timpul meciului, un robot îi ține locul și jocul merge mai departe; dacă se deconectează gazda, meciul se încheie pentru toți. Modul online are nevoie de conexiune la internet.</p>
+          <h3 data-i18n="rules_note_t">Un cuvânt despre reguli</h3>
+          <p data-i18n-html="rules_note">Macaua nu are o federație oficială, iar regulile diferă de la o regiune la alta și de la o casă la alta. Varianta din acest joc este cea mai jucată variantă românească online: <b>4 = stai o tură</b>, <b>7 = anulează atacul</b>, <b>Asul și Jokerul schimbă culoarea</b>. În unele zone, 7-le schimbă culoarea și Asul te face să stai o tură — aceea este o variantă diferită, care nu se aplică aici.</p>
+          <div style="text-align:center;margin-top:1rem;"><button class="bigbtn" data-nav="home" data-i18n="rules_cta">Hai la masă!</button></div>
         </div>
       </section>
 
       <!-- ============ LEADERBOARD ============ -->
       <section id="screen-board" class="screen">
         <div class="panel">
-          <h2>📊 Clasamentul tău</h2>
+          <h2 data-i18n="board_title">📊 Clasamentul tău</h2>
           <div class="statgrid" id="statGrid"></div>
-          <h3>Victorii pe dificultate</h3>
+          <h3 data-i18n="board_by_diff">Victorii pe dificultate</h3>
           <div class="statgrid" id="diffStatGrid"></div>
-          <h3>Rezultate în campionat</h3>
+          <h3 data-i18n="board_champ_res">Rezultate în campionat</h3>
           <div id="champResults"></div>
           <div style="margin-top:1rem;">
-            <button class="ghostbtn dangerbtn" id="resetStatsBtn">Șterge clasamentul</button>
+            <button class="ghostbtn dangerbtn" id="resetStatsBtn" data-i18n="reset_stats">Șterge clasamentul</button>
           </div>
         </div>
       </section>
@@ -821,8 +826,8 @@
     <!-- Suit picker -->
     <div class="overlay" id="suitOverlay">
       <div class="modal">
-        <h2>Alege culoarea cerută</h2>
-        <p style="text-align:center;color:var(--ink-dim);margin:.2rem 0 0;">Următorul jucător va trebui să urmeze culoarea aleasă de tine.</p>
+        <h2 data-i18n="suit_title">Alege culoarea cerută</h2>
+        <p style="text-align:center;color:var(--ink-dim);margin:.2rem 0 0;" data-i18n="suit_desc">Următorul jucător va trebui să urmeze culoarea aleasă de tine.</p>
         <div class="suitpick" id="suitPick"></div>
       </div>
     </div>
@@ -838,11 +843,11 @@
     <!-- Confirm -->
     <div class="overlay" id="confirmOverlay">
       <div class="modal">
-        <h2 id="confirmTitle">Ești sigur?</h2>
+        <h2 id="confirmTitle" data-i18n="confirm_title">Ești sigur?</h2>
         <p id="confirmText" style="text-align:center;color:var(--ink-dim);"></p>
         <div class="centerbtns">
-          <button class="ghostbtn" id="confirmNo">Nu, înapoi</button>
-          <button class="bigbtn" id="confirmYes">Da, continuă</button>
+          <button class="ghostbtn" id="confirmNo" data-i18n="confirm_no">Nu, înapoi</button>
+          <button class="bigbtn" id="confirmYes" data-i18n="confirm_yes">Da, continuă</button>
         </div>
       </div>
     </div>
@@ -850,27 +855,27 @@
     <!-- Host disconnected (online) -->
     <div class="overlay" id="hostDownOverlay">
       <div class="modal">
-        <h2>📡 Gazda s-a deconectat</h2>
-        <p style="text-align:center;color:var(--ink-dim);">Legătura cu gazda s-a pierdut, așa că meciul s-a încheiat pentru toată lumea. Cere un cod nou și jucați din nou.</p>
+        <h2 data-i18n="hostdown_title">📡 Gazda s-a deconectat</h2>
+        <p style="text-align:center;color:var(--ink-dim);" data-i18n="hostdown_desc">Legătura cu gazda s-a pierdut, așa că meciul s-a încheiat pentru toată lumea. Cere un cod nou și jucați din nou.</p>
         <div class="centerbtns">
-          <button class="bigbtn" id="hostDownBtn">Înapoi la meniu</button>
+          <button class="bigbtn" id="hostDownBtn" data-i18n="back_menu">Înapoi la meniu</button>
         </div>
       </div>
     </div>
 
     <!-- Chat scris + vocal (doar online) -->
-    <button id="chatFab" type="button" style="display:none;">💬 Chat<span id="chatBadge" style="display:none;">0</span></button>
+    <button id="chatFab" type="button" style="display:none;">💬 <span data-i18n="chat_word">Chat</span><span id="chatBadge" style="display:none;">0</span></button>
     <div id="chatPanel">
-      <div class="chathead"><span>💬 Chat la masă</span><span class="spacer"></span><button id="chatClose" type="button" aria-label="Închide chatul">✕</button></div>
+      <div class="chathead"><span data-i18n="chat_title">💬 Chat la masă</span><span class="spacer"></span><button id="chatClose" type="button" aria-label="Închide chatul">✕</button></div>
       <div class="voicebar">
         <button class="ghostbtn" id="voiceToggle" type="button">🎙️ Pornește vocea</button>
         <button class="ghostbtn" id="voiceMute" type="button" disabled>🔇 Mut</button>
-        <div id="voiceStatus">Vocea e oprită. Pornește-o ca să vorbești cu ceilalți jucători.</div>
+        <div id="voiceStatus" data-i18n="voice_off_status">Vocea e oprită. Pornește-o ca să vorbești cu ceilalți jucători.</div>
       </div>
       <div id="chatMsgs"></div>
       <div class="chatinputrow">
-        <input id="chatInput" type="text" maxlength="300" placeholder="Scrie un mesaj…" autocomplete="off" />
-        <button id="chatSend" type="button">Trimite</button>
+        <input id="chatInput" type="text" maxlength="300" placeholder="Scrie un mesaj…" data-i18n-ph="chat_ph" autocomplete="off" />
+        <button id="chatSend" type="button" data-i18n="chat_send">Trimite</button>
       </div>
     </div>
     <div id="voiceAudios" style="display:none;"></div>
@@ -879,6 +884,150 @@
 
     <script>
     "use strict";
+    /* ================= LANGUAGE RO/EN ================= */
+    let LANG = "ro";
+    try{ LANG = localStorage.getItem("macaua_lang") === "en" ? "en" : "ro"; }catch(e){}
+    function L(ro, en){ return LANG === "en" ? en : ro; }
+    const T = {
+      ro: {
+        brand_sub:"JOC DE CĂRȚI ROMÂNESC", nav_play:"Joacă", nav_champ:"Campionat", nav_rules:"Cum se joacă", nav_board:"Clasament",
+        hero_text:"Clasicul joc românesc de cărți: scapă primul de toate cărțile, strigă <b>MACAOA!</b> la ultima carte și lasă-i pe ceilalți cu punctele de penalizare. Joacă singur contra adversarilor, sau la masă cu prietenii, pe același telefon.",
+        choose_diff:"Alege dificultatea și intră la masă",
+        diff_easy:"Ușor", diff_easy_desc:"Adversari relaxați: joacă aproape la întâmplare, uită cărți bune în mână și își irosesc Jokerii devreme. Perfect ca să înveți jocul.",
+        diff_med:"Mediu", diff_med_desc:"Joacă corect și calculat: scapă întâi de cărțile grele, răspunde la atacuri și te lovește când ai puține cărți. O masă cinstită.",
+        diff_hard:"Greu", diff_hard_desc:"Numără fiecare carte aruncată, îți ține minte slăbiciunile pe culori și își descarcă toate atacurile exact când ești la 2–3 cărți. Fără milă.",
+        start_quick:"🎴 Începe meciul (singur, contra roboților)",
+        table_title:"👥 La masă — 2, 3 sau 4 jucători, același telefon",
+        table_desc:"Pune telefonul <b>plat pe masă</b>, fiecare jucător stă pe o latură. Fiecare își vede mâna și butoanele pe latura lui, <b>rotite spre el</b> — adversarul de vizavi le vede cu susul în jos, exact ca la masa reală. Pachetul și cartea de pe masă rămân în centru, pentru toată lumea. Fără dat telefonul din mână în mână, fără ecrane de acoperire.",
+        players_word:"JUCĂTORI", start_table:"🪑 Așază-te la masă",
+        table_note:"Jucătorul 1 jos · Jucătorul 2 vizavi (sus, rotit 180°) · la 3–4 jucători, ceilalți pe laturile stânga și dreapta, fiecare rotit spre exterior.",
+        online_box_title:"🌐 Online — fiecare pe telefonul lui, de oriunde",
+        online_box_desc:"Gazda creează o cameră și primește un <b>cod de 5 caractere</b>; prietenii intră cu codul de pe telefoanele lor și toată lumea stă la aceeași masă, fiecare cu cărțile lui, fiecare pe latura lui. 2–4 jucători, iar locurile libere pot fi umplute de roboți. E nevoie de conexiune la internet.",
+        go_online:"🌐 Joacă online",
+        home_champ_title:"🏆 Campionat", home_champ_btn:"Vezi campionatul",
+        home_rules_title:"📖 Cum se joacă", home_rules_desc:"Regulile complete, pe înțelesul tuturor: cărțile speciale, atacurile care se adună, regula MACAOA! și punctajul.", home_rules_btn:"Citește regulile",
+        home_board_title:"📊 Clasament", home_board_btn:"Vezi clasamentul",
+        quit_table:"Părăsește masa", pile_draw:"De tras", pile_table:"Pe masă", log_title:"Jurnalul mesei", btn_end:"Termină tura", btn_skip:"Stai o tură",
+        online_title:"🌐 Macaua online — fiecare pe telefonul lui",
+        online_desc:"Nu mai trebuie să stați în jurul aceluiași telefon: gazda creează o cameră și primește un <b>cod</b>, prietenii intră cu codul de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile — exact aceleași ca la masă: 54 de cărți, atacuri care se adună, 7 anulează, 4 = stai o tură, MACAOA! la ultima carte. În cameră și în timpul meciului, butonul <b>💬 Chat</b> din colțul ecranului deschide chatul scris și chatul vocal cu microfon, ca să vorbiți între voi ca la masa adevărată.",
+        online_offline:"📡 Nu ai conexiune la internet acum. Modul online are nevoie de internet — celelalte moduri (singur, campionat, la masă) merg perfect și fără.",
+        your_name:"Numele tău la masă", create_title:"👑 Creează o cameră", create_desc:"Primești un cod de 5 caractere pe care îl spui prietenilor. Tu apeși Start când toată lumea e înăuntru.",
+        seats_label:"Locuri la masă", fill_label:"Locurile libere", fill_yes:"🤖 Le umplu roboții", fill_no:"Doar oameni", create_btn:"Creează cameră",
+        join_title:"🚪 Intră cu cod", join_desc:"Un prieten a creat deja o cameră? Scrie codul primit de la el și intră la masă.", join_code_label:"Codul camerei", join_btn:"Intră în cameră",
+        lobby_start:"▶ Start meci", lobby_leave:"Părăsește camera", room_word:"Camera",
+        champ_title:"🏆 Campionatul de Macaua",
+        champ_desc:"Cinci runde, mese din ce în ce mai grele. Câștigi mâna, avansezi. Pierzi, reîncerci aceeași rundă. Fiecare rundă câștigată îți aduce <b>punctele mâinii + un bonus de rundă</b>. Dacă iei și Finala, ești <b class=\"gold\">CAMPION LA MACAUA</b>.",
+        reset_champ:"Resetează campionatul",
+        rules_title:"📖 Cum se joacă Macaua", rules_goal_t:"Scopul jocului",
+        rules_goal:"Macaua este un joc de „scăpat de cărți\". Primul jucător care rămâne fără nicio carte în mână câștigă mâna. Ceilalți primesc puncte de penalizare pentru cărțile rămase, iar câștigătorul ia toate acele puncte. Simplu: scapă de cărți, dar nu oricum — cărțile speciale întorc jocul în orice moment.",
+        rules_prep_t:"Pregătirea",
+        rules_prep:"Se joacă în 4 jucători, cu un pachet de <b>54 de cărți</b> (52 obișnuite + Jokerul roșu + Jokerul negru). Fiecare primește câte <b>5 cărți</b>. O carte se întoarce cu fața în sus pe masă — dacă e o carte specială, se îngroapă sub pachet și se întoarce alta. Restul pachetului rămâne ca teanc de tras. Când teancul de tras se termină, cărțile de pe masă (mai puțin cea de deasupra) se amestecă și formează un teanc nou.",
+        rules_turn_t:"Cum decurge o tură",
+        rules_turn1:"La tura ta, pui o carte care se potrivește cu cea de pe masă prin <b>culoare</b> (♠ ♥ ♦ ♣) sau prin <b>valoare</b> (ex.: orice 9 peste un 9). Poți pune și <b>mai multe cărți de aceeași valoare odată</b> („pe pachețele\") — prima dintre ele trebuie să se potrivească. Dacă nu poți sau nu vrei să pui, <b>tragi o carte</b>; dacă tocmai cartea trasă se potrivește, o poți pune imediat sau îți poți încheia tura.",
+        rules_turn2:"După un As sau un Joker, culoarea în vigoare este cea <b>numită de jucător</b>, nu cea tipărită pe carte — urmărește semnul „Culoarea cerută\" de lângă teanc.",
+        rules_special_t:"Cărțile speciale", rules_macaoa_t:"Regula MACAOA!",
+        rules_macaoa:"Când o mutare te lasă cu <b>exact o carte</b> în mână, trebuie să strigi <b>„MACAOA!\"</b>. În jocul de față ai la dispoziție aproximativ 4 secunde să apeși butonul mare roșu MACAOA!. Dacă nu strigi la timp, tragi <b>5 cărți de pedeapsă</b>. Dacă scapi de toate cărțile, ai câștigat — nu trebuie strigat nimic.",
+        rules_score_t:"Punctajul (la finalul mâinii)",
+        rules_score:"Fiecare carte rămasă în mână valorează puncte de penalizare: cărțile cu numere = valoarea lor (2–10), <b>As = 1</b>, <b>Valet (J) = 2</b>, <b>Damă (Q) = 3</b>, <b>Popă (K) = 4</b>, <b>7 = 25</b>, <b>Joker = 50</b>. Câștigătorul mâinii primește suma tuturor punctelor de penalizare ale adversarilor. De aceea un 7 sau un Joker prins în mână la final ustură rău!",
+        rules_table_t:"Modul „La masă\" (2–4 jucători, același telefon)",
+        rules_table:"Alege numărul de jucători din ecranul principal și pune telefonul plat pe masă. Fiecare jucător stă pe o latură: mâna lui și butoanele lui (<b>Pune cărțile</b>, <b>Trage o carte</b>, <b>MACAOA!</b>) apar pe latura respectivă, rotite spre el — jos normal, sus rotit la 180°, iar pe laterale rotit spre exterior. Doar jucătorul la rând are cărțile luminate și butoanele active; ceilalți își văd mâna, dar nu pot muta. Regulile, atacurile și punctajul sunt exact aceleași ca în jocul singur. Nu există ecran de trecere a telefonului: fiecare își vede cărțile doar din locul lui, ca la o masă adevărată.",
+        rules_online_t:"Modul „Online\" (fiecare pe telefonul lui)",
+        rules_online:"Din ecranul principal, apasă <b>Joacă online</b>: gazda creează o cameră și primește un cod de 5 caractere, iar ceilalți intră cu codul, de pe telefoanele lor, de oriunde. Telefonul gazdei ține pachetul și aplică regulile pentru toată lumea, iar fiecare jucător își vede mâna jos, pe latura lui. Dacă un jucător se deconectează în timpul meciului, un robot îi ține locul și jocul merge mai departe; dacă se deconectează gazda, meciul se încheie pentru toți. Modul online are nevoie de conexiune la internet.",
+        rules_note_t:"Un cuvânt despre reguli",
+        rules_note:"Macaua nu are o federație oficială, iar regulile diferă de la o regiune la alta și de la o casă la alta. Varianta din acest joc este cea mai jucată variantă românească online: <b>4 = stai o tură</b>, <b>7 = anulează atacul</b>, <b>Asul și Jokerul schimbă culoarea</b>. În unele zone, 7-le schimbă culoarea și Asul te face să stai o tură — aceea este o variantă diferită, care nu se aplică aici.",
+        rules_cta:"Hai la masă!",
+        board_title:"📊 Clasamentul tău", board_by_diff:"Victorii pe dificultate", board_champ_res:"Rezultate în campionat", reset_stats:"Șterge clasamentul",
+        suit_title:"Alege culoarea cerută", suit_desc:"Următorul jucător va trebui să urmeze culoarea aleasă de tine.",
+        confirm_title:"Ești sigur?", confirm_no:"Nu, înapoi", confirm_yes:"Da, continuă",
+        hostdown_title:"📡 Gazda s-a deconectat", hostdown_desc:"Legătura cu gazda s-a pierdut, așa că meciul s-a încheiat pentru toată lumea. Cere un cod nou și jucați din nou.", back_menu:"Înapoi la meniu",
+        chat_word:"Chat", chat_title:"💬 Chat la masă", voice_off_status:"Vocea e oprită. Pornește-o ca să vorbești cu ceilalți jucători.", chat_send:"Trimite",
+        name_ph:"ex.: Marian", chat_ph:"Scrie un mesaj…", dealing:"Se împart cărțile…", badge_quick:"Meci rapid"
+      },
+      en: {
+        brand_sub:"ROMANIAN CARD GAME", nav_play:"Play", nav_champ:"Championship", nav_rules:"How to play", nav_board:"Rankings",
+        hero_text:"The classic Romanian card game: be the first to shed all your cards, shout <b>MACAOA!</b> on your last card and leave the others with the penalty points. Play solo against opponents, or tabletop with friends on the same phone.",
+        choose_diff:"Choose difficulty and join the table",
+        diff_easy:"Easy", diff_easy_desc:"Relaxed opponents: they play almost at random, forget good cards in hand and waste their Jokers early. Perfect for learning the game.",
+        diff_med:"Medium", diff_med_desc:"Plays correctly and carefully: sheds heavy cards first, answers attacks and hits you when you have few cards left. A fair table.",
+        diff_hard:"Hard", diff_hard_desc:"Counts every discarded card, remembers your weak suits and unloads all its attacks exactly when you are down to 2–3 cards. No mercy.",
+        start_quick:"🎴 Start match (solo, vs bots)",
+        table_title:"👥 Tabletop — 2, 3 or 4 players, same phone",
+        table_desc:"Put the phone <b>flat on the table</b>, each player sits on one side. Everyone sees their hand and buttons on their own side, <b>rotated towards them</b> — the player opposite sees them upside down, just like at a real table. The deck and the table card stay in the centre, for everyone. No passing the phone around, no cover screens.",
+        players_word:"PLAYERS", start_table:"🪑 Sit at the table",
+        table_note:"Player 1 at the bottom · Player 2 opposite (top, rotated 180°) · with 3–4 players, the others sit on the left and right sides, each rotated outwards.",
+        online_box_title:"🌐 Online — everyone on their own phone, from anywhere",
+        online_box_desc:"The host creates a room and gets a <b>5-character code</b>; friends join with the code on their own phones and everyone sits at the same table, each with their own cards, each on their own side. 2–4 players, and empty seats can be filled by bots. An internet connection is required.",
+        go_online:"🌐 Play online",
+        home_champ_title:"🏆 Championship", home_champ_btn:"View championship",
+        home_rules_title:"📖 How to play", home_rules_desc:"The full rules, explained for everyone: special cards, stacking attacks, the MACAOA! rule and scoring.", home_rules_btn:"Read the rules",
+        home_board_title:"📊 Rankings", home_board_btn:"View rankings",
+        quit_table:"Leave table", pile_draw:"Draw", pile_table:"On table", log_title:"Table log", btn_end:"End turn", btn_skip:"Skip a turn",
+        online_title:"🌐 Macaua online — everyone on their own phone",
+        online_desc:"No need to crowd around the same phone any more: the host creates a room and gets a <b>code</b>, friends join with the code on their own phones, from anywhere. The host's phone holds the deck and applies the rules — exactly the same as at the table: 54 cards, stacking attacks, 7 cancels, 4 = skip a turn, MACAOA! on the last card. In the room and during the match, the <b>💬 Chat</b> button in the corner of the screen opens text chat and voice chat with microphone, so you can talk like at a real table.",
+        online_offline:"📡 You have no internet connection right now. Online mode needs internet — the other modes (solo, championship, tabletop) work perfectly without it.",
+        your_name:"Your name at the table", create_title:"👑 Create a room", create_desc:"You get a 5-character code to tell your friends. You press Start when everyone is in.",
+        seats_label:"Seats at the table", fill_label:"Empty seats", fill_yes:"🤖 Fill them with bots", fill_no:"Humans only", create_btn:"Create room",
+        join_title:"🚪 Join with a code", join_desc:"A friend already created a room? Enter the code they gave you and join the table.", join_code_label:"Room code", join_btn:"Join room",
+        lobby_start:"▶ Start match", lobby_leave:"Leave room", room_word:"Room",
+        champ_title:"🏆 The Macaua Championship",
+        champ_desc:"Five rounds, tougher and tougher tables. Win the hand, you advance. Lose, you retry the same round. Each round you win earns you <b>the hand points + a round bonus</b>. Win the Final too and you are <b class=\"gold\">MACAUA CHAMPION</b>.",
+        reset_champ:"Reset championship",
+        rules_title:"📖 How to play Macaua", rules_goal_t:"Goal of the game",
+        rules_goal:"Macaua is a shedding game. The first player left with no cards in hand wins the hand. The others receive penalty points for the cards they still hold, and the winner takes all those points. Simple: shed your cards, but not just any way — special cards can turn the game at any moment.",
+        rules_prep_t:"Setup",
+        rules_prep:"Played with 4 players and a deck of <b>54 cards</b> (52 standard + the red Joker + the black Joker). Each player receives <b>5 cards</b>. One card is turned face up on the table — if it is a special card, it is buried under the deck and another is turned. The rest of the deck stays as the draw pile. When the draw pile runs out, the table cards (except the top one) are shuffled into a new draw pile.",
+        rules_turn_t:"How a turn works",
+        rules_turn1:"On your turn, play a card that matches the table card by <b>suit</b> (♠ ♥ ♦ ♣) or by <b>rank</b> (e.g. any 9 on a 9). You can also play <b>several cards of the same rank at once</b> — the first of them must match. If you cannot or do not want to play, <b>draw a card</b>; if the drawn card matches, you may play it immediately or end your turn.",
+        rules_turn2:"After an Ace or a Joker, the suit in force is the one <b>named by the player</b>, not the one printed on the card — watch the “Requested suit\" marker next to the pile.",
+        rules_special_t:"Special cards", rules_macaoa_t:"The MACAOA! rule",
+        rules_macaoa:"When a move leaves you with <b>exactly one card</b> in hand, you must shout <b>“MACAOA!\"</b>. In this game you have about 4 seconds to press the big red MACAOA! button. If you don't shout in time, you draw <b>5 penalty cards</b>. If you shed all your cards, you have won — no need to shout anything.",
+        rules_score_t:"Scoring (at the end of the hand)",
+        rules_score:"Each card left in hand is worth penalty points: number cards = their value (2–10), <b>Ace = 1</b>, <b>Jack (J) = 2</b>, <b>Queen (Q) = 3</b>, <b>King (K) = 4</b>, <b>7 = 25</b>, <b>Joker = 50</b>. The winner of the hand receives the sum of all opponents' penalty points. That's why a 7 or a Joker caught in hand at the end really hurts!",
+        rules_table_t:"“Tabletop\" mode (2–4 players, same phone)",
+        rules_table:"Choose the number of players on the main screen and put the phone flat on the table. Each player sits on one side: their hand and their buttons (<b>Play cards</b>, <b>Draw a card</b>, <b>MACAOA!</b>) appear on that side, rotated towards them — normal at the bottom, rotated 180° at the top, and rotated outwards on the sides. Only the player whose turn it is has lit cards and active buttons; the others see their hand but cannot move. Rules, attacks and scoring are exactly the same as in the solo game. There is no pass-the-phone screen: everyone sees their cards only from their own place, like at a real table.",
+        rules_online_t:"“Online\" mode (everyone on their own phone)",
+        rules_online:"From the main screen, press <b>Play online</b>: the host creates a room and gets a 5-character code, and the others join with the code, on their own phones, from anywhere. The host's phone holds the deck and applies the rules for everyone, and each player sees their hand at the bottom, on their own side. If a player disconnects during the match, a bot takes their place and the game goes on; if the host disconnects, the match ends for everyone. Online mode needs an internet connection.",
+        rules_note_t:"A word about the rules",
+        rules_note:"Macaua has no official federation, and rules differ from region to region and house to house. The version in this game is the most-played Romanian online version: <b>4 = skip a turn</b>, <b>7 = cancels the attack</b>, <b>Ace and Joker change the suit</b>. In some areas, the 7 changes the suit and the Ace makes you skip a turn — that is a different variant, which does not apply here.",
+        rules_cta:"Join the table!",
+        board_title:"📊 Your rankings", board_by_diff:"Wins by difficulty", board_champ_res:"Championship results", reset_stats:"Delete rankings",
+        suit_title:"Choose the requested suit", suit_desc:"The next player will have to follow the suit you choose.",
+        confirm_title:"Are you sure?", confirm_no:"No, go back", confirm_yes:"Yes, continue",
+        hostdown_title:"📡 The host disconnected", hostdown_desc:"The connection to the host was lost, so the match has ended for everyone. Ask for a new code and play again.", back_menu:"Back to menu",
+        chat_word:"Chat", chat_title:"💬 Table chat", voice_off_status:"Voice is off. Turn it on to talk to the other players.", chat_send:"Send",
+        name_ph:"e.g. Marian", chat_ph:"Write a message…", dealing:"Dealing the cards…", badge_quick:"Quick match"
+      }
+    };
+    function t(k){ return (T[LANG] && T[LANG][k]) || (T.ro && T.ro[k]) || k; }
+    function refreshLangNames(){
+      try{
+        if(typeof SUIT_NAME !== "undefined"){ const sn = LANG==="en" ? {S:"spades",H:"hearts",D:"diamonds",C:"clubs"} : {S:"pică",H:"inimă",D:"romb",C:"treflă"}; ["S","H","D","C"].forEach(k=>{ SUIT_NAME[k]=sn[k]; }); }
+        if(typeof RANK_NAME !== "undefined"){ const rn = LANG==="en" ? {A:"Ace",J:"Jack",Q:"Queen",K:"King"} : {A:"As",J:"Valet",Q:"Damă",K:"Popă"}; Object.keys(rn).forEach(k=>{ RANK_NAME[k]=rn[k]; }); }
+        if(typeof DIFF_LABEL !== "undefined"){ DIFF_LABEL.usor=t("diff_easy"); DIFF_LABEL.mediu=t("diff_med"); DIFF_LABEL.greu=t("diff_hard"); }
+      }catch(e){}
+    }
+    function applyLang(){
+      document.documentElement.lang = LANG;
+      document.title = LANG==="en" ? "Macaua — Romanian Card Game" : "Macaua — Joc de Cărți Românesc";
+      const rb=document.getElementById("langRo"), eb=document.getElementById("langEn");
+      if(rb) rb.classList.toggle("on", LANG==="ro");
+      if(eb) eb.classList.toggle("on", LANG==="en");
+      document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=t(el.dataset.i18n); if(v) el.textContent=v; });
+      document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=t(el.dataset.i18nHtml); if(v) el.innerHTML=v; });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ const v=t(el.dataset.i18nPh); if(v) el.placeholder=v; });
+      document.querySelectorAll("[data-i18n-title]").forEach(el=>{ const v=t(el.dataset.i18nTitle); if(v) el.title=v; });
+      refreshLangNames();
+      try{ const cc=document.getElementById("chatClose"); if(cc) cc.setAttribute("aria-label", L("Închide chatul","Close chat")); const mb2=document.getElementById("muteBtn"); if(mb2){ mb2.title=L("Sunet pornit/oprit","Sound on/off"); } }catch(e){}
+      try{ if(typeof renderHomeTeasers==="function") renderHomeTeasers(); }catch(e){}
+      try{ if(typeof renderRulesSpecials==="function") renderRulesSpecials(); }catch(e){}
+      try{ if(typeof renderChamp==="function" && document.getElementById("screen-champ") && document.getElementById("screen-champ").classList.contains("active")) renderChamp(); }catch(e){}
+      try{ if(typeof renderBoard==="function" && document.getElementById("screen-board") && document.getElementById("screen-board").classList.contains("active")) renderBoard(); }catch(e){}
+      try{ if(typeof NET!=="undefined" && NET && NET.role && typeof renderOnline==="function") renderOnline(); }catch(e){}
+      try{ if(typeof G!=="undefined" && G && typeof renderAll==="function") renderAll(); }catch(e){}
+      try{ if(typeof updateVoiceUI==="function") updateVoiceUI(); }catch(e){}
+      try{ if(typeof renderChatMsgs==="function") renderChatMsgs(); }catch(e){}
+    }
+    function setLang(l){ LANG = (l==="en" ? "en" : "ro"); try{ localStorage.setItem("macaua_lang", LANG); }catch(e){} applyLang(); }
     /* ================= UTILITIES & CARDS ================= */
     const $ = (s, el) => (el || document).querySelector(s);
     const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -912,13 +1061,13 @@
       return parseInt(c.rank, 10);
     }
     function cardShort(c){
-      if(c.joker) return c.joker === "red" ? "Joker roșu" : "Joker negru";
+      if(c.joker) return c.joker === "red" ? L("Joker roșu","Red Joker") : L("Joker negru","Black Joker");
       return c.rank + SUIT_SYM[c.suit];
     }
     function cardLong(c){
-      if(c.joker) return c.joker === "red" ? "Jokerul roșu" : "Jokerul negru";
+      if(c.joker) return c.joker === "red" ? L("Jokerul roșu","The red Joker") : L("Jokerul negru","The black Joker");
       const rn = RANK_NAME[c.rank] || c.rank;
-      return rn + " de " + SUIT_NAME[c.suit];
+      return LANG==="en" ? rn + " of " + SUIT_NAME[c.suit] : rn + " de " + SUIT_NAME[c.suit];
     }
     function attackValue(c){ // how much this card adds to a pending attack (0 = not an attack card)
       if(c.joker) return c.joker === "red" ? 10 : 5;
@@ -939,7 +1088,7 @@
       cls = cls || "";
       if(c.joker){
         const jc = c.joker === "red" ? "jred" : "jblack";
-        return '<div class="card joker '+jc+' '+cls+'" data-cid="'+c.id+'"><div class="jword"><span class="jstar">★</span><span>JOKER</span><span style="font-size:.62em;letter-spacing:.02em;">'+(c.joker==="red"?"ROȘU":"NEGRU")+'</span></div></div>';
+        return '<div class="card joker '+jc+' '+cls+'" data-cid="'+c.id+'"><div class="jword"><span class="jstar">★</span><span>JOKER</span><span style="font-size:.62em;letter-spacing:.02em;">'+(c.joker==="red"?L("ROȘU","RED"):L("NEGRU","BLACK"))+'</span></div></div>';
       }
       const col = SUIT_RED[c.suit] ? "red" : "";
       const sym = SUIT_SYM[c.suit];
@@ -975,6 +1124,7 @@
       { name:"Runda 4", diff:"greu", bonus:200, names:["Nea Costel","Marioara Vrăjitoarea","Gheorghe"], avatars:["🥸","👵","😤"] },
       { name:"Finala", diff:"greu", bonus:300, names:["Nea Costel — Campionul","Marioara — Regina","Gheorghe — Asasinul"], avatars:["🕶️","👑","😤"] }
     ];
+    function roundName(i){ const rn=["Runda 1","Runda 2","Runda 3","Runda 4","Finala"]; const en=["Round 1","Round 2","Round 3","Round 4","Final"]; return LANG==="en"?en[i]:rn[i]; }
     const BASE_NAMES = ["Vasile","Marioara","Gheorghe"];
     const BASE_AVATARS = ["🤠","👵","🧢"];
 
@@ -1137,9 +1287,9 @@
       if(mode === "table"){
         const avs = ["😎","🤠","😄","🥳"];
         players = [];
-        for(let i=0;i<numPlayers;i++) players.push({ name:"Jucător " + (i+1), avatar:avs[i], mood:null, hand:[], human:true, diff:null });
+        for(let i=0;i<numPlayers;i++) players.push({ name:L("Jucător ","Player ") + (i+1), avatar:avs[i], mood:null, hand:[], human:true, diff:null });
       } else if(mode === "online"){
-        players = [{ name: NET.myName || "Gazda", avatar:"😎", mood:null, hand:[], human:true, diff:null, remote:false }];
+        players = [{ name: NET.myName || L("Gazda","Host"), avatar:"😎", mood:null, hand:[], human:true, diff:null, remote:false }];
         NET.guests.forEach((g, i) => { g.pi = i + 1; players.push({ name:g.name, avatar:g.avatar, mood:null, hand:[], human:true, diff:null, remote:true }); });
         if(NET.fillAI){
           let ai = 0;
@@ -1151,7 +1301,7 @@
       } else {
         const names = (mode === "champ" && ROUNDS[round].names) ? ROUNDS[round].names : BASE_NAMES;
         const avatars = (mode === "champ" && ROUNDS[round].avatars) ? ROUNDS[round].avatars : BASE_AVATARS;
-        players = [{ name:"Tu", avatar:"😎", mood:null, hand:[], human:true, diff:null }];
+        players = [{ name:L("Tu","You"), avatar:"😎", mood:null, hand:[], human:true, diff:null }];
         for(let i=0;i<3;i++) players.push({ name:names[i], avatar:avatars[i], mood:null, hand:[], human:false, diff:diff });
       }
       const weak = {};
@@ -1211,11 +1361,11 @@
     function renderHomeTeasers(){
       const done = CHAMP.results.filter(Boolean).length;
       $("#champTeaser").textContent = CHAMP.finished
-        ? "Ai câștigat campionatul! 🏆 Resetează-l din pagina Campionat ca să-l joci din nou."
-        : "Urcă scara de 5 runde, de la mesele ușoare până la Finală. Progres: " + done + " din 5 runde câștigate.";
+        ? L("Ai câștigat campionatul! 🏆 Resetează-l din pagina Campionat ca să-l joci din nou.","You won the championship! 🏆 Reset it on the Championship page to play it again.")
+        : L("Urcă scara de 5 runde, de la mesele ușoare până la Finală. Progres: ","Climb the 5-round ladder, from the easy tables to the Final. Progress: ") + done + L(" din 5 runde câștigate."," of 5 rounds won.");
       $("#boardTeaser").textContent = STATS.matches
-        ? STATS.matches + " meciuri jucate · " + STATS.wins + " victorii · record într-un meci: " + STATS.best + " puncte."
-        : "Victoriile, punctele și recordurile tale, salvate pe acest dispozitiv.";
+        ? STATS.matches + L(" meciuri jucate · "," matches played · ") + STATS.wins + L(" victorii · record într-un meci: "," wins · best in one match: ") + STATS.best + L(" puncte."," points.")
+        : L("Victoriile, punctele și recordurile tale, salvate pe acest dispozitiv.","Your wins, points and records, saved on this device.");
     }
 
     /* ================= START / DEAL ================= */
@@ -1232,13 +1382,13 @@
         const el = $("#seat"+s);
         if(el) el.style.display = used ? "" : "none";
       }
-      $("#gameModeBadge").textContent = mode === "champ" ? ("🏆 " + ROUNDS[round].name) : (mode === "table" ? ("🪑 La masă · " + G.players.length + " jucători") : (mode === "online" ? ("🌐 Online · Camera " + NET.code) : "Meci rapid"));
-      $("#gameDiffBadge").textContent = mode === "table" ? "Toți jucătorii sunt oameni" : (mode === "online" ? "Tu ești gazda 🌐" : ("Dificultate: " + DIFF_LABEL[diff]));
+      $("#gameModeBadge").textContent = mode === "champ" ? ("🏆 " + roundName(round)) : (mode === "table" ? ("🪑 " + L("La masă","Tabletop") + " · " + G.players.length + " " + L("jucători","players")) : (mode === "online" ? ("🌐 Online · " + L("Camera ","Room ") + NET.code) : L("Meci rapid","Quick match")));
+      $("#gameDiffBadge").textContent = mode === "table" ? L("Toți jucătorii sunt oameni","All players are human") : (mode === "online" ? L("Tu ești gazda 🌐","You are the host 🌐") : (L("Dificultate: ","Difficulty: ") + DIFF_LABEL[diff]));
       $("#log").innerHTML = "";
-      logMsg(mode === "champ" ? "🏆 " + ROUNDS[round].name + " — dificultate " + DIFF_LABEL[diff] + ". Baftă!"
-        : mode === "table" ? "🪑 Meci la masă cu " + G.players.length + " jucători — telefonul stă plat, fiecare pe latura lui. Baftă tuturor!"
-        : mode === "online" ? "🌐 Meci online în camera " + NET.code + " — fiecare pe telefonul lui. Baftă tuturor!"
-        : "Meci nou — dificultate " + DIFF_LABEL[diff] + ". Baftă!");
+      logMsg(mode === "champ" ? "🏆 " + roundName(round) + " — " + L("dificultate ","difficulty ") + DIFF_LABEL[diff] + L(". Baftă!",". Good luck!")
+        : mode === "table" ? L("🪑 Meci la masă cu ","🪑 Tabletop match with ") + G.players.length + L(" jucători — telefonul stă plat, fiecare pe latura lui. Baftă tuturor!"," players — phone flat, everyone on their own side. Good luck, everyone!")
+        : mode === "online" ? L("🌐 Meci online în camera ","🌐 Online match in room ") + NET.code + L(" — fiecare pe telefonul lui. Baftă tuturor!"," — everyone on their own phone. Good luck, everyone!")
+        : L("Meci nou — dificultate ","New match — difficulty ") + DIFF_LABEL[diff] + L(". Baftă!",". Good luck!"));
       renderAll();
       dealSequence();
     }
@@ -1267,7 +1417,7 @@
       renderAll();
       flyCard(start, $("#drawPile"), $("#discardPile"), false);
       AU.snap();
-      logMsg("Prima carte pe masă: " + cardLong(start) + ".");
+      logMsg(L("Prima carte pe masă: ","First card on the table: ") + cardLong(start) + ".");
       G.dealing = false; busy = false;
       G.turn = 0;
       proceed();
@@ -1279,7 +1429,7 @@
       const rest = shuffle(G.discard);
       G.discard = [top];
       G.draw = rest;
-      logMsg("♻️ Teancul de tras s-a terminat — cărțile de pe masă au fost amestecate într-un teanc nou.");
+      logMsg(L("♻️ Teancul de tras s-a terminat — cărțile de pe masă au fost amestecate într-un teanc nou.","♻️ The draw pile ran out — the table cards were shuffled into a new pile."));
     }
     function drawCards(pi, n, reason){
       const p = G.players[pi];
@@ -1305,25 +1455,25 @@
       const macaoaHere = G.macaoaPending && G.macaoaFor === pi;
       if(macaoaHere){
         return '<div class="pcontrols"><button type="button" class="pbtn macaoab show" data-act="macaoa" data-pi="'+pi+'">📣 MACAOA!<span class="mbar"></span></button></div>'
-          + '<div class="phint">Repede, ' + escapeHtml(p.name) + ' — ai o singură carte!</div>';
+          + '<div class="phint">' + L('Repede, ','Quick, ') + escapeHtml(p.name) + L(' — ai o singură carte!',' — you have only one card!') + '</div>';
       }
       if(!isTurn) return "";
       const chk = !busy ? selectionCheck(pi) : { ok:false };
       const canPlay = !busy && chk.ok;
       let h = '<div class="pcontrols">'
-        + '<button type="button" class="pbtn primary" data-act="play" data-pi="'+pi+'" ' + (canPlay ? "" : "disabled") + '>Pune cărțile</button>';
-      if(G.pendingAttack) h += '<button type="button" class="pbtn drawb" data-act="draw" data-pi="'+pi+'" ' + (busy ? "disabled" : "") + '>Trage +' + G.pendingAttack.total + '</button>';
-      else if(!G.pendingSkip && !G.drewCardId) h += '<button type="button" class="pbtn drawb" data-act="draw" data-pi="'+pi+'" ' + (busy ? "disabled" : "") + '>Trage o carte</button>';
-      if(G.drewCardId) h += '<button type="button" class="pbtn" data-act="end" data-pi="'+pi+'">Termină tura</button>';
-      if(G.pendingSkip > 0 && !G.pendingAttack) h += '<button type="button" class="pbtn" data-act="skip" data-pi="'+pi+'">Stai o tură</button>';
+        + '<button type="button" class="pbtn primary" data-act="play" data-pi="'+pi+'" ' + (canPlay ? "" : "disabled") + '>' + L('Pune cărțile','Play cards') + '</button>';
+      if(G.pendingAttack) h += '<button type="button" class="pbtn drawb" data-act="draw" data-pi="'+pi+'" ' + (busy ? "disabled" : "") + '>' + L('Trage +','Draw +') + G.pendingAttack.total + '</button>';
+      else if(!G.pendingSkip && !G.drewCardId) h += '<button type="button" class="pbtn drawb" data-act="draw" data-pi="'+pi+'" ' + (busy ? "disabled" : "") + '>' + L('Trage o carte','Draw a card') + '</button>';
+      if(G.drewCardId) h += '<button type="button" class="pbtn" data-act="end" data-pi="'+pi+'">' + L('Termină tura','End turn') + '</button>';
+      if(G.pendingSkip > 0 && !G.pendingAttack) h += '<button type="button" class="pbtn" data-act="skip" data-pi="'+pi+'">' + L('Stai o tură','Skip a turn') + '</button>';
       h += "</div>";
       let hint = "";
-      if(G.pendingAttack) hint = "Atac +" + G.pendingAttack.total + " peste tine: răspunde cu 2, 3, Joker sau 7.";
-      else if(G.pendingSkip > 0) hint = "Ai de stat — pune un 4 ca să-l dai mai departe, sau stai o tură.";
-      else if(G.drewCardId) hint = "Ai tras o carte: pune-o dacă se potrivește, sau termină tura.";
+      if(G.pendingAttack) hint = L("Atac +","Attack +") + G.pendingAttack.total + L(" peste tine: răspunde cu 2, 3, Joker sau 7."," on you: answer with a 2, 3, Joker or 7.");
+      else if(G.pendingSkip > 0) hint = L("Ai de stat — pune un 4 ca să-l dai mai departe, sau stai o tură.","You must skip — play a 4 to pass it on, or skip a turn.");
+      else if(G.drewCardId) hint = L("Ai tras o carte: pune-o dacă se potrivește, sau termină tura.","You drew a card: play it if it matches, or end your turn.");
       else if(SEL.size && !chk.ok) hint = chk.msg;
-      else if(SEL.size) hint = "Selecție bună — apasă «Pune cărțile».";
-      else hint = "Atinge o carte luminată ca s-o selectezi.";
+      else if(SEL.size) hint = L("Selecție bună — apasă «Pune cărțile».","Good selection — press “Play cards”.");
+      else hint = L("Atinge o carte luminată ca s-o selectezi.","Tap a highlighted card to select it.");
       h += '<div class="phint">' + hint + "</div>";
       return h;
     }
@@ -1343,7 +1493,7 @@
           + '<div class="avatar">' + escapeHtml(p.mood || p.avatar) + "</div>"
           + '<div class="pname">' + (active && (G.mode === "table" || G.mode === "online") ? '<span class="turndot"></span>' : "") + escapeHtml(p.name) + "</div>"
           + badgeHtml
-          + '<span class="pcount">' + p.hand.length + (p.hand.length === 1 ? " carte" : " cărți") + "</span>";
+          + '<span class="pcount">' + p.hand.length + (p.hand.length === 1 ? L(" carte"," card") : L(" cărți"," cards")) + "</span>";
         if(!showHand){
           let backs = "";
           const nb = Math.min(p.hand.length, 9);
@@ -1367,7 +1517,7 @@
       cls += playable ? " playable" : " notplay";
       if(sel) cls += " selected";
       const inner = c.joker
-        ? '<div class="jword"><span class="jstar">★</span><span>JOKER</span><span style="font-size:.62em;">'+(c.joker==="red"?"ROȘU":"NEGRU")+'</span></div>'
+        ? '<div class="jword"><span class="jstar">★</span><span>JOKER</span><span style="font-size:.62em;">'+(c.joker==="red"?L("ROȘU","RED"):L("NEGRU","BLACK"))+'</span></div>'
         : '<span class="corner tl"><span>'+c.rank+'</span><span class="s">'+SUIT_SYM[c.suit]+'</span></span>'
           + (["J","Q","K"].includes(c.rank)
               ? '<span class="face">'+c.rank+'</span><span class="pip" style="font-size:calc(var(--cw)*.3);transform:translateY(58%);">'+SUIT_SYM[c.suit]+'</span>'
@@ -1390,28 +1540,28 @@
       const sm = $("#suitMarker");
       if(top && (top.joker || top.rank === "A") && G.suit){
         sm.className = "suitmarker show";
-        sm.innerHTML = 'Culoarea cerută: <span class="sym" style="color:' + (SUIT_RED[G.suit] ? "#ff8d80" : "#fff") + '">' + SUIT_SYM[G.suit] + "</span> " + SUIT_NAME[G.suit];
+        sm.innerHTML = L('Culoarea cerută: ','Requested suit: ') + '<span class="sym" style="color:' + (SUIT_RED[G.suit] ? "#ff8d80" : "#fff") + '">' + SUIT_SYM[G.suit] + "</span> " + SUIT_NAME[G.suit];
       } else sm.className = "suitmarker";
       // banners
       const ab = $("#attackBanner"), sb = $("#skipBanner");
       if(G.pendingAttack && !G.over){
         const target = G.players[G.turn];
         ab.className = "banner attack show";
-        ab.textContent = "⚔️ Atac: +" + G.pendingAttack.total + " pentru " + (G.mode === "online" ? (G.turn === 0 ? "tine" : target.name) : (G.mode === "table" ? target.name : (target.human ? "tine" : target.name))) + " — răspunde cu 2, 3, Joker sau 7!";
+        ab.textContent = "⚔️ " + L("Atac: +","Attack: +") + G.pendingAttack.total + L(" pentru "," for ") + (G.mode === "online" ? (G.turn === 0 ? L("tine","you") : target.name) : (G.mode === "table" ? target.name : (target.human ? L("tine","you") : target.name))) + L(" — răspunde cu 2, 3, Joker sau 7!"," — answer with a 2, 3, Joker or 7!");
       } else ab.className = "banner attack";
       if(G.pendingSkip > 0 && !G.pendingAttack && !G.over){
         const target = G.players[G.turn];
         sb.className = "banner skipb show";
-        sb.textContent = "⛔ " + (G.mode === "online" ? (G.turn === 0 ? "Tu ai" : target.name + " are") : (G.mode === "table" ? target.name + " are" : (target.human ? "Tu ai" : target.name + " are"))) + " de stat " + G.pendingSkip + (G.pendingSkip === 1 ? " tură" : " ture") + " — un 4 dat mai departe scapă de stat!";
+        sb.textContent = "⛔ " + (G.mode === "online" ? (G.turn === 0 ? L("Tu ai","You must skip") : target.name + L(" are"," must skip")) : (G.mode === "table" ? target.name + L(" are"," must skip") : (target.human ? L("Tu ai","You must skip") : target.name + L(" are"," must skip")))) + (LANG==="en" ? " " : " de stat ") + G.pendingSkip + (G.pendingSkip === 1 ? L(" tură"," turn") : L(" ture"," turns")) + L(" — un 4 dat mai departe scapă de stat!"," — passing a 4 on avoids the skip!");
       } else sb.className = "banner skipb";
       // turn text
       const tt = $("#turnText");
-      if(G.over){ tt.textContent = "Mâna s-a terminat."; tt.className = "turntext"; }
-      else if(G.dealing){ tt.textContent = "Se împart cărțile…"; tt.className = "turntext"; }
-      else if(G.macaoaPending){ tt.textContent = "📣 " + G.players[G.macaoaFor].name + " — strigă MACAOA! Repede, pe latura ta!"; tt.className = "turntext me"; }
-      else if(G.mode === "table"){ tt.textContent = "🟢 Tura lui " + G.players[G.turn].name + (G.pendingAttack ? " — atac spre tine!" : (G.pendingSkip > 0 ? " — ai de stat!" : "")); tt.className = "turntext me"; }
-      else if(G.turn === 0){ tt.textContent = G.pendingAttack ? "⚔️ Atacul vine spre tine!" : (G.pendingSkip > 0 ? "⛔ Ai de stat — sau dai un 4 mai departe!" : "🟢 Tura ta!"); tt.className = "turntext me"; }
-      else { tt.textContent = "Tura lui " + G.players[G.turn].name + "…"; tt.className = "turntext"; }
+      if(G.over){ tt.textContent = L("Mâna s-a terminat.","The hand is over."); tt.className = "turntext"; }
+      else if(G.dealing){ tt.textContent = L("Se împart cărțile…","Dealing the cards…"); tt.className = "turntext"; }
+      else if(G.macaoaPending){ tt.textContent = "📣 " + G.players[G.macaoaFor].name + L(" — strigă MACAOA! Repede, pe latura ta!"," — shout MACAOA! Quick, on your side!"); tt.className = "turntext me"; }
+      else if(G.mode === "table"){ tt.textContent = "🟢 " + L("Tura lui ","Turn: ") + G.players[G.turn].name + (G.pendingAttack ? L(" — atac spre tine!"," — attack incoming!") : (G.pendingSkip > 0 ? L(" — ai de stat!"," — must skip!") : "")); tt.className = "turntext me"; }
+      else if(G.turn === 0){ tt.textContent = G.pendingAttack ? L("⚔️ Atacul vine spre tine!","⚔️ The attack is coming at you!") : (G.pendingSkip > 0 ? L("⛔ Ai de stat — sau dai un 4 mai departe!","⛔ You must skip — or pass a 4 on!") : L("🟢 Tura ta!","🟢 Your turn!")); tt.className = "turntext me"; }
+      else { tt.textContent = L("Tura lui ","Turn: ") + G.players[G.turn].name + "…"; tt.className = "turntext"; }
     }
     function renderControls(){
       if(!G) return;
@@ -1420,12 +1570,12 @@
       const playBtn = $("#playBtn"), drawBtn = $("#drawBtn"), endBtn = $("#endTurnBtn"), skipBtn = $("#skipBtn");
       const chk = myTurn ? selectionCheck() : { ok:false };
       playBtn.disabled = !(myTurn && chk.ok);
-      playBtn.textContent = G.pendingSkip > 0 && G.turn === 0 ? "Dă 4-ul mai departe" : "Pune cărțile selectate";
+      playBtn.textContent = G.pendingSkip > 0 && G.turn === 0 ? L("Dă 4-ul mai departe","Pass the 4 on") : L("Pune cărțile selectate","Play selected cards");
       if(G.turn === 0 && G.pendingAttack && !G.over){
-        drawBtn.style.display = ""; drawBtn.textContent = "Trage cele " + G.pendingAttack.total + " cărți";
+        drawBtn.style.display = ""; drawBtn.textContent = L("Trage cele ","Draw the ") + G.pendingAttack.total + L(" cărți"," cards");
         drawBtn.disabled = !myTurn;
       } else {
-        drawBtn.style.display = ""; drawBtn.textContent = "Trage o carte";
+        drawBtn.style.display = ""; drawBtn.textContent = L("Trage o carte","Draw a card");
         drawBtn.disabled = !(myTurn && !G.drewCardId && !G.pendingSkip);
       }
       endBtn.style.display = (myTurn && G.drewCardId) ? "" : "none";
@@ -1433,12 +1583,12 @@
       $("#macaoaBtn").classList.toggle("show", !!G.macaoaPending && G.macaoaFor === 0);
       const hint = $("#hintLine");
       if(G.turn === 0 && !G.over && !G.dealing){
-        if(G.pendingAttack) setHint("Ai un atac de +" + G.pendingAttack.total + " peste tine. Răspunde cu un 2, un 3, un Joker (adaugă) sau un 7 (anulează tot) — ori trage cărțile.", false);
-        else if(G.pendingSkip > 0) setHint("Selectează un 4 ca să dai statul mai departe, sau apasă «Stai o tură».", false);
-        else if(G.drewCardId) setHint("Ai tras o carte. O poți pune pe ea dacă se potrivește, sau apeși «Termină tura».", false);
+        if(G.pendingAttack) setHint(L("Ai un atac de +","You have an attack of +") + G.pendingAttack.total + L(" peste tine. Răspunde cu un 2, un 3, un Joker (adaugă) sau un 7 (anulează tot) — ori trage cărțile."," on you. Answer with a 2, a 3, a Joker (adds) or a 7 (cancels all) — or draw the cards."), false);
+        else if(G.pendingSkip > 0) setHint(L("Selectează un 4 ca să dai statul mai departe, sau apasă «Stai o tură».","Select a 4 to pass the skip on, or press “Skip a turn”."), false);
+        else if(G.drewCardId) setHint(L("Ai tras o carte. O poți pune pe ea dacă se potrivește, sau apeși «Termină tura».","You drew a card. You can play it if it matches, or press “End turn”."), false);
         else if(SEL.size && !chk.ok) setHint(chk.msg, true);
-        else if(SEL.size) setHint("Selecție bună — apasă «Pune cărțile selectate».", false);
-        else setHint("Atinge o carte luminată ca s-o selectezi. Cărțile de aceeași valoare se pot pune împreună.", false);
+        else if(SEL.size) setHint(L("Selecție bună — apasă «Pune cărțile selectate».","Good selection — press “Play selected cards”."), false);
+        else setHint(L("Atinge o carte luminată ca s-o selectezi. Cărțile de aceeași valoare se pot pune împreună.","Tap a highlighted card to select it. Cards of the same rank can be played together."), false);
       }
     }
     let hintTimer = null;
@@ -1526,23 +1676,23 @@
       const cards = selectionCards();
       if(!cards.length) return { ok:false, msg:"" };
       if(G.pendingAttack){
-        if(cards.some(c => !isAnswerCard(c))) return { ok:false, msg:"Ai un atac peste tine — poți răspunde doar cu 2, 3, Joker sau 7." };
+        if(cards.some(c => !isAnswerCard(c))) return { ok:false, msg:L("Ai un atac peste tine — poți răspunde doar cu 2, 3, Joker sau 7.","An attack is on you — you can only answer with a 2, 3, Joker or 7.") };
         if(cards.length > 1){
-          if(cards.some(c => c.rank === "7")) return { ok:false, msg:"Un singur 7 ajunge ca să anuleze atacul." };
-          if(!cards.every(c => c.rank === cards[0].rank)) return { ok:false, msg:"Ca răspuns la atac poți pune cărți de aceeași valoare (mai mulți de 2, mai mulți de 3)." };
+          if(cards.some(c => c.rank === "7")) return { ok:false, msg:L("Un singur 7 ajunge ca să anuleze atacul.","A single 7 is enough to cancel the attack.") };
+          if(!cards.every(c => c.rank === cards[0].rank)) return { ok:false, msg:L("Ca răspuns la atac poți pune cărți de aceeași valoare (mai mulți de 2, mai mulți de 3).","In answer to an attack you can play cards of the same rank (multiple 2s, multiple 3s).") };
         }
         return { ok:true };
       }
       if(G.pendingSkip > 0){
-        if(cards.some(c => c.rank !== "4")) return { ok:false, msg:"Ca să dai statul mai departe poți pune doar un 4." };
+        if(cards.some(c => c.rank !== "4")) return { ok:false, msg:L("Ca să dai statul mai departe poți pune doar un 4.","To pass the skip on you can only play a 4.") };
         return { ok:true };
       }
       if(G.drewCardId){
         if(cards.length === 1 && cards[0].id === G.drewCardId && matchesTop(cards[0])) return { ok:true };
-        return { ok:false, msg:"Ai tras deja — poți pune doar cartea trasă, dacă se potrivește." };
+        return { ok:false, msg:L("Ai tras deja — poți pune doar cartea trasă, dacă se potrivește.","You already drew — you can only play the drawn card, if it matches.") };
       }
-      if(!cards.every(c => c.rank === cards[0].rank)) return { ok:false, msg:"Pe pachețele se pun doar cărți de aceeași valoare." };
-      if(!cards.some(c => matchesTop(c))) return { ok:false, msg:"Nu poți pune asta — trebuie aceeași culoare sau aceeași valoare." };
+      if(!cards.every(c => c.rank === cards[0].rank)) return { ok:false, msg:L("Pe pachețele se pun doar cărți de aceeași valoare.","Sets can only contain cards of the same rank.") };
+      if(!cards.some(c => matchesTop(c))) return { ok:false, msg:L("Nu poți pune asta — trebuie aceeași culoare sau aceeași valoare.","You cannot play that — it must match suit or rank.") };
       return { ok:true };
     }
     function selectionNeedsSuit(cards){
@@ -1576,14 +1726,14 @@
         const cancelled = G.pendingAttack.total;
         G.pendingAttack = null;
         G.suit = top.suit;
-        logMsg("🛡️ " + names + " a pus 7" + SUIT_SYM[top.suit] + " — atacul de +" + cancelled + " este ANULAT!");
-        react(pi, "😎", "Anulat! 🛡️");
+        logMsg("🛡️ " + names + L(" a pus 7"," played 7") + SUIT_SYM[top.suit] + L(" — atacul de +"," — the +") + cancelled + L(" este ANULAT!"," attack is CANCELLED!"));
+        react(pi, "😎", L("Anulat! 🛡️","Cancelled! 🛡️"));
         AU.chime();
       } else if(wasAttack){
         G.pendingAttack.total += atk;
         if(cards[0].joker && chosenSuit){ G.suit = chosenSuit; AU.chime(); }
         else G.suit = top.suit;
-        logMsg("⚔️ " + names + " răspunde cu " + cards.map(cardShort).join(" + ") + " — atacul crește la +" + G.pendingAttack.total + "!");
+        logMsg("⚔️ " + names + L(" răspunde cu "," answers with ") + cards.map(cardShort).join(" + ") + L(" — atacul crește la +"," — the attack grows to +") + G.pendingAttack.total + "!");
         AU.thud();
       } else {
         G.suit = hasWild && chosenSuit ? chosenSuit : top.suit;
@@ -1591,10 +1741,10 @@
         if(skips > 0) G.pendingSkip += skips;
         // narration
         let extra = "";
-        if(atk > 0) extra = " — atac +" + atk + (atkDir < 0 ? " spre jucătorul din spate!" : "!");
-        if(skips > 0) extra = " — următorul stă " + skips + (skips === 1 ? " tură!" : " ture!");
-        if(hasWild && chosenSuit) extra = " — cere culoarea " + SUIT_SYM[chosenSuit] + " " + SUIT_NAME[chosenSuit] + "!";
-        logMsg(names + " a pus " + cards.map(cardShort).join(" + ") + extra);
+        if(atk > 0) extra = L(" — atac +"," — attack +") + atk + (atkDir < 0 ? L(" spre jucătorul din spate!"," at the player behind!") : "!");
+        if(skips > 0) extra = L(" — următorul stă "," — the next player skips ") + skips + (skips === 1 ? L(" tură!"," turn!") : L(" ture!"," turns!"));
+        if(hasWild && chosenSuit) extra = L(" — cere culoarea "," — requests suit ") + SUIT_SYM[chosenSuit] + " " + SUIT_NAME[chosenSuit] + "!";
+        logMsg(names + L(" a pus "," played ") + cards.map(cardShort).join(" + ") + extra);
         if(atk > 0) AU.thud(); else if(hasWild) AU.chime(); else AU.snap();
         if(cards.some(c => c.joker)) react(pi, "😈", "JOKER! 🃏");
       }
@@ -1602,7 +1752,7 @@
       if(G.pendingAttack){
         const target = nextIdx(pi, G.pendingAttack.dir);
         if(target !== pi && G.players[target].hand.length){
-          setTimeout(() => { if(G && !G.over) react(target, "😱", "Au! +" + G.pendingAttack.total + "?!"); }, 350);
+          setTimeout(() => { if(G && !G.over) react(target, "😱", L("Au! +","Ouch! +") + G.pendingAttack.total + "?!"); }, 350);
         }
       }
       SEL = new Set();
@@ -1613,11 +1763,11 @@
       if(p.hand.length === 1){
         if(p.human){
           G.macaoaPending = true; G.macaoaFor = pi;
-          logMsg("📣 " + p.name + " a rămas cu o singură carte — trebuie să strige MACAOA! (butonul de pe latura lui)");
+          logMsg("📣 " + p.name + L(" a rămas cu o singură carte — trebuie să strige MACAOA! (butonul de pe latura lui)"," is down to one card — they must shout MACAOA! (the button on their side)"));
           AU.fanfare();
         } else {
           react(pi, "😬", "MACAOA! 📣");
-          logMsg("📣 " + p.name + " a strigat MACAOA! (o singură carte)");
+          logMsg("📣 " + p.name + L(" a strigat MACAOA! (o singură carte)"," shouted MACAOA! (one card left)"));
           AU.fanfare();
         }
       }
@@ -1628,8 +1778,8 @@
     function acceptSkip(pi){
       const p = G.players[pi];
       G.pendingSkip = Math.max(0, G.pendingSkip - 1);
-      logMsg("⛔ " + p.name + " stă o tură." + (G.pendingSkip > 0 ? " (mai sunt " + G.pendingSkip + " de stat, trec mai departe)" : ""));
-      react(pi, "😴", "Stau o tură… 😴");
+      logMsg("⛔ " + p.name + L(" stă o tură."," skips a turn.") + (G.pendingSkip > 0 ? L(" (mai sunt "," (") + G.pendingSkip + L(" de stat, trec mai departe)"," skips left, moving on)") : ""));
+      react(pi, "😴", L("Stau o tură… 😴","Skipping a turn… 😴"));
       AU.buzz();
       G.turn = nextIdx(pi, 1);
     }
@@ -1640,8 +1790,8 @@
       const drawn = drawCards(pi, total, "attack");
       flyDrawTo(pi, drawn.length);
       AU.thud();
-      logMsg("💥 " + G.players[pi].name + " nu a răspuns — trage " + total + " cărți!");
-      react(pi, "😖", "+" + total + " cărți! 😖");
+      logMsg("💥 " + G.players[pi].name + L(" nu a răspuns — trage "," did not answer — draws ") + total + L(" cărți!"," cards!"));
+      react(pi, "😖", "+" + total + L(" cărți! 😖"," cards! 😖"));
       G.turn = nextIdx(pi, 1); // play continues in normal direction from the drawer
       return dirBack;
     }
@@ -1687,14 +1837,14 @@
       G.macaoaPending = false; G.macaoaFor = -1;
       stopMacaoaTimer();
       if(called){
-        logMsg("📣 " + pname + " a strigat MACAOA! la timp. Bravo!");
-        toast("📣 MACAOA! " + pname + " a strigat la timp!");
+        logMsg("📣 " + pname + L(" a strigat MACAOA! la timp. Bravo!"," shouted MACAOA! in time. Well done!"));
+        toast("📣 MACAOA! " + pname + L(" a strigat la timp!"," shouted in time!"));
       } else {
         const drawn = drawCards(pi, 5, "penalty");
         flyDrawTo(pi, drawn.length);
         AU.thud();
-        logMsg("😱 " + pname + " nu a strigat MACAOA! la timp — trage 5 cărți de pedeapsă!");
-        toast(pname + " a uitat să strige MACAOA! — 5 cărți de pedeapsă.");
+        logMsg("😱 " + pname + L(" nu a strigat MACAOA! la timp — trage 5 cărți de pedeapsă!"," did not shout MACAOA! in time — draws 5 penalty cards!"));
+        toast(pname + L(" a uitat să strige MACAOA! — 5 cărți de pedeapsă."," forgot to shout MACAOA! — 5 penalty cards."));
       }
       proceed();
     }
@@ -1706,7 +1856,7 @@
       const rows = G.players.map((p, i) => ({ p, i, pts: p.hand.reduce((a,c) => a + cardPoints(c), 0) }));
       const winnerPoints = rows.reduce((a, r) => a + (r.i === winnerIdx ? 0 : r.pts), 0);
       const wName = G.players[winnerIdx].name;
-      logMsg("🏁 " + wName + " a scăpat de toate cărțile și câștigă mâna cu " + winnerPoints + " puncte!");
+      logMsg("🏁 " + wName + L(" a scăpat de toate cărțile și câștigă mâna cu "," shed all their cards and wins the hand with ") + winnerPoints + L(" puncte!"," points!"));
       rows.forEach(r => { if(r.i !== winnerIdx && r.pts >= 40) react(r.i, "😭", null); });
       react(winnerIdx, "🏆", null);
       if(G.mode === "table" || G.mode === "online" || winnerIdx === 0) AU.winJingle(); else AU.lose();
@@ -1714,8 +1864,8 @@
       if(!G.statsDone && (G.mode === "table" || G.mode === "online")){
         G.statsDone = true;
         G.champNote = G.mode === "online"
-          ? ("🌐 Meci online câștigat de " + wName + ". Clasamentul solo nu se schimbă.")
-          : ("🪑 Meci la masă câștigat de " + wName + ". Clasamentul solo nu se schimbă.");
+          ? ("🌐 " + L("Meci online câștigat de ","Online match won by ") + wName + L(". Clasamentul solo nu se schimbă.",". Solo rankings do not change."))
+          : ("🪑 " + L("Meci la masă câștigat de ","Tabletop match won by ") + wName + L(". Clasamentul solo nu se schimbă.",". Solo rankings do not change."));
       }
       if(!G.statsDone){
         G.statsDone = true;
@@ -1735,11 +1885,11 @@
             if(round + 1 > CHAMP.next) CHAMP.next = Math.min(4, round + 1);
             if(round === 4){ CHAMP.finished = true; STATS.titles++; }
             saveJSON(LS_CHAMP, CHAMP);
-            champNote = "🏆 Ai câștigat " + rd.name + ": " + winnerPoints + " puncte + bonus " + rd.bonus + " = " + total + " puncte de campionat!";
+            champNote = "🏆 " + L("Ai câștigat ","You won ") + roundName(round) + ": " + winnerPoints + L(" puncte + bonus "," points + bonus ") + rd.bonus + " = " + total + L(" puncte de campionat!"," championship points!");
           } else if(winnerIdx === 0){
-            champNote = "Ai mai câștigat o dată această rundă (repetare — fără puncte noi de campionat).";
+            champNote = L("Ai mai câștigat o dată această rundă (repetare — fără puncte noi de campionat).","You won this round again (replay — no new championship points).");
           } else {
-            champNote = "Ai pierdut " + rd.name + ". O poți reîncerca oricând din pagina Campionat.";
+            champNote = L("Ai pierdut ","You lost ") + roundName(round) + L(". O poți reîncerca oricând din pagina Campionat.",". You can retry it any time from the Championship page.");
           }
         }
         saveJSON(LS_STATS, STATS);
@@ -1766,24 +1916,24 @@
       const humanWon = G.mode === "table" ? true : winnerIdx === 0;
       const isChampFinal = G.mode === "champ" && G.round === 4 && humanWon;
       let html = "";
-      if(isChampFinal) html += '<div class="trophy">🏆</div><h2 style="font-size:1.7rem;">CAMPION LA MACAUA!</h2>';
-      else if(G.mode === "table") html += '<div class="trophy">🏆</div><h2>🎉 ' + escapeHtml(G.players[winnerIdx].name) + " a câștigat mâna!</h2>";
-      else html += "<h2>" + (humanWon ? "🎉 Ai câștigat mâna!" : "🏁 " + escapeHtml(G.players[winnerIdx].name) + " a câștigat mâna") + "</h2>";
-      html += '<p style="text-align:center;color:var(--ink-dim);margin:.1rem 0 .4rem;">' + escapeHtml(G.players[winnerIdx].name) + ' a scăpat primul de toate cărțile și ia <b class="gold">' + winnerPoints + ' puncte</b>.</p>';
+      if(isChampFinal) html += '<div class="trophy">🏆</div><h2 style="font-size:1.7rem;">' + L("CAMPION LA MACAUA!","MACAUA CHAMPION!") + '</h2>';
+      else if(G.mode === "table") html += '<div class="trophy">🏆</div><h2>🎉 ' + escapeHtml(G.players[winnerIdx].name) + L(" a câștigat mâna!"," won the hand!") + "</h2>";
+      else html += "<h2>" + (humanWon ? L("🎉 Ai câștigat mâna!","🎉 You won the hand!") : "🏁 " + escapeHtml(G.players[winnerIdx].name) + L(" a câștigat mâna"," won the hand")) + "</h2>";
+      html += '<p style="text-align:center;color:var(--ink-dim);margin:.1rem 0 .4rem;">' + escapeHtml(G.players[winnerIdx].name) + L(' a scăpat primul de toate cărțile și ia <b class="gold">',' was first to shed all their cards and takes <b class="gold">') + winnerPoints + L(' puncte</b>.',' points</b>.') + '</p>';
       if(G.champNote) html += '<p style="text-align:center;font-weight:700;">' + G.champNote + "</p>";
-      html += '<table class="score"><tr><th>Jucător</th><th>Cărți rămase</th><th>Puncte</th></tr>';
+      html += '<table class="score"><tr><th>' + L("Jucător","Player") + '</th><th>' + L("Cărți rămase","Cards left") + '</th><th>' + L("Puncte","Points") + '</th></tr>';
       rows.slice().sort((a,b) => a.pts - b.pts).forEach(r => {
         const faces = r.p.hand.length
           ? '<span class="minifaces">' + r.p.hand.map(c => c.joker ? "🃏" : '<span class="' + (SUIT_RED[c.suit] ? "r" : "") + '">' + cardShort(c) + "</span>").join(" ") + "</span>"
-          : "— niciuna —";
+          : L("— niciuna —","— none —");
         html += '<tr class="' + (r.i === winnerIdx ? "winner" : "") + '"><td>' + escapeHtml(r.p.mood || r.p.avatar) + " " + escapeHtml(r.p.name) + (r.i === winnerIdx ? " 👑" : "") + "</td><td>" + faces + "</td><td>" + r.pts + "</td></tr>";
       });
       html += "</table>";
-      html += '<div class="centerbtns"><button class="bigbtn" id="againBtn">' + (G.mode === "champ" ? (humanWon && G.round < 4 ? "Joacă runda următoare" : "Joacă din nou") : "Joacă din nou") + '</button><button class="ghostbtn" id="menuBtn">Meniu principal</button></div>';
+      html += '<div class="centerbtns"><button class="bigbtn" id="againBtn">' + (G.mode === "champ" ? (humanWon && G.round < 4 ? L("Joacă runda următoare","Play the next round") : L("Joacă din nou","Play again")) : L("Joacă din nou","Play again")) + '</button><button class="ghostbtn" id="menuBtn">' + L("Meniu principal","Main menu") + '</button></div>';
       $("#endContent").innerHTML = html;
       $("#endOverlay").classList.add("show");
       if(humanWon) spawnConfetti($("#endConfetti"));
-      if(G.mode === "online" && NET.role === "guest"){ const ab2 = $("#againBtn"); ab2.disabled = true; ab2.textContent = "⏳ Așteaptă ca gazda să înceapă alt meci"; }
+      if(G.mode === "online" && NET.role === "guest"){ const ab2 = $("#againBtn"); ab2.disabled = true; ab2.textContent = L("⏳ Așteaptă ca gazda să înceapă alt meci","⏳ Wait for the host to start another match"); }
       $("#againBtn").addEventListener("click", () => {
         $("#endOverlay").classList.remove("show");
         if(G.mode === "online"){ if(NET.role === "host") startOnlineMatch(); return; }
@@ -2047,7 +2197,7 @@
       renderAll();
       flyDrawTo(pi, 1);
       AU.slide();
-      logMsg(p.name + " a tras o carte.");
+      logMsg(p.name + L(" a tras o carte."," drew a card."));
       if(drawn.length && aiPlayDrawn(pi, drawn[0])){
         const c = drawn[0];
         setTimeout(() => {
@@ -2072,10 +2222,10 @@
       if(!playableSet(pi).has(id)){
         if(el){ el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
         AU.buzz();
-        let msg = "Nu poți pune asta — trebuie aceeași culoare sau aceeași valoare.";
-        if(G.pendingAttack) msg = "Ai un atac peste tine — poți răspunde doar cu 2, 3, Joker sau 7.";
-        else if(G.pendingSkip > 0) msg = "Ai de stat — doar un 4 te scapă, dat mai departe.";
-        else if(G.drewCardId) msg = "Ai tras deja — poți pune doar cartea trasă.";
+        let msg = L("Nu poți pune asta — trebuie aceeași culoare sau aceeași valoare.","You cannot play that — it must match suit or rank.");
+        if(G.pendingAttack) msg = L("Ai un atac peste tine — poți răspunde doar cu 2, 3, Joker sau 7.","An attack is on you — you can only answer with a 2, 3, Joker or 7.");
+        else if(G.pendingSkip > 0) msg = L("Ai de stat — doar un 4 te scapă, dat mai departe.","You must skip — only a 4 played on saves you.");
+        else if(G.drewCardId) msg = L("Ai tras deja — poți pune doar cartea trasă.","You already drew — you can only play the drawn card.");
         toast(msg); setHint(msg, true);
         return;
       }
@@ -2107,7 +2257,7 @@
       if(pi === undefined || pi === null || isNaN(pi)) pi = G ? G.turn : 0;
       if(humanBusy(pi)) return;
       const chk = selectionCheck(pi);
-      if(!chk.ok){ toast(chk.msg || "Selecția nu e bună."); AU.buzz(); return; }
+      if(!chk.ok){ toast(chk.msg || L("Selecția nu e bună.","That selection is not valid.")); AU.buzz(); return; }
       const cards = selectionCards(pi);
       // order: a matching card first, last tapped card on top
       const ordered = cards.slice();
@@ -2143,9 +2293,9 @@
       if(drawn.length){
         G.drewCardId = drawn[0].id;
         AU.slide();
-        logMsg(G.players[pi].name + " a tras o carte: " + cardLong(drawn[0]) + ".");
+        logMsg(G.players[pi].name + L(" a tras o carte: "," drew a card: ") + cardLong(drawn[0]) + ".");
         flyDrawTo(pi, 1);
-        if(matchesTop(drawn[0])) toast("Cartea trasă se potrivește — o poți pune sau termini tura.");
+        if(matchesTop(drawn[0])) toast(L("Cartea trasă se potrivește — o poți pune sau termini tura.","The drawn card matches — you can play it or end your turn."));
       }
       renderAll();
       if(G.mode === "online") netBroadcast();
@@ -2154,7 +2304,7 @@
       if(pi === undefined || pi === null || isNaN(pi)) pi = G ? G.turn : 0;
       if(humanBusy(pi) || !G.drewCardId) return;
       G.drewCardId = null;
-      logMsg(G.players[pi].name + " și-a încheiat tura.");
+      logMsg(G.players[pi].name + L(" și-a încheiat tura."," ended their turn."));
       G.turn = nextIdx(pi, 1);
       proceed();
     }
@@ -2171,7 +2321,7 @@
     function renderChamp(){
       const banner = $("#champBanner");
       banner.innerHTML = CHAMP.finished
-        ? '<div class="champbanner">🏆 CAMPION LA MACAUA! Titlul este al tău — este salvat în clasament. Felicitări!</div>'
+        ? '<div class="champbanner">' + L("🏆 CAMPION LA MACAUA! Titlul este al tău — este salvat în clasament. Felicitări!","🏆 MACAUA CHAMPION! The title is yours — it is saved in the rankings. Congratulations!") + '</div>'
         : "";
       const lad = $("#ladder");
       lad.innerHTML = ROUNDS.map((r, i) => {
@@ -2180,9 +2330,9 @@
         const canPlay = !res && i === CHAMP.next;
         return '<div class="rung ' + state + '">'
           + '<div class="rno">' + (i === 4 ? "🏆" : (i+1)) + "</div>"
-          + '<div class="rinfo"><b>' + r.name + "</b> · dificultate " + DIFF_LABEL[r.diff]
-          + "<div>Bonus de rundă: +" + r.bonus + " puncte" + (res ? " · ✅ Câștigată cu " + res + " puncte" : (canPlay ? " · te așteaptă la masă" : " · se deblochează după runda anterioară")) + "</div></div>"
-          + (canPlay ? '<button class="bigbtn" data-round="' + i + '">Joacă ' + r.name + "</button>" : (res ? '<button class="ghostbtn" data-round="' + i + '">Rejoacă (antrenament)</button>' : ""))
+          + '<div class="rinfo"><b>' + roundName(i) + "</b> · " + L("dificultate ","difficulty ") + DIFF_LABEL[r.diff]
+          + "<div>" + L("Bonus de rundă: +","Round bonus: +") + r.bonus + L(" puncte"," points") + (res ? L(" · ✅ Câștigată cu "," · ✅ Won with ") + res + L(" puncte"," points") : (canPlay ? L(" · te așteaptă la masă"," · waiting for you at the table") : L(" · se deblochează după runda anterioară"," · unlocks after the previous round"))) + "</div></div>"
+          + (canPlay ? '<button class="bigbtn" data-round="' + i + '">' + L("Joacă ","Play ") + roundName(i) + "</button>" : (res ? '<button class="ghostbtn" data-round="' + i + '">' + L("Rejoacă (antrenament)","Replay (practice)") + '</button>' : ""))
           + "</div>";
       }).join("");
       $$("#ladder [data-round]").forEach(b => b.addEventListener("click", () => {
@@ -2193,27 +2343,37 @@
     }
     function renderBoard(){
       const items = [
-        { n: STATS.wins, l: "🏆 Victorii" },
-        { n: STATS.matches, l: "🎴 Meciuri jucate" },
-        { n: STATS.champPoints, l: "⭐ Puncte de campionat" },
-        { n: STATS.titles, l: "👑 Titluri de campion" },
-        { n: STATS.best, l: "🔥 Record puncte într-un meci" }
+        { n: STATS.wins, l: L("🏆 Victorii","🏆 Wins") },
+        { n: STATS.matches, l: L("🎴 Meciuri jucate","🎴 Matches played") },
+        { n: STATS.champPoints, l: L("⭐ Puncte de campionat","⭐ Championship points") },
+        { n: STATS.titles, l: L("👑 Titluri de campion","👑 Champion titles") },
+        { n: STATS.best, l: L("🔥 Record puncte într-un meci","🔥 Best points in one match") }
       ];
       $("#statGrid").innerHTML = items.map(x => '<div class="statbox"><div class="num">' + x.n + '</div><div class="lbl">' + x.l + "</div></div>").join("");
       $("#diffStatGrid").innerHTML = ["usor","mediu","greu"].map(d =>
-        '<div class="statbox"><div class="num">' + (STATS.byDiff[d] || 0) + '</div><div class="lbl">Victorii la ' + DIFF_LABEL[d] + "</div></div>").join("");
+        '<div class="statbox"><div class="num">' + (STATS.byDiff[d] || 0) + '</div><div class="lbl">' + L("Victorii la ","Wins at ") + DIFF_LABEL[d] + "</div></div>").join("");
       const rows = ROUNDS.map((r, i) => {
         const res = CHAMP.results[i];
-        return "<tr" + (res ? ' class="winner"' : "") + "><td>" + r.name + "</td><td>" + DIFF_LABEL[r.diff] + "</td><td>" + (res ? "✅ " + res + " puncte" : "— nejucată sau pierdută —") + "</td></tr>";
+        return "<tr" + (res ? ' class="winner"' : "") + "><td>" + roundName(i) + "</td><td>" + DIFF_LABEL[r.diff] + "</td><td>" + (res ? "✅ " + res + L(" puncte"," points") : L("— nejucată sau pierdută —","— not played or lost —")) + "</td></tr>";
       }).join("");
-      $("#champResults").innerHTML = '<table class="score"><tr><th>Rundă</th><th>Dificultate</th><th>Rezultat</th></tr>' + rows + "</table>";
+      $("#champResults").innerHTML = '<table class="score"><tr><th>' + L("Rundă","Round") + '</th><th>' + L("Dificultate","Difficulty") + '</th><th>' + L("Rezultat","Result") + '</th></tr>' + rows + "</table>";
     }
 
     /* ================= RULES PAGE: SPECIAL CARDS ================= */
     function renderRulesSpecials(){
       const demo = (c) => '<span class="minicard">' + cardHTML(c, "minicard") + "</span>";
       const byId = (id) => buildDeck().find(c => c.id === id);
-      const rows = [
+      const rows = LANG==="en" ? [
+        { c: byId("2-H"), t: "<b>2 — Attack +2.</b> The next player draws 2 cards. They can answer with a 2, a 3 or a Joker (the attack stacks and moves on) or with a 7 (cancels everything)." },
+        { c: byId("3-S"), t: "<b>3 — Attack +3.</b> Just like the 2, but with 3 cards. Attacks stack: a +3 on a +2 means +5 for the next player!" },
+        { c: byId("7-D"), t: "<b>7 — Cancels the attack.</b> Played as an answer, it completely wipes the pending attack — nobody draws anything, and the 7 stays on the table with its suit. Played normally, it is an ordinary card. Careful: caught in hand at the end it is worth 25 points!" },
+        { c: byId("4-C"), t: "<b>4 — Skip a turn.</b> The next player loses their turn. If they also have a 4, they can pass it on — and skips stack (two 4s = two skipped turns, shared in order by the following players)." },
+        { c: byId("A-H"), t: "<b>Ace — Changes the suit.</b> Can be played on any card (when not answering an attack) and you name the suit the next player must follow." },
+        { c: byId("JOK-B"), t: "<b>Black Joker — Attack +5 and changes the suit.</b> Can be played on anything, forces the next player to draw 5 (if they don't answer) and you name the suit. Also works as an answer to an attack, adding +5." },
+        { c: byId("JOK-R"), t: "<b>Red Joker — Attack +10 and changes the suit.</b> The black Joker's bigger brother: +10 cards for the next player and you choose the suit. Caught in hand at the end: 50 points!" },
+        { c: byId("K-H"), t: "<b>King of hearts (K♥) — Attack +5.</b> The next player draws 5 cards; the attack can be answered or cancelled like any attack." },
+        { c: byId("K-S"), t: "<b>King of spades (K♠) — Attack +5 backwards.</b> The only card that hits backwards: the player BEFORE you draws 5. They can answer further backwards or cancel with a 7. K♦ and K♣ are normal cards." }
+      ] : [
         { c: byId("2-H"), t: "<b>2 — Atac +2.</b> Următorul jucător trage 2 cărți. Poate răspunde cu un 2, un 3 sau un Joker (atacul se adună și merge mai departe) ori cu un 7 (anulează tot)." },
         { c: byId("3-S"), t: "<b>3 — Atac +3.</b> La fel ca 2-ul, dar cu 3 cărți. Atacurile se adună: un +3 peste un +2 înseamnă +5 pentru următorul!" },
         { c: byId("7-D"), t: "<b>7 — Anulează atacul.</b> Pus ca răspuns, șterge complet atacul aflat în așteptare — nimeni nu trage nimic, iar 7-le rămâne pe masă cu culoarea lui. Pus normal, e o carte obișnuită. Atenție: prins în mână la final valorează 25 de puncte!" },
@@ -2267,7 +2427,7 @@
       if(b) b.textContent = txt || "";
     }
     function rosterList(){
-      const list = [{ name: NET.myName || "Gazda", avatar:"😎", host:true }];
+      const list = [{ name: NET.myName || L("Gazda","Host"), avatar:"😎", host:true }];
       NET.guests.forEach(g => list.push({ name:g.name, avatar:g.avatar, host:false }));
       return list;
     }
@@ -2288,19 +2448,19 @@
       const myIx = NET.role === "host" ? 0 : NET.viewSelf;
       $("#lobbyPlayers").innerHTML = list.map((p, i) =>
         '<div class="lobbyplayer"><span class="lav">' + escapeHtml(p.avatar) + "</span><span>" + escapeHtml(p.name) + "</span>"
-        + (p.host ? '<span class="ltag">Gazda</span>' : "")
-        + (i === myIx ? '<span class="ltag">Tu</span>' : "")
+        + (p.host ? '<span class="ltag">' + L("Gazda","Host") + '</span>' : "")
+        + (i === myIx ? '<span class="ltag">' + L("Tu","You") + '</span>' : "")
         + "</div>").join("");
       const startBtn = $("#lobbyStartBtn");
       if(NET.role === "host"){
         startBtn.style.display = "";
         startBtn.disabled = NET.guests.length < 1;
-        $("#lobbyHint").textContent = "Spune-le prietenilor codul camerei. Masa are " + NET.seatCount + " locuri"
-          + (NET.fillAI ? " — locurile libere vor fi ocupate de roboți (dificultate Mediu)." : " — se joacă doar câți sunteți.")
-          + (NET.guests.length < 1 ? " Așteaptă să intre cel puțin un prieten." : " Când sunteți gata, apasă Start.");
+        $("#lobbyHint").textContent = L("Spune-le prietenilor codul camerei. Masa are ","Tell your friends the room code. The table has ") + NET.seatCount + L(" locuri"," seats")
+          + (NET.fillAI ? L(" — locurile libere vor fi ocupate de roboți (dificultate Mediu)."," — empty seats will be filled by bots (Medium difficulty).") : L(" — se joacă doar câți sunteți."," — you play with just as many as you are."))
+          + (NET.guests.length < 1 ? L(" Așteaptă să intre cel puțin un prieten."," Wait for at least one friend to join.") : L(" Când sunteți gata, apasă Start."," When you are ready, press Start."));
       } else {
         startBtn.style.display = "none";
-        $("#lobbyHint").textContent = "Ești în cameră. Așteaptă ca gazda să apese Start — meciul începe automat pe telefonul tău.";
+        $("#lobbyHint").textContent = L("Ești în cameră. Așteaptă ca gazda să apese Start — meciul începe automat pe telefonul tău.","You are in the room. Wait for the host to press Start — the match starts automatically on your phone.");
       }
     }
     function broadcastLobby(){
@@ -2341,13 +2501,13 @@
       AU.init();
       if(!netAvailable()){
         const off = $("#onlineOffline"); if(off) off.style.display = "";
-        onlineMsg("📡 Nu ai conexiune la internet — modul online are nevoie de internet. Celelalte moduri merg fără.");
+        onlineMsg(L("📡 Nu ai conexiune la internet — modul online are nevoie de internet. Celelalte moduri merg fără.","📡 You have no internet connection — online mode needs internet. The other modes work without it."));
         return;
       }
-      NET.myName = sanitizeName($("#onlineName").value) || "Gazda";
+      NET.myName = sanitizeName($("#onlineName").value) || L("Gazda","Host");
       NET.seatCount = selectedSeatCount; NET.fillAI = selectedFillAI;
       NET.codeRetries = 0;
-      onlineMsg("Se deschide camera…");
+      onlineMsg(L("Se deschide camera…","Opening the room…"));
       makeHostPeer();
     }
     function makeHostPeer(){
@@ -2357,16 +2517,16 @@
       NET.peer = peer;
       clearTimeout(NET.joinTimer);
       NET.joinTimer = setTimeout(() => {
-        if(!NET.role){ onlineMsg("📡 Nu am putut deschide camera — serviciul de jocuri nu răspunde. Verifică internetul și încearcă din nou."); netShutdown(); renderOnline(); }
+        if(!NET.role){ onlineMsg(L("📡 Nu am putut deschide camera — serviciul de jocuri nu răspunde. Verifică internetul și încearcă din nou.","📡 Could not open the room — the game service is not responding. Check your internet and try again.")); netShutdown(); renderOnline(); }
       }, 12000);
-      peer.on("open", () => { clearTimeout(NET.joinTimer); NET.role = "host"; onlineMsg(""); renderOnline(); toast("🌐 Camera " + code + " este deschisă!"); });
+      peer.on("open", () => { clearTimeout(NET.joinTimer); NET.role = "host"; onlineMsg(""); renderOnline(); toast("🌐 " + L("Camera ","Room ") + code + L(" este deschisă!"," is open!")); });
       peer.on("connection", onGuestConn);
       wireVoiceCalls(peer);
       peer.on("disconnected", () => { try{ peer.reconnect(); }catch(e){} });
       peer.on("error", (e) => {
         if(e.type === "unavailable-id" && NET.codeRetries < 4){ NET.codeRetries++; try{ peer.destroy(); }catch(err){} makeHostPeer(); return; }
         if(e.type === "network" || e.type === "server-error" || e.type === "socket-error" || e.type === "socket-closed"){
-          onlineMsg("📡 Conexiunea la internet a căzut. Verifică semnalul și încearcă din nou.");
+          onlineMsg(L("📡 Conexiunea la internet a căzut. Verifică semnalul și încearcă din nou.","📡 The internet connection dropped. Check your signal and try again."));
         }
       });
     }
@@ -2380,15 +2540,15 @@
     function onGuestData(conn, d){
       if(d.t === "join"){
         if(findGuest(conn)) return;
-        if(NET.inGame){ try{ conn.send({ t:"error", msg:"Meciul a început deja — așteaptă să se termine sau cere gazdei o cameră nouă." }); }catch(e){} return; }
-        if(NET.guests.length >= NET.seatCount - 1){ try{ conn.send({ t:"full", msg:"Camera este plină (" + NET.seatCount + " locuri la masă)." }); }catch(e){} return; }
-        const g = { conn:conn, name: sanitizeName(d.name) || "Oaspete", avatar: GUEST_AVATARS[NET.guests.length % GUEST_AVATARS.length], pi:null };
+        if(NET.inGame){ try{ conn.send({ t:"error", code:"started", msg:"Meciul a început deja — așteaptă să se termine sau cere gazdei o cameră nouă." }); }catch(e){} return; }
+        if(NET.guests.length >= NET.seatCount - 1){ try{ conn.send({ t:"full", code:"full", seats:NET.seatCount, msg:"Camera este plină (" + NET.seatCount + " locuri la masă)." }); }catch(e){} return; }
+        const g = { conn:conn, name: sanitizeName(d.name) || L("Oaspete","Guest"), avatar: GUEST_AVATARS[NET.guests.length % GUEST_AVATARS.length], pi:null };
         NET.guests.push(g);
         try{ conn.send({ t:"welcome", code: NET.code, you: NET.guests.length, players: rosterList() }); }catch(e){}
         broadcastLobby();
         renderLobby();
         AU.chime();
-        toast("🌐 " + g.name + " a intrat în cameră!");
+        toast("🌐 " + g.name + L(" a intrat în cameră!"," joined the room!"));
         return;
       }
       const g = findGuest(conn);
@@ -2429,8 +2589,8 @@
       if(NET.inGame && G && G.mode === "online" && g.pi != null && G.players[g.pi] && G.players[g.pi].remote){
         const pi = g.pi, p = G.players[pi];
         p.remote = false; p.human = false; p.diff = "mediu";
-        logMsg("📡 " + p.name + " s-a deconectat — locul lui este preluat de un robot 🤖, meciul continuă.");
-        toast("📡 " + p.name + " a ieșit — un robot îi ține locul.");
+        logMsg("📡 " + p.name + L(" s-a deconectat — locul lui este preluat de un robot 🤖, meciul continuă."," disconnected — a bot takes their place 🤖, the match goes on."));
+        toast("📡 " + p.name + L(" a ieșit — un robot îi ține locul."," left — a bot takes their place."));
         if(G.over){ renderAll(); }
         else if(G.macaoaPending && G.macaoaFor === pi){
           G.macaoaPending = false; G.macaoaFor = -1; stopMacaoaTimer();
@@ -2463,7 +2623,7 @@
         over: !!G.over, winner: G.winner,
         rows: G.over ? G.players.map(p => p.hand.reduce((a,c) => a + cardPoints(c), 0)) : null,
         hands: G.over ? G.players.map(p => p.hand) : null,
-        log: G.log.slice(-30).map(l => l.replace(/a tras o carte: .*/, "a tras o carte."))
+        log: G.log.slice(-30).map(l => l.replace(/a tras o carte: .*/, L("a tras o carte.","drew a card.")).replace(/drew a card: .*/, "drew a card."))
       };
     }
     /* fiecare captură poartă un număr de ordine (seq) și locul real al oaspetelui (you) —
@@ -2530,7 +2690,7 @@
         if(drawn.length){
           G.drewCardId = drawn[0].id;
           AU.slide();
-          logMsg(G.players[pi].name + " a tras o carte.");
+          logMsg(G.players[pi].name + L(" a tras o carte."," drew a card."));
           flyDrawTo(pi, 1);
         }
         renderAll(); netBroadcast();
@@ -2538,7 +2698,7 @@
       else if(d.act === "end"){
         if(!G.drewCardId){ netSendSnapshotTo(guest); return; }
         G.drewCardId = null;
-        logMsg(G.players[pi].name + " și-a încheiat tura.");
+        logMsg(G.players[pi].name + L(" și-a încheiat tura."," ended their turn."));
         G.turn = nextIdx(pi, 1);
         proceed();
       }
@@ -2554,13 +2714,13 @@
       AU.init();
       if(!netAvailable()){
         const off = $("#onlineOffline"); if(off) off.style.display = "";
-        onlineMsg("📡 Nu ai conexiune la internet — modul online are nevoie de internet.");
+        onlineMsg(L("📡 Nu ai conexiune la internet — modul online are nevoie de internet.","📡 You have no internet connection — online mode needs internet."));
         return;
       }
       const code = ($("#joinCode").value || "").trim().toUpperCase();
-      if(code.length !== 5){ onlineMsg("Codul camerei are 5 caractere — verifică-l și încearcă din nou."); return; }
-      NET.myName = sanitizeName($("#onlineName").value) || "Oaspete";
-      onlineMsg("Se conectează la camera " + code + "…");
+      if(code.length !== 5){ onlineMsg(L("Codul camerei are 5 caractere — verifică-l și încearcă din nou.","The room code has 5 characters — check it and try again.")); return; }
+      NET.myName = sanitizeName($("#onlineName").value) || L("Oaspete","Guest");
+      onlineMsg(L("Se conectează la camera ","Connecting to room ") + code + "…");
       const peer = new Peer();
       NET.peer = peer;
       NET.code = code;
@@ -2574,16 +2734,16 @@
         conn.on("error", () => onHostGone());
         clearTimeout(NET.joinTimer);
         NET.joinTimer = setTimeout(() => {
-          if(!NET.role){ onlineMsg("❌ Camera nu răspunde. Cod greșit sau gazda nu mai este online."); netShutdown(); renderOnline(); }
+          if(!NET.role){ onlineMsg(L("❌ Camera nu răspunde. Cod greșit sau gazda nu mai este online.","❌ The room is not responding. Wrong code or the host is no longer online.")); netShutdown(); renderOnline(); }
         }, 15000);
       });
       peer.on("error", (e) => {
         if(e.type === "peer-unavailable"){
           clearTimeout(NET.joinTimer);
-          onlineMsg("❌ Cod greșit sau camera nu există. Verifică codul și încearcă din nou.");
+          onlineMsg(L("❌ Cod greșit sau camera nu există. Verifică codul și încearcă din nou.","❌ Wrong code or the room does not exist. Check the code and try again."));
           netShutdown(); renderOnline();
         } else if(e.type === "network" || e.type === "server-error"){
-          onlineMsg("📡 Nu ai conexiune la internet — încearcă din nou când ai semnal.");
+          onlineMsg(L("📡 Nu ai conexiune la internet — încearcă din nou când ai semnal.","📡 You have no internet connection — try again when you have signal."));
         }
       });
       peer.on("disconnected", () => { try{ peer.reconnect(); }catch(e){} });
@@ -2594,12 +2754,12 @@
         NET.role = "guest"; NET.viewSelf = d.you; NET.code = d.code; NET.lobbyPlayers = d.players || [];
         onlineMsg("");
         showScreen("online"); renderOnline();
-        toast("🌐 Ai intrat în camera " + d.code + "!");
+        toast("🌐 " + L("Ai intrat în camera ","You joined room ") + d.code + "!");
       }
       else if(d.t === "lobby"){ NET.lobbyPlayers = d.players || []; if(typeof d.you === "number") NET.viewSelf = d.you; if(!NET.inGame && NET.role === "guest") renderLobby(); }
-      else if(d.t === "starting"){ NET.lastSeq = null; NET.lastStateAt = Date.now(); startGuestWatch(); onlineMsg("Gazda a pornit meciul — se împart cărțile…"); }
+      else if(d.t === "starting"){ NET.lastSeq = null; NET.lastStateAt = Date.now(); startGuestWatch(); onlineMsg(L("Gazda a pornit meciul — se împart cărțile…","The host started the match — dealing the cards…")); }
       else if(d.t === "state"){ NET.inGame = true; onStateSnapshot(d); }
-      else if(d.t === "chat"){ appendChat(sanitizeName(d.from) || "Jucător", d.text, false); }
+      else if(d.t === "chat"){ appendChat(sanitizeName(d.from) || L("Jucător","Player"), d.text, false); }
       else if(d.t === "voice-list"){
         NET.voicePeers = Array.isArray(d.ids) ? d.ids.filter(x => typeof x === "string") : [];
         voiceSyncCalls();
@@ -2608,7 +2768,7 @@
       else if(d.t === "full" || d.t === "error"){
         clearTimeout(NET.joinTimer);
         netShutdown(); showScreen("online"); renderOnline();
-        onlineMsg("❌ " + (d.msg || "Nu ai putut intra în cameră."));
+        onlineMsg("❌ " + (d.code === "started" ? L("Meciul a început deja — așteaptă să se termine sau cere gazdei o cameră nouă.","The match has already started — wait for it to finish or ask the host for a new room.") : (d.code === "full" ? L("Camera este plină","The room is full") + (d.seats ? " (" + d.seats + L(" locuri la masă)."," seats at the table).") : ".") : (d.msg || L("Nu ai putut intra în cameră.","You could not join the room.")))));
       }
       else if(d.t === "hostdown"){ onHostGone(); }
     }
@@ -2617,7 +2777,7 @@
       const wasInGame = NET.inGame;
       netShutdown();
       if(wasInGame){ $("#hostDownOverlay").classList.add("show"); }
-      else { showScreen("online"); renderOnline(); onlineMsg("📡 Gazda a închis camera."); }
+      else { showScreen("online"); renderOnline(); onlineMsg(L("📡 Gazda a închis camera.","📡 The host closed the room.")); }
     }
     let guestWatchInt = null;
     /* câinele de pază al oaspetelui: dacă capturile de stare se opresc (una s-a pierdut
@@ -2664,7 +2824,7 @@
         if(s.over && s.hands) hand = (s.hands[srcIx] || []).map(canonCard);
         else if(i === 0) hand = (s.hand || []).map(canonCard);
         else hand = Array.from({ length: Math.max(0, Math.min(54, sp.count | 0)) }, () => ({ id:"spate", rank:"", suit:null, joker:null }));
-        players.push({ name: sanitizeName(sp.name) || "Jucător", avatar: sp.avatar, mood: sp.mood, hand: hand, human: i === 0, diff: sp.ai ? (sp.diff || "mediu") : null, remote: i !== 0 && !sp.ai });
+        players.push({ name: sanitizeName(sp.name) || L("Jucător","Player"), avatar: sp.avatar, mood: sp.mood, hand: hand, human: i === 0, diff: sp.ai ? (sp.diff || "mediu") : null, remote: i !== 0 && !sp.ai });
       }
       G = {
         mode:"online", diff:null, round:null, players: players,
@@ -2674,13 +2834,13 @@
         drewCardId: s.drewId || null, over: !!s.over, winner: (s.winner != null && s.winner >= 0) ? rot(s.winner) : -1,
         statsDone:true, weak:{}, discardIds:new Set(), lastPlay:null, dealing:false,
         log: s.log || [], macaoaPending: !!(s.mac && s.mac.pending), macaoaFor: (s.mac && s.mac.pending) ? rot(s.mac.for) : -1,
-        champNote: s.over ? "🌐 Meci online — clasamentul solo nu se schimbă." : ""
+        champNote: s.over ? L("🌐 Meci online — clasamentul solo nu se schimbă.","🌐 Online match — solo rankings do not change.") : ""
       };
       document.body.classList.remove("tablemode");
       $("#felt").classList.remove("tabletop");
       if(!$("#screen-game").classList.contains("active")) showScreen("game");
-      $("#gameModeBadge").textContent = "🌐 Online · Camera " + NET.code;
-      $("#gameDiffBadge").textContent = "Ești oaspete la masă";
+      $("#gameModeBadge").textContent = "🌐 Online · " + L("Camera ","Room ") + NET.code;
+      $("#gameDiffBadge").textContent = L("Ești oaspete la masă","You are a guest at the table");
       syncCommsUI();
       for(let sx=0;sx<4;sx++){
         const used = players.some((p,pi) => seatOf(pi) === sx);
@@ -2725,7 +2885,7 @@
     function guestPlay(){
       if(!G || G.over || busy || G.turn !== 0 || G.macaoaPending) return;
       const chk = selectionCheck(0);
-      if(!chk.ok){ toast(chk.msg || "Selecția nu e bună."); AU.buzz(); return; }
+      if(!chk.ok){ toast(chk.msg || L("Selecția nu e bună.","That selection is not valid.")); AU.buzz(); return; }
       const cards = selectionCards(0);
       const ids = cards.map(c => c.id);
       const send = (suit) => { busy = true; SEL = new Set(); guestSend({ t:"act", act:"play", cards: ids, suit: suit || null }); renderAll(); };
@@ -2782,13 +2942,13 @@
       if(!el) return;
       el.innerHTML = NET.chat.length
         ? NET.chat.map(m => '<div class="cmsg' + (m.mine ? " mine" : "") + '"><b>' + escapeHtml(m.from) + ":</b> " + escapeHtml(m.text) + "</div>").join("")
-        : '<div class="cempty">Niciun mesaj încă. Scrie primul mesaj la masă — ceilalți îl văd imediat. 👋</div>';
+        : '<div class="cempty">' + L("Niciun mesaj încă. Scrie primul mesaj la masă — ceilalți îl văd imediat. 👋","No messages yet. Write the first message at the table — the others see it right away. 👋") + '</div>';
       el.scrollTop = el.scrollHeight;
     }
     function appendChat(from, text, mine){
       const t = String(text == null ? "" : text).trim().slice(0, 300);
       if(!t) return; // mesajele goale nu trec
-      NET.chat.push({ from: String(from || "Jucător"), text: t, mine: !!mine });
+      NET.chat.push({ from: String(from || L("Jucător","Player")), text: t, mine: !!mine });
       if(NET.chat.length > 50) NET.chat.splice(0, NET.chat.length - 50); // doar în memorie, ultimele ~50
       if(chatOpen) renderChatMsgs();
       else { NET.chatUnread++; updateChatBadge(); }
@@ -2870,15 +3030,15 @@
     async function voiceStart(){
       AU.init();
       if(!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function"){
-        toast("🎙️ Microfonul nu e disponibil pe acest dispozitiv.");
-        setVoiceStatus("Microfonul nu e disponibil pe acest dispozitiv sau în acest browser.");
+        toast(L("🎙️ Microfonul nu e disponibil pe acest dispozitiv.","🎙️ The microphone is not available on this device."));
+        setVoiceStatus(L("Microfonul nu e disponibil pe acest dispozitiv sau în acest browser.","The microphone is not available on this device or in this browser."));
         return;
       }
       let stream = null;
       try{ stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
       catch(e){
-        toast("🎙️ Microfonul nu e disponibil — verifică permisiunea de microfon.");
-        setVoiceStatus("Microfonul nu e disponibil — permisiunea a fost refuzată sau telefonul nu are microfon accesibil.");
+        toast(L("🎙️ Microfonul nu e disponibil — verifică permisiunea de microfon.","🎙️ The microphone is not available — check the microphone permission."));
+        setVoiceStatus(L("Microfonul nu e disponibil — permisiunea a fost refuzată sau telefonul nu are microfon accesibil.","The microphone is not available — permission was denied or the phone has no accessible microphone."));
         return;
       }
       NET.voice.stream = stream;
@@ -2892,7 +3052,7 @@
       }
       voiceSyncCalls();
       updateVoiceUI();
-      toast("🎙️ Vocea e pornită — vorbești cu toată masa.");
+      toast(L("🎙️ Vocea e pornită — vorbești cu toată masa.","🎙️ Voice is on — you are talking to the whole table."));
     }
     function voiceStop(notify){
       Object.keys(NET.voice.calls).forEach(pid => { try{ NET.voice.calls[pid].close(); }catch(e){} });
@@ -2929,16 +3089,16 @@
       const tg = $("#voiceToggle"), mb = $("#voiceMute"), st = $("#voiceStatus");
       if(!tg || !mb) return;
       const v = NET.voice;
-      tg.textContent = v.on ? "🔴 Oprește vocea" : "🎙️ Pornește vocea";
+      tg.textContent = v.on ? L("🔴 Oprește vocea","🔴 Stop voice") : L("🎙️ Pornește vocea","🎙️ Start voice");
       tg.classList.toggle("on", !!v.on);
       mb.disabled = !v.on;
-      mb.textContent = v.muted ? "🔊 Scoate de pe mut" : "🔇 Mut";
+      mb.textContent = v.muted ? L("🔊 Scoate de pe mut","🔊 Unmute") : L("🔇 Mut","🔇 Mute");
       if(st){
-        if(!v.on) st.textContent = "Vocea e oprită. Pornește-o ca să vorbești cu ceilalți jucători.";
+        if(!v.on) st.textContent = L("Vocea e oprită. Pornește-o ca să vorbești cu ceilalți jucători.","Voice is off. Turn it on to talk to the other players.");
         else {
           const n = Object.keys(v.audios).length;
-          st.textContent = "🎙️ Vocea e pornită" + (v.muted ? " — ești pe mut, ceilalți nu te aud." : " — ceilalți te aud.")
-            + (n ? " Auzi " + n + (n === 1 ? " jucător" : " jucători") + "." : " Așteaptă să-și pornească și ceilalți vocea.");
+          st.textContent = L("🎙️ Vocea e pornită","🎙️ Voice is on") + (v.muted ? L(" — ești pe mut, ceilalți nu te aud."," — you are muted, the others cannot hear you.") : L(" — ceilalți te aud."," — the others can hear you."))
+            + (n ? L(" Auzi "," You hear ") + n + (n === 1 ? L(" jucător"," player") : L(" jucători"," players")) + "." : L(" Așteaptă să-și pornească și ceilalți vocea."," Wait for the others to turn their voice on too."));
         }
       }
     }
@@ -2959,6 +3119,9 @@
       }
     }
     function init(){
+      const _lr=document.getElementById('langRo'), _le=document.getElementById('langEn');
+      if(_lr) _lr.addEventListener('click', ()=>{ setLang('ro'); });
+      if(_le) _le.addEventListener('click', ()=>{ setLang('en'); });
       spawnDust();
       renderRulesSpecials();
       renderHomeTeasers();
@@ -3025,15 +3188,15 @@
         resetTableToHome();
       });
       $("#muteBtn").addEventListener("click", () => { AU.init(); AU.setMuted(!AU.muted); });
-      $("#resetChampBtn").addEventListener("click", () => askConfirm("Resetezi campionatul?", "Progresul din campionat (runde câștigate și starea de campion) va fi șters. Punctele din clasament rămân.", () => {
+      $("#resetChampBtn").addEventListener("click", () => askConfirm(L("Resetezi campionatul?","Reset the championship?"), L("Progresul din campionat (runde câștigate și starea de campion) va fi șters. Punctele din clasament rămân.","Championship progress (rounds won and champion status) will be deleted. Ranking points remain."), () => {
         CHAMP = JSON.parse(JSON.stringify(DEFAULT_CHAMP));
         saveJSON(LS_CHAMP, CHAMP);
-        renderChamp(); toast("Campionatul a fost resetat.");
+        renderChamp(); toast(L("Campionatul a fost resetat.","The championship has been reset."));
       }));
-      $("#resetStatsBtn").addEventListener("click", () => askConfirm("Ștergi clasamentul?", "Toate statisticile (victorii, meciuri, puncte, recorduri, titluri) vor fi șterse definitiv.", () => {
+      $("#resetStatsBtn").addEventListener("click", () => askConfirm(L("Ștergi clasamentul?","Delete the rankings?"), L("Toate statisticile (victorii, meciuri, puncte, recorduri, titluri) vor fi șterse definitiv.","All statistics (wins, matches, points, records, titles) will be permanently deleted."), () => {
         STATS = JSON.parse(JSON.stringify(DEFAULT_STATS));
         saveJSON(LS_STATS, STATS);
-        renderBoard(); toast("Clasamentul a fost șters.");
+        renderBoard(); toast(L("Clasamentul a fost șters.","The rankings have been deleted."));
       }));
       $("#confirmNo").addEventListener("click", () => { $("#confirmOverlay").classList.remove("show"); confirmCb = null; });
       $("#confirmYes").addEventListener("click", () => {
@@ -3044,6 +3207,7 @@
       document.addEventListener("pointerdown", () => AU.init(), { once:true });
       renderChatMsgs();
       syncCommsUI();
+      applyLang();
     }
     init();
     </script>
