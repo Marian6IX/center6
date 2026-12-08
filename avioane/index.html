@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Avioane</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <style>
+      :root{
+        --paper:#f4f9ff;
+        --paper-cell:#fdfdff;
+        --ink:#1d3fae;
+        --ink-soft:#4163c9;
+        --ink-faint:rgba(29,63,174,.35);
+        --red:#cf2b23;
+        --red-dark:#8f1710;
+        --pencil:#5b6572;
+        --text:#1d2a4a;
+        --line:rgba(70,130,220,.16);
+        --line-strong:rgba(70,130,220,.4);
+        --card:rgba(255,255,255,.82);
+        --gold:#8a6408;
+        --gold-bg:#f6c945;
+        --gold-border:#c9930a;
+        --good:#1e7d32;
+        --shadow:0 2px 10px rgba(29,63,174,.12);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#0b1a30;
+          --paper-cell:#10233f;
+          --ink:#a9c2ff;
+          --ink-soft:#7e9bef;
+          --ink-faint:rgba(169,194,255,.35);
+          --red:#ff6f66;
+          --red-dark:#c23a32;
+          --pencil:#9fb0cc;
+          --text:#dce8ff;
+          --line:rgba(130,175,255,.14);
+          --line-strong:rgba(130,175,255,.38);
+          --card:rgba(16,35,63,.88);
+          --gold:#f6c945;
+          --gold-bg:#8a6408;
+          --gold-border:#f6c945;
+          --good:#7fd98f;
+          --shadow:0 2px 10px rgba(0,0,0,.4);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"Patrick Hand", "Comic Sans MS", system-ui, sans-serif;
+        color:var(--text);
+        background-color:var(--paper);
+        background-image:
+          linear-gradient(var(--line-strong) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line-strong) 1px, transparent 1px),
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size:120px 120px, 120px 120px, 24px 24px, 24px 24px;
+        min-height:100vh;
+      }
+      button, input, select{ font-family:inherit; }
+      button, [role="button"], input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+      main{ max-width:560px; margin:0 auto; padding:10px 12px 90px; }
+
+      header.top{ text-align:center; padding:14px 8px 2px; position:relative; }
+      header.top h1{
+        font-family:"Caveat", cursive; font-weight:700; font-size:3.2rem; line-height:.95;
+        color:var(--ink); margin:0; letter-spacing:.14em;
+        transform:rotate(-1.2deg);
+        text-shadow:1px 2px 0 var(--ink-faint);
+      }
+      header.top p{ margin:2px 0 0; color:var(--pencil); font-size:1rem; }
+      #btn-sound{
+        position:absolute; top:10px; right:6px; background:var(--card); color:var(--ink);
+        border:2px solid var(--ink); border-radius:12px 3px 12px 3px; padding:4px 10px;
+        font-size:.95rem; cursor:pointer;
+      }
+      @media (max-width: 560px){
+        header.top h1{ font-size:2.35rem; letter-spacing:.08em; }
+        #btn-sound{ position:static; display:block; margin:8px auto 0; }
+      }
+
+      .card{
+        background:var(--card); border:2px solid var(--ink); box-shadow:var(--shadow);
+        border-radius:255px 14px 225px 14px/14px 225px 14px 255px;
+        padding:16px 16px 18px; margin:14px 0;
+      }
+      .card h2{ font-family:"Caveat",cursive; font-size:1.9rem; color:var(--ink); margin:0 0 8px; }
+      .card p{ margin:6px 0; line-height:1.45; }
+      .card ul{ margin:6px 0 6px 18px; padding:0; line-height:1.5; }
+
+      .btn{
+        display:block; width:100%; margin:10px 0; padding:12px 14px; cursor:pointer;
+        background:var(--paper-cell); color:var(--ink); border:2.5px solid var(--ink);
+        border-radius:225px 14px 255px 14px/14px 255px 14px 225px;
+        font-size:1.15rem; text-align:center;
+        transition:transform .06s ease, background .15s ease;
+      }
+      .btn:active{ transform:scale(.97) rotate(-.4deg); }
+      .btn.primary{ background:var(--ink); color:var(--paper); }
+      @media (prefers-color-scheme: dark){ .btn.primary{ color:#0b1a30; } }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+      .btn.small{ width:auto; display:inline-block; padding:8px 14px; font-size:1rem; margin:4px 4px 4px 0; }
+      .btn.gold{ background:var(--gold-bg); border-color:var(--gold-border); color:var(--gold); font-weight:bold; }
+      .btn.danger{ color:var(--red); border-color:var(--red); }
+      .btnrow{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+
+      .seg{ display:flex; gap:6px; margin:8px 0; }
+      .seg button{
+        flex:1; padding:9px 4px; cursor:pointer; font-size:1.05rem;
+        background:var(--paper-cell); color:var(--pencil); border:2px solid var(--pencil);
+        border-radius:14px 4px 14px 4px;
+      }
+      .seg button.on{ color:var(--ink); border-color:var(--ink); background:var(--line); font-weight:bold; box-shadow:inset 0 0 0 1px var(--ink); }
+
+      label.flabel{ display:block; margin:10px 0 4px; color:var(--ink); font-size:1.05rem; }
+      input.txt{
+        width:100%; padding:10px 12px; font-size:1.1rem; color:var(--text);
+        background:var(--paper-cell); border:2px solid var(--ink-soft); border-radius:10px 3px 10px 3px;
+      }
+      input.code{ text-transform:uppercase; letter-spacing:.35em; font-size:1.5rem; text-align:center; font-weight:bold; }
+      .bigcode{
+        font-size:2.4rem; letter-spacing:.3em; text-align:center; color:var(--ink);
+        font-weight:bold; padding:8px 0 2px;
+      }
+      .status{ min-height:1.5em; margin:8px 0; color:var(--pencil); font-size:1.02rem; }
+      .status.err{ color:var(--red); font-weight:bold; }
+      .status.ok{ color:var(--good); font-weight:bold; }
+      .hidden{ display:none !important; }
+
+      /* ---------- Boards ---------- */
+      .board-wrap{ margin:10px 0 4px; }
+      .board-title{ font-family:"Caveat",cursive; font-size:1.55rem; color:var(--ink); margin:4px 0 6px; }
+      .board{
+        display:grid; grid-template-columns:.8rem repeat(10, 1fr); gap:1px;
+        background:var(--line-strong); border:2.5px solid var(--ink);
+        border-radius:6px 2px 8px 2px; padding:2px; user-select:none; -webkit-user-select:none;
+        touch-action:manipulation; max-width:430px; margin:0 auto;
+      }
+      .board .lab{
+        display:flex; align-items:center; justify-content:center;
+        font-size:.68rem; color:var(--ink); background:transparent; min-height:0;
+      }
+      .cell{
+        background:var(--paper-cell); aspect-ratio:1/1; position:relative; cursor:pointer;
+        display:flex; align-items:center; justify-content:center;
+        font-size:clamp(.7rem, 3.6vw, .95rem); line-height:1;
+      }
+      .cell.nope{ cursor:default; }
+      .cell.plane{ background:var(--ink-soft); box-shadow:inset 0 0 0 1.5px var(--ink); }
+      .cell.plane.nose::after{ content:"★"; color:var(--paper); font-size:.85em; }
+      .cell.ghost{ background:var(--ink-faint); }
+      .cell.ghostbad{ background:rgba(207,43,35,.35); }
+      .cell.hit{ background:rgba(207,43,35,.16); }
+      .cell.hit::after{ content:"✕"; color:var(--red); font-weight:bold; }
+      .cell.planehit{ background:var(--red); box-shadow:inset 0 0 0 1.5px var(--red-dark); }
+      .cell.planehit::after{ content:"✕"; color:#fff; font-weight:bold; }
+      .cell.dead{ background:var(--red-dark); box-shadow:inset 0 0 0 1.5px #5d0d08; }
+      .cell.dead::after{ content:"✕"; color:#ffd9d4; font-weight:bold; }
+      .cell.miss::after{ content:""; width:26%; height:26%; border-radius:50%; border:2.5px solid var(--ink-soft); opacity:.75; }
+      .cell.last{ outline:2.5px dashed var(--gold-border); outline-offset:-2.5px; z-index:1; }
+
+      @keyframes boom{
+        0%{ transform:scale(1); box-shadow:0 0 0 0 rgba(207,43,35,.75); }
+        35%{ transform:scale(1.28) rotate(4deg); box-shadow:0 0 0 10px rgba(207,43,35,.35); }
+        100%{ transform:scale(1); box-shadow:0 0 0 18px rgba(207,43,35,0); }
+      }
+      .cell.boom{ animation:boom .55s ease-out; z-index:2; }
+      @keyframes splash{
+        0%{ box-shadow:0 0 0 0 rgba(65,99,201,.6); }
+        100%{ box-shadow:0 0 0 14px rgba(65,99,201,0); }
+      }
+      .cell.splash{ animation:splash .6s ease-out; }
+      @keyframes shakex{
+        0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-7px); }
+        40%{ transform:translateX(6px); } 60%{ transform:translateX(-4px); } 80%{ transform:translateX(3px); }
+      }
+      .shake{ animation:shakex .4s ease; }
+      @media (prefers-reduced-motion: reduce){
+        .cell.boom,.cell.splash,.shake{ animation:none; }
+      }
+
+      .turnbanner{
+        text-align:center; font-family:"Caveat",cursive; font-size:1.8rem; color:var(--ink);
+        margin:8px 0 2px; min-height:2.2rem;
+      }
+      .turnbanner.enemy{ color:var(--red); }
+
+      /* ---------- Battle: both boards side by side (vis-a-vis) ---------- */
+      #scr-battle .turnbanner{ font-size:1.55rem; min-height:1.9rem; margin:4px 0 0; }
+      .boards-row{
+        display:flex; gap:6px; align-items:flex-start;
+        margin:2px -10px 4px;
+      }
+      .boards-row .board-wrap{
+        flex:1 1 0; min-width:0; margin:0;
+      }
+      .boards-row .board-title{
+        font-size:1.12rem; line-height:1.05; text-align:center;
+        margin:2px 0 4px; min-height:2.3em;
+        display:flex; align-items:flex-start; justify-content:center;
+      }
+      .boards-row .board{
+        max-width:none; width:100%;
+        grid-template-columns:.62rem repeat(10, 1fr);
+        gap:1px; padding:1px; border-width:2px;
+      }
+      .boards-row .board .lab{ font-size:.52rem; line-height:1; }
+      .boards-row .cell{ font-size:clamp(.55rem, 2.2vw, .8rem); }
+      .boards-row .cell.miss::after{ border-width:2px; }
+      #scr-battle #log{ max-height:6.5rem; margin-top:6px; }
+      @media (min-width: 561px){
+        .boards-row .board-title{ font-size:1.35rem; }
+        .boards-row .board .lab{ font-size:.6rem; }
+        .boards-row .board{ grid-template-columns:.75rem repeat(10, 1fr); }
+      }
+      @media (min-width: 760px){
+        .boards-row{ margin-left:-70px; margin-right:-70px; }
+      }
+
+      #log{
+        list-style:none; margin:8px 0; padding:8px 10px; max-height:9.5rem; overflow-y:auto;
+        background:var(--card); border:1.5px dashed var(--ink-soft); border-radius:10px 3px 10px 3px;
+        font-size:.98rem; line-height:1.45;
+      }
+      #log li{ margin:2px 0; }
+      #log li b{ color:var(--ink); }
+      #log li.bad b{ color:var(--red); }
+
+      .mini{ display:grid; gap:1px; background:var(--line-strong); border:2px solid var(--ink); padding:2px; width:104px; }
+      .mini div{ background:var(--paper-cell); aspect-ratio:1/1; }
+      .mini div.f{ background:var(--ink-soft); }
+      .mini div.n{ background:var(--red); }
+      .flexrow{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+
+      .players{ margin:8px 0; line-height:1.6; font-size:1.05rem; }
+      .players .ready{ color:var(--good); font-weight:bold; }
+      .players .wait{ color:var(--pencil); }
+
+      /* ---------- Chat ---------- */
+      #chat-toggle{
+        position:fixed; right:14px; bottom:16px; z-index:40; cursor:pointer;
+        background:var(--gold-bg); color:var(--gold); border:2.5px solid var(--gold-border);
+        border-radius:225px 14px 255px 14px/14px 255px 14px 225px;
+        font-size:1.08rem; padding:11px 18px; box-shadow:var(--shadow); font-weight:bold;
+      }
+      #chat-badge{
+        display:none; background:var(--red); color:#fff; border-radius:999px;
+        font-size:.78rem; padding:1px 7px; margin-left:6px; vertical-align:middle;
+      }
+      #chat-panel{
+        position:fixed; left:0; right:0; bottom:0; z-index:41; max-width:560px; margin:0 auto;
+        background:var(--paper); border-top:3px solid var(--ink); box-shadow:0 -6px 24px rgba(0,0,0,.25);
+        padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+        transform:translateY(105%); transition:transform .25s ease;
+        display:flex; flex-direction:column; max-height:62vh;
+      }
+      #chat-panel.open{ transform:translateY(0); }
+      #chat-panel h3{ font-family:"Caveat",cursive; color:var(--ink); font-size:1.5rem; margin:0 0 6px; }
+      #chat-msgs{ overflow-y:auto; flex:1; min-height:5rem; padding:4px 2px; line-height:1.45; font-size:1rem; }
+      #chat-msgs .m{ margin:4px 0; word-wrap:break-word; }
+      #chat-msgs .m b{ color:var(--ink); }
+      #chat-msgs .m.me b{ color:var(--gold); }
+      #chat-form{ display:flex; gap:8px; margin-top:8px; }
+      #chat-input{ flex:1; }
+      #chat-form button{
+        background:var(--ink); color:var(--paper); border:2px solid var(--ink); cursor:pointer;
+        border-radius:10px 3px 10px 3px; padding:8px 16px; font-size:1.05rem;
+      }
+      @media (prefers-color-scheme: dark){ #chat-form button{ color:#0b1a30; } }
+
+      .voicebar{
+        margin-top:10px; padding-top:10px; border-top:1.5px dashed var(--ink-soft);
+      }
+      .voicebar .vstatus{ color:var(--pencil); font-size:.98rem; margin-top:4px; min-height:1.4em; }
+
+      footer{ text-align:center; color:var(--pencil); padding:14px 8px 4px; font-size:.95rem; }
+      .winner{ font-family:"Caveat",cursive; font-size:2.3rem; text-align:center; color:var(--ink); margin:6px 0; }
+      .winner.lose{ color:var(--red); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <h1>AVIOANE</h1>
+        <p>jocul cu avioane pe foaia de matematică</p>
+        <button id="btn-sound" type="button" title="Sunet pornit/oprit">🔊 Sunet</button>
+      </header>
+
+      <!-- ============ MENIU ============ -->
+      <section id="scr-menu">
+        <div class="card">
+          <h2>Cum vrei să joci?</h2>
+          <button class="btn primary" id="btn-goto-solo" type="button">Joacă singur — contra calculatorului</button>
+          <label class="flabel">Dificultate (pentru jocul singur):</label>
+          <div class="seg" id="seg-diff">
+            <button type="button" data-diff="usor">Ușor</button>
+            <button type="button" data-diff="mediu" class="on">Mediu</button>
+            <button type="button" data-diff="greu">Greu</button>
+          </div>
+          <button class="btn" id="btn-goto-online" type="button">Joacă online — cu un prieten, pe cod</button>
+        </div>
+
+        <div class="card">
+          <h2>Cum se joacă</h2>
+          <p><b>Tabla:</b> fiecare jucător are o tablă de 10×10 (coloane A–J, rânduri 1–10). Pe tabla ta îți ascunzi avioanele; pe tabla de urmărire marchezi loviturile date adversarului.</p>
+          <p><b>Avioanele:</b> fiecare jucător își plasează în secret <b>3 avioane</b>. Un avion are 10 pătrățele: botul (<b>cabina</b>), o aripă de 5, fuzelajul și o coadă de 3. Cu butonul <b>Rotește</b> schimbi direcția botului; atingi un pătrățel ca să pui avionul, iar dacă atingi un avion deja pus, îl iei înapoi.</p>
+          <p><b>Loviturile:</b> jucătorii trag pe rând. <b>Trage cât timp nimerești — prima ratare trece tura la adversar.</b> Atingi un pătrățel pe tabla adversarului și afli pe loc: <b>Lovit!</b>, <b>Cabină!</b> sau <b>Apă!</b> O lovitură în cabină numără ca lovitură, deci după ea tragi mai departe.</p>
+          <p><b>Regula cabinei:</b> dacă nimerești botul avionului (cabina), avionul cade întreg, dintr-o lovitură — <b>„CABINĂ! Avion doborât!"</b> Altfel, un avion cade când îi sunt lovite toate cele 10 pătrățele.</p>
+          <p><b>Câștigă</b> primul care doboară toate cele 3 avioane ale adversarului.</p>
+          <p><b>Online:</b> un jucător creează o cameră și primește un cod de 5 litere; celălalt intră cu codul de pe telefonul lui. Avioanele rămân secrete — adversarul vede doar loviturile și avioanele doborâte. În cameră aveți și <b>chat</b> (butonul auriu 💬 Chat) și <b>voice chat</b> cu microfonul.</p>
+        </div>
+      </section>
+
+      <!-- ============ ONLINE ============ -->
+      <section id="scr-online" class="hidden">
+        <div class="card">
+          <h2>Joacă online</h2>
+          <div id="online-offline" class="status err hidden">Nu ai conexiune la internet — modul online nu poate porni. Jocul singur merge fără internet.</div>
+          <label class="flabel" for="inp-name">Numele tău:</label>
+          <input class="txt" id="inp-name" type="text" maxlength="16" placeholder="ex: Marian" autocomplete="off" />
+          <div id="online-entry">
+            <button class="btn primary" id="btn-create" type="button">Creează o cameră</button>
+            <label class="flabel" for="inp-code">Ai un cod de la prietenul tău? Scrie-l aici:</label>
+            <input class="txt code" id="inp-code" type="text" maxlength="5" placeholder="ABCDE" autocomplete="off" />
+            <button class="btn" id="btn-join" type="button">Intră în cameră</button>
+          </div>
+          <div id="online-lobby" class="hidden">
+            <p style="text-align:center;margin-bottom:0">Codul camerei — spune-i-l prietenului tău:</p>
+            <div class="bigcode" id="lobby-code">-----</div>
+            <div class="players" id="lobby-players"></div>
+            <div class="btnrow">
+              <button class="btn primary small" id="btn-lobby-place" type="button">Plasează avioanele</button>
+              <button class="btn danger small" id="btn-leave" type="button">Ieși din cameră</button>
+            </div>
+          </div>
+          <p class="status" id="online-status"></p>
+          <div class="voicebar" id="voicebar-lobby">
+            <div class="btnrow">
+              <button class="btn gold small" type="button" data-voice-toggle>Pornește vocea</button>
+              <button class="btn small hidden" type="button" data-voice-mute>🎙️ Mut</button>
+            </div>
+            <div class="vstatus" data-voice-status>Vocea este oprită. Pornește-o ca să vorbiți în timpul jocului.</div>
+          </div>
+          <button class="btn small" id="btn-online-back" type="button">← Înapoi la meniu</button>
+        </div>
+      </section>
+
+      <!-- ============ PLASARE ============ -->
+      <section id="scr-place" class="hidden">
+        <div class="card">
+          <h2>Plasează-ți avioanele</h2>
+          <p class="status" id="place-status">Atinge un pătrățel ca să pui avionul. Mai ai de pus 3 avioane.</p>
+          <div class="flexrow">
+            <div>
+              <div style="color:var(--ink)">Forma avionului:</div>
+              <div class="mini" id="mini-shape"></div>
+            </div>
+            <div class="btnrow" style="flex-direction:column;align-items:stretch">
+              <button class="btn small" id="btn-rotate" type="button">↻ Rotește</button>
+              <button class="btn small" id="btn-random" type="button">🎲 Aleatoriu</button>
+              <button class="btn small danger" id="btn-clear" type="button">Șterge tot</button>
+            </div>
+          </div>
+          <div class="board-wrap">
+            <div class="board" id="board-place"></div>
+          </div>
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary small" id="btn-ready" type="button" disabled>Gata — la luptă!</button>
+            <button class="btn small" id="btn-place-back" type="button">← Înapoi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LUPTĂ ============ -->
+      <section id="scr-battle" class="hidden">
+        <div class="turnbanner" id="turn-banner">Tura ta!</div>
+        <div class="boards-row">
+          <div class="board-wrap">
+            <div class="board-title">✈️ Avioanele tale</div>
+            <div class="board" id="board-own"></div>
+          </div>
+          <div class="board-wrap">
+            <div class="board-title" id="enemy-title">🎯 Tabla adversarului — atacă!</div>
+            <div class="board" id="board-enemy"></div>
+          </div>
+        </div>
+        <ul id="log"></ul>
+        <div class="voicebar hidden" id="voicebar-battle">
+          <div class="btnrow">
+            <button class="btn gold small" type="button" data-voice-toggle>Pornește vocea</button>
+            <button class="btn small hidden" type="button" data-voice-mute>🎙️ Mut</button>
+          </div>
+          <div class="vstatus" data-voice-status>Vocea este oprită.</div>
+        </div>
+        <button class="btn danger" id="btn-abandon" type="button">Părăsește jocul</button>
+      </section>
+
+      <!-- ============ FINAL ============ -->
+      <section id="scr-end" class="hidden">
+        <div class="card">
+          <div class="winner" id="end-title">Ai câștigat!</div>
+          <p style="text-align:center" id="end-sub"></p>
+          <div class="board-wrap">
+            <div class="board-title" id="end-enemy-title">Avioanele adversarului</div>
+            <div class="board" id="board-end-enemy"></div>
+          </div>
+          <div class="board-wrap">
+            <div class="board-title">Avioanele tale</div>
+            <div class="board" id="board-end-own"></div>
+          </div>
+          <button class="btn primary" id="btn-rematch" type="button">Joc nou</button>
+          <button class="btn" id="btn-end-menu" type="button">Înapoi la meniu</button>
+        </div>
+      </section>
+
+      <footer>Creat de 6IX · © 2026 6IX</footer>
+    </main>
+
+    <button id="chat-toggle" type="button" class="hidden">💬 Chat<span id="chat-badge">0</span></button>
+    <div id="chat-panel">
+      <h3>Chat</h3>
+      <div id="chat-msgs"></div>
+      <form id="chat-form">
+        <input class="txt" id="chat-input" type="text" maxlength="300" placeholder="Scrie un mesaj…" autocomplete="off" />
+        <button type="submit">Trimite</button>
+      </form>
+    </div>
+
+    <script>
+      "use strict";
+      /* ================= Utilitare ================= */
+      const $ = (id) => document.getElementById(id);
+      const COLS = "ABCDEFGHIJ";
+      const key = (c, r) => c + "," + r;
+      const coordName = (c, r) => COLS[c] + (r + 1);
+      function escapeHtml(s){
+        return String(s).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+      }
+      function showScreen(id){
+        ["scr-menu","scr-online","scr-place","scr-battle","scr-end"].forEach((s) => $(s).classList.toggle("hidden", s !== id));
+        window.scrollTo(0, 0);
+      }
+
+      /* ================= Sunet (WebAudio) ================= */
+      let soundOn = true, actx = null;
+      function ac(){
+        if(!actx){ try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ actx = null; } }
+        if(actx && actx.state === "suspended") actx.resume();
+        return actx;
+      }
+      function tone(freq, t0, dur, type, vol, slideTo){
+        if(!soundOn) return; const a = ac(); if(!a) return;
+        const o = a.createOscillator(), g = a.createGain(), now = a.currentTime + t0;
+        o.type = type || "sine"; o.frequency.setValueAtTime(freq, now);
+        if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+        g.gain.setValueAtTime(vol || .12, now);
+        g.gain.exponentialRampToValueAtTime(.001, now + dur);
+        o.connect(g); g.connect(a.destination); o.start(now); o.stop(now + dur + .02);
+      }
+      function noiseBurst(t0, dur, vol){
+        if(!soundOn) return; const a = ac(); if(!a) return;
+        const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+        for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = a.createBufferSource(); src.buffer = buf;
+        const g = a.createGain(); g.gain.value = vol || .25;
+        const f = a.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 900;
+        src.connect(f); f.connect(g); g.connect(a.destination); src.start(a.currentTime + t0);
+      }
+      const sClick  = () => tone(660, 0, .06, "triangle", .07);
+      const sShoot  = () => { tone(880, 0, .12, "square", .05, 220); };
+      const sHit    = () => { noiseBurst(0, .3, .3); tone(140, 0, .3, "sawtooth", .14, 55); };
+      const sMiss   = () => { tone(420, 0, .22, "sine", .1, 130); };
+      const sCabina = () => { sHit(); tone(523, .05, .12, "triangle", .12); tone(659, .17, .12, "triangle", .12); tone(784, .29, .2, "triangle", .13); };
+      const sWin    = () => { [523,659,784,1046].forEach((f,i) => tone(f, i * .14, .22, "triangle", .12)); };
+      const sLose   = () => { [392,330,262,196].forEach((f,i) => tone(f, i * .16, .24, "triangle", .11)); };
+      $("btn-sound").addEventListener("click", () => {
+        soundOn = !soundOn;
+        $("btn-sound").textContent = soundOn ? "🔊 Sunet" : "🔇 Mut";
+        if(soundOn) sClick();
+      });
+
+      /* ================= Forma avionului ================= */
+      // Botul la (0,0); aripa de 5 la un pas în spate; fuzelaj; coada de 3.
+      const BASE_SHAPE = [
+        {x:0, y:0, nose:true},
+        {x:-2, y:1}, {x:-1, y:1}, {x:0, y:1}, {x:1, y:1}, {x:2, y:1},
+        {x:0, y:2},
+        {x:-1, y:3}, {x:0, y:3}, {x:1, y:3}
+      ];
+      function shapeFor(orient){
+        return BASE_SHAPE.map((p) => {
+          let x = p.x, y = p.y;
+          for(let i = 0; i < orient; i++){ const nx = -y, ny = x; x = nx; y = ny; }
+          return {x, y, nose: !!p.nose};
+        });
+      }
+      function planeAt(c, r, orient){
+        const cells = shapeFor(orient).map((p) => ({c: c + p.x, r: r + p.y, nose: p.nose}));
+        for(const cell of cells){ if(cell.c < 0 || cell.c > 9 || cell.r < 0 || cell.r > 9) return null; }
+        return cells;
+      }
+      function makePlane(cells){
+        return {
+          cells: cells.map((x) => ({c: x.c, r: x.r})),
+          nose: cells.find((x) => x.nose),
+          hits: new Set(),
+          destroyed: false
+        };
+      }
+      function fleetFromPlacements(placements){ return placements.map((cells) => makePlane(cells)); }
+      // Rezolvă o lovitură pe o flotă. Întoarce null dacă pătrățelul a mai fost lovit.
+      function resolveShot(fleet, shotsMap, c, r){
+        const k = key(c, r);
+        if(shotsMap.has(k)) return null;
+        let plane = null;
+        for(const p of fleet){ if(p.cells.some((x) => x.c === c && x.r === r)){ plane = p; break; } }
+        if(!plane){
+          const rec = {c, r, res: "miss"};
+          shotsMap.set(k, rec);
+          return rec;
+        }
+        const isNose = plane.nose.c === c && plane.nose.r === r;
+        plane.hits.add(k);
+        let destroyedNow = false;
+        if(isNose || plane.hits.size >= plane.cells.length){
+          plane.destroyed = true; destroyedNow = true;
+          for(const x of plane.cells) plane.hits.add(key(x.c, x.r));
+        }
+        const rec = {c, r, res: isNose ? "cabina" : "hit", destroyedNow,
+                     planeCells: destroyedNow ? plane.cells.map((x) => ({c: x.c, r: x.r})) : null,
+                     destroyedCount: fleet.filter((p) => p.destroyed).length};
+        shotsMap.set(k, rec);
+        return rec;
+      }
+      function randomPlacements(){
+        for(let attempt = 0; attempt < 400; attempt++){
+          const used = new Set(), placed = [];
+          let ok = true;
+          for(let i = 0; i < 3; i++){
+            let cells = null;
+            for(let t = 0; t < 200 && !cells; t++){
+              const cand = planeAt(Math.floor(Math.random() * 10), Math.floor(Math.random() * 10), Math.floor(Math.random() * 4));
+              if(cand && cand.every((x) => !used.has(key(x.c, x.r)))) cells = cand;
+            }
+            if(!cells){ ok = false; break; }
+            cells.forEach((x) => used.add(key(x.c, x.r)));
+            placed.push(cells);
+          }
+          if(ok) return placed;
+        }
+        return [];
+      }
+
+      /* ================= Starea jocului ================= */
+      const G = {
+        mode: "solo",            // "solo" | "online"
+        diff: "mediu",
+        phase: "menu",           // placing | battle | ended
+        placements: [],          // avioanele mele (celule) în plasare
+        orient: 0,
+        myFleet: [],
+        oppFleet: [],            // doar la solo (AI) sau la final (dezvăluit)
+        myShots: new Map(),      // loviturile date de mine
+        shotsAtMe: new Map(),    // loviturile primite
+        turn: "me",              // "me" | "opp"
+        winner: null,            // "me" | "opp"
+        battleSeq: 0,            // token anti-zombie pentru AI / animații
+        ai: null
+      };
+
+      /* ================= Tabla (randare) ================= */
+      function buildBoard(el){
+        el.innerHTML = "";
+        const cells = [];
+        const corner = document.createElement("div"); corner.className = "lab"; el.appendChild(corner);
+        for(let c = 0; c < 10; c++){ const l = document.createElement("div"); l.className = "lab"; l.textContent = COLS[c]; el.appendChild(l); }
+        for(let r = 0; r < 10; r++){
+          const l = document.createElement("div"); l.className = "lab"; l.textContent = r + 1; el.appendChild(l);
+          const row = [];
+          for(let c = 0; c < 10; c++){
+            const d = document.createElement("div");
+            d.className = "cell"; d.dataset.c = c; d.dataset.r = r;
+            el.appendChild(d); row.push(d);
+          }
+          cells.push(row);
+        }
+        return cells;
+      }
+      const placeCells = buildBoard($("board-place"));
+      const enemyCells = buildBoard($("board-enemy"));
+      const ownCells   = buildBoard($("board-own"));
+      const endEnemyCells = buildBoard($("board-end-enemy"));
+      const endOwnCells   = buildBoard($("board-end-own"));
+
+      function deadCellsFrom(shotsMap){
+        const s = new Set();
+        shotsMap.forEach((rec) => { if(rec.planeCells) rec.planeCells.forEach((x) => s.add(key(x.c, x.r))); });
+        return s;
+      }
+      // Tabla de urmărire: loviturile mele spre adversar.
+      function renderTracking(cells, shotsMap, lastKey){
+        const dead = deadCellsFrom(shotsMap);
+        for(let r = 0; r < 10; r++) for(let c = 0; c < 10; c++){
+          const d = cells[r][c], k = key(c, r), rec = shotsMap.get(k);
+          d.className = "cell";
+          if(dead.has(k)) d.classList.add("dead");
+          else if(rec && rec.res !== "miss") d.classList.add("hit");
+          else if(rec) d.classList.add("miss");
+          if(k === lastKey) d.classList.add("last");
+        }
+      }
+      // Tabla proprie: avioanele mele + loviturile primite.
+      function renderOwn(cells, fleet, shotsMap, lastKey, revealAll){
+        const planeAtMap = new Map();
+        fleet.forEach((p) => p.cells.forEach((x) => planeAtMap.set(key(x.c, x.r), p)));
+        for(let r = 0; r < 10; r++) for(let c = 0; c < 10; c++){
+          const d = cells[r][c], k = key(c, r), p = planeAtMap.get(k), rec = shotsMap.get(k);
+          d.className = "cell";
+          if(p){
+            if(p.destroyed) d.classList.add("dead");
+            else if(p.hits.has(k)) d.classList.add("planehit");
+            else if(revealAll || fleet === G.myFleet) d.classList.add("plane");
+            if(p.nose.c === c && p.nose.r === r && !p.destroyed && !p.hits.has(k)) d.classList.add("nose");
+          } else if(rec) d.classList.add("miss");
+          if(k === lastKey) d.classList.add("last");
+        }
+      }
+      function renderBattle(lastMine, lastAtMe){
+        renderTracking(enemyCells, G.myShots, lastMine || null);
+        renderOwn(ownCells, G.myFleet, G.shotsAtMe, lastAtMe || null, false);
+      }
+      function updateTurnUI(){
+        const banner = $("turn-banner");
+        if(G.phase !== "battle"){ banner.textContent = ""; return; }
+        const myTurn = G.turn === "me";
+        banner.textContent = myTurn ? "Tura ta — trage cât timp nimerești!" : (G.mode === "solo" ? "Trage calculatorul…" : "Tura adversarului…");
+        banner.classList.toggle("enemy", !myTurn);
+        $("enemy-title").textContent = myTurn ? "Tabla adversarului — atacă!" : "Tabla adversarului";
+      }
+      function logMsg(html, bad){
+        const li = document.createElement("li");
+        if(bad) li.className = "bad";
+        li.innerHTML = html;
+        const log = $("log");
+        log.insertBefore(li, log.firstChild);
+        while(log.children.length > 30) log.removeChild(log.lastChild);
+      }
+
+      /* ================= Plasare ================= */
+      let ghostCells = [];
+      function renderPlace(){
+        const occ = new Map();
+        G.placements.forEach((cells, idx) => cells.forEach((x) => occ.set(key(x.c, x.r), idx)));
+        for(let r = 0; r < 10; r++) for(let c = 0; c < 10; c++){
+          const d = placeCells[r][c], k = key(c, r);
+          d.className = "cell";
+          if(occ.has(k)){
+            d.classList.add("plane");
+            const pl = G.placements[occ.get(k)];
+            if(pl.some((x) => x.nose && x.c === c && x.r === r)) d.classList.add("nose");
+          }
+        }
+        ghostCells.forEach((g) => {
+          const d = placeCells[g.r][g.c];
+          if(!occ.has(key(g.c, g.r))) d.classList.add(g.ok ? "ghost" : "ghostbad");
+        });
+        const n = G.placements.length;
+        $("place-status").textContent = n >= 3
+          ? "Gata, ai 3 avioane! Atinge un avion dacă vrei să-l muți, sau apasă „Gata”."
+          : "Atinge un pătrățel ca să pui avionul " + (n + 1) + " din 3. (Botul = cabina, marcat cu ★)";
+        $("place-status").className = "status" + (n >= 3 ? " ok" : "");
+        $("btn-ready").disabled = n < 3;
+        renderMiniShape();
+      }
+      function renderMiniShape(){
+        const shape = shapeFor(G.orient);
+        const xs = shape.map((p) => p.x), ys = shape.map((p) => p.y);
+        const minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+        const minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+        const w = maxX - minX + 1, h = maxY - minY + 1;
+        const el = $("mini-shape");
+        el.style.gridTemplateColumns = "repeat(" + w + ", 1fr)";
+        el.style.width = (w * 20 + 6) + "px";
+        el.innerHTML = "";
+        const set = new Map(shape.map((p) => [key(p.x - minX, p.y - minY), p.nose]));
+        for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+          const d = document.createElement("div");
+          if(set.has(key(x, y))) d.className = set.get(key(x, y)) ? "n" : "f";
+          el.appendChild(d);
+        }
+      }
+      function placementAt(c, r){
+        return G.placements.findIndex((cells) => cells.some((x) => x.c === c && x.r === r));
+      }
+      function tryPlace(c, r){
+        const idx = placementAt(c, r);
+        if(idx >= 0){ G.placements.splice(idx, 1); sClick(); renderPlace(); return; }
+        if(G.placements.length >= 3){
+          $("place-status").textContent = "Ai deja 3 avioane. Atinge un avion pus ca să-l iei înapoi.";
+          $("place-status").className = "status err";
+          $("board-place").classList.remove("shake"); void $("board-place").offsetWidth; $("board-place").classList.add("shake");
+          return;
+        }
+        const cells = planeAt(c, r, G.orient);
+        const occ = new Set();
+        G.placements.forEach((pl) => pl.forEach((x) => occ.add(key(x.c, x.r))));
+        if(!cells || cells.some((x) => occ.has(key(x.c, x.r)))){
+          $("place-status").textContent = "Nu încape acolo! Avionul trebuie să fie întreg pe tablă și să nu se suprapună.";
+          $("place-status").className = "status err";
+          $("board-place").classList.remove("shake"); void $("board-place").offsetWidth; $("board-place").classList.add("shake");
+          tone(160, 0, .15, "square", .08);
+          return;
+        }
+        G.placements.push(cells);
+        sClick();
+        renderPlace();
+      }
+      $("board-place").addEventListener("click", (e) => {
+        const t = e.target.closest(".cell"); if(!t) return;
+        tryPlace(+t.dataset.c, +t.dataset.r);
+      });
+      $("board-place").addEventListener("pointermove", (e) => {
+        const t = e.target.closest(".cell");
+        ghostCells = [];
+        if(t && G.placements.length < 3 && placementAt(+t.dataset.c, +t.dataset.r) < 0){
+          const cells = planeAt(+t.dataset.c, +t.dataset.r, G.orient);
+          const occ = new Set();
+          G.placements.forEach((pl) => pl.forEach((x) => occ.add(key(x.c, x.r))));
+          if(cells) ghostCells = cells.map((x) => ({c: x.c, r: x.r, ok: !occ.has(key(x.c, x.r))}));
+          else {
+            const sh = shapeFor(G.orient);
+            ghostCells = sh.map((p) => ({c: +t.dataset.c + p.x, r: +t.dataset.r + p.y, ok: false}))
+                           .filter((g) => g.c >= 0 && g.c < 10 && g.r >= 0 && g.r < 10);
+          }
+        }
+        renderPlace();
+      });
+      $("board-place").addEventListener("pointerleave", () => { ghostCells = []; renderPlace(); });
+      $("btn-rotate").addEventListener("click", () => { G.orient = (G.orient + 1) % 4; ghostCells = []; sClick(); renderPlace(); });
+      $("btn-random").addEventListener("click", () => { G.placements = randomPlacements(); sClick(); renderPlace(); });
+      $("btn-clear").addEventListener("click", () => { G.placements = []; sClick(); renderPlace(); });
+
+      /* ================= Fluxul jocului ================= */
+      function startBattle(){
+        G.phase = "battle";
+        G.myFleet = fleetFromPlacements(G.placements);
+        G.myShots = new Map();
+        G.shotsAtMe = new Map();
+        G.turn = "me";
+        G.winner = null;
+        G.battleSeq++;
+        $("log").innerHTML = "";
+        showScreen("scr-battle");
+        $("voicebar-battle").classList.toggle("hidden", G.mode !== "online");
+        renderBattle();
+        updateTurnUI();
+        if(G.mode === "solo"){
+          G.oppFleet = fleetFromPlacements(randomPlacements());
+          G.ai = { targets: [] };
+          logMsg("<b>Joc nou!</b> Trage cât timp nimerești — prima ratare trece tura la adversar. Noroc, pilotule!");
+        }
+      }
+      function endGame(winner){
+        G.phase = "ended";
+        G.winner = winner;
+        G.battleSeq++;
+        const iWon = winner === "me";
+        if(iWon) sWin(); else sLose();
+        $("end-title").textContent = iWon ? "🏆 Ai câștigat!" : "💥 Ai pierdut de data asta";
+        $("end-title").className = "winner" + (iWon ? "" : " lose");
+        $("end-sub").textContent = G.mode === "solo"
+          ? (iWon ? "Ai doborât toate avioanele calculatorului. Frumos zbor!" : "Calculatorul ți-a doborât toate avioanele. Mai încearcă o dată!")
+          : (iWon ? "Ai doborât toate avioanele adversarului!" : "Adversarul ți-a doborât toate avioanele.");
+        $("end-enemy-title").textContent = G.mode === "solo" ? "Avioanele calculatorului" : "Avioanele adversarului";
+        renderOwn(endOwnCells, G.myFleet, G.shotsAtMe, null, true);
+        if(G.oppFleet && G.oppFleet.length){
+          // tabla adversarului dezvăluită complet la final; reconstruim loviturile din jurnalul meu de foc
+          G.oppFleet.forEach((p) => {
+            p.cells.forEach((x) => { const rec = G.myShots.get(key(x.c, x.r)); if(rec && rec.res !== "miss") p.hits.add(key(x.c, x.r)); });
+            if(p.hits.size >= p.cells.length) p.destroyed = true;
+          });
+          renderOwn(endEnemyCells, G.oppFleet, G.myShots, null, true);
+        } else {
+          renderTracking(endEnemyCells, G.myShots, null);
+        }
+        showScreen("scr-end");
+      }
+      function animateCell(boardCells, c, r, cls){
+        const d = boardCells[r][c];
+        d.classList.remove("boom", "splash");
+        void d.offsetWidth;
+        d.classList.add(cls);
+        setTimeout(() => d.classList.remove(cls), 700);
+      }
+      function describeResult(rec, mine){
+        const at = coordName(rec.c, rec.r);
+        if(rec.res === "miss") return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — Apă! 💧";
+        if(rec.res === "cabina") return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — <b>CABINĂ! Avion doborât!</b> 💥";
+        if(rec.destroyedNow) return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — Lovit! <b>Avion doborât!</b> 💥";
+        return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — Lovit! 🔥";
+      }
+      function playShotSound(rec){ if(rec.res === "miss") sMiss(); else if(rec.res === "cabina") sCabina(); else sHit(); }
+
+      // Lovitura mea (solo + online o folosesc amândouă)
+      function myFire(c, r){
+        if(G.phase !== "battle" || G.turn !== "me") return;
+        if(G.myShots.has(key(c, r))) return;
+        sShoot();
+        if(G.mode === "solo"){
+          const rec = resolveShot(G.oppFleet, G.myShots, c, r);
+          if(!rec) return;
+          afterMyShot(rec);
+        } else {
+          Net.fireShot(c, r);
+        }
+      }
+      function afterMyShot(rec){
+        renderBattle(key(rec.c, rec.r), null);
+        animateCell(enemyCells, rec.c, rec.r, rec.res === "miss" ? "splash" : "boom");
+        playShotSound(rec);
+        logMsg(describeResult(rec, true), rec.res === "miss");
+        updateTurnUI();
+        if(G.myFleet.length && G.oppFleet.length && G.oppFleet.every((p) => p.destroyed)){ endGame("me"); return; }
+        if(G.mode === "online" && Net.state && Net.state.winner){ endGame(Net.state.winner === Net.myRole ? "me" : "opp"); return; }
+        if(rec.res === "miss"){
+          // Prima ratare încheie tura — tragi mai departe doar cât timp nimerești.
+          G.turn = "opp";
+          updateTurnUI();
+          if(G.mode === "solo"){
+            const seq = G.battleSeq;
+            setTimeout(() => { if(G.phase === "battle" && G.battleSeq === seq) aiTurn(seq); }, 750);
+          }
+        }
+      }
+      // Lovitură primită de la adversar (solo: o cheamă AI-ul; online: o cheamă Net)
+      function incomingShot(rec){
+        renderBattle(null, key(rec.c, rec.r));
+        animateCell(ownCells, rec.c, rec.r, rec.res === "miss" ? "splash" : "boom");
+        playShotSound(rec);
+        logMsg(describeResult(rec, false), rec.res !== "miss");
+        if(G.myFleet.every((p) => p.destroyed)){
+          if(G.mode === "solo") endGame("opp");
+          return true;
+        }
+        return false;
+      }
+      $("board-enemy").addEventListener("click", (e) => {
+        const t = e.target.closest(".cell"); if(!t) return;
+        myFire(+t.dataset.c, +t.dataset.r);
+      });
+
+      /* ================= AI (solo) ================= */
+      function aiPick(){
+        const ai = G.ai, diff = G.diff;
+        const unshot = [];
+        for(let r = 0; r < 10; r++) for(let c = 0; c < 10; c++) if(!G.shotsAtMe.has(key(c, r))) unshot.push({c, r});
+        if(!unshot.length) return null;
+        // Curăță țintele deja rezolvate
+        ai.targets = ai.targets.filter((t) => !G.shotsAtMe.has(key(t.c, t.r)));
+        const targetMode = ai.targets.length > 0 && (diff !== "usor" || Math.random() < 0.45);
+        if(targetMode){
+          // Vecinii țintelor (încă neloviți)
+          const cand = new Map();
+          ai.targets.forEach((t) => {
+            [[1,0],[-1,0],[0,1],[0,-1]].forEach((d) => {
+              const c = t.c + d[0], r = t.r + d[1];
+              if(c >= 0 && c < 10 && r >= 0 && r < 10 && !G.shotsAtMe.has(key(c, r))) cand.set(key(c, r), {c, r});
+            });
+          });
+          let list = Array.from(cand.values());
+          if(diff === "greu" && ai.targets.length >= 2 && list.length){
+            // Extinde linia formată de lovituri aliniate
+            const rows = {}, cols = {};
+            ai.targets.forEach((t) => { (rows[t.r] = rows[t.r] || []).push(t.c); (cols[t.c] = cols[t.c] || []).push(t.r); });
+            const lineEnds = [];
+            Object.keys(rows).forEach((r) => {
+              if(rows[r].length >= 2){
+                const cs = rows[r].map(Number);
+                lineEnds.push({c: Math.min.apply(null, cs) - 1, r: +r}, {c: Math.max.apply(null, cs) + 1, r: +r});
+              }
+            });
+            Object.keys(cols).forEach((c) => {
+              if(cols[c].length >= 2){
+                const rs = cols[c].map(Number);
+                lineEnds.push({c: +c, r: Math.min.apply(null, rs) - 1}, {c: +c, r: Math.max.apply(null, rs) + 1});
+              }
+            });
+            const valid = lineEnds.filter((p) => p.c >= 0 && p.c < 10 && p.r >= 0 && p.r < 10 && !G.shotsAtMe.has(key(p.c, p.r)));
+            if(valid.length) list = valid;
+          }
+          if(list.length) return list[Math.floor(Math.random() * list.length)];
+        }
+        // Vânătoare: Greu/Mediu folosesc paritatea (orice avion acoperă ambele parități prin coloana centrală)
+        let pool = unshot;
+        if(diff !== "usor"){
+          const parity = unshot.filter((p) => (p.c + p.r) % 2 === 0);
+          if(parity.length) pool = parity;
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+      function aiTurn(seq){
+        if(G.phase !== "battle" || G.battleSeq !== seq) return;
+        const step = () => {
+          if(G.phase !== "battle" || G.battleSeq !== seq) return;
+          const pick = aiPick();
+          if(!pick){
+            G.turn = "me";
+            updateTurnUI();
+            logMsg("<b>Tura ta!</b> Trage cât timp nimerești.");
+            return;
+          }
+          sShoot();
+          const rec = resolveShot(G.myFleet, G.shotsAtMe, pick.c, pick.r);
+          if(rec){
+            if(rec.res !== "miss" && !rec.destroyedNow && G.ai) G.ai.targets.push({c: rec.c, r: rec.r});
+            if(rec.destroyedNow && G.ai && rec.planeCells){
+              const deadSet = new Set(rec.planeCells.map((x) => key(x.c, x.r)));
+              G.ai.targets = G.ai.targets.filter((t) => !deadSet.has(key(t.c, t.r)));
+            }
+            const over = incomingShot(rec);
+            updateTurnUI();
+            if(over) return;
+            if(rec.res === "miss"){
+              // Prima ratare a calculatorului — tura se întoarce la mine.
+              G.turn = "me";
+              updateTurnUI();
+              logMsg("<b>Tura ta!</b> Trage cât timp nimerești — prima ratare trece tura la adversar.");
+              return;
+            }
+          }
+          setTimeout(step, 800);
+        };
+        step();
+      }
+
+      /* ================= Meniu / navigare ================= */
+      document.querySelectorAll("#seg-diff button").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#seg-diff button").forEach((x) => x.classList.remove("on"));
+          b.classList.add("on");
+          G.diff = b.dataset.diff;
+          sClick();
+        });
+      });
+      $("btn-goto-solo").addEventListener("click", () => {
+        G.mode = "solo";
+        G.placements = [];
+        G.phase = "placing";
+        sClick();
+        renderPlace();
+        showScreen("scr-place");
+      });
+      $("btn-goto-online").addEventListener("click", () => {
+        G.mode = "online";
+        sClick();
+        Net.refreshOfflineNote();
+        showScreen("scr-online");
+      });
+      $("btn-online-back").addEventListener("click", () => { Net.leaveRoom(true); showScreen("scr-menu"); });
+      $("btn-place-back").addEventListener("click", () => {
+        if(G.mode === "online"){ showScreen("scr-online"); }
+        else showScreen("scr-menu");
+      });
+      $("btn-ready").addEventListener("click", () => {
+        if(G.placements.length < 3) return;
+        sClick();
+        if(G.mode === "solo") startBattle();
+        else Net.sendReady();
+      });
+      $("btn-abandon").addEventListener("click", () => {
+        G.battleSeq++;
+        G.phase = "menu";
+        if(G.mode === "online"){ Net.leaveRoom(false); showScreen("scr-online"); }
+        else showScreen("scr-menu");
+      });
+      $("btn-rematch").addEventListener("click", () => {
+        sClick();
+        if(G.mode === "online"){ Net.requestRematch(); }
+        else { G.placements = []; G.phase = "placing"; renderPlace(); showScreen("scr-place"); }
+      });
+      $("btn-end-menu").addEventListener("click", () => {
+        if(G.mode === "online"){ Net.leaveRoom(true); }
+        showScreen("scr-menu");
+      });
+
+      /* ================= Chat ================= */
+      const Chat = {
+        open: false, unread: 0, msgs: [],
+        toggle(force){
+          this.open = typeof force === "boolean" ? force : !this.open;
+          $("chat-panel").classList.toggle("open", this.open);
+          if(this.open){ this.unread = 0; this.renderBadge(); setTimeout(() => $("chat-input").focus(), 120); }
+        },
+        renderBadge(){
+          const b = $("chat-badge");
+          b.style.display = this.unread > 0 ? "inline-block" : "none";
+          b.textContent = this.unread;
+        },
+        add(name, text, mine){
+          this.msgs.push({name, text, mine});
+          if(this.msgs.length > 50) this.msgs.shift();
+          const box = $("chat-msgs");
+          const div = document.createElement("div");
+          div.className = "m" + (mine ? " me" : "");
+          div.innerHTML = "<b>" + escapeHtml(name) + ":</b> " + escapeHtml(text);
+          box.appendChild(div);
+          while(box.children.length > 50) box.removeChild(box.firstChild);
+          box.scrollTop = box.scrollHeight;
+          if(!mine && !this.open){ this.unread++; this.renderBadge(); tone(990, 0, .07, "sine", .06); }
+        },
+        clear(){ this.msgs = []; $("chat-msgs").innerHTML = ""; this.unread = 0; this.renderBadge(); }
+      };
+      $("chat-toggle").addEventListener("click", () => Chat.toggle());
+      $("chat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("chat-input");
+        const text = inp.value.trim().slice(0, 300);
+        if(!text) return;
+        inp.value = "";
+        Chat.add(Net.myName || "Eu", text, true);
+        Net.send({type: "chat", name: Net.myName, text});
+      });
+
+      /* ================= Voice chat ================= */
+      const Voice = {
+        on: false, muted: false, stream: null, call: null, peerOn: false, audioEl: null,
+        setStatus(txt){
+          document.querySelectorAll("[data-voice-status]").forEach((el) => { el.textContent = txt; });
+        },
+        refreshButtons(){
+          document.querySelectorAll("[data-voice-toggle]").forEach((b) => { b.textContent = this.on ? "Oprește vocea" : "Pornește vocea"; });
+          document.querySelectorAll("[data-voice-mute]").forEach((b) => {
+            b.classList.toggle("hidden", !this.on);
+            b.textContent = this.muted ? "🔇 Mut (atinge pt. sunet)" : "🎙️ Mut";
+          });
+        },
+        async start(){
+          if(this.on) return;
+          if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+            this.setStatus("Acest dispozitiv/browser nu are microfon disponibil. Jocul merge mai departe fără voce.");
+            return;
+          }
+          try{
+            this.stream = await navigator.mediaDevices.getUserMedia({audio: true});
+          }catch(e){
+            this.setStatus("Nu am putut porni microfonul (permisiune refuzată sau lipsă microfon). Jocul merge mai departe fără voce.");
+            return;
+          }
+          this.on = true; this.muted = false;
+          this.refreshButtons();
+          this.setStatus("Vocea este pornită. " + (this.peerOn ? "Se conectează…" : "Adversarul nu și-a pornit încă vocea."));
+          Net.send({type: "voice", on: true});
+          Net.maybeVoiceCall();
+        },
+        stop(silent){
+          if(this.call){ try{ this.call.close(); }catch(e){} this.call = null; }
+          if(this.stream){ this.stream.getTracks().forEach((t) => t.stop()); this.stream = null; }
+          if(this.audioEl){ this.audioEl.srcObject = null; }
+          this.on = false; this.muted = false;
+          this.refreshButtons();
+          if(!silent){ this.setStatus("Vocea este oprită."); Net.send({type: "voice", on: false}); }
+        },
+        toggleMute(){
+          if(!this.stream) return;
+          this.muted = !this.muted;
+          this.stream.getAudioTracks().forEach((t) => { t.enabled = !this.muted; });
+          this.refreshButtons();
+          this.setStatus(this.muted ? "Ești pe mut — adversarul nu te aude." : "Microfon deschis.");
+        },
+        wireCall(call){
+          if(this.call && this.call !== call){ try{ this.call.close(); }catch(e){} }
+          this.call = call;
+          call.on("stream", (remote) => {
+            if(!this.audioEl){ this.audioEl = document.createElement("audio"); this.audioEl.autoplay = true; document.body.appendChild(this.audioEl); }
+            this.audioEl.srcObject = remote;
+            this.setStatus("Voce conectată — vorbiți! 🎙️");
+          });
+          call.on("close", () => { if(this.call === call) this.call = null; if(this.on) this.setStatus("Apelul vocal s-a închis. Vocea rămâne pornită."); });
+          call.on("error", () => { if(this.on) this.setStatus("Eroare la apelul vocal. Jocul merge mai departe."); });
+        },
+        onPeerVoice(on){
+          this.peerOn = on;
+          if(this.on) this.setStatus(on ? "Adversarul și-a pornit vocea. Se conectează…" : "Adversarul și-a oprit vocea.");
+          Net.maybeVoiceCall();
+        }
+      };
+      document.querySelectorAll("[data-voice-toggle]").forEach((b) => b.addEventListener("click", () => { Voice.on ? Voice.stop() : Voice.start(); }));
+      document.querySelectorAll("[data-voice-mute]").forEach((b) => b.addEventListener("click", () => Voice.toggleMute()));
+
+      /* ================= Online (PeerJS) ================= */
+      const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+      const Net = {
+        peer: null, conn: null, role: null, code: null,
+        myName: "Jucător", oppName: null,
+        state: null, lastStateSeq: -1, stateSeq: 0,
+        hostFleetShots: null,   // pe gazdă: loviturile primite (hartă locală)
+        lastHostMsgAt: 0, lastResyncAt: 0, timers: [],
+        inRoom: false,
+        get myRole(){ return this.role; },
+        get oppRole(){ return this.role === "host" ? "guest" : "host"; },
+
+        refreshOfflineNote(){
+          const off = !navigator.onLine;
+          $("online-offline").classList.toggle("hidden", !off);
+          $("btn-create").disabled = off;
+          $("btn-join").disabled = off;
+        },
+        setStatus(txt, cls){
+          const el = $("online-status");
+          el.textContent = txt || "";
+          el.className = "status" + (cls ? " " + cls : "");
+        },
+        myDisplayName(){
+          const v = $("inp-name").value.trim().slice(0, 16);
+          return v || "Jucător";
+        },
+        send(obj){
+          if(this.conn && this.conn.open){ try{ this.conn.send(obj); }catch(e){} }
+        },
+        /* ---------- creare / intrare cameră ---------- */
+        createRoom(){
+          if(typeof Peer === "undefined"){ this.setStatus("Modulul online nu s-a putut încărca. Verifică internetul și reîncarcă pagina.", "err"); return; }
+          this.leaveRoom(true);
+          this.myName = this.myDisplayName();
+          this.role = "host";
+          this.code = "";
+          for(let i = 0; i < 5; i++) this.code += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+          this.setStatus("Se creează camera…");
+          const peer = new Peer("avioane6-" + this.code);
+          this.peer = peer;
+          peer.on("open", () => {
+            this.inRoom = true;
+            this.state = this.freshState();
+            this.hostFleetShots = new Map();
+            $("online-entry").classList.add("hidden");
+            $("online-lobby").classList.remove("hidden");
+            $("lobby-code").textContent = this.code;
+            $("chat-toggle").classList.remove("hidden");
+            this.renderLobby();
+            this.setStatus("Camera e gata! Spune-i prietenului tău codul de mai sus.", "ok");
+            this.startHostLoops();
+          });
+          peer.on("connection", (conn) => this.onIncomingConn(conn));
+          peer.on("call", (call) => this.onIncomingCall(call));
+          peer.on("error", (err) => {
+            if(err.type === "unavailable-id"){ this.setStatus("Cod ocupat — generez alt cod…"); this.createRoom(); return; }
+            if(err.type === "network" || err.type === "server-error") this.setStatus("Eroare de rețea la serverul de camere. Încearcă din nou.", "err");
+          });
+        },
+        joinRoom(){
+          if(typeof Peer === "undefined"){ this.setStatus("Modulul online nu s-a putut încărca. Verifică internetul și reîncarcă pagina.", "err"); return; }
+          const code = $("inp-code").value.trim().toUpperCase();
+          if(code.length !== 5){ this.setStatus("Codul are 5 caractere. Verifică-l și încearcă din nou.", "err"); return; }
+          this.leaveRoom(true);
+          this.myName = this.myDisplayName();
+          this.role = "guest";
+          this.code = code;
+          this.setStatus("Te conectezi la cameră…");
+          const peer = new Peer();
+          this.peer = peer;
+          peer.on("open", () => {
+            const conn = peer.connect("avioane6-" + code, {reliable: true});
+            this.wireConn(conn, true);
+          });
+          peer.on("call", (call) => this.onIncomingCall(call));
+          peer.on("error", (err) => {
+            if(err.type === "peer-unavailable"){
+              this.setStatus("Cod greșit sau camera nu există. Verifică codul și încearcă din nou.", "err");
+              this.leaveRoom(true);
+            } else if(err.type === "network" || err.type === "server-error"){
+              this.setStatus("Eroare de rețea. Verifică internetul și încearcă din nou.", "err");
+            }
+          });
+        },
+        onIncomingConn(conn){
+          if(this.conn && this.conn.open){
+            conn.on("open", () => { try{ conn.send({type: "roomFull"}); }catch(e){} setTimeout(() => { try{ conn.close(); }catch(e){} }, 400); });
+            return;
+          }
+          this.wireConn(conn, false);
+        },
+        wireConn(conn, asGuest){
+          this.conn = conn;
+          conn.on("open", () => {
+            if(asGuest){
+              this.inRoom = true;
+              this.lastHostMsgAt = Date.now();
+              conn.send({type: "hello", name: this.myName});
+              $("online-entry").classList.add("hidden");
+              $("online-lobby").classList.remove("hidden");
+              $("lobby-code").textContent = this.code;
+              $("chat-toggle").classList.remove("hidden");
+              this.setStatus("Conectat! Aștept gazda…", "ok");
+              this.renderLobby();
+              this.startGuestWatchdog();
+            } else {
+              this.setStatus("Prietenul tău s-a conectat! 🎉", "ok");
+            }
+          });
+          conn.on("data", (m) => this.onMessage(m));
+          conn.on("close", () => this.onConnClosed());
+          conn.on("error", () => {});
+        },
+        onConnClosed(){
+          if(!this.inRoom) return;
+          const wasRole = this.role;
+          this.conn = null;
+          if(wasRole === "guest"){
+            this.leaveRoom(true);
+            showScreen("scr-online");
+            this.setStatus("Gazda s-a deconectat. Camera s-a închis.", "err");
+          } else {
+            this.oppName = null;
+            if(this.state){ this.state.names.guest = null; this.state.ready.guest = false; this.state.phase = "lobby"; this.stateSeq++; this.broadcastState(); }
+            Voice.peerOn = false;
+            if(Voice.call){ try{ Voice.call.close(); }catch(e){} Voice.call = null; }
+            this.setStatus("Prietenul tău a ieșit din cameră. Camera rămâne deschisă — poate intra altcineva cu același cod.", "");
+            this.renderLobby();
+            if(G.phase === "battle" || G.phase === "ended"){ G.phase = "menu"; showScreen("scr-online"); }
+          }
+        },
+        /* ---------- starea publică (gazda e autoritatea) ---------- */
+        freshState(){
+          return {
+            type: "state", seq: 0, phase: "lobby",
+            names: {host: this.myName, guest: null},
+            ready: {host: false, guest: false},
+            turn: "host",
+            shots: {host: [], guest: []},
+            destroyed: {host: 0, guest: 0},
+            winner: null,
+            reveal: {host: null, guest: null}
+          };
+        },
+        broadcastState(){
+          if(this.role !== "host" || !this.state) return;
+          this.state.seq = ++this.stateSeq;
+          this.send(this.state);
+          this.applyLocalSync();
+        },
+        // Sincronizează G cu starea publică (folosit de gazdă local și de oaspete la primire)
+        applyLocalSync(){
+          const st = this.state; if(!st) return;
+          const wasBattle = G.phase === "battle";
+          const myShotsArr = st.shots[this.myRole] || [];
+          const oppShotsArr = st.shots[this.oppRole] || [];
+          const newMine = new Map(myShotsArr.map((r) => [key(r.c, r.r), r]));
+          const newAtMe = new Map(oppShotsArr.map((r) => [key(r.c, r.r), r]));
+          const freshMine = [...newMine.keys()].filter((k) => !G.myShots.has(k));
+          const freshAtMe = [...newAtMe.keys()].filter((k) => !G.shotsAtMe.has(k));
+          G.myShots = newMine;
+          G.shotsAtMe = newAtMe;
+          if(st.phase === "battle" || st.phase === "ended"){
+            if(!wasBattle && G.phase !== "ended"){
+              // intrăm în luptă pe baza stării primite
+              G.myFleet = fleetFromPlacements(G.placements);
+              G.phase = "battle";
+              this.revealSent = false;
+              $("log").innerHTML = "";
+              showScreen("scr-battle");
+              $("voicebar-battle").classList.remove("hidden");
+              logMsg("<b>A început lupta!</b> " + (st.turn === this.myRole ? "Tu tragi primul." : "Adversarul trage primul."));
+            }
+            G.turn = st.turn === this.myRole ? "me" : "opp";
+            renderBattle();
+            updateTurnUI();
+            freshMine.forEach((k) => { const r = newMine.get(k); animateCell(enemyCells, r.c, r.r, r.res === "miss" ? "splash" : "boom"); });
+            freshAtMe.forEach((k) => { const r = newAtMe.get(k); animateCell(ownCells, r.c, r.r, r.res === "miss" ? "splash" : "boom"); });
+            if(wasBattle){
+              // jurnal + sunet pentru rezultatele noi (trăgătorul află rezultatul de aici)
+              freshMine.forEach((k) => { const r = newMine.get(k); logMsg(describeResult(r, true), r.res === "miss"); playShotSound(r); });
+              freshAtMe.forEach((k) => { const r = newAtMe.get(k); logMsg(describeResult(r, false), r.res !== "miss"); });
+            }
+            if(st.phase === "ended" && st.winner && G.phase !== "ended"){
+              if(this.role === "guest" && !this.revealSent){ this.revealSent = true; this.send({type: "reveal", planes: G.placements}); }
+              if(st.reveal[this.oppRole]) G.oppFleet = fleetFromPlacements(st.reveal[this.oppRole]);
+              endGame(st.winner === this.myRole ? "me" : "opp");
+            }
+          }
+          this.renderLobby();
+        },
+        renderLobby(){
+          const st = this.state;
+          const hostName = st ? (st.names.host || "Gazda") : this.myName;
+          const guestName = st ? st.names.guest : this.oppName;
+          const myReady = st ? st.ready[this.myRole] : false;
+          const opReady = st ? st.ready[this.oppRole] : false;
+          const rdy = (b) => b ? "<span class='ready'>gata ✓</span>" : "<span class='wait'>pregătește avioanele…</span>";
+          $("lobby-players").innerHTML =
+            "✈ <b>" + escapeHtml(hostName) + "</b> (gazda) — " + rdy(st ? st.ready.host : false) + "<br>" +
+            (guestName
+              ? "✈ <b>" + escapeHtml(guestName) + "</b> — " + rdy(st ? st.ready.guest : false)
+              : "<span class='wait'>Se așteaptă al doilea jucător…</span>");
+          $("btn-lobby-place").textContent = G.phase === "battle" ? "Înapoi la luptă" : "Plasează avioanele";
+        },
+        startHostLoops(){
+          this.timers.forEach(clearInterval); this.timers = [];
+          // Heartbeat: gazda retrimite starea la fiecare ~4s — orice pierdere se vindecă singură
+          this.timers.push(setInterval(() => { if(this.role === "host" && this.conn && this.conn.open) this.broadcastState(); }, 4000));
+        },
+        startGuestWatchdog(){
+          this.timers.forEach(clearInterval); this.timers = [];
+          this.timers.push(setInterval(() => {
+            if(this.role !== "guest" || !this.conn || !this.conn.open) return;
+            const silence = Date.now() - this.lastHostMsgAt;
+            if(silence > 4500 && Date.now() - this.lastResyncAt > 4500){
+              this.lastResyncAt = Date.now();
+              this.send({type: "resync"});
+            }
+          }, 2000));
+        },
+        /* ---------- mesaje ---------- */
+        onMessage(m){
+          if(!m || typeof m !== "object") return;
+          if(this.role === "guest") this.lastHostMsgAt = Date.now();
+          switch(m.type){
+            case "hello":
+              if(this.role === "host" && this.state){
+                this.oppName = String(m.name || "Prieten").slice(0, 16);
+                this.state.names.guest = this.oppName;
+                this.setStatus(escapeHtml(this.oppName) + " a intrat în cameră! 🎉", "ok");
+                this.broadcastState();
+              }
+              break;
+            case "state":
+              if(this.role === "guest"){
+                if(typeof m.seq === "number" && m.seq <= this.lastStateSeq) return;
+                if(typeof m.seq === "number") this.lastStateSeq = m.seq;
+                const prevPhase = this.state ? this.state.phase : null;
+                this.state = m;
+                this.oppName = m.names ? m.names.host : this.oppName;
+                if(prevPhase === "ended" && m.phase === "lobby" && G.phase === "ended"){
+                  // gazda a resetat pentru revanșă
+                  G.phase = "placing"; G.placements = [];
+                  renderPlace(); showScreen("scr-place");
+                  this.setStatus("Revanșă! Plasează-ți din nou avioanele.", "ok");
+                }
+                this.applyLocalSync();
+              }
+              break;
+            case "roomFull":
+              this.setStatus("Camera este plină — sunt deja 2 jucători în ea.", "err");
+              this.leaveRoom(true);
+              break;
+            case "resync":
+              if(this.role === "host") this.broadcastState();
+              break;
+            case "ready":
+              if(this.role === "host" && this.state){
+                this.state.ready.guest = true;
+                this.maybeStartBattle();
+                this.broadcastState();
+              }
+              break;
+            case "shot":
+              this.onIncomingShot(m);
+              break;
+            case "shotReport":
+              // oaspetele-apărător raportează gazdei rezultatul (gazda e autoritatea stării)
+              if(this.role === "host" && this.state){
+                if(m.rec) this.recordPublicShot("guest", m.rec, true);
+                else this.broadcastState(); // lovitură respinsă → starea proaspătă, nu tăcere
+              }
+              break;
+            case "rematch":
+              if(this.role === "host") this.hostResetMatch();
+              break;
+            case "chat":
+              Chat.add(String(m.name || "Prieten").slice(0, 16), String(m.text || "").slice(0, 300), false);
+              break;
+            case "voice":
+              Voice.onPeerVoice(!!m.on);
+              break;
+            case "reveal":
+              if(this.role === "host" && this.state){
+                this.state.reveal.guest = m.planes;
+                this.broadcastState();
+              }
+              break;
+          }
+        },
+        maybeStartBattle(){
+          const st = this.state;
+          if(st && st.phase !== "battle" && st.phase !== "ended" && st.ready.host && st.ready.guest){
+            st.phase = "battle";
+            st.turn = "host";
+            st.shots = {host: [], guest: []};
+            st.destroyed = {host: 0, guest: 0};
+            st.winner = null;
+            st.reveal = {host: null, guest: null};
+          }
+        },
+        // Gazda înregistrează o lovitură publică și o dă mai departe; oaspetele doar o înregistrează local până la confirmare
+        recordPublicShot(shooterRole, rec, fromReport){
+          const st = this.state; if(!st) return;
+          const arr = st.shots[shooterRole];
+          if(arr.some((x) => x.c === rec.c && x.r === rec.r)) return; // duplicat — ignorat
+          arr.push(rec);
+          if(rec.destroyedNow) st.destroyed[shooterRole === "host" ? "guest" : "host"] = rec.destroyedCount || st.destroyed[shooterRole === "host" ? "guest" : "host"];
+          if(rec.destroyedCount >= 3){
+            st.winner = shooterRole;
+            st.phase = "ended";
+            st.reveal.host = G.placements; // gazda e mereu una dintre părți — flota ei se dezvăluie la final
+          }
+          if(st.phase !== "ended" && rec.res === "miss"){
+            // Prima ratare trece tura la adversar; la lovitură, trăgătorul continuă.
+            st.turn = shooterRole === "host" ? "guest" : "host";
+          }
+          if(this.role === "host") this.broadcastState();
+          else this.applyLocalSync();
+        },
+        /* ---------- lovituri online ---------- */
+        fireShot(c, r){
+          // Trag eu: trimit lovitura apărătorului; rezultatul se întoarce prin starea publică a gazdei.
+          // Dacă mesajul se pierde, pătrățelul rămâne netras pe tabla mea — îl pot atinge din nou, apărătorul ignoră duplicatele.
+          this.send({type: "shot", c, r});
+        },
+        onIncomingShot(m){
+          // apărătorul răspunde din flota proprie — flota NU pleacă niciodată de pe telefon
+          const st = this.state;
+          const shooterRole = this.oppRole;
+          if(this.role === "host"){
+            if(!st || st.phase !== "battle" || st.turn !== shooterRole || !G.myFleet.length){
+              this.broadcastState(); // acțiune respinsă → răspundem cu starea proaspătă, nu cu tăcere
+              return;
+            }
+          } else {
+            if(G.phase !== "battle" || G.turn !== "opp" || !G.myFleet.length){
+              this.send({type: "shotReport", rec: null, rejected: true});
+              return;
+            }
+          }
+          if(G.shotsAtMe.has(key(m.c, m.r))) return; // duplicat
+          const rec = resolveShot(G.myFleet, G.shotsAtMe, m.c, m.r);
+          if(!rec) return;
+          const over = incomingShot(rec);
+          if(this.role === "host"){
+            this.recordPublicShot(shooterRole, rec, false);
+          } else {
+            // oaspete: raportează gazdei; gazda confirmă prin state
+            this.send({type: "shotReport", rec});
+            // aplică local imediat (aceeași înregistrare publică, provizoriu)
+            if(!this.state) this.state = {shots: {host: [], guest: []}, ready: {host: false, guest: false}, names: {}, phase: "battle", turn: "host", destroyed: {host: 0, guest: 0}, winner: null, reveal: {host: null, guest: null}};
+            const arr = this.state.shots[shooterRole];
+            if(!arr.some((x) => x.c === rec.c && x.r === rec.r)) arr.push(rec);
+            if(over || rec.destroyedCount >= 3){
+              this.send({type: "reveal", planes: G.placements});
+            }
+          }
+          if(over && this.role === "host"){
+            this.state.reveal.guest = null; // oaspetele își trimite flota la final prin "reveal"
+          }
+        },
+        /* ---------- ready / revanșă ---------- */
+        sendReady(){
+          if(this.role === "host" && this.state){
+            this.state.ready.host = true;
+            this.maybeStartBattle();
+            this.broadcastState(); // include applyLocalSync → poate intra direct în luptă
+            if(this.state.phase === "battle"){ G.phase = "battle"; return; }
+            G.phase = "placing";
+            this.setStatus("Ești gata! Așteptăm adversarul…", "ok");
+            showScreen("scr-online");
+            this.renderLobby();
+          } else if(this.role === "guest"){
+            this.send({type: "ready"});
+            if(this.state) this.state.ready.guest = true;
+            G.phase = "placing";
+            this.setStatus("Ești gata! Așteptăm adversarul…", "ok");
+            showScreen("scr-online");
+            this.renderLobby();
+          }
+        },
+        requestRematch(){
+          if(this.role === "host"){ this.hostResetMatch(); }
+          else {
+            this.send({type: "rematch"});
+            this.setStatus("Ai cerut revanșa — așteaptă ca gazda să reseteze camera…", "");
+          }
+        },
+        hostResetMatch(){
+          const st = this.state; if(!st) return;
+          st.phase = "lobby";
+          st.ready = {host: false, guest: false};
+          st.turn = "host";
+          st.shots = {host: [], guest: []};
+          st.destroyed = {host: 0, guest: 0};
+          st.winner = null;
+          st.reveal = {host: null, guest: null};
+          this.hostFleetShots = new Map();
+          G.phase = "placing"; G.placements = [];
+          G.myShots = new Map(); G.shotsAtMe = new Map();
+          this.broadcastState();
+          renderPlace();
+          showScreen("scr-place");
+        },
+        /* ---------- voice prin PeerJS ---------- */
+        onIncomingCall(call){
+          // Răspundem la apel doar dacă vocea e pornită la noi
+          if(Voice.on && Voice.stream){ call.answer(Voice.stream); Voice.wireCall(call); }
+          else { try{ call.close(); }catch(e){} }
+        },
+        maybeVoiceCall(){
+          // Regula apelului dintr-o singură parte: doar gazda sună, ca să nu se ciocnească apelurile
+          if(this.role !== "host" || !this.peer || !Voice.on || !Voice.stream || !Voice.peerOn) return;
+          if(Voice.call) return;
+          const guestId = this.conn ? this.conn.peer : null;
+          if(!guestId) return;
+          try{
+            const call = this.peer.call(guestId, Voice.stream);
+            if(call) Voice.wireCall(call);
+          }catch(e){}
+        },
+        /* ---------- ieșire ---------- */
+        leaveRoom(silent){
+          this.timers.forEach(clearInterval); this.timers = [];
+          Voice.stop(true);
+          Voice.peerOn = false;
+          if(this.conn){ try{ this.conn.close(); }catch(e){} this.conn = null; }
+          if(this.peer){ try{ this.peer.destroy(); }catch(e){} this.peer = null; }
+          this.inRoom = false; this.role = null; this.code = null;
+          this.state = null; this.lastStateSeq = -1; this.stateSeq = 0; this.oppName = null;
+          G.myShots = new Map(); G.shotsAtMe = new Map();
+          if(G.mode === "online") G.phase = "menu";
+          $("online-entry").classList.remove("hidden");
+          $("online-lobby").classList.add("hidden");
+          $("chat-toggle").classList.add("hidden");
+          Chat.toggle(false);
+          Chat.clear();
+          if(!silent) this.setStatus("Ai ieșit din cameră.", "");
+        }
+      };
+      $("btn-create").addEventListener("click", () => { sClick(); Net.createRoom(); });
+      $("btn-join").addEventListener("click", () => { sClick(); Net.joinRoom(); });
+      $("inp-code").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); });
+      $("btn-leave").addEventListener("click", () => { Net.leaveRoom(false); });
+      $("btn-lobby-place").addEventListener("click", () => {
+        sClick();
+        if(G.phase === "battle"){ showScreen("scr-battle"); return; }
+        G.phase = "placing";
+        renderPlace();
+        showScreen("scr-place");
+      });
+      window.addEventListener("online", () => Net.refreshOfflineNote());
+      window.addEventListener("offline", () => Net.refreshOfflineNote());
+
+      // Ecranul inițial
+      showScreen("scr-menu");
+    </script>
+  </body>
+</html>
