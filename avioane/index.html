@@ -290,55 +290,60 @@
     <main>
       <header class="top">
         <h1>AVIOANE</h1>
-        <p>jocul cu avioane pe foaia de matematică</p>
-        <button id="btn-sound" type="button" title="Sunet pornit/oprit">🔊 Sunet</button>
+        <p data-i18n="subtitle">jocul cu avioane pe foaia de matematică</p>
+        <button id="btn-sound" type="button">🔊 Sunet</button>
       </header>
 
       <!-- ============ MENIU ============ -->
       <section id="scr-menu">
         <div class="card">
-          <h2>Cum vrei să joci?</h2>
-          <button class="btn primary" id="btn-goto-solo" type="button">Joacă singur — contra calculatorului</button>
-          <label class="flabel">Dificultate (pentru jocul singur):</label>
-          <div class="seg" id="seg-diff">
-            <button type="button" data-diff="usor">Ușor</button>
-            <button type="button" data-diff="mediu" class="on">Mediu</button>
-            <button type="button" data-diff="greu">Greu</button>
+          <h2 data-i18n="menuTitle">Cum vrei să joci?</h2>
+          <label class="flabel" data-i18n="langLabel" style="margin-top:0">Limba / Language:</label>
+          <div class="seg" id="seg-lang">
+            <button type="button" data-lang="ro">RO — Română</button>
+            <button type="button" data-lang="en">EN — English</button>
           </div>
-          <button class="btn" id="btn-goto-online" type="button">Joacă online — cu un prieten, pe cod</button>
+          <button class="btn primary" id="btn-goto-solo" type="button" data-i18n="playSolo">Joacă singur — contra calculatorului</button>
+          <label class="flabel" data-i18n="difficulty">Dificultate (pentru jocul singur):</label>
+          <div class="seg" id="seg-diff">
+            <button type="button" data-diff="usor" data-i18n="diffEasy">Ușor</button>
+            <button type="button" data-diff="mediu" class="on" data-i18n="diffMed">Mediu</button>
+            <button type="button" data-diff="greu" data-i18n="diffHard">Greu</button>
+          </div>
+          <button class="btn" id="btn-goto-online" type="button" data-i18n="playOnlineBtn">Joacă online — cu un prieten, pe cod</button>
         </div>
 
         <div class="card">
-          <h2>Cum se joacă</h2>
-          <p><b>Tabla:</b> fiecare jucător are o tablă de 10×10 (coloane A–J, rânduri 1–10). Pe tabla ta îți ascunzi avioanele; pe tabla de urmărire marchezi loviturile date adversarului.</p>
-          <p><b>Avioanele:</b> fiecare jucător își plasează în secret <b>3 avioane</b>. Un avion are 10 pătrățele: botul (<b>cabina</b>), o aripă de 5, fuzelajul și o coadă de 3. Cu butonul <b>Rotește</b> schimbi direcția botului; atingi un pătrățel ca să pui avionul, iar dacă atingi un avion deja pus, îl iei înapoi.</p>
-          <p><b>Loviturile:</b> jucătorii trag pe rând. <b>Trage cât timp nimerești — prima ratare trece tura la adversar.</b> Atingi un pătrățel pe tabla adversarului și afli pe loc: <b>Lovit!</b>, <b>Cabină!</b> sau <b>Apă!</b> O lovitură în cabină numără ca lovitură, deci după ea tragi mai departe.</p>
-          <p><b>Regula cabinei:</b> dacă nimerești botul avionului (cabina), avionul cade întreg, dintr-o lovitură — <b>„CABINĂ! Avion doborât!"</b> Altfel, un avion cade când îi sunt lovite toate cele 10 pătrățele.</p>
-          <p><b>Câștigă</b> primul care doboară toate cele 3 avioane ale adversarului.</p>
-          <p><b>Online:</b> un jucător creează o cameră și primește un cod de 5 litere; celălalt intră cu codul de pe telefonul lui. Avioanele rămân secrete — adversarul vede doar loviturile și avioanele doborâte. În cameră aveți și <b>chat</b> (butonul auriu 💬 Chat) și <b>voice chat</b> cu microfonul.</p>
+          <h2 data-i18n="howTitle">Cum se joacă</h2>
+          <p data-i18n-html="howBoard"><b>Tabla:</b> fiecare jucător are o tablă de 10×10 (coloane A–J, rânduri 1–10). Pe tabla ta îți ascunzi avioanele; pe tabla de urmărire marchezi loviturile date adversarului.</p>
+          <p data-i18n-html="howPlanes"><b>Avioanele:</b> fiecare jucător își plasează în secret <b>3 avioane</b>. Un avion are 10 pătrățele: botul (<b>cabina</b>), o aripă de 5, fuzelajul și o coadă de 3. Cu butonul <b>Rotește</b> schimbi direcția botului; atingi un pătrățel ca să pui avionul, iar dacă atingi un avion deja pus, îl iei înapoi.</p>
+          <p data-i18n-html="howShots"><b>Loviturile:</b> jucătorii trag pe rând. <b>Trage cât timp nimerești — prima ratare trece tura la adversar.</b> Atingi un pătrățel pe tabla adversarului și afli pe loc: <b>Lovit!</b>, <b>Cabină!</b> sau <b>Apă!</b> O lovitură în cabină numără ca lovitură, deci după ea tragi mai departe.</p>
+          <p data-i18n-html="howCockpit"><b>Regula cabinei:</b> dacă nimerești botul avionului (cabina), avionul cade întreg, dintr-o lovitură — <b>„CABINĂ! Avion doborât!"</b> Altfel, un avion cade când îi sunt lovite toate cele 10 pătrățele.</p>
+          <p data-i18n-html="howWin"><b>Câștigă</b> primul care doboară toate cele 3 avioane ale adversarului.</p>
+          <p data-i18n-html="howOnline"><b>Online:</b> un jucător creează o cameră și primește un cod de 5 litere; celălalt intră cu codul de pe telefonul lui. Avioanele rămân secrete — adversarul vede doar loviturile și avioanele doborâte. În cameră aveți și <b>chat</b> (butonul auriu 💬 Chat) și <b>voice chat</b> cu microfonul.</p>
         </div>
       </section>
 
       <!-- ============ ONLINE ============ -->
       <section id="scr-online" class="hidden">
         <div class="card">
-          <h2>Joacă online</h2>
-          <div id="online-offline" class="status err hidden">Nu ai conexiune la internet — modul online nu poate porni. Jocul singur merge fără internet.</div>
-          <label class="flabel" for="inp-name">Numele tău:</label>
-          <input class="txt" id="inp-name" type="text" maxlength="16" placeholder="ex: Marian" autocomplete="off" />
+          <h2 data-i18n="onlineTitle">Joacă online</h2>
+          <div id="online-offline" class="status err hidden" data-i18n="offlineNote">Nu ai conexiune la internet — modul online nu poate porni. Jocul singur merge fără internet.</div>
+          <label class="flabel" for="inp-name" data-i18n="yourName">Numele tău:</label>
+          <input class="txt" id="inp-name" type="text" maxlength="16" placeholder="ex: Marian" data-i18n-ph="namePh" autocomplete="off" />
           <div id="online-entry">
-            <button class="btn primary" id="btn-create" type="button">Creează o cameră</button>
-            <label class="flabel" for="inp-code">Ai un cod de la prietenul tău? Scrie-l aici:</label>
+            <button class="btn primary" id="btn-create" type="button" data-i18n="createRoom">Creează o cameră</button>
+            <label class="flabel" for="inp-code" data-i18n="codeLabel">Ai un cod de la prietenul tău? Scrie-l aici:</label>
             <input class="txt code" id="inp-code" type="text" maxlength="5" placeholder="ABCDE" autocomplete="off" />
-            <button class="btn" id="btn-join" type="button">Intră în cameră</button>
+            <button class="btn" id="btn-join" type="button" data-i18n="joinRoom">Intră în cameră</button>
           </div>
           <div id="online-lobby" class="hidden">
-            <p style="text-align:center;margin-bottom:0">Codul camerei — spune-i-l prietenului tău:</p>
+            <p style="text-align:center;margin-bottom:0" data-i18n="roomCodeLabel">Codul camerei — spune-i-l prietenului tău:</p>
             <div class="bigcode" id="lobby-code">-----</div>
             <div class="players" id="lobby-players"></div>
             <div class="btnrow">
               <button class="btn primary small" id="btn-lobby-place" type="button">Plasează avioanele</button>
-              <button class="btn danger small" id="btn-leave" type="button">Ieși din cameră</button>
+              <button class="btn danger small" id="btn-leave" type="button" data-i18n="leaveRoom">Ieși din cameră</button>
             </div>
           </div>
           <p class="status" id="online-status"></p>
@@ -347,34 +352,34 @@
               <button class="btn gold small" type="button" data-voice-toggle>Pornește vocea</button>
               <button class="btn small hidden" type="button" data-voice-mute>🎙️ Mut</button>
             </div>
-            <div class="vstatus" data-voice-status>Vocea este oprită. Pornește-o ca să vorbiți în timpul jocului.</div>
+            <div class="vstatus" data-voice-status data-i18n="voiceOffLobby">Vocea este oprită. Pornește-o ca să vorbiți în timpul jocului.</div>
           </div>
-          <button class="btn small" id="btn-online-back" type="button">← Înapoi la meniu</button>
+          <button class="btn small" id="btn-online-back" type="button" data-i18n="backMenu">← Înapoi la meniu</button>
         </div>
       </section>
 
       <!-- ============ PLASARE ============ -->
       <section id="scr-place" class="hidden">
         <div class="card">
-          <h2>Plasează-ți avioanele</h2>
+          <h2 data-i18n="placeTitle">Plasează-ți avioanele</h2>
           <p class="status" id="place-status">Atinge un pătrățel ca să pui avionul. Mai ai de pus 3 avioane.</p>
           <div class="flexrow">
             <div>
-              <div style="color:var(--ink)">Forma avionului:</div>
+              <div style="color:var(--ink)" data-i18n="shapeLabel">Forma avionului:</div>
               <div class="mini" id="mini-shape"></div>
             </div>
             <div class="btnrow" style="flex-direction:column;align-items:stretch">
-              <button class="btn small" id="btn-rotate" type="button">↻ Rotește</button>
-              <button class="btn small" id="btn-random" type="button">🎲 Aleatoriu</button>
-              <button class="btn small danger" id="btn-clear" type="button">Șterge tot</button>
+              <button class="btn small" id="btn-rotate" type="button" data-i18n="rotate">↻ Rotește</button>
+              <button class="btn small" id="btn-random" type="button" data-i18n="random">🎲 Aleatoriu</button>
+              <button class="btn small danger" id="btn-clear" type="button" data-i18n="clearAll">Șterge tot</button>
             </div>
           </div>
           <div class="board-wrap">
             <div class="board" id="board-place"></div>
           </div>
           <div class="btnrow" style="margin-top:10px">
-            <button class="btn primary small" id="btn-ready" type="button" disabled>Gata — la luptă!</button>
-            <button class="btn small" id="btn-place-back" type="button">← Înapoi</button>
+            <button class="btn primary small" id="btn-ready" type="button" disabled data-i18n="readyBtn">Gata — la luptă!</button>
+            <button class="btn small" id="btn-place-back" type="button" data-i18n="back">← Înapoi</button>
           </div>
         </div>
       </section>
@@ -384,7 +389,7 @@
         <div class="turnbanner" id="turn-banner">Tura ta!</div>
         <div class="boards-row">
           <div class="board-wrap">
-            <div class="board-title">✈️ Avioanele tale</div>
+            <div class="board-title" data-i18n="yourPlanes">✈️ Avioanele tale</div>
             <div class="board" id="board-own"></div>
           </div>
           <div class="board-wrap">
@@ -398,9 +403,9 @@
             <button class="btn gold small" type="button" data-voice-toggle>Pornește vocea</button>
             <button class="btn small hidden" type="button" data-voice-mute>🎙️ Mut</button>
           </div>
-          <div class="vstatus" data-voice-status>Vocea este oprită.</div>
+          <div class="vstatus" data-voice-status data-i18n="voiceOffBattle">Vocea este oprită.</div>
         </div>
-        <button class="btn danger" id="btn-abandon" type="button">Părăsește jocul</button>
+        <button class="btn danger" id="btn-abandon" type="button" data-i18n="abandon">Părăsește jocul</button>
       </section>
 
       <!-- ============ FINAL ============ -->
@@ -413,15 +418,15 @@
             <div class="board" id="board-end-enemy"></div>
           </div>
           <div class="board-wrap">
-            <div class="board-title">Avioanele tale</div>
+            <div class="board-title" data-i18n="yourPlanesPlain">Avioanele tale</div>
             <div class="board" id="board-end-own"></div>
           </div>
-          <button class="btn primary" id="btn-rematch" type="button">Joc nou</button>
-          <button class="btn" id="btn-end-menu" type="button">Înapoi la meniu</button>
+          <button class="btn primary" id="btn-rematch" type="button" data-i18n="newGame">Joc nou</button>
+          <button class="btn" id="btn-end-menu" type="button" data-i18n="backMenu2">Înapoi la meniu</button>
         </div>
       </section>
 
-      <footer>Creat de 6IX · © 2026 6IX</footer>
+      <footer data-i18n="footer">Creat de 6IX · © 2026 6IX</footer>
     </main>
 
     <button id="chat-toggle" type="button" class="hidden">💬 Chat<span id="chat-badge">0</span></button>
@@ -429,13 +434,43 @@
       <h3>Chat</h3>
       <div id="chat-msgs"></div>
       <form id="chat-form">
-        <input class="txt" id="chat-input" type="text" maxlength="300" placeholder="Scrie un mesaj…" autocomplete="off" />
-        <button type="submit">Trimite</button>
+        <input class="txt" id="chat-input" type="text" maxlength="300" placeholder="Scrie un mesaj…" autocomplete="off" data-i18n-ph="chatPh" />
+        <button type="submit" data-i18n="chatSend">Trimite</button>
       </form>
     </div>
 
     <script>
       "use strict";
+      /* ================= Limba / Language (RO implicit, alegerea se salvează) ================= */
+      const I18N = { ro: {"subtitle": "jocul cu avioane pe foaia de matematică", "soundOn": "🔊 Sunet", "soundOff": "🔇 Mut", "langLabel": "Limba / Language:", "menuTitle": "Cum vrei să joci?", "playSolo": "Joacă singur — contra calculatorului", "difficulty": "Dificultate (pentru jocul singur):", "diffEasy": "Ușor", "diffMed": "Mediu", "diffHard": "Greu", "playOnlineBtn": "Joacă online — cu un prieten, pe cod", "howTitle": "Cum se joacă", "howBoard": "<b>Tabla:</b> fiecare jucător are o tablă de 10×10 (coloane A–J, rânduri 1–10). Pe tabla ta îți ascunzi avioanele; pe tabla de urmărire marchezi loviturile date adversarului.", "howPlanes": "<b>Avioanele:</b> fiecare jucător își plasează în secret <b>3 avioane</b>. Un avion are 10 pătrățele: botul (<b>cabina</b>), o aripă de 5, fuzelajul și o coadă de 3. Cu butonul <b>Rotește</b> schimbi direcția botului; atingi un pătrățel ca să pui avionul, iar dacă atingi un avion deja pus, îl iei înapoi.", "howShots": "<b>Loviturile:</b> jucătorii trag pe rând. <b>Trage cât timp nimerești — prima ratare trece tura la adversar.</b> Atingi un pătrățel pe tabla adversarului și afli pe loc: <b>Lovit!</b>, <b>Cabină!</b> sau <b>Apă!</b> O lovitură în cabină numără ca lovitură, deci după ea tragi mai departe.", "howCockpit": "<b>Regula cabinei:</b> dacă nimerești botul avionului (cabina), avionul cade întreg, dintr-o lovitură — <b>„CABINĂ! Avion doborât!”</b> Altfel, un avion cade când îi sunt lovite toate cele 10 pătrățele.", "howWin": "<b>Câștigă</b> primul care doboară toate cele 3 avioane ale adversarului.", "howOnline": "<b>Online:</b> un jucător creează o cameră și primește un cod de 5 litere; celălalt intră cu codul de pe telefonul lui. Avioanele rămân secrete — adversarul vede doar loviturile și avioanele doborâte. În cameră aveți și <b>chat</b> (butonul auriu 💬 Chat) și <b>voice chat</b> cu microfonul.", "onlineTitle": "Joacă online", "offlineNote": "Nu ai conexiune la internet — modul online nu poate porni. Jocul singur merge fără internet.", "yourName": "Numele tău:", "namePh": "ex: Marian", "createRoom": "Creează o cameră", "codeLabel": "Ai un cod de la prietenul tău? Scrie-l aici:", "joinRoom": "Intră în cameră", "roomCodeLabel": "Codul camerei — spune-i-l prietenului tău:", "leaveRoom": "Ieși din cameră", "voiceOffLobby": "Vocea este oprită. Pornește-o ca să vorbiți în timpul jocului.", "backMenu": "← Înapoi la meniu", "backMenu2": "Înapoi la meniu", "placeTitle": "Plasează-ți avioanele", "shapeLabel": "Forma avionului:", "rotate": "↻ Rotește", "random": "🎲 Aleatoriu", "clearAll": "Șterge tot", "readyBtn": "Gata — la luptă!", "back": "← Înapoi", "yourPlanes": "✈️ Avioanele tale", "yourPlanesPlain": "Avioanele tale", "voiceOffBattle": "Vocea este oprită.", "abandon": "Părăsește jocul", "newGame": "Joc nou", "footer": "Creat de 6IX · © 2026 6IX", "chatPh": "Scrie un mesaj…", "chatSend": "Trimite", "voiceStart": "Pornește vocea", "voiceStop": "Oprește vocea", "muteBtn": "🎙️ Mut", "muteOn": "🔇 Mut (atinge pt. sunet)", "placePlanesBtn": "Plasează avioanele", "backToBattle": "Înapoi la luptă", "atWord": "la", "turnMine": "Tura ta — trage cât timp nimerești!", "turnSolo": "Trage calculatorul…", "turnOnline": "Tura adversarului…", "enemyAttack": "Tabla adversarului — atacă!", "enemyBoard": "Tabla adversarului", "logNewGame": "<b>Joc nou!</b> Trage cât timp nimerești — prima ratare trece tura la adversar. Noroc, pilotule!", "logYourTurn": "<b>Tura ta!</b> Trage cât timp nimerești.", "logYourTurnLong": "<b>Tura ta!</b> Trage cât timp nimerești — prima ratare trece tura la adversar.", "battleStart": "<b>A început lupta!</b> ", "battleStartMine": "Tu tragi primul.", "battleStartOpp": "Adversarul trage primul.", "shotYou": "Ai tras", "shotOpp": "Adversarul a tras", "resWater": "Apă! 💧", "resCockpit": "<b>CABINĂ! Avion doborât!</b> 💥", "resDown": "Lovit! <b>Avion doborât!</b> 💥", "resHit": "Lovit! 🔥", "placeReady": "Gata, ai 3 avioane! Atinge un avion dacă vrei să-l muți, sau apasă „Gata”.", "placeNext": "Atinge un pătrățel ca să pui avionul {n} din 3. (Botul = cabina, marcat cu ★)", "placeInitial": "Atinge un pătrățel ca să pui avionul. Mai ai de pus 3 avioane.", "placeFull": "Ai deja 3 avioane. Atinge un avion pus ca să-l iei înapoi.", "placeNoFit": "Nu încape acolo! Avionul trebuie să fie întreg pe tablă și să nu se suprapună.", "winTitle": "🏆 Ai câștigat!", "loseTitle": "💥 Ai pierdut de data asta", "winSubSolo": "Ai doborât toate avioanele calculatorului. Frumos zbor!", "loseSubSolo": "Calculatorul ți-a doborât toate avioanele. Mai încearcă o dată!", "winSubOnline": "Ai doborât toate avioanele adversarului!", "loseSubOnline": "Adversarul ți-a doborât toate avioanele.", "enemyPlanesSolo": "Avioanele calculatorului", "enemyPlanesOnline": "Avioanele adversarului", "player": "Jucător", "friend": "Prieten", "hostWord": "Gazda", "meWord": "Eu", "hostLabel": "gazda", "readyWord": "gata ✓", "preparingWord": "pregătește avioanele…", "waitingSecond": "Se așteaptă al doilea jucător…", "creatingRoom": "Se creează camera…", "roomReady": "Camera e gata! Spune-i prietenului tău codul de mai sus.", "codeBusy": "Cod ocupat — generez alt cod…", "netErrRooms": "Eroare de rețea la serverul de camere. Încearcă din nou.", "netErr": "Eroare de rețea. Verifică internetul și încearcă din nou.", "connectingRoom": "Te conectezi la cameră…", "codeInvalid": "Codul are 5 caractere. Verifică-l și încearcă din nou.", "codeWrong": "Cod greșit sau camera nu există. Verifică codul și încearcă din nou.", "connectedWait": "Conectat! Aștept gazda…", "friendConnected": "Prietenul tău s-a conectat! 🎉", "friendJoined": "a intrat în cameră! 🎉", "hostGone": "Gazda s-a deconectat. Camera s-a închis.", "friendLeft": "Prietenul tău a ieșit din cameră. Camera rămâne deschisă — poate intra altcineva cu același cod.", "roomFullMsg": "Camera este plină — sunt deja 2 jucători în ea.", "loadFail": "Modulul online nu s-a putut încărca. Verifică internetul și reîncarcă pagina.", "leftRoomMsg": "Ai ieșit din cameră.", "youReady": "Ești gata! Așteptăm adversarul…", "rematchReq": "Ai cerut revanșa — așteaptă ca gazda să reseteze camera…", "rematchMsg": "Revanșă! Plasează-ți din nou avioanele.", "noMic": "Acest dispozitiv/browser nu are microfon disponibil. Jocul merge mai departe fără voce.", "micDenied": "Nu am putut porni microfonul (permisiune refuzată sau lipsă microfon). Jocul merge mai departe fără voce.", "voiceOnConn": "Vocea este pornită. Se conectează…", "voiceOnWait": "Vocea este pornită. Adversarul nu și-a pornit încă vocea.", "voiceOffMsg": "Vocea este oprită.", "youMuted": "Ești pe mut — adversarul nu te aude.", "micOpen": "Microfon deschis.", "voiceConnected": "Voce conectată — vorbiți! 🎙️", "callClosed": "Apelul vocal s-a închis. Vocea rămâne pornită.", "callErr": "Eroare la apelul vocal. Jocul merge mai departe.", "peerVoiceConn": "Adversarul și-a pornit vocea. Se conectează…", "peerVoiceOff": "Adversarul și-a oprit vocea."}, en: {"subtitle": "the paper-planes game on the maths notebook page", "soundOn": "🔊 Sound", "soundOff": "🔇 Mute", "langLabel": "Limba / Language:", "menuTitle": "How do you want to play?", "playSolo": "Play solo — against the computer", "difficulty": "Difficulty (for solo play):", "diffEasy": "Easy", "diffMed": "Medium", "diffHard": "Hard", "playOnlineBtn": "Play online — with a friend, using a code", "howTitle": "How to play", "howBoard": "<b>The board:</b> each player has a 10×10 board (columns A–J, rows 1–10). You hide your planes on your own board; on the tracking board you mark the shots you fire at your opponent.", "howPlanes": "<b>The planes:</b> each player secretly places <b>3 planes</b>. A plane has 10 squares: the nose (<b>cockpit</b>), a wing of 5, the fuselage and a tail of 3. Use the <b>Rotate</b> button to change the nose direction; tap a square to place the plane, and tap a placed plane to take it back.", "howShots": "<b>The shots:</b> players shoot in turns. <b>Keep shooting while you hit — the first miss passes the turn to your opponent.</b> Tap a square on the opponent's board and you find out at once: <b>Hit!</b>, <b>Cockpit!</b> or <b>Water!</b> A cockpit hit counts as a hit, so you keep shooting after it.", "howCockpit": "<b>The cockpit rule:</b> if you hit the plane's nose (the cockpit), the whole plane goes down in a single shot — <b>“COCKPIT! Plane shot down!”</b> Otherwise, a plane falls when all of its 10 squares are hit.", "howWin": "<b>Wins</b> the first player to shoot down all 3 of the opponent's planes.", "howOnline": "<b>Online:</b> one player creates a room and gets a 5-letter code; the other joins with the code on their own phone. The planes stay secret — your opponent only sees the shots and the planes shot down. In the room you also have <b>chat</b> (the gold 💬 Chat button) and <b>voice chat</b> with the microphone.", "onlineTitle": "Play online", "offlineNote": "You have no internet connection — online mode cannot start. Solo play works without internet.", "yourName": "Your name:", "namePh": "e.g. Marian", "createRoom": "Create a room", "codeLabel": "Got a code from your friend? Enter it here:", "joinRoom": "Join room", "roomCodeLabel": "Room code — tell it to your friend:", "leaveRoom": "Leave room", "voiceOffLobby": "Voice is off. Turn it on to talk during the game.", "backMenu": "← Back to menu", "backMenu2": "Back to menu", "placeTitle": "Place your planes", "shapeLabel": "Plane shape:", "rotate": "↻ Rotate", "random": "🎲 Random", "clearAll": "Clear all", "readyBtn": "Ready — to battle!", "back": "← Back", "yourPlanes": "✈️ Your planes", "yourPlanesPlain": "Your planes", "voiceOffBattle": "Voice is off.", "abandon": "Leave the game", "newGame": "New game", "footer": "Created by 6IX · © 2026 6IX", "chatPh": "Write a message…", "chatSend": "Send", "voiceStart": "Start voice", "voiceStop": "Stop voice", "muteBtn": "🎙️ Mute", "muteOn": "🔇 Muted (tap for sound)", "placePlanesBtn": "Place your planes", "backToBattle": "Back to battle", "atWord": "at", "turnMine": "Your turn — keep shooting while you hit!", "turnSolo": "The computer is shooting…", "turnOnline": "Opponent's turn…", "enemyAttack": "Opponent's board — attack!", "enemyBoard": "Opponent's board", "logNewGame": "<b>New game!</b> Keep shooting while you hit — the first miss passes the turn to your opponent. Good luck, pilot!", "logYourTurn": "<b>Your turn!</b> Keep shooting while you hit.", "logYourTurnLong": "<b>Your turn!</b> Keep shooting while you hit — the first miss passes the turn to your opponent.", "battleStart": "<b>The battle has begun!</b> ", "battleStartMine": "You shoot first.", "battleStartOpp": "Your opponent shoots first.", "shotYou": "You shot", "shotOpp": "Your opponent shot", "resWater": "Water! 💧", "resCockpit": "<b>COCKPIT! Plane shot down!</b> 💥", "resDown": "Hit! <b>Plane shot down!</b> 💥", "resHit": "Hit! 🔥", "placeReady": "Done, you have 3 planes! Tap a plane if you want to move it, or press “Ready”.", "placeNext": "Tap a square to place plane {n} of 3. (The nose = the cockpit, marked with ★)", "placeInitial": "Tap a square to place the plane. You still have 3 planes to place.", "placeFull": "You already have 3 planes. Tap a placed plane to take it back.", "placeNoFit": "It doesn't fit there! The plane must be fully on the board and must not overlap.", "winTitle": "🏆 You won!", "loseTitle": "💥 You lost this time", "winSubSolo": "You shot down all of the computer's planes. Nice flying!", "loseSubSolo": "The computer shot down all your planes. Try again!", "winSubOnline": "You shot down all of your opponent's planes!", "loseSubOnline": "Your opponent shot down all your planes.", "enemyPlanesSolo": "The computer's planes", "enemyPlanesOnline": "Opponent's planes", "player": "Player", "friend": "Friend", "hostWord": "Host", "meWord": "Me", "hostLabel": "host", "readyWord": "ready ✓", "preparingWord": "placing planes…", "waitingSecond": "Waiting for the second player…", "creatingRoom": "Creating the room…", "roomReady": "The room is ready! Tell your friend the code above.", "codeBusy": "Code taken — generating another code…", "netErrRooms": "Network error at the rooms server. Try again.", "netErr": "Network error. Check your internet and try again.", "connectingRoom": "Connecting to the room…", "codeInvalid": "The code has 5 characters. Check it and try again.", "codeWrong": "Wrong code or the room doesn't exist. Check the code and try again.", "connectedWait": "Connected! Waiting for the host…", "friendConnected": "Your friend has connected! 🎉", "friendJoined": "joined the room! 🎉", "hostGone": "The host disconnected. The room has closed.", "friendLeft": "Your friend left the room. The room stays open — someone else can join with the same code.", "roomFullMsg": "The room is full — there are already 2 players in it.", "loadFail": "The online module could not load. Check your internet and reload the page.", "leftRoomMsg": "You left the room.", "youReady": "You're ready! Waiting for your opponent…", "rematchReq": "You asked for a rematch — wait for the host to reset the room…", "rematchMsg": "Rematch! Place your planes again.", "noMic": "This device/browser has no microphone available. The game continues without voice.", "micDenied": "Could not start the microphone (permission denied or no microphone). The game continues without voice.", "voiceOnConn": "Voice is on. Connecting…", "voiceOnWait": "Voice is on. Your opponent hasn't turned their voice on yet.", "voiceOffMsg": "Voice is off.", "youMuted": "You are muted — your opponent can't hear you.", "micOpen": "Microphone open.", "voiceConnected": "Voice connected — talk away! 🎙️", "callClosed": "The voice call has ended. Voice stays on.", "callErr": "Voice call error. The game continues.", "peerVoiceConn": "Your opponent turned their voice on. Connecting…", "peerVoiceOff": "Your opponent turned their voice off."} };
+      let LANG = "ro";
+      try{ const savedLang = localStorage.getItem("avioane-lang"); if(savedLang === "en" || savedLang === "ro") LANG = savedLang; }catch(e){}
+      function t(k, vars){
+        let str = (I18N[LANG] && I18N[LANG][k]) || I18N.ro[k] || k;
+        if(vars) Object.keys(vars).forEach((vk) => { str = str.split("{" + vk + "}").join(vars[vk]); });
+        return str;
+      }
+      function applyLang(){
+        document.documentElement.lang = LANG;
+        document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+        document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+        document.querySelectorAll("#seg-lang button").forEach((b) => b.classList.toggle("on", b.getAttribute("data-lang") === LANG));
+        const sb = document.getElementById("btn-sound");
+        if(sb && typeof soundOn !== "undefined") sb.textContent = soundOn ? t("soundOn") : t("soundOff");
+        if(typeof Voice !== "undefined" && Voice) Voice.refreshButtons();
+        if(typeof G !== "undefined" && G){
+          if(G.phase === "placing" && typeof renderPlace === "function") renderPlace();
+          if(typeof updateTurnUI === "function") updateTurnUI();
+        }
+        if(typeof Net !== "undefined" && Net && Net.inRoom) Net.renderLobby();
+      }
+      function setLang(l){
+        LANG = l === "en" ? "en" : "ro";
+        try{ localStorage.setItem("avioane-lang", LANG); }catch(e){}
+        applyLang();
+      }
+
       /* ================= Utilitare ================= */
       const $ = (id) => document.getElementById(id);
       const COLS = "ABCDEFGHIJ";
@@ -483,7 +518,7 @@
       const sLose   = () => { [392,330,262,196].forEach((f,i) => tone(f, i * .16, .24, "triangle", .11)); };
       $("btn-sound").addEventListener("click", () => {
         soundOn = !soundOn;
-        $("btn-sound").textContent = soundOn ? "🔊 Sunet" : "🔇 Mut";
+        $("btn-sound").textContent = soundOn ? t("soundOn") : t("soundOff");
         if(soundOn) sClick();
       });
 
@@ -641,9 +676,9 @@
         const banner = $("turn-banner");
         if(G.phase !== "battle"){ banner.textContent = ""; return; }
         const myTurn = G.turn === "me";
-        banner.textContent = myTurn ? "Tura ta — trage cât timp nimerești!" : (G.mode === "solo" ? "Trage calculatorul…" : "Tura adversarului…");
+        banner.textContent = myTurn ? t("turnMine") : (G.mode === "solo" ? t("turnSolo") : t("turnOnline"));
         banner.classList.toggle("enemy", !myTurn);
-        $("enemy-title").textContent = myTurn ? "Tabla adversarului — atacă!" : "Tabla adversarului";
+        $("enemy-title").textContent = myTurn ? t("enemyAttack") : t("enemyBoard");
       }
       function logMsg(html, bad){
         const li = document.createElement("li");
@@ -673,9 +708,7 @@
           if(!occ.has(key(g.c, g.r))) d.classList.add(g.ok ? "ghost" : "ghostbad");
         });
         const n = G.placements.length;
-        $("place-status").textContent = n >= 3
-          ? "Gata, ai 3 avioane! Atinge un avion dacă vrei să-l muți, sau apasă „Gata”."
-          : "Atinge un pătrățel ca să pui avionul " + (n + 1) + " din 3. (Botul = cabina, marcat cu ★)";
+        $("place-status").textContent = n >= 3 ? t("placeReady") : t("placeNext", {n: n + 1});
         $("place-status").className = "status" + (n >= 3 ? " ok" : "");
         $("btn-ready").disabled = n < 3;
         renderMiniShape();
@@ -704,7 +737,7 @@
         const idx = placementAt(c, r);
         if(idx >= 0){ G.placements.splice(idx, 1); sClick(); renderPlace(); return; }
         if(G.placements.length >= 3){
-          $("place-status").textContent = "Ai deja 3 avioane. Atinge un avion pus ca să-l iei înapoi.";
+          $("place-status").textContent = t("placeFull");
           $("place-status").className = "status err";
           $("board-place").classList.remove("shake"); void $("board-place").offsetWidth; $("board-place").classList.add("shake");
           return;
@@ -713,7 +746,7 @@
         const occ = new Set();
         G.placements.forEach((pl) => pl.forEach((x) => occ.add(key(x.c, x.r))));
         if(!cells || cells.some((x) => occ.has(key(x.c, x.r)))){
-          $("place-status").textContent = "Nu încape acolo! Avionul trebuie să fie întreg pe tablă și să nu se suprapună.";
+          $("place-status").textContent = t("placeNoFit");
           $("place-status").className = "status err";
           $("board-place").classList.remove("shake"); void $("board-place").offsetWidth; $("board-place").classList.add("shake");
           tone(160, 0, .15, "square", .08);
@@ -765,7 +798,7 @@
         if(G.mode === "solo"){
           G.oppFleet = fleetFromPlacements(randomPlacements());
           G.ai = { targets: [] };
-          logMsg("<b>Joc nou!</b> Trage cât timp nimerești — prima ratare trece tura la adversar. Noroc, pilotule!");
+          logMsg(t("logNewGame"));
         }
       }
       function endGame(winner){
@@ -774,12 +807,12 @@
         G.battleSeq++;
         const iWon = winner === "me";
         if(iWon) sWin(); else sLose();
-        $("end-title").textContent = iWon ? "🏆 Ai câștigat!" : "💥 Ai pierdut de data asta";
+        $("end-title").textContent = iWon ? t("winTitle") : t("loseTitle");
         $("end-title").className = "winner" + (iWon ? "" : " lose");
         $("end-sub").textContent = G.mode === "solo"
-          ? (iWon ? "Ai doborât toate avioanele calculatorului. Frumos zbor!" : "Calculatorul ți-a doborât toate avioanele. Mai încearcă o dată!")
-          : (iWon ? "Ai doborât toate avioanele adversarului!" : "Adversarul ți-a doborât toate avioanele.");
-        $("end-enemy-title").textContent = G.mode === "solo" ? "Avioanele calculatorului" : "Avioanele adversarului";
+          ? (iWon ? t("winSubSolo") : t("loseSubSolo"))
+          : (iWon ? t("winSubOnline") : t("loseSubOnline"));
+        $("end-enemy-title").textContent = G.mode === "solo" ? t("enemyPlanesSolo") : t("enemyPlanesOnline");
         renderOwn(endOwnCells, G.myFleet, G.shotsAtMe, null, true);
         if(G.oppFleet && G.oppFleet.length){
           // tabla adversarului dezvăluită complet la final; reconstruim loviturile din jurnalul meu de foc
@@ -802,10 +835,10 @@
       }
       function describeResult(rec, mine){
         const at = coordName(rec.c, rec.r);
-        if(rec.res === "miss") return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — Apă! 💧";
-        if(rec.res === "cabina") return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — <b>CABINĂ! Avion doborât!</b> 💥";
-        if(rec.destroyedNow) return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — Lovit! <b>Avion doborât!</b> 💥";
-        return (mine ? "Ai tras" : "Adversarul a tras") + " la <b>" + at + "</b> — Lovit! 🔥";
+        if(rec.res === "miss") return (mine ? t("shotYou") : t("shotOpp")) + " " + t("atWord") + " <b>" + at + "</b> — " + t("resWater");
+        if(rec.res === "cabina") return (mine ? t("shotYou") : t("shotOpp")) + " " + t("atWord") + " <b>" + at + "</b> — " + t("resCockpit");
+        if(rec.destroyedNow) return (mine ? t("shotYou") : t("shotOpp")) + " " + t("atWord") + " <b>" + at + "</b> — " + t("resDown");
+        return (mine ? t("shotYou") : t("shotOpp")) + " " + t("atWord") + " <b>" + at + "</b> — " + t("resHit");
       }
       function playShotSound(rec){ if(rec.res === "miss") sMiss(); else if(rec.res === "cabina") sCabina(); else sHit(); }
 
@@ -914,7 +947,7 @@
           if(!pick){
             G.turn = "me";
             updateTurnUI();
-            logMsg("<b>Tura ta!</b> Trage cât timp nimerești.");
+            logMsg(t("logYourTurn"));
             return;
           }
           sShoot();
@@ -932,7 +965,7 @@
               // Prima ratare a calculatorului — tura se întoarce la mine.
               G.turn = "me";
               updateTurnUI();
-              logMsg("<b>Tura ta!</b> Trage cât timp nimerești — prima ratare trece tura la adversar.");
+              logMsg(t("logYourTurnLong"));
               return;
             }
           }
@@ -949,6 +982,9 @@
           G.diff = b.dataset.diff;
           sClick();
         });
+      });
+      document.querySelectorAll("#seg-lang button").forEach((b) => {
+        b.addEventListener("click", () => { setLang(b.getAttribute("data-lang")); sClick(); });
       });
       $("btn-goto-solo").addEventListener("click", () => {
         G.mode = "solo";
@@ -1025,7 +1061,7 @@
         const text = inp.value.trim().slice(0, 300);
         if(!text) return;
         inp.value = "";
-        Chat.add(Net.myName || "Eu", text, true);
+        Chat.add(Net.myName || t("meWord"), text, true);
         Net.send({type: "chat", name: Net.myName, text});
       });
 
@@ -1036,27 +1072,27 @@
           document.querySelectorAll("[data-voice-status]").forEach((el) => { el.textContent = txt; });
         },
         refreshButtons(){
-          document.querySelectorAll("[data-voice-toggle]").forEach((b) => { b.textContent = this.on ? "Oprește vocea" : "Pornește vocea"; });
+          document.querySelectorAll("[data-voice-toggle]").forEach((b) => { b.textContent = this.on ? t("voiceStop") : t("voiceStart"); });
           document.querySelectorAll("[data-voice-mute]").forEach((b) => {
             b.classList.toggle("hidden", !this.on);
-            b.textContent = this.muted ? "🔇 Mut (atinge pt. sunet)" : "🎙️ Mut";
+            b.textContent = this.muted ? t("muteOn") : t("muteBtn");
           });
         },
         async start(){
           if(this.on) return;
           if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-            this.setStatus("Acest dispozitiv/browser nu are microfon disponibil. Jocul merge mai departe fără voce.");
+            this.setStatus(t("noMic"));
             return;
           }
           try{
             this.stream = await navigator.mediaDevices.getUserMedia({audio: true});
           }catch(e){
-            this.setStatus("Nu am putut porni microfonul (permisiune refuzată sau lipsă microfon). Jocul merge mai departe fără voce.");
+            this.setStatus(t("micDenied"));
             return;
           }
           this.on = true; this.muted = false;
           this.refreshButtons();
-          this.setStatus("Vocea este pornită. " + (this.peerOn ? "Se conectează…" : "Adversarul nu și-a pornit încă vocea."));
+          this.setStatus(this.peerOn ? t("voiceOnConn") : t("voiceOnWait"));
           Net.send({type: "voice", on: true});
           Net.maybeVoiceCall();
         },
@@ -1066,14 +1102,14 @@
           if(this.audioEl){ this.audioEl.srcObject = null; }
           this.on = false; this.muted = false;
           this.refreshButtons();
-          if(!silent){ this.setStatus("Vocea este oprită."); Net.send({type: "voice", on: false}); }
+          if(!silent){ this.setStatus(t("voiceOffMsg")); Net.send({type: "voice", on: false}); }
         },
         toggleMute(){
           if(!this.stream) return;
           this.muted = !this.muted;
           this.stream.getAudioTracks().forEach((t) => { t.enabled = !this.muted; });
           this.refreshButtons();
-          this.setStatus(this.muted ? "Ești pe mut — adversarul nu te aude." : "Microfon deschis.");
+          this.setStatus(this.muted ? t("youMuted") : t("micOpen"));
         },
         wireCall(call){
           if(this.call && this.call !== call){ try{ this.call.close(); }catch(e){} }
@@ -1081,14 +1117,14 @@
           call.on("stream", (remote) => {
             if(!this.audioEl){ this.audioEl = document.createElement("audio"); this.audioEl.autoplay = true; document.body.appendChild(this.audioEl); }
             this.audioEl.srcObject = remote;
-            this.setStatus("Voce conectată — vorbiți! 🎙️");
+            this.setStatus(t("voiceConnected"));
           });
-          call.on("close", () => { if(this.call === call) this.call = null; if(this.on) this.setStatus("Apelul vocal s-a închis. Vocea rămâne pornită."); });
-          call.on("error", () => { if(this.on) this.setStatus("Eroare la apelul vocal. Jocul merge mai departe."); });
+          call.on("close", () => { if(this.call === call) this.call = null; if(this.on) this.setStatus(t("callClosed")); });
+          call.on("error", () => { if(this.on) this.setStatus(t("callErr")); });
         },
         onPeerVoice(on){
           this.peerOn = on;
-          if(this.on) this.setStatus(on ? "Adversarul și-a pornit vocea. Se conectează…" : "Adversarul și-a oprit vocea.");
+          if(this.on) this.setStatus(on ? t("peerVoiceConn") : t("peerVoiceOff"));
           Net.maybeVoiceCall();
         }
       };
@@ -1099,7 +1135,7 @@
       const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
       const Net = {
         peer: null, conn: null, role: null, code: null,
-        myName: "Jucător", oppName: null,
+        myName: "Player", oppName: null,
         state: null, lastStateSeq: -1, stateSeq: 0,
         hostFleetShots: null,   // pe gazdă: loviturile primite (hartă locală)
         lastHostMsgAt: 0, lastResyncAt: 0, timers: [],
@@ -1120,20 +1156,20 @@
         },
         myDisplayName(){
           const v = $("inp-name").value.trim().slice(0, 16);
-          return v || "Jucător";
+          return v || t("player");
         },
         send(obj){
           if(this.conn && this.conn.open){ try{ this.conn.send(obj); }catch(e){} }
         },
         /* ---------- creare / intrare cameră ---------- */
         createRoom(){
-          if(typeof Peer === "undefined"){ this.setStatus("Modulul online nu s-a putut încărca. Verifică internetul și reîncarcă pagina.", "err"); return; }
+          if(typeof Peer === "undefined"){ this.setStatus(t("loadFail"), "err"); return; }
           this.leaveRoom(true);
           this.myName = this.myDisplayName();
           this.role = "host";
           this.code = "";
           for(let i = 0; i < 5; i++) this.code += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
-          this.setStatus("Se creează camera…");
+          this.setStatus(t("creatingRoom"));
           const peer = new Peer("avioane6-" + this.code);
           this.peer = peer;
           peer.on("open", () => {
@@ -1145,25 +1181,25 @@
             $("lobby-code").textContent = this.code;
             $("chat-toggle").classList.remove("hidden");
             this.renderLobby();
-            this.setStatus("Camera e gata! Spune-i prietenului tău codul de mai sus.", "ok");
+            this.setStatus(t("roomReady"), "ok");
             this.startHostLoops();
           });
           peer.on("connection", (conn) => this.onIncomingConn(conn));
           peer.on("call", (call) => this.onIncomingCall(call));
           peer.on("error", (err) => {
-            if(err.type === "unavailable-id"){ this.setStatus("Cod ocupat — generez alt cod…"); this.createRoom(); return; }
-            if(err.type === "network" || err.type === "server-error") this.setStatus("Eroare de rețea la serverul de camere. Încearcă din nou.", "err");
+            if(err.type === "unavailable-id"){ this.setStatus(t("codeBusy")); this.createRoom(); return; }
+            if(err.type === "network" || err.type === "server-error") this.setStatus(t("netErrRooms"), "err");
           });
         },
         joinRoom(){
-          if(typeof Peer === "undefined"){ this.setStatus("Modulul online nu s-a putut încărca. Verifică internetul și reîncarcă pagina.", "err"); return; }
+          if(typeof Peer === "undefined"){ this.setStatus(t("loadFail"), "err"); return; }
           const code = $("inp-code").value.trim().toUpperCase();
-          if(code.length !== 5){ this.setStatus("Codul are 5 caractere. Verifică-l și încearcă din nou.", "err"); return; }
+          if(code.length !== 5){ this.setStatus(t("codeInvalid"), "err"); return; }
           this.leaveRoom(true);
           this.myName = this.myDisplayName();
           this.role = "guest";
           this.code = code;
-          this.setStatus("Te conectezi la cameră…");
+          this.setStatus(t("connectingRoom"));
           const peer = new Peer();
           this.peer = peer;
           peer.on("open", () => {
@@ -1173,10 +1209,10 @@
           peer.on("call", (call) => this.onIncomingCall(call));
           peer.on("error", (err) => {
             if(err.type === "peer-unavailable"){
-              this.setStatus("Cod greșit sau camera nu există. Verifică codul și încearcă din nou.", "err");
+              this.setStatus(t("codeWrong"), "err");
               this.leaveRoom(true);
             } else if(err.type === "network" || err.type === "server-error"){
-              this.setStatus("Eroare de rețea. Verifică internetul și încearcă din nou.", "err");
+              this.setStatus(t("netErr"), "err");
             }
           });
         },
@@ -1198,11 +1234,11 @@
               $("online-lobby").classList.remove("hidden");
               $("lobby-code").textContent = this.code;
               $("chat-toggle").classList.remove("hidden");
-              this.setStatus("Conectat! Aștept gazda…", "ok");
+              this.setStatus(t("connectedWait"), "ok");
               this.renderLobby();
               this.startGuestWatchdog();
             } else {
-              this.setStatus("Prietenul tău s-a conectat! 🎉", "ok");
+              this.setStatus(t("friendConnected"), "ok");
             }
           });
           conn.on("data", (m) => this.onMessage(m));
@@ -1216,13 +1252,13 @@
           if(wasRole === "guest"){
             this.leaveRoom(true);
             showScreen("scr-online");
-            this.setStatus("Gazda s-a deconectat. Camera s-a închis.", "err");
+            this.setStatus(t("hostGone"), "err");
           } else {
             this.oppName = null;
             if(this.state){ this.state.names.guest = null; this.state.ready.guest = false; this.state.phase = "lobby"; this.stateSeq++; this.broadcastState(); }
             Voice.peerOn = false;
             if(Voice.call){ try{ Voice.call.close(); }catch(e){} Voice.call = null; }
-            this.setStatus("Prietenul tău a ieșit din cameră. Camera rămâne deschisă — poate intra altcineva cu același cod.", "");
+            this.setStatus(t("friendLeft"), "");
             this.renderLobby();
             if(G.phase === "battle" || G.phase === "ended"){ G.phase = "menu"; showScreen("scr-online"); }
           }
@@ -1267,7 +1303,7 @@
               $("log").innerHTML = "";
               showScreen("scr-battle");
               $("voicebar-battle").classList.remove("hidden");
-              logMsg("<b>A început lupta!</b> " + (st.turn === this.myRole ? "Tu tragi primul." : "Adversarul trage primul."));
+              logMsg(t("battleStart") + (st.turn === this.myRole ? t("battleStartMine") : t("battleStartOpp")));
             }
             G.turn = st.turn === this.myRole ? "me" : "opp";
             renderBattle();
@@ -1289,17 +1325,17 @@
         },
         renderLobby(){
           const st = this.state;
-          const hostName = st ? (st.names.host || "Gazda") : this.myName;
+          const hostName = st ? (st.names.host || t("hostWord")) : this.myName;
           const guestName = st ? st.names.guest : this.oppName;
           const myReady = st ? st.ready[this.myRole] : false;
           const opReady = st ? st.ready[this.oppRole] : false;
-          const rdy = (b) => b ? "<span class='ready'>gata ✓</span>" : "<span class='wait'>pregătește avioanele…</span>";
+          const rdy = (b) => b ? "<span class='ready'>" + t("readyWord") + "</span>" : "<span class='wait'>" + t("preparingWord") + "</span>";
           $("lobby-players").innerHTML =
-            "✈ <b>" + escapeHtml(hostName) + "</b> (gazda) — " + rdy(st ? st.ready.host : false) + "<br>" +
+            "✈ <b>" + escapeHtml(hostName) + "</b> (" + t("hostLabel") + ") — " + rdy(st ? st.ready.host : false) + "<br>" +
             (guestName
               ? "✈ <b>" + escapeHtml(guestName) + "</b> — " + rdy(st ? st.ready.guest : false)
-              : "<span class='wait'>Se așteaptă al doilea jucător…</span>");
-          $("btn-lobby-place").textContent = G.phase === "battle" ? "Înapoi la luptă" : "Plasează avioanele";
+              : "<span class='wait'>" + t("waitingSecond") + "</span>");
+          $("btn-lobby-place").textContent = G.phase === "battle" ? t("backToBattle") : t("placePlanesBtn");
         },
         startHostLoops(){
           this.timers.forEach(clearInterval); this.timers = [];
@@ -1324,9 +1360,9 @@
           switch(m.type){
             case "hello":
               if(this.role === "host" && this.state){
-                this.oppName = String(m.name || "Prieten").slice(0, 16);
+                this.oppName = String(m.name || t("friend")).slice(0, 16);
                 this.state.names.guest = this.oppName;
-                this.setStatus(escapeHtml(this.oppName) + " a intrat în cameră! 🎉", "ok");
+                this.setStatus(escapeHtml(this.oppName) + " " + t("friendJoined"), "ok");
                 this.broadcastState();
               }
               break;
@@ -1341,13 +1377,13 @@
                   // gazda a resetat pentru revanșă
                   G.phase = "placing"; G.placements = [];
                   renderPlace(); showScreen("scr-place");
-                  this.setStatus("Revanșă! Plasează-ți din nou avioanele.", "ok");
+                  this.setStatus(t("rematchMsg"), "ok");
                 }
                 this.applyLocalSync();
               }
               break;
             case "roomFull":
-              this.setStatus("Camera este plină — sunt deja 2 jucători în ea.", "err");
+              this.setStatus(t("roomFullMsg"), "err");
               this.leaveRoom(true);
               break;
             case "resync":
@@ -1374,7 +1410,7 @@
               if(this.role === "host") this.hostResetMatch();
               break;
             case "chat":
-              Chat.add(String(m.name || "Prieten").slice(0, 16), String(m.text || "").slice(0, 300), false);
+              Chat.add(String(m.name || t("friend")).slice(0, 16), String(m.text || "").slice(0, 300), false);
               break;
             case "voice":
               Voice.onPeerVoice(!!m.on);
@@ -1467,14 +1503,14 @@
             this.broadcastState(); // include applyLocalSync → poate intra direct în luptă
             if(this.state.phase === "battle"){ G.phase = "battle"; return; }
             G.phase = "placing";
-            this.setStatus("Ești gata! Așteptăm adversarul…", "ok");
+            this.setStatus(t("youReady"), "ok");
             showScreen("scr-online");
             this.renderLobby();
           } else if(this.role === "guest"){
             this.send({type: "ready"});
             if(this.state) this.state.ready.guest = true;
             G.phase = "placing";
-            this.setStatus("Ești gata! Așteptăm adversarul…", "ok");
+            this.setStatus(t("youReady"), "ok");
             showScreen("scr-online");
             this.renderLobby();
           }
@@ -1483,7 +1519,7 @@
           if(this.role === "host"){ this.hostResetMatch(); }
           else {
             this.send({type: "rematch"});
-            this.setStatus("Ai cerut revanșa — așteaptă ca gazda să reseteze camera…", "");
+            this.setStatus(t("rematchReq"), "");
           }
         },
         hostResetMatch(){
@@ -1535,7 +1571,7 @@
           $("chat-toggle").classList.add("hidden");
           Chat.toggle(false);
           Chat.clear();
-          if(!silent) this.setStatus("Ai ieșit din cameră.", "");
+          if(!silent) this.setStatus(t("leftRoomMsg"), "");
         }
       };
       $("btn-create").addEventListener("click", () => { sClick(); Net.createRoom(); });
@@ -1552,7 +1588,8 @@
       window.addEventListener("online", () => Net.refreshOfflineNote());
       window.addEventListener("offline", () => Net.refreshOfflineNote());
 
-      // Ecranul inițial
+      // Ecranul inițial + limba salvată
+      applyLang();
       showScreen("scr-menu");
     </script>
   </body>
