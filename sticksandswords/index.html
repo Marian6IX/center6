@@ -138,13 +138,13 @@ body.is-portrait #rotateOverlay{display:flex}
     <h2 style="margin-top:0" id="howtoTitle">Cum se joacă</h2>
     <ul id="howtoList">
       <li><b>Faza 1 — LOOT (3:00):</b> aleargă prin ruine și adună săbii, armuri, arme medievale și poțiuni. O armă/armură mai bună se echipează automat. Nivelurile: Lemn → Fier → Oțel → Aur. Lupta e închisă în faza asta — doar loot și XP!</li>
-      <li><b>Teleportarea:</b> la 0:00 toți jucătorii sunt teleportați într-o arenă URIAȘĂ, ca în Welcome to 6: pavaj întunecat, ceață, și în spate Porțile Însângerate cu semnul «6», păzite de Gardianul uriaș, care rostește legea: <i>„Doar unul poate fi învingător.”</i> Ai loc de alergat, sărit și luptat pe platforme la toate înălțimile.</li>
+      <li><b>Teleportarea:</b> la 0:00 toți jucătorii sunt teleportați într-o arenă URIAȘĂ, ca în Welcome to 6: pavaj întunecat, ceață, și în spate Porțile Însângerate cu semnul «6», păzite de Gardianul uriaș, care rostește legea: <i>„Doar unul poate fi învingător.”</i> Te plimbi liber pe toată harta, în orice direcție — exact ca în Welcome to 6.</li>
       <li><b>Echipament vizibil:</b> sabia, toporul, lancea, arcul, pumnalele, buzduganul sau toiagul se văd în mâna luptătorului, iar casca și platoșa pe corp — lemnul arată a lemn, oțelul strălucește, iar aurul LUMINEAZĂ. Se vede dintr-o privire ce echipament are fiecare.</li>
       <li><b>Faza 2 — LUPTĂ PÂNĂ LA MOARTE:</b> free-for-all, fiecare pentru el. Ultimul stick în picioare câștigă <b>+20 🪙 Jetoane Victorie</b>. Morții devin fantome și privesc meciul.</li>
       <li><b>Bare:</b> ❤️ Viață (HP) · 🔵 Mană (abilitățile costă mană, se regenerează) · ⭐ XP + Nivel (din loot, lovituri și ucideri; level-up = +HP și +atac).</li>
       <li><b>Doar widescreen:</b> jocul se joacă numai în landscape. Pe telefon, rotește ecranul pe orizontală — în portret jocul intră în pauză.</li>
-      <li><b>Controale telefon (landscape):</b> stânga: <b>stick analog</b> — trage de el ca să te miști; împingi puțin = mergi, împingi tare = alergi. Dreapta: ⬆ săritură (de 2 ori = dublu salt), ⚔️ atac, 1 / 2 abilități, 🧪 poțiune. Fără butoane cu săgeți.</li>
-      <li><b>Controale PC:</b> <span class="kbd">A</span>/<span class="kbd">D</span> sau săgeți = mișcare · <span class="kbd">W</span>/<span class="kbd">Spațiu</span> = salt · <span class="kbd">J</span> = atac · <span class="kbd">K</span> = abilitatea 1 · <span class="kbd">L</span> = abilitatea 2 · <span class="kbd">H</span> = poțiune.</li>
+      <li><b>Controale telefon (landscape):</b> stânga: <b>stick analog</b> — trage de el ca să te miști liber, în orice direcție; împingi puțin = mergi, împingi tare = alergi; stickul te mișcă exact în direcția în care îl împingi (sus = înainte). <b>Fără săritură</b> — exact ca în Welcome to 6. Dreapta: ⚔️ atac, 1 / 2 abilități, 🧪 poțiune. Fără butoane cu săgeți.</li>
+      <li><b>Controale PC:</b> <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> sau săgeți = mișcare în orice direcție · <span class="kbd">J</span> = atac · <span class="kbd">K</span> = abilitatea 1 · <span class="kbd">L</span> = abilitatea 2 · <span class="kbd">H</span> = poțiune.</li>
       <li><b>Magazin:</b> cu Jetoanele Victorie cumperi skinuri și bonusuri permanente (până la 3 bonusuri active odată). Bonusurile tale se aplică și online.</li>
     </ul>
   </div>
@@ -179,7 +179,7 @@ body.is-portrait #rotateOverlay{display:flex}
   <div id="toast"></div>
   <div id="touch" aria-label="Controale tactile landscape">
     <div class="grp left"><div id="stick" aria-label="Stick analog de mișcare"><div id="stickKnob"></div></div></div>
-    <div class="grp right"><button class="tbtn" data-k="jump" aria-label="Salt">⬆<small id="jumpLbl">SALT</small></button><button class="tbtn" data-k="pot" aria-label="Poțiune">🧪</button><button class="tbtn" data-k="s2" aria-label="Abilitate 2">2<small>ULT</small><span class="cd hidden"></span></button><button class="tbtn" data-k="s1" aria-label="Abilitate 1">1<small>SKILL</small><span class="cd hidden"></span></button><button class="tbtn" data-k="atk" aria-label="Atac">⚔️</button></div>
+    <div class="grp right"><button class="tbtn" data-k="pot" aria-label="Poțiune">🧪</button><button class="tbtn" data-k="s2" aria-label="Abilitate 2">2<small>ULT</small><span class="cd hidden"></span></button><button class="tbtn" data-k="s1" aria-label="Abilitate 1">1<small>SKILL</small><span class="cd hidden"></span></button><button class="tbtn" data-k="atk" aria-label="Atac">⚔️</button></div>
   </div>
   <div id="endScreen" class="hidden" style="position:absolute;inset:0;background:rgba(6,4,12,.88);display:flex;align-items:center;justify-content:center;z-index:8">
     <div style="text-align:center;padding:20px;max-width:90%">
@@ -289,9 +289,11 @@ const sHit=()=>beep(180,0.06,"square",0.04),sPick=()=>{beep(660,0.07,"sine",0.06
 /* ================= GAME ENGINE ================= */
 const cv=$("game"),ctx=cv.getContext("2d");
 const GRAV=0.55;
-const LOOT_PLAT=[{x:0,y:500,w:2600,h:40},{x:150,y:400,w:220,h:16},{x:480,y:320,w:200,h:16},{x:800,y:410,w:240,h:16},{x:1150,y:300,w:200,h:16},{x:1450,y:400,w:220,h:16},{x:1780,y:315,w:200,h:16},{x:2080,y:405,w:240,h:16},{x:620,y:200,w:180,h:16},{x:1600,y:195,w:180,h:16},{x:1050,y:180,w:220,h:16}];
-const ARENA_W=2600; // arena URIAȘĂ, ca la Welcome to 6 — loc de alergat, sărit și luptat
-const ARENA_PLAT=[{x:0,y:500,w:2600,h:40},{x:150,y:400,w:240,h:16},{x:520,y:312,w:200,h:16},{x:290,y:212,w:170,h:16},{x:880,y:392,w:220,h:16},{x:1150,y:288,w:300,h:16},{x:1560,y:392,w:220,h:16},{x:1900,y:312,w:200,h:16},{x:2140,y:212,w:170,h:16},{x:2290,y:400,w:240,h:16},{x:1020,y:180,w:180,h:16},{x:1420,y:180,w:180,h:16}];
+const WORLD_W=2600,WORLD_H=1500,GROUND_Y=1420; // HARTĂ DESCHISĂ, ca la Welcome to 6: pavaj mare, te plimbi liber în ORICE direcție, fără platforme
+function sRand(seed){let s=seed;return function(){s=(s*16807)%2147483647;return s/2147483647}}
+const _sr=sRand(987654321);
+const DECOR=[];for(let i=0;i<150;i++)DECOR.push({x:_sr()*2560+20,y:150+_sr()*1300,w:16+_sr()*52,h:9+_sr()*22});
+const CRACKS=[];for(let i=0;i<30;i++)CRACKS.push({x:60+_sr()*2480,y:220+_sr()*1180,s:0.7+_sr()*0.9});
 const WT=[{n:"Lemn",m:1,c:"#b08968"},{n:"Fier",m:1.3,c:"#adb5bd"},{n:"Oțel",m:1.65,c:"#e0e7ff"},{n:"Aur",m:2.2,c:"#f5c542"}];
 const AT=[{n:"Piele",hp:0,c:"#a9714b"},{n:"Fier",hp:25,c:"#adb5bd"},{n:"Oțel",hp:55,c:"#e0e7ff"},{n:"Aur",hp:100,c:"#f5c542"}];
 let G=null; // game state
@@ -300,32 +302,31 @@ function feed(t){const f=$("feed");const d=document.createElement("div");d.textC
 function makePlayer(name,charId,ring,isBot,fx,skin,remote){
  const c=CHARS[charId],f=fx||{hp:1,spd:1,atk:1,mpRegen:1,def:1};
  return {name:name,charId:charId,ring:ring,isBot:!!isBot,remote:!!remote,skin:skin||"none",fx:f,
-  x:0,y:0,vx:0,vy:0,face:1,onGround:false,jumps:0,alive:true,ghost:false,
+  x:0,y:0,vx:0,vy:0,z:0,vz:0,face:1,faceY:0,aimX:1,aimY:0,alive:true,ghost:false,
   maxhp:Math.round(c.hp*f.hp),hp:0,mp:100,maxmp:100,mpRegen:f.mpRegen,lvl:1,xp:0,xpNext:40,
   atkMul:1,wt:0,at:0,potions:0,defMul:f.def,atkBuffT:0,shieldT:0,slowT:0,freezeT:0,stunT:0,
   cd1:0,cd2:0,atkCd:0,animT:0,swingT:0,hurtT:0,deadT:0,kills:0,
-  input:{left:false,right:false,ax:null,jump:false,atk:false,s1:false,s2:false,pot:false},botT:0,botTx:0,botLoot:null,botEnemy:null};
+  input:{left:false,right:false,up:false,down:false,ax:null,ay:null,jump:false,atk:false,s1:false,s2:false,pot:false},botT:0,botTx:0,botLoot:null,botEnemy:null};
 }
 function atkOf(p){return Math.round(CHARS[p.charId].atk*p.fx.atk*WT[p.wt].m*(p.atkBuffT>0?1.4:1)*p.atkMul)}
 function gainXP(p,n){if(!p.alive)return;p.xp+=n;while(p.xp>=p.xpNext){p.xp-=p.xpNext;p.lvl++;p.xpNext=Math.round(p.xpNext*1.45);p.maxhp+=12;p.hp=Math.min(p.maxhp,p.hp+30);p.atkMul+=0.06;burst(p.x,p.y-30,"#f5c542",16);if(p===G.me){toast(L("⭐ NIVEL ","⭐ LEVEL ")+p.lvl+L("! +HP +Atac","! +HP +Attack"));beep(880,0.15,"triangle",0.06)}}}
 function burst(x,y,color,n){for(let i=0;i<(n||8);i++)G.parts.push({x:x,y:y,vx:rnd(-2.4,2.4),vy:rnd(-3.4,0.4),life:rnd(14,30),c:color,r:rnd(1.5,3.5)})}
 function dmgNum(x,y,t,c){G.texts.push({x:x,y:y,t:String(t),c:c||"#fff",life:42})}
-function spawnLoot(plat,arena){
+function spawnLoot(){
  const kind=Math.random();let it;
  if(kind<0.42){const t=Math.random()<0.45?0:(Math.random()<0.6?1:(Math.random()<0.7?2:3));it={type:"weapon",tier:t}}
  else if(kind<0.8){const t=Math.random()<0.45?0:(Math.random()<0.6?1:(Math.random()<0.7?2:3));it={type:"armor",tier:t}}
  else it={type:"potion",tier:0};
- const pl=plat[Math.floor(Math.random()*plat.length)];
- it.x=clamp(pl.x+rnd(20,Math.max(30,pl.w-20)),20,2580);it.y=pl.y-14;it.bob=Math.random()*6;return it;
+ it.x=rnd(60,WORLD_W-60);it.y=rnd(190,WORLD_H-170);it.bob=Math.random()*6;return it;
 }
 function startMatch(roster,online){
  if(typeof tryLandscape==="function")tryLandscape();
  // roster: [{name,charId,ring,isBot,fx,skin,remote,peerId}]
  const players=roster.map((r,i)=>{const p=makePlayer(r.name,r.charId,r.ring,r.isBot,r.fx,r.skin,r.remote);p.peerId=r.peerId||null;p.hp=p.maxhp;
-   p.x=120+i*230;p.y=430;return p});
+   p.x=1010+(i%5)*145;p.y=1060+Math.floor(i/5)*150;return p});
  G={players:players,me:players.find(p=>!p.isBot&&!p.remote)||players[0],phase:"loot",timer:180,arenaT:0,over:false,
-    plats:LOOT_PLAT,worldW:2600,projs:[],parts:[],texts:[],loots:[],shake:0,camX:0,time:0,winner:null,online:!!online,guardianT:0};
- for(let i=0;i<26;i++)G.loots.push(spawnLoot(LOOT_PLAT,false));
+    projs:[],parts:[],texts:[],loots:[],shake:0,camX:0,camY:0,time:0,winner:null,online:!!online,guardianT:0};
+ for(let i=0;i<26;i++)G.loots.push(spawnLoot());
  $("menu").classList.add("hidden");$("shop").classList.add("hidden");$("gameWrap").classList.remove("hidden");$("endScreen").classList.add("hidden");
  $("hudName").textContent=G.me.name;$("hudName").style.color=RING[G.me.ring];
  toast(L("Faza de LOOT — 3 minute! Adună arme și armuri!","LOOT phase — 3 minutes! Collect weapons and armour!"));
@@ -333,17 +334,17 @@ function startMatch(roster,online){
  if(!window._rafOn){window._rafOn=true;requestAnimationFrame(loop)}
 }
 function teleport(){
- G.phase="guardian";G.plats=ARENA_PLAT;G.worldW=ARENA_W;G.loots=[];G.projs=[];
- G.players.forEach((p,i)=>{if(p.alive){const a=(i/G.players.filter(q=>q.alive).length)*Math.PI*2;p.x=1300+Math.cos(a)*390;p.y=430;p.vx=0;p.vy=0;burst(p.x,p.y-20,"#b388ff",20)}});
+ G.phase="guardian";G.loots=[];G.projs=[];
+ G.players.forEach((p,i)=>{if(p.alive){const a=(i/G.players.filter(q=>q.alive).length)*Math.PI*2;p.x=1300+Math.cos(a)*340;p.y=(GROUND_Y-170)+Math.sin(a)*105;p.vx=0;p.vy=0;p.z=0;p.vz=0;burst(p.x,p.y-20,"#b388ff",20)}});
  G.shake=14;beep(140,0.5,"sawtooth",0.08);setTimeout(()=>beep(70,0.7,"sine",0.09),200);
  $("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.");
  G.guardianT=200;
  setTimeout(()=>{if(!G||G.phase!=="guardian")return;$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!");beep(520,0.3,"square",0.08)},3400);
- setTimeout(()=>{if(!G)return;$("banner").classList.add("hidden");if(G.phase==="guardian"){G.phase="fight";G.players.forEach(p=>{if(p.alive)for(let i=0;i<5;i++)G.loots.push(spawnLoot(ARENA_PLAT,true))})}},4600);
+ setTimeout(()=>{if(!G)return;$("banner").classList.add("hidden");if(G.phase==="guardian"){G.phase="fight";G.players.forEach(p=>{if(p.alive)for(let i=0;i<5;i++)G.loots.push(spawnLoot())})}},4600);
 }
 function hurt(att,tgt,dmg,opts){
  opts=opts||{};if(!tgt.alive||G.phase==="loot"||G.phase==="guardian")return;if(tgt.shieldT>0){dmgNum(tgt.x,tgt.y-58,L("BLOCAT","BLOCKED"),"#9be7ff");return}
- dmg=Math.max(1,Math.round(dmg*tgt.defMul));tgt.hp-=dmg;tgt.hurtT=8;tgt.vx+=(att?Math.sign(tgt.x-att.x)||1:0)*2.2;tgt.vy=-2.4;
+ dmg=Math.max(1,Math.round(dmg*tgt.defMul));tgt.hp-=dmg;tgt.hurtT=8;tgt.vx+=(att?Math.sign(tgt.x-att.x)||1:0)*2.2;
  dmgNum(tgt.x+rnd(-8,8),tgt.y-58,"-"+dmg,opts.c||"#ffd9a0");burst(tgt.x,tgt.y-26,"#e63946",10);burst(tgt.x,tgt.y-26,"#ffffff",5);burst(tgt.x,tgt.y-26,"#ff9f1c",4);G.shake=Math.max(G.shake,3);sHit();
  if(att&&att.charId===8)att.hp=Math.min(att.maxhp,att.hp+dmg*0.25);
  if(opts.slow)tgt.slowT=Math.max(tgt.slowT,150);if(opts.freeze)tgt.freezeT=Math.max(tgt.freezeT,110);if(opts.stun)tgt.stunT=Math.max(tgt.stunT,80);
@@ -374,7 +375,7 @@ function showEnd(){
  if(G.online&&NET.role==="host")broadcast({t:"end",winner:w?w.name:null});
 }
 /* ---------- SKILLS ---------- */
-function proj(p,dx,dy,spd,dmg,color,r,opts){G.projs.push(Object.assign({x:p.x,y:p.y-34,vx:dx*spd,vy:dy*spd,dmg:dmg,owner:p,c:color,r:r||4,life:110,grav:0},opts||{}))}
+function proj(p,dx,dy,spd,dmg,color,r,opts){G.projs.push(Object.assign({x:p.x,y:p.y,vx:dx*spd,vy:dy*spd,dmg:dmg,owner:p,c:color,r:r||4,life:110,grav:0},opts||{}))}
 function nearestEnemy(p,range){let best=null,bd=range||9999;G.players.forEach(q=>{if(q!==p&&q.alive){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=q}}});return best}
 function useSkill(p,which){
  const c=CHARS[p.charId],sk=which===1?c.s1:c.s2,cdk=which===1?"cd1":"cd2";
@@ -386,13 +387,13 @@ function useSkill(p,which){
  switch(sk.kind){
   case "stun":{const t=nearestEnemy(p,80);if(t)hurt(p,t,D*0.7,{stun:true});burst(p.x+p.face*30,p.y-30,"#ffe66d",8);break}
   case "shield":p.shieldT=200;burst(p.x,p.y-30,"#9be7ff",12);break;
-  case "bigproj":proj(p,p.face,0,8,D*1.8,c.pc,8);break;
-  case "meteor":for(let i=0;i<7;i++){const t=G.players.filter(q=>q!==p&&q.alive);const tg=t.length?t[Math.floor(Math.random()*t.length)]:null;const tx=tg?tg.x+rnd(-40,40):p.x+rnd(-200,200);G.projs.push({x:tx+rnd(-30,30),y:-20,vx:rnd(-0.5,0.5),vy:6,dmg:D*1.1,owner:p,c:"#ff7b2e",r:7,life:120,grav:0})}G.shake=Math.max(G.shake,6);break;
+  case "bigproj":proj(p,p.aimX,p.aimY,8,D*1.8,c.pc,8);break;
+  case "meteor":for(let i=0;i<7;i++){const t=G.players.filter(q=>q!==p&&q.alive);const tg=t.length?t[Math.floor(Math.random()*t.length)]:null;const tx=tg?tg.x+rnd(-40,40):p.x+rnd(-200,200),ty=tg?tg.y:p.y;G.projs.push({x:tx+rnd(-30,30),y:ty-540,vx:rnd(-0.5,0.5),vy:6,dmg:D*1.1,owner:p,c:"#ff7b2e",r:7,life:130,grav:0,gy:ty})}G.shake=Math.max(G.shake,6);break;
   case "freeze":{const t=nearestEnemy(p,240);if(t){hurt(p,t,D*0.6,{freeze:true});burst(t.x,t.y-30,"#9be7ff",14)}break}
-  case "icestorm":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.abs(q.x-p.x)<190)hurt(p,q,D*1.1,{slow:true,c:"#9be7ff"})});burst(p.x,p.y-30,"#9be7ff",26);G.shake=Math.max(G.shake,5);break;
-  case "triple":for(let i=-1;i<=1;i++)proj(p,p.face,i*0.16,9,D*0.8,c.pc,3);break;
-  case "arrowrain":for(let i=0;i<9;i++)G.projs.push({x:p.x+p.face*rnd(60,260)+rnd(-24,24),y:-10,vx:0,vy:7,dmg:D*0.8,owner:p,c:"#d8c26a",r:3,life:110,grav:0});break;
-  case "dash":{const t=nearestEnemy(p,420);if(t){p.x=t.x-t.face*36;p.y=t.y;p.face=t.face;burst(p.x,p.y-26,"#9d4edd",14);hurt(p,t,D*0.8)}else{p.x+=p.face*110;burst(p.x,p.y-26,"#9d4edd",10)}break}
+  case "icestorm":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<190)hurt(p,q,D*1.1,{slow:true,c:"#9be7ff"})});burst(p.x,p.y-30,"#9be7ff",26);G.shake=Math.max(G.shake,5);break;
+  case "triple":for(let i=-1;i<=1;i++)proj(p,p.aimX-p.aimY*i*0.18,p.aimY+p.aimX*i*0.18,9,D*0.8,c.pc,3);break;
+  case "arrowrain":for(let i=0;i<9;i++){const tx=p.x+p.aimX*rnd(60,280)+rnd(-24,24),ty=p.y+p.aimY*rnd(60,280)+rnd(-24,24);G.projs.push({x:tx,y:ty-470,vx:0,vy:7,dmg:D*0.8,owner:p,c:"#d8c26a",r:3,life:120,grav:0,gy:ty})}break;
+  case "dash":{const t=nearestEnemy(p,420);if(t){p.x=t.x-t.face*36;p.y=t.y;p.face=t.face;p.z=0;burst(p.x,p.y-26,"#9d4edd",14);hurt(p,t,D*0.8)}else{p.x+=p.aimX*110;p.y+=p.aimY*110;burst(p.x,p.y-26,"#9d4edd",10)}break}
   case "crit":{const t=nearestEnemy(p,78);if(t)hurt(p,t,D*2.6,{c:"#ff4d6d"});break}
   case "spin":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<78)hurt(p,q,D*1.2)});burst(p.x,p.y-28,"#ff924c",20);break;
   case "rage":p.atkBuffT=480;burst(p.x,p.y-30,"#ff595e",14);if(p===G.me)toast(L("FURIE! +atac și viteză 8s","RAGE! +attack and speed for 8s"));break;
@@ -400,20 +401,20 @@ function useSkill(p,which){
   case "holy":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<130)hurt(p,q,D*1.4,{c:"#ffd93d"})});p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.15);burst(p.x,p.y-30,"#ffd93d",24);G.shake=Math.max(G.shake,5);break;
   case "drain":{const t=nearestEnemy(p,230);if(t){hurt(p,t,D*1.1);p.hp=Math.min(p.maxhp,p.hp+D*0.8)}break}
   case "bone":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<110)hurt(p,q,D*1.5,{c:"#e8e8f0"})});burst(p.x,p.y-26,"#e8e8f0",22);G.shake=Math.max(G.shake,6);break;
-  case "spear":proj(p,p.face,0,11,D*1.5,"#d8dee9",4);break;
-  case "charge":p.vx=p.face*13;p.vy=-1;{const t=nearestEnemy(p,150);if(t&&Math.sign(t.x-p.x)===p.face)hurt(p,t,D*1.6)}burst(p.x,p.y-26,"#4cc9f0",10);break;
+  case "spear":proj(p,p.aimX,p.aimY,11,D*1.5,"#d8dee9",4);break;
+  case "charge":p.vx=p.aimX*12;p.vy=p.aimY*12;{const t=nearestEnemy(p,150);if(t)hurt(p,t,D*1.6)}burst(p.x,p.y-26,"#4cc9f0",10);break;
   case "flurry":for(let i=0;i<4;i++){const t=nearestEnemy(p,70);if(t)setTimeout(((pp,tt,dd)=>()=>{if(G&&tt.alive)hurt(pp,tt,dd)})(p,t,D*0.4),i*90)}break;
-  case "wave":proj(p,p.face,0,7,D*1.7,"#ffd9a0",9);break;
+  case "wave":proj(p,p.aimX,p.aimY,7,D*1.7,"#ffd9a0",9);break;
  }
 }
 function basicAttack(p){
  if(!p.alive||p.atkCd>0)return;const c=CHARS[p.charId];
  p.atkCd=c.basic==="proj"?26:(p.charId===4||p.charId===9?15:24);p.swingT=12;
  if(G.phase==="loot"||G.phase==="guardian")return;
- if(c.basic==="proj"){proj(p,p.face,0,9,atkOf(p)*(p.charId===8?1:1),c.pc,4);beep(500,0.04,"square",0.02)}
- else{const reach=p.charId===8?86:62;const t=nearestEnemy(p,9999);
-   if(t&&Math.abs(t.y-p.y)<52&&Math.sign(t.x-p.x)===p.face&&Math.abs(t.x-p.x)<=reach)hurt(p,t,atkOf(p));
-   burst(p.x+p.face*reach*0.7,p.y-32,"#ffffff",7);burst(p.x+p.face*reach*0.7,p.y-32,WT[p.wt].c,4)}
+ if(c.basic==="proj"){proj(p,p.aimX,p.aimY,9,atkOf(p),c.pc,4);beep(500,0.04,"square",0.02)}
+ else{const reach=p.charId===8?86:62;const t=nearestEnemy(p,reach);
+   if(t)hurt(p,t,atkOf(p));
+   burst(p.x+p.aimX*reach*0.7,p.y-30+p.aimY*reach*0.7,"#ffffff",7);burst(p.x+p.aimX*reach*0.7,p.y-30+p.aimY*reach*0.7,WT[p.wt].c,4)}
 }
 function usePotion(p){if(p.alive&&p.potions>0&&p.hp<p.maxhp){p.potions--;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.4);burst(p.x,p.y-30,"#ff8fab",12);dmgNum(p.x,p.y-58,L("+POȚIUNE","+POTION"),"#ff8fab");beep(740,0.12,"sine",0.05)}}
 </script>
@@ -430,49 +431,50 @@ function stepPlayer(p,dt){
  const spd=c.spd*p.fx.spd*(p.slowT>0?0.55:1)*(p.atkBuffT>0?1.25:1);
  const inp=p.input;
  if(!frozen){
-  const mx=(inp.ax!=null&&Math.abs(inp.ax)>0.12)?inp.ax:((inp.right?1:0)-(inp.left?1:0)); // stick analog: viteza crește cu cât împingi mai tare
-  if(mx){p.vx=mx*spd;p.face=mx<0?-1:1}else p.vx*=0.6;
-  if(inp.jump&&!p._jp){if(p.onGround){p.vy=-11.5;p.jumps=1}else if(p.jumps<2){p.vy=-10.5;p.jumps=2;burst(p.x,p.y,"#cfc6ee",6)}p._jp=true}
-  if(!inp.jump)p._jp=false;
+  let mx=(inp.ax!=null&&Math.abs(inp.ax)>0.12)?inp.ax:((inp.right?1:0)-(inp.left?1:0)); // stick analog: viteza crește cu cât împingi mai tare
+  let my=(inp.ay!=null&&Math.abs(inp.ay)>0.12)?inp.ay:((inp.down?1:0)-(inp.up?1:0));
+  const mag=Math.hypot(mx,my);
+  if(mag>1){mx/=mag;my/=mag}
+  if(mag>0.05){p.vx=mx*spd;p.vy=my*spd;
+   if(Math.abs(mx)>0.08)p.face=mx<0?-1:1;
+   if(mag>0.2){const nm=Math.max(mag,0.001);p.aimX=mx/nm;p.aimY=my/nm;p.faceY=my}
+  }else{p.vx*=0.6;p.vy*=0.6}
   if(inp.atk)basicAttack(p);
   if(inp.s1&&!p._s1){useSkill(p,1);p._s1=true} if(!inp.s1)p._s1=false;
   if(inp.s2&&!p._s2){useSkill(p,2);p._s2=true} if(!inp.s2)p._s2=false;
   if(inp.pot&&!p._pp){usePotion(p);p._pp=true} if(!inp.pot)p._pp=false;
- } else p.vx*=0.7;
- p.vy+=GRAV;if(p.vy>15)p.vy=15;
- p.x+=p.vx;p.y+=p.vy;p.x=clamp(p.x,16,G.worldW-16);
- p.onGround=false;
- G.plats.forEach(pl=>{if(p.x>pl.x-10&&p.x<pl.x+pl.w+10){const feet=p.y,prev=feet-p.vy;
-   if(p.vy>=0&&prev<=pl.y+8&&feet>=pl.y){p.y=pl.y;p.vy=0;p.onGround=true;p.jumps=0}}});
- if(p.y>620){p.y=620;p.vy=0;p.onGround=true;p.jumps=0}
- if(Math.abs(p.vx)>0.4&&p.onGround)p.animT+=Math.abs(p.vx)*0.06;else if(p.onGround)p.animT*=0.9;
+ } else {p.vx*=0.7;p.vy*=0.7}
+ p.x+=p.vx;p.y+=p.vy;p.x=clamp(p.x,24,WORLD_W-24);p.y=clamp(p.y,120,WORLD_H-36);
+ if(p.z>0||p.vz>0){p.vz-=GRAV;p.z+=p.vz;if(p.z<=0){p.z=0;p.vz=0}}
+ if(Math.abs(p.vx)>0.4||Math.abs(p.vy)>0.4)p.animT+=(Math.abs(p.vx)+Math.abs(p.vy))*0.05;else p.animT*=0.9;
 }
 function botThink(p){
- p.botT--;const inp=p.input;inp.left=inp.right=inp.jump=inp.atk=inp.s1=inp.s2=inp.pot=false;
+ p.botT--;const inp=p.input;inp.left=inp.right=inp.up=inp.down=false;inp.ax=null;inp.ay=null;inp.jump=inp.atk=inp.s1=inp.s2=inp.pot=false;
  if(!p.alive)return;
  if(p.hp<p.maxhp*0.3&&p.potions>0){inp.pot=true}
+ function goTo(tx,ty){const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
+  if(d>14){inp.ax=clamp(dx/55,-1,1);inp.ay=clamp(dy/55,-1,1);if(Math.abs(dx)>8)p.face=dx<0?-1:1}
+  return d}
  if(G.phase==="loot"){
-   if(!p.botLoot||p.botT<=0){let best=null,bd=1e9;G.loots.forEach(l=>{const d=Math.abs(l.x-p.x)+Math.abs(l.y-p.y)*1.4;if(d<bd){bd=d;best=l}});p.botLoot=best;p.botT=40}
+   if(!p.botLoot||p.botT<=0){let best=null,bd=1e9;G.loots.forEach(l=>{const d=Math.hypot(l.x-p.x,l.y-p.y);if(d<bd){bd=d;best=l}});p.botLoot=best;p.botT=40}
    const t=p.botLoot;if(!t)return;
-   if(t.x<p.x-14)inp.left=true;else if(t.x>p.x+14)inp.right=true;
-   if(t.y<p.y-46&&Math.random()<0.06)inp.jump=true;if(t.y>p.y+30&&Math.random()<0.03)inp.jump=true;
+   goTo(t.x,t.y);
    return;
  }
  if(G.phase!=="fight")return;
  const e=nearestEnemy(p);if(!e)return;
  const lowHp=p.hp<p.maxhp*0.25;
- if(lowHp){let pot=null,bd=1e9;G.loots.forEach(l=>{if(l.type==="potion"){const d=Math.abs(l.x-p.x);if(d<bd){bd=d;pot=l}}});
-   if(pot){if(pot.x<p.x-12)inp.left=true;else if(pot.x>p.x+12)inp.right=true;if(pot.y<p.y-46&&Math.random()<0.05)inp.jump=true;return}}
- const dx=e.x-p.x,reach=CHARS[p.charId].basic==="proj"?230:56;
- if(Math.abs(dx)>reach){if(dx<0)inp.left=true;else inp.right=true;if(e.y<p.y-50&&Math.random()<0.05)inp.jump=true}
- else{p.face=Math.sign(dx)||1;if(Math.random()<0.55)inp.atk=true;
+ if(lowHp){let pot=null,bd=1e9;G.loots.forEach(l=>{if(l.type==="potion"){const d=Math.hypot(l.x-p.x,l.y-p.y);if(d<bd){bd=d;pot=l}}});
+   if(pot){goTo(pot.x,pot.y);return}}
+ const dx=e.x-p.x,dy=e.y-p.y,dist=Math.hypot(dx,dy),reach=CHARS[p.charId].basic==="proj"?230:56;
+ if(dist>reach){goTo(e.x,e.y)}
+ else{p.face=Math.sign(dx)||1;p.aimX=dist?dx/dist:p.face;p.aimY=dist?dy/dist:0;if(Math.random()<0.55)inp.atk=true;
    if(p.mp>CHARS[p.charId].s2.mana&&p.cd2<=0&&Math.random()<0.25)inp.s2=true;
-   else if(p.mp>CHARS[p.charId].s1.mana&&p.cd1<=0&&Math.random()<0.3)inp.s1=true;
-   if(Math.random()<0.02)inp.jump=true}
+   else if(p.mp>CHARS[p.charId].s1.mana&&p.cd1<=0&&Math.random()<0.3)inp.s1=true;}
 }
 function pickupCheck(p){
  for(let i=G.loots.length-1;i>=0;i--){const l=G.loots[i];
-  if(Math.abs(l.x-p.x)<24&&Math.abs(l.y-(p.y-20))<44){
+  if(Math.abs(l.x-p.x)<26&&Math.abs(l.y-p.y)<32){
    if(l.type==="potion"){p.potions++;if(p===G.me){toast(L("🧪 Poțiune adăugată (H)","🧪 Potion added (H)"));sPick()}gainXP(p,4)}
    else if(l.type==="weapon"){if(l.tier>p.wt){if(p===G.me){toast(EN()?("⚔️ "+wtName(l.tier)+" Sword! Attack x"+WT[l.tier].m):("⚔️ Sabie de "+WT[l.tier].n+"! Atac x"+WT[l.tier].m));sPick()}p.wt=l.tier;gainXP(p,10)}else{gainXP(p,3);if(p===G.me)toast(L("Armă mai slabă — +XP","Weaker weapon — +XP"))}}
    else{if(l.tier>p.at){const old=p.maxhp;p.at=l.tier;p.maxhp+=AT[l.tier].hp-(p.at>0?0:0);p.maxhp=Math.round(CHARS[p.charId].hp*p.fx.hp)+AT[p.at].hp+(p.lvl-1)*12;p.hp=Math.min(p.maxhp,p.hp+(p.maxhp-old));if(p===G.me){toast(EN()?("🛡️ "+atName(l.tier)+" Armour! +HP"):("🛡️ Armură de "+AT[l.tier].n+"! +HP"));sPick()}gainXP(p,10)}else gainXP(p,3)}
@@ -484,14 +486,14 @@ function update(){
  if(!G||G.over&&G.phase==="done")return;G.time++;
  const isHostSim=!G.online||NET.role==="host"||NET.role==="solo";
  if(G.phase==="loot"){G.timer-=1/60;if(G.timer<=0){G.timer=0;teleport()}
-   lootSpawnT--;if(lootSpawnT<=0&&G.loots.length<34){G.loots.push(spawnLoot(LOOT_PLAT,false));lootSpawnT=50}}
+   lootSpawnT--;if(lootSpawnT<=0&&G.loots.length<34){G.loots.push(spawnLoot());lootSpawnT=50}}
  if(G.phase==="guardian"&&G.guardianT>0)G.guardianT--;
  if(isHostSim){
   G.players.forEach(p=>{if(p.isBot)botThink(p);stepPlayer(p);if(p.alive)pickupCheck(p)});
   // projectiles
   for(let i=G.projs.length-1;i>=0;i--){const pr=G.projs[i];pr.x+=pr.vx;pr.y+=pr.vy;pr.vy+=pr.grav;pr.life--;
-   let dead=pr.life<=0||pr.x<0||pr.x>G.worldW||pr.y>560;
-   if(!dead&&G.phase==="fight")for(const q of G.players){if(q!==pr.owner&&q.alive&&Math.abs(q.x-pr.x)<16&&Math.abs((q.y-28)-pr.y)<34){hurt(pr.owner,q,pr.dmg,{slow:pr.owner.charId===2});dead=true;break}}
+   let dead=pr.life<=0||pr.x<0||pr.x>WORLD_W||pr.y<-720||pr.y>WORLD_H+60||(pr.gy!=null&&pr.y>=pr.gy);
+   if(!dead&&G.phase==="fight")for(const q of G.players){if(q!==pr.owner&&q.alive&&Math.abs(q.x-pr.x)<17&&Math.abs(q.y-pr.y)<42){hurt(pr.owner,q,pr.dmg,{slow:pr.owner.charId===2});dead=true;break}}
    if(dead)G.projs.splice(i,1)}
  } else {
   // guest: apply snapshot interpolation (positions set by net), still animate local timers lightly
@@ -499,11 +501,12 @@ function update(){
   stepPlayer(G.me); // local movement feel; host snapshot corrects
  }
  G.parts.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.12;pt.life--});G.parts=G.parts.filter(pt=>pt.life>0);
- if(G.phase!=="loot"&&Math.random()<0.4)G.parts.push({x:G.camX+rnd(0,960),y:rnd(430,535),vx:rnd(-0.3,0.3),vy:rnd(-0.85,-0.25),life:rnd(50,115),c:Math.random()<0.55?"#ff9f1c":"#b388ff",r:rnd(1.2,2.6)}); // scântei / cenușă plutind în arenă
+ if(G.phase!=="loot"&&Math.random()<0.4)G.parts.push({x:G.camX+rnd(0,960),y:G.camY+rnd(20,520),vx:rnd(-0.3,0.3),vy:rnd(-0.85,-0.25),life:rnd(50,115),c:Math.random()<0.55?"#ff9f1c":"#b388ff",r:rnd(1.2,2.6)}); // scântei / cenușă plutind în arenă
  G.texts.forEach(t=>{t.y-=0.7;t.life--});G.texts=G.texts.filter(t=>t.life>0);
  if(G.shake>0)G.shake*=0.88;
  const focus=G.me.alive?G.me:(G.players.find(p=>p.alive)||G.me);
- G.camX=clamp(focus.x-480,0,Math.max(0,G.worldW-960));
+ G.camX=clamp(focus.x-480,0,Math.max(0,WORLD_W-960));
+ G.camY=clamp(focus.y-300,0,Math.max(0,WORLD_H-540));
  if(G.online&&NET.role==="host"){snapT--;if(snapT<=0){sendSnapshot();snapT=5}}
  if(G.online&&NET.role==="guest")sendInput();
  updateHUD();
@@ -599,6 +602,35 @@ function drawGates(gx,t){
   ctx.fillStyle="#ff9f1c";ctx.beginPath();ctx.ellipse(tx,ty,5.4,fl+4,0,0,7);ctx.fill();
   ctx.fillStyle="#ffe66d";ctx.beginPath();ctx.ellipse(tx,ty+2,2.6,fl*0.6,0,0,7);ctx.fill()});
 }
+function drawWorldDecor(arena,t){
+ if(arena){ // fundalul arenei: lună + turnuri gotice
+  ctx.fillStyle="rgba(232,228,245,.14)";ctx.beginPath();ctx.arc(2150,150,58,0,7);ctx.fill();
+  ctx.fillStyle="#e8e4f5";ctx.beginPath();ctx.arc(2150,150,36,0,7);ctx.fill();
+  ctx.fillStyle="#150c24";ctx.beginPath();ctx.arc(2135,140,30,0,7);ctx.fill();
+  ctx.fillStyle="#10081d";
+  for(let i=0;i<10;i++){const bx=i*285+((i*53)%70);ctx.fillRect(bx,120,46,300);ctx.beginPath();ctx.moveTo(bx-3,120);ctx.lineTo(bx+23,52);ctx.lineTo(bx+49,120);ctx.closePath();ctx.fill();ctx.fillRect(bx+16,190,13,20)}
+  ctx.fillStyle="rgba(245,197,66,.35)";for(let i=0;i<10;i++){const bx=i*285+((i*53)%70);ctx.fillRect(bx+19,196,7,9)}
+ } else { // ruinele fazei de loot
+  ctx.fillStyle="#241a38";for(let i=0;i<14;i++){const bx=i*210+((i*37)%60);ctx.fillRect(bx,90,26,330)}
+  ctx.fillStyle="#1a1229";for(let i=0;i<9;i++){const bx=i*300+((i*71)%80);ctx.fillRect(bx,150,60,270)}
+ }
+ // solul: pavaj de piatră pe TOATĂ harta, ca în fața Porților din Welcome to 6
+ const gg=ctx.createLinearGradient(0,0,0,WORLD_H);
+ if(arena){gg.addColorStop(0,"#241536");gg.addColorStop(1,"#17102a")}else{gg.addColorStop(0,"#46304e");gg.addColorStop(1,"#33222e")}
+ ctx.fillStyle=gg;ctx.fillRect(0,60,WORLD_W,WORLD_H-60);
+ ctx.strokeStyle="rgba(0,0,0,.30)";ctx.lineWidth=2;ctx.beginPath();
+ for(let y=152;y<WORLD_H;y+=92){ctx.moveTo(0,y);ctx.lineTo(WORLD_W,y)}
+ for(let sx=44;sx<WORLD_W;sx+=92){ctx.moveTo(sx,64);ctx.lineTo(sx-9,WORLD_H)}
+ ctx.stroke();
+ ctx.fillStyle=arena?"rgba(0,0,0,.20)":"rgba(0,0,0,.16)";
+ DECOR.forEach(d=>{ctx.fillRect(d.x,d.y,d.w,d.h)});
+ ctx.strokeStyle="rgba(0,0,0,.34)";ctx.lineWidth=2;ctx.beginPath();
+ CRACKS.forEach(c=>{ctx.moveTo(c.x,c.y);ctx.lineTo(c.x+34*c.s,c.y+12*c.s);ctx.lineTo(c.x+62*c.s,c.y+4*c.s);ctx.moveTo(c.x+20*c.s,c.y+8*c.s);ctx.lineTo(c.x+30*c.s,c.y+26*c.s)});
+ ctx.stroke();
+ // Porțile Însângerate cu «6» — la capătul de sud al hărții, în ambele faze
+ ctx.save();ctx.translate(0,GROUND_Y-530);drawGates(1300,t);ctx.restore();
+ ctx.strokeStyle="#4a3568";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(1300,GROUND_Y-12,345,28,0,0,7);ctx.stroke(); // cercul de piatră din fața porților
+}
 function draw(){
  ctx.clearRect(0,0,960,540);if(!G)return;
  const t=G.time,arena=G.phase!=="loot";
@@ -606,61 +638,50 @@ function draw(){
  if(arena){grd.addColorStop(0,"#0a0618");grd.addColorStop(1,"#241536")}else{grd.addColorStop(0,"#2b2140");grd.addColorStop(0.6,"#4a3050");grd.addColorStop(1,"#6b3a3a")}
  ctx.fillStyle=grd;ctx.fillRect(0,0,960,540);
  ctx.save();if(G.shake>0.4)ctx.translate(rnd(-G.shake,G.shake),rnd(-G.shake,G.shake));
- ctx.translate(-G.camX,0);
- // background silhouettes
- if(!arena){ctx.fillStyle="#241a38";for(let i=0;i<14;i++){const bx=i*210+((i*37)%60);ctx.fillRect(bx,250,26,290)}}
- if(arena){ // ===== ARENA CA LA WELCOME TO 6: porțile însângerate cu «6», pavaj, ceață, lună =====
-  ctx.fillStyle="rgba(232,228,245,.14)";ctx.beginPath();ctx.arc(2180,78,54,0,7);ctx.fill();
-  ctx.fillStyle="#e8e4f5";ctx.beginPath();ctx.arc(2180,78,33,0,7);ctx.fill();
-  ctx.fillStyle="#150c24";ctx.beginPath();ctx.arc(2166,68,28,0,7);ctx.fill();
-  ctx.fillStyle="#10081d"; // turnuri gotice în depărtare
-  for(let i=0;i<10;i++){const bx=i*285+((i*53)%70);ctx.fillRect(bx,238,46,262);ctx.beginPath();ctx.moveTo(bx-3,238);ctx.lineTo(bx+23,172);ctx.lineTo(bx+49,238);ctx.closePath();ctx.fill();ctx.fillRect(bx+16,300,13,20)}
-  ctx.fillStyle="rgba(245,197,66,.35)";for(let i=0;i<10;i++){const bx=i*285+((i*53)%70);ctx.fillRect(bx+19,306,7,9)}
-  drawGates(1300,t);
-  ctx.strokeStyle="#4a3568";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(1300,506,345,25,0,0,7);ctx.stroke(); // cercul de piatră din fața porților
-  const bob=Math.sin(t*0.02)*4;
-  ctx.save();ctx.translate(1300,498+bob);ctx.scale(2.6,2.6);ctx.translate(-1300,-498);ctx.globalAlpha=G.phase==="guardian"?1:0.6;
-  drawStick(ctx,1300,498,1,{color:"#e6dcff",acc:"hood",basic:"proj",pc:"#b388ff",name:"GARDIAN"},"none",0,0,0,t,false,3,3);ctx.restore();
-  ctx.fillStyle="#e6dcff";ctx.font="bold 16px system-ui";ctx.textAlign="center";ctx.fillText(L("⚔ GARDIANUL ⚔","⚔ THE GUARDIAN ⚔"),1300,296+bob);
- }
- // platforms
- G.plats.forEach(pl=>{ctx.fillStyle=arena?"#33244f":"#3d2c22";ctx.fillRect(pl.x,pl.y,pl.w,pl.h);ctx.fillStyle=arena?"#57407f":"#6d5138";ctx.fillRect(pl.x,pl.y,pl.w,5)});
- if(arena){ // pavajul din fața porților: dale de piatră + crăpături
-  ctx.strokeStyle="rgba(0,0,0,.38)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,521);ctx.lineTo(2600,521);ctx.stroke();
-  for(let sx=44;sx<2600;sx+=92){ctx.beginPath();ctx.moveTo(sx,505);ctx.lineTo(sx-9,538);ctx.stroke()}
-  ctx.strokeStyle="rgba(0,0,0,.30)";ctx.beginPath();ctx.moveTo(340,512);ctx.lineTo(392,524);ctx.lineTo(430,520);ctx.moveTo(1980,530);ctx.lineTo(2036,518);ctx.stroke();
- }
+ ctx.translate(-Math.round(G.camX),-Math.round(G.camY));
+ drawWorldDecor(arena,t);
  // loots
- G.loots.forEach(l=>{const bobY=Math.sin(t*0.06+l.bob)*3;ctx.save();ctx.translate(l.x,l.y+bobY);
+ G.loots.forEach(l=>{const bobY=Math.sin(t*0.06+l.bob)*3;
+  ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(l.x,l.y+7,11,3.6,0,0,7);ctx.fill();
+  ctx.save();ctx.translate(l.x,l.y+bobY);
   if(l.type==="potion"){ctx.fillStyle="#e63946";ctx.fillRect(-5,-12,10,13);ctx.fillStyle="#ffd9a0";ctx.fillRect(-2,-16,4,4)}
   else if(l.type==="weapon"){ctx.strokeStyle=WT[l.tier].c;ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(-7,2);ctx.lineTo(7,-13);ctx.stroke();ctx.strokeStyle="#8a5a2b";ctx.beginPath();ctx.moveTo(-9,-1);ctx.lineTo(-4,4);ctx.stroke()}
   else{ctx.fillStyle=AT[l.tier].c;ctx.fillRect(-8,-13,16,15);ctx.fillStyle="#0d0b14";ctx.fillRect(-2,-13,4,15)}
   ctx.restore();
   ctx.fillStyle="rgba(245,197,66,.25)";ctx.beginPath();ctx.arc(l.x,l.y-6+bobY,13,0,7);ctx.fill()});
- // projectiles
- G.projs.forEach(pr=>{ctx.fillStyle=pr.c;ctx.beginPath();ctx.arc(pr.x,pr.y,pr.r,0,7);ctx.fill();ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.arc(pr.x,pr.y,pr.r*0.4,0,7);ctx.fill()});
- // players
- const sorted=G.players.slice().sort((a,b)=>(a.alive===b.alive)?0:a.alive?1:-1);
- sorted.forEach(p=>{const c=CHARS[p.charId];
-  // ring
-  ctx.strokeStyle=RING[p.ring];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y+2,15,4.5,0,0,7);ctx.stroke();
-  if(p.shieldT>0){ctx.strokeStyle="rgba(120,200,255,.75)";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(p.x,p.y-30,27,0,7);ctx.stroke()}
-  if(p.freezeT>0){ctx.fillStyle="rgba(140,220,255,.4)";ctx.fillRect(p.x-14,p.y-62,28,64)}
-  drawStick(ctx,p.x,p.y,p.face,c,p.skin,p.animT,p.swingT,p.hurtT,t,!p.alive,p.wt,p.at);
-  // name + bars
+ // projectiles (zboară la înălțimea corpului; cele care cad din cer au umbră pe sol)
+ G.projs.forEach(pr=>{if(pr.gy!=null){ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(pr.x,pr.gy+4,9,3,0,0,7);ctx.fill()}
+  ctx.fillStyle=pr.c;ctx.beginPath();ctx.arc(pr.x,pr.y-26,pr.r,0,7);ctx.fill();ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.arc(pr.x,pr.y-26,pr.r*0.4,0,7);ctx.fill()});
+ // entități sortate după Y: ce e mai jos pe hartă se desenează peste
+ const ents=[];
+ if(arena)ents.push({y:GROUND_Y-150,g:true});
+ G.players.forEach(p=>ents.push({y:p.y,p:p}));
+ ents.sort((a,b)=>a.y-b.y);
+ ents.forEach(e=>{
+  if(e.g){const bob=Math.sin(t*0.02)*4,gy=GROUND_Y-150;
+   ctx.save();ctx.translate(1300,gy+bob);ctx.scale(2.6,2.6);ctx.translate(-1300,-gy);ctx.globalAlpha=G.phase==="guardian"?1:0.55;
+   drawStick(ctx,1300,gy,1,{color:"#e6dcff",acc:"hood",basic:"proj",pc:"#b388ff",name:"GARDIAN"},"none",0,0,0,t,false,3,3);ctx.restore();
+   ctx.fillStyle="#e6dcff";ctx.font="bold 16px system-ui";ctx.textAlign="center";ctx.fillText(L("⚔ GARDIANUL ⚔","⚔ THE GUARDIAN ⚔"),1300,gy-178+bob);
+   return}
+  const p=e.p,c=CHARS[p.charId],pz=p.z||0,sh=clamp(1-pz/230,0.5,1);
+  ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(p.x,p.y+4,15*sh,5*sh,0,0,7);ctx.fill();
+  ctx.strokeStyle=RING[p.ring];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y+2,15*sh,4.5*sh,0,0,7);ctx.stroke();
+  if(p.shieldT>0){ctx.strokeStyle="rgba(120,200,255,.75)";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(p.x,p.y-pz-30,27,0,7);ctx.stroke()}
+  if(p.freezeT>0){ctx.fillStyle="rgba(140,220,255,.4)";ctx.fillRect(p.x-14,p.y-pz-62,28,64)}
+  drawStick(ctx,p.x,p.y-pz,p.face,c,p.skin,p.animT,p.swingT,p.hurtT,t,!p.alive,p.wt,p.at);
   ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.fillStyle=p===G.me?"#f5c542":"#fff";
-  ctx.fillText((p.isBot?"🤖 ":"")+p.name+" ·"+p.lvl,p.x,p.y-72);
-  ctx.fillStyle="#0a0812";ctx.fillRect(p.x-20,p.y-68,40,5);
-  ctx.fillStyle="#e63946";ctx.fillRect(p.x-20,p.y-68,40*clamp(p.hp/p.maxhp,0,1),5);
-  ctx.fillStyle="#0a0812";ctx.fillRect(p.x-20,p.y-62,40,3.4);
-  ctx.fillStyle="#3a86ff";ctx.fillRect(p.x-20,p.y-62,40*clamp(p.mp/100,0,1),3.4);
+  ctx.fillText((p.isBot?"🤖 ":"")+p.name+" ·"+p.lvl,p.x,p.y-pz-72);
+  ctx.fillStyle="#0a0812";ctx.fillRect(p.x-20,p.y-pz-68,40,5);
+  ctx.fillStyle="#e63946";ctx.fillRect(p.x-20,p.y-pz-68,40*clamp(p.hp/p.maxhp,0,1),5);
+  ctx.fillStyle="#0a0812";ctx.fillRect(p.x-20,p.y-pz-62,40,3.4);
+  ctx.fillStyle="#3a86ff";ctx.fillRect(p.x-20,p.y-pz-62,40*clamp(p.mp/100,0,1),3.4);
  });
  // particles & texts
  G.parts.forEach(pt=>{ctx.globalAlpha=clamp(pt.life/22,0,1);ctx.fillStyle=pt.c;ctx.fillRect(pt.x-pt.r/2,pt.y-pt.r/2,pt.r,pt.r)});ctx.globalAlpha=1;
  ctx.font="bold 14px system-ui";ctx.textAlign="center";
  G.texts.forEach(tx=>{ctx.globalAlpha=clamp(tx.life/30,0,1);ctx.fillStyle=tx.c;ctx.fillText(tx.t,tx.x,tx.y)});ctx.globalAlpha=1;
  if(arena){ // ceață joasă care alunecă peste pavaj
-  for(let i=0;i<6;i++){const fx=((i*470+t*(0.22+i*0.05))%2950)-180,fy=448+((i*37)%54);
+  for(let i=0;i<8;i++){const fx=((i*470+t*(0.22+i*0.05))%(WORLD_W+360))-180,fy=260+((i*197)%(WORLD_H-420));
    const fg=ctx.createRadialGradient(fx,fy,10,fx,fy,195);fg.addColorStop(0,"rgba(196,186,226,.11)");fg.addColorStop(1,"rgba(196,186,226,0)");ctx.fillStyle=fg;ctx.fillRect(fx-195,fy-72,390,144)}
  }
  ctx.restore();
@@ -707,8 +728,8 @@ function loop(ts){if(!G){window._rafOn=false;return}draw();if(!window._portraitB
 /* ---------- INPUT ---------- */
 const keys={};
 function bindInput(){
- const map={KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",KeyW:"jump",ArrowUp:"jump",Space:"jump",KeyJ:"atk",KeyK:"s1",KeyL:"s2",KeyH:"pot"};
- addEventListener("keydown",e=>{const k=map[e.code];if(k){keys[k]=true;if(G)G.me.input[k]=true;if(e.code==="Space")e.preventDefault()}});
+ const map={KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",KeyW:"up",ArrowUp:"up",KeyS:"down",ArrowDown:"down",KeyJ:"atk",KeyK:"s1",KeyL:"s2",KeyH:"pot"};
+ addEventListener("keydown",e=>{const k=map[e.code];if(k){keys[k]=true;if(G)G.me.input[k]=true;if(e.code==="ArrowUp"||e.code==="ArrowDown"||e.code==="Space")e.preventDefault()}});
  addEventListener("keyup",e=>{const k=map[e.code];if(k){keys[k]=false;if(G)G.me.input[k]=false}});
  document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k;
   const on=e=>{e.preventDefault();keys[k]=true;if(G)G.me.input[k]=true};
@@ -716,12 +737,16 @@ function bindInput(){
   b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);});
  /* STICK ANALOG — tragi de el ca să te miști; cât împingi mai tare, atât alergi mai repede */
  const stick=$("stick"),knob=$("stickKnob");let stickPid=null;
- function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,max=r.width/2-4;
-  let dx=clamp(e.clientX-cx,-max,max);
-  knob.style.transform="translate(calc(-50% + "+dx+"px),-50%)";
-  const ax=Math.abs(dx/max)<0.14?0:dx/max;
-  keys.ax=ax;if(G)G.me.input.ax=ax}
- function stickEnd(){stickPid=null;knob.style.transform="translate(-50%,-50%)";keys.ax=0;if(G)G.me.input.ax=0}
+ function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,max=r.width/2-4;
+  let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy);
+  if(d>max){dx=dx/d*max;dy=dy/d*max}
+  knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
+  let ax=dx/max,ay=dy/max;
+  if(Math.hypot(ax,ay)<0.14){ax=0;ay=0}
+  keys.ax=ax;keys.ay=ay;if(G){G.me.input.ax=ax;G.me.input.ay=ay}
+  // FĂRĂ SĂRITURĂ: stickul mișcă luptătorul exact în direcția împinsă, ca în Welcome to 6 (sus = înainte/nord).
+ }
+ function stickEnd(){stickPid=null;knob.style.transform="translate(-50%,-50%)";keys.ax=0;keys.ay=0;if(G){G.me.input.ax=0;G.me.input.ay=0}}
  stick.addEventListener("pointerdown",e=>{e.preventDefault();stickPid=e.pointerId;try{stick.setPointerCapture(e.pointerId)}catch(err){}stickMove(e)});
  stick.addEventListener("pointermove",e=>{if(e.pointerId===stickPid)stickMove(e)});
  stick.addEventListener("pointerup",stickEnd);stick.addEventListener("pointercancel",stickEnd);
@@ -824,7 +849,7 @@ function sendSnapshot(){
  const msg={t:"snap",seq:NET.snapSeq,phase:G.phase,timer:G.timer,over:G.over,
   winner:G.winner?G.players.indexOf(G.winner):-1,
   loots:G.loots,projs:G.projs.map(p=>({x:p.x,y:p.y,c:p.c,r:p.r})),
-  players:G.players.map(p=>({x:Math.round(p.x),y:Math.round(p.y),vx:+p.vx.toFixed(2),face:p.face,hp:Math.round(p.hp),maxhp:p.maxhp,mp:Math.round(p.mp),lvl:p.lvl,xp:p.xp,xpNext:p.xpNext,alive:p.alive,wt:p.wt,at:p.at,potions:p.potions,cd1:p.cd1,cd2:p.cd2,animT:p.animT,swingT:p.swingT,hurtT:p.hurtT,shieldT:p.shieldT,freezeT:p.freezeT,kills:p.kills,atkMul:p.atkMul}))};
+  players:G.players.map(p=>({x:Math.round(p.x),y:Math.round(p.y),z:Math.round(p.z||0),vx:+p.vx.toFixed(2),face:p.face,hp:Math.round(p.hp),maxhp:p.maxhp,mp:Math.round(p.mp),lvl:p.lvl,xp:p.xp,xpNext:p.xpNext,alive:p.alive,wt:p.wt,at:p.at,potions:p.potions,cd1:p.cd1,cd2:p.cd2,animT:p.animT,swingT:p.swingT,hurtT:p.hurtT,shieldT:p.shieldT,freezeT:p.freezeT,kills:p.kills,atkMul:p.atkMul}))};
  broadcast(msg);
 }
 let inputT=0;
@@ -837,23 +862,22 @@ function applySnapshot(m){
  if(m.seq&&NET.lastSeq&&m.seq<NET.lastSeq)return;NET.lastSeq=m.seq;
  G.phase=m.phase;G.timer=m.timer;G.loots=m.loots||G.loots;
  G.projs=(m.projs||[]).map(p=>({x:p.x,y:p.y,c:p.c,r:p.r,vx:0,vy:0,life:2,owner:null,dmg:0}));
- if(m.phase!=="loot"&&G.plats!==ARENA_PLAT&&(m.phase==="fight"||m.phase==="guardian")){G.plats=ARENA_PLAT;G.worldW=ARENA_W;
-   if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.");setTimeout(()=>{if(G)$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!")},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}}
+ if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.");setTimeout(()=>{if(G)$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!")},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}
  m.players.forEach((s,i)=>{const p=G.players[i];if(!p)return;
    if(p===G.me){p.x+=(s.x-p.x)*0.4;p.y+=(s.y-p.y)*0.4}
    else{p.x=s.x;p.y=s.y;p.vx=s.vx}
-   p.face=s.face;p.hp=s.hp;p.maxhp=s.maxhp;p.mp=s.mp;p.lvl=s.lvl;p.xp=s.xp;p.xpNext=s.xpNext;p.alive=s.alive;p.wt=s.wt;p.at=s.at;p.potions=s.potions;p.cd1=s.cd1;p.cd2=s.cd2;p.animT=s.animT;p.swingT=s.swingT;p.hurtT=s.hurtT;p.shieldT=s.shieldT;p.freezeT=s.freezeT;p.kills=s.kills;p.atkMul=s.atkMul;});
+   p.z=s.z||0;p.face=s.face;p.hp=s.hp;p.maxhp=s.maxhp;p.mp=s.mp;p.lvl=s.lvl;p.xp=s.xp;p.xpNext=s.xpNext;p.alive=s.alive;p.wt=s.wt;p.at=s.at;p.potions=s.potions;p.cd1=s.cd1;p.cd2=s.cd2;p.animT=s.animT;p.swingT=s.swingT;p.hurtT=s.hurtT;p.shieldT=s.shieldT;p.freezeT=s.freezeT;p.kills=s.kills;p.atkMul=s.atkMul;});
  if(m.over&&!G.over){G.over=true;G.winner=m.winner>=0?G.players[m.winner]:null;setTimeout(showEnd,600)}
 }
 /* ---------- LANGUAGE SWITCH ---------- */
 const HOWTO_EN="<li><b>Phase 1 — LOOT (3:00):</b> run through the ruins and collect swords, armour, medieval weapons and potions. A better weapon or armour equips automatically. Tiers: Wood → Iron → Steel → Gold. Fighting is locked in this phase — loot and XP only!</li>"
-+"<li><b>The Teleport:</b> at 0:00 every player is teleported into a HUGE arena, like in Welcome to 6: dark paving, fog, and behind you the Bloody Gates with the «6» sign, guarded by the giant Guardian, who speaks the law: <i>“Only one can be a winner.”</i> You have room to run, jump and fight on platforms at every height.</li>"
++"<li><b>The Teleport:</b> at 0:00 every player is teleported into a HUGE arena, like in Welcome to 6: dark paving, fog, and behind you the Bloody Gates with the «6» sign, guarded by the giant Guardian, who speaks the law: <i>“Only one can be a winner.”</i> You roam the whole map freely, in every direction — just like in Welcome to 6.</li>"
 +"<li><b>Visible gear:</b> the sword, axe, spear, bow, daggers, mace or staff show in the fighter's hand, and the helmet and breastplate on the body — wood looks like wood, steel shines, and gold GLOWS. You can see everyone's gear at a glance.</li>"
 +"<li><b>Phase 2 — FIGHT TO THE DEATH:</b> free-for-all, every stick for himself. The last stick standing wins <b>+20 🪙 Victory Tokens</b>. The dead become ghosts and watch the match.</li>"
 +"<li><b>Bars:</b> ❤️ Health (HP) · 🔵 Mana (skills cost mana, it regenerates) · ⭐ XP + Level (from loot, hits and kills; level-up = +HP and +attack).</li>"
 +"<li><b>Widescreen only:</b> the game is played only in landscape. On a phone, rotate the screen sideways — in portrait the game pauses.</li>"
-+"<li><b>Phone controls (landscape):</b> left: <b>analogue stick</b> — drag it to move; push a little = walk, push hard = run. Right: ⬆ jump (twice = double jump), ⚔️ attack, 1 / 2 skills, 🧪 potion. No arrow buttons.</li>"
-+"<li><b>PC controls:</b> <span class=\"kbd\">A</span>/<span class=\"kbd\">D</span> or arrow keys = move · <span class=\"kbd\">W</span>/<span class=\"kbd\">Space</span> = jump · <span class=\"kbd\">J</span> = attack · <span class=\"kbd\">K</span> = skill 1 · <span class=\"kbd\">L</span> = skill 2 · <span class=\"kbd\">H</span> = potion.</li>"
++"<li><b>Phone controls (landscape):</b> left: <b>analogue stick</b> — drag it to roam freely in any direction; push a little = walk, push hard = run. The stick moves you in exactly the direction you push it (up = forward). No jumping — just like Welcome to 6. Right: ⚔️ attack, 1 / 2 skills, 🧪 potion. No arrow buttons.</li>"
++"<li><b>PC controls:</b> <span class=\"kbd\">W</span><span class=\"kbd\">A</span><span class=\"kbd\">S</span><span class=\"kbd\">D</span> or arrow keys = move in any direction · <span class=\"kbd\">J</span> = attack · <span class=\"kbd\">K</span> = skill 1 · <span class=\"kbd\">L</span> = skill 2 · <span class=\"kbd\">H</span> = potion.</li>"
 +"<li><b>Shop:</b> with Victory Tokens you buy skins and permanent bonuses (up to 3 active bonuses at once). Your bonuses apply online too.</li>";
 let _howtoRO=null;
 function S(id,txt){const e=$(id);if(e)e.textContent=txt}
