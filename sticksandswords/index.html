@@ -44,6 +44,9 @@ canvas#game{width:min(100vw,177.78vh);width:min(100dvw,177.78dvh);height:min(100
 .tbtn:active{background:var(--gold);color:#1a1400;transform:scale(.94)}
 .tbtn small{position:absolute;inset:auto 0 -2px;font-size:9px;color:var(--muted)}
 .tbtn .cd{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+#stick{width:118px;height:118px;border-radius:50%;background:rgba(20,16,34,.55);border:2px solid rgba(255,255,255,.28);position:relative;flex:0 0 auto;touch-action:none;-webkit-tap-highlight-color:transparent;pointer-events:auto}
+#stick::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px dashed rgba(255,255,255,.18)}
+#stickKnob{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5c542 60%,#c9930a);border:2px solid rgba(0,0,0,.35);box-shadow:0 4px 14px rgba(0,0,0,.5);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
 .shopitem{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--panel2)}
 .shopitem b{font-size:16px}.price{color:var(--gold);font-weight:900}
 footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
@@ -130,11 +133,12 @@ body.is-portrait #rotateOverlay{display:flex}
     <h2 style="margin-top:0">Cum se joacă</h2>
     <ul>
       <li><b>Faza 1 — LOOT (3:00):</b> aleargă prin ruine și adună săbii, armuri, arme medievale și poțiuni. O armă/armură mai bună se echipează automat. Nivelurile: Lemn → Fier → Oțel → Aur. Lupta e închisă în faza asta — doar loot și XP!</li>
-      <li><b>Teleportarea:</b> la 0:00 toți jucătorii sunt teleportați în Tărâmul Arenă. Gardianul uriaș rostește legea: <i>„Doar unul poate fi învingător.”</i></li>
+      <li><b>Teleportarea:</b> la 0:00 toți jucătorii sunt teleportați într-o arenă URIAȘĂ, ca în Welcome to 6: pavaj întunecat, ceață, și în spate Porțile Însângerate cu semnul «6», păzite de Gardianul uriaș, care rostește legea: <i>„Doar unul poate fi învingător.”</i> Ai loc de alergat, sărit și luptat pe platforme la toate înălțimile.</li>
+      <li><b>Echipament vizibil:</b> sabia, toporul, lancea, arcul, pumnalele, buzduganul sau toiagul se văd în mâna luptătorului, iar casca și platoșa pe corp — lemnul arată a lemn, oțelul strălucește, iar aurul LUMINEAZĂ. Se vede dintr-o privire ce echipament are fiecare.</li>
       <li><b>Faza 2 — LUPTĂ PÂNĂ LA MOARTE:</b> free-for-all, fiecare pentru el. Ultimul stick în picioare câștigă <b>+20 🪙 Jetoane Victorie</b>. Morții devin fantome și privesc meciul.</li>
       <li><b>Bare:</b> ❤️ Viață (HP) · 🔵 Mană (abilitățile costă mană, se regenerează) · ⭐ XP + Nivel (din loot, lovituri și ucideri; level-up = +HP și +atac).</li>
       <li><b>Doar widescreen:</b> jocul se joacă numai în landscape. Pe telefon, rotește ecranul pe orizontală — în portret jocul intră în pauză.</li>
-      <li><b>Controale telefon (landscape):</b> degetele mari pe margini — stânga: ◀ ▶ mișcare, ⬆ săritură (de 2 ori = dublu salt); dreapta: ⚔️ atac, 1 / 2 abilități, 🧪 poțiune.</li>
+      <li><b>Controale telefon (landscape):</b> stânga: <b>stick analog</b> — trage de el ca să te miști; împingi puțin = mergi, împingi tare = alergi. Dreapta: ⬆ săritură (de 2 ori = dublu salt), ⚔️ atac, 1 / 2 abilități, 🧪 poțiune. Fără butoane cu săgeți.</li>
       <li><b>Controale PC:</b> <span class="kbd">A</span>/<span class="kbd">D</span> sau săgeți = mișcare · <span class="kbd">W</span>/<span class="kbd">Spațiu</span> = salt · <span class="kbd">J</span> = atac · <span class="kbd">K</span> = abilitatea 1 · <span class="kbd">L</span> = abilitatea 2 · <span class="kbd">H</span> = poțiune.</li>
       <li><b>Magazin:</b> cu Jetoanele Victorie cumperi skinuri și bonusuri permanente (până la 3 bonusuri active odată). Bonusurile tale se aplică și online.</li>
     </ul>
@@ -169,8 +173,8 @@ body.is-portrait #rotateOverlay{display:flex}
   <div id="banner" class="hidden"><div class="who">⚔️ GARDIANUL ARENEI ⚔️</div><div class="line" id="bannerLine">Doar unul poate fi învingător.</div></div>
   <div id="toast"></div>
   <div id="touch" aria-label="Controale tactile landscape">
-    <div class="grp left"><button class="tbtn" data-k="left" aria-label="Stânga">◀</button><button class="tbtn" data-k="right" aria-label="Dreapta">▶</button><button class="tbtn" data-k="jump" aria-label="Salt">⬆<small>SALT</small></button></div>
-    <div class="grp right"><button class="tbtn" data-k="pot" aria-label="Poțiune">🧪</button><button class="tbtn" data-k="s2" aria-label="Abilitate 2">2<small>ULT</small><span class="cd hidden"></span></button><button class="tbtn" data-k="s1" aria-label="Abilitate 1">1<small>SKILL</small><span class="cd hidden"></span></button><button class="tbtn" data-k="atk" aria-label="Atac">⚔️</button></div>
+    <div class="grp left"><div id="stick" aria-label="Stick analog de mișcare"><div id="stickKnob"></div></div></div>
+    <div class="grp right"><button class="tbtn" data-k="jump" aria-label="Salt">⬆<small>SALT</small></button><button class="tbtn" data-k="pot" aria-label="Poțiune">🧪</button><button class="tbtn" data-k="s2" aria-label="Abilitate 2">2<small>ULT</small><span class="cd hidden"></span></button><button class="tbtn" data-k="s1" aria-label="Abilitate 1">1<small>SKILL</small><span class="cd hidden"></span></button><button class="tbtn" data-k="atk" aria-label="Atac">⚔️</button></div>
   </div>
   <div id="endScreen" class="hidden" style="position:absolute;inset:0;background:rgba(6,4,12,.88);display:flex;align-items:center;justify-content:center;z-index:8">
     <div style="text-align:center;padding:20px;max-width:90%">
@@ -270,7 +274,8 @@ const sHit=()=>beep(180,0.06,"square",0.04),sPick=()=>{beep(660,0.07,"sine",0.06
 const cv=$("game"),ctx=cv.getContext("2d");
 const GRAV=0.55;
 const LOOT_PLAT=[{x:0,y:500,w:2600,h:40},{x:150,y:400,w:220,h:16},{x:480,y:320,w:200,h:16},{x:800,y:410,w:240,h:16},{x:1150,y:300,w:200,h:16},{x:1450,y:400,w:220,h:16},{x:1780,y:315,w:200,h:16},{x:2080,y:405,w:240,h:16},{x:620,y:200,w:180,h:16},{x:1600,y:195,w:180,h:16},{x:1050,y:180,w:220,h:16}];
-const ARENA_PLAT=[{x:0,y:500,w:1200,h:40},{x:120,y:390,w:200,h:16},{x:880,y:390,w:200,h:16},{x:480,y:300,w:240,h:16},{x:300,y:170,w:160,h:16},{x:740,y:170,w:160,h:16}];
+const ARENA_W=2600; // arena URIAȘĂ, ca la Welcome to 6 — loc de alergat, sărit și luptat
+const ARENA_PLAT=[{x:0,y:500,w:2600,h:40},{x:150,y:400,w:240,h:16},{x:520,y:312,w:200,h:16},{x:290,y:212,w:170,h:16},{x:880,y:392,w:220,h:16},{x:1150,y:288,w:300,h:16},{x:1560,y:392,w:220,h:16},{x:1900,y:312,w:200,h:16},{x:2140,y:212,w:170,h:16},{x:2290,y:400,w:240,h:16},{x:1020,y:180,w:180,h:16},{x:1420,y:180,w:180,h:16}];
 const WT=[{n:"Lemn",m:1,c:"#b08968"},{n:"Fier",m:1.3,c:"#adb5bd"},{n:"Oțel",m:1.65,c:"#e0e7ff"},{n:"Aur",m:2.2,c:"#f5c542"}];
 const AT=[{n:"Piele",hp:0,c:"#a9714b"},{n:"Fier",hp:25,c:"#adb5bd"},{n:"Oțel",hp:55,c:"#e0e7ff"},{n:"Aur",hp:100,c:"#f5c542"}];
 let G=null; // game state
@@ -283,7 +288,7 @@ function makePlayer(name,charId,ring,isBot,fx,skin,remote){
   maxhp:Math.round(c.hp*f.hp),hp:0,mp:100,maxmp:100,mpRegen:f.mpRegen,lvl:1,xp:0,xpNext:40,
   atkMul:1,wt:0,at:0,potions:0,defMul:f.def,atkBuffT:0,shieldT:0,slowT:0,freezeT:0,stunT:0,
   cd1:0,cd2:0,atkCd:0,animT:0,swingT:0,hurtT:0,deadT:0,kills:0,
-  input:{left:false,right:false,jump:false,atk:false,s1:false,s2:false,pot:false},botT:0,botTx:0,botLoot:null,botEnemy:null};
+  input:{left:false,right:false,ax:null,jump:false,atk:false,s1:false,s2:false,pot:false},botT:0,botTx:0,botLoot:null,botEnemy:null};
 }
 function atkOf(p){return Math.round(CHARS[p.charId].atk*p.fx.atk*WT[p.wt].m*(p.atkBuffT>0?1.4:1)*p.atkMul)}
 function gainXP(p,n){if(!p.alive)return;p.xp+=n;while(p.xp>=p.xpNext){p.xp-=p.xpNext;p.lvl++;p.xpNext=Math.round(p.xpNext*1.45);p.maxhp+=12;p.hp=Math.min(p.maxhp,p.hp+30);p.atkMul+=0.06;burst(p.x,p.y-30,"#f5c542",16);if(p===G.me){toast("⭐ NIVEL "+p.lvl+"! +HP +Atac");beep(880,0.15,"triangle",0.06)}}}
@@ -295,7 +300,7 @@ function spawnLoot(plat,arena){
  else if(kind<0.8){const t=Math.random()<0.45?0:(Math.random()<0.6?1:(Math.random()<0.7?2:3));it={type:"armor",tier:t}}
  else it={type:"potion",tier:0};
  const pl=plat[Math.floor(Math.random()*plat.length)];
- it.x=clamp(pl.x+rnd(20,Math.max(30,pl.w-20)),20,(arena?1180:2580));it.y=pl.y-14;it.bob=Math.random()*6;return it;
+ it.x=clamp(pl.x+rnd(20,Math.max(30,pl.w-20)),20,2580);it.y=pl.y-14;it.bob=Math.random()*6;return it;
 }
 function startMatch(roster,online){
  if(typeof tryLandscape==="function")tryLandscape();
@@ -312,8 +317,8 @@ function startMatch(roster,online){
  if(!window._rafOn){window._rafOn=true;requestAnimationFrame(loop)}
 }
 function teleport(){
- G.phase="guardian";G.plats=ARENA_PLAT;G.worldW=1200;G.loots=[];G.projs=[];
- G.players.forEach((p,i)=>{if(p.alive){const a=(i/G.players.filter(q=>q.alive).length)*Math.PI*2;p.x=600+Math.cos(a)*330;p.y=430;p.vx=0;p.vy=0;burst(p.x,p.y-20,"#b388ff",20)}});
+ G.phase="guardian";G.plats=ARENA_PLAT;G.worldW=ARENA_W;G.loots=[];G.projs=[];
+ G.players.forEach((p,i)=>{if(p.alive){const a=(i/G.players.filter(q=>q.alive).length)*Math.PI*2;p.x=1300+Math.cos(a)*390;p.y=430;p.vx=0;p.vy=0;burst(p.x,p.y-20,"#b388ff",20)}});
  G.shake=14;beep(140,0.5,"sawtooth",0.08);setTimeout(()=>beep(70,0.7,"sine",0.09),200);
  $("banner").classList.remove("hidden");$("bannerLine").textContent="Doar unul poate fi învingător.";
  G.guardianT=200;
@@ -323,7 +328,7 @@ function teleport(){
 function hurt(att,tgt,dmg,opts){
  opts=opts||{};if(!tgt.alive||G.phase==="loot"||G.phase==="guardian")return;if(tgt.shieldT>0){dmgNum(tgt.x,tgt.y-58,"BLOCAT","#9be7ff");return}
  dmg=Math.max(1,Math.round(dmg*tgt.defMul));tgt.hp-=dmg;tgt.hurtT=8;tgt.vx+=(att?Math.sign(tgt.x-att.x)||1:0)*2.2;tgt.vy=-2.4;
- dmgNum(tgt.x+rnd(-8,8),tgt.y-58,"-"+dmg,opts.c||"#ffd9a0");burst(tgt.x,tgt.y-26,"#e63946",5);sHit();
+ dmgNum(tgt.x+rnd(-8,8),tgt.y-58,"-"+dmg,opts.c||"#ffd9a0");burst(tgt.x,tgt.y-26,"#e63946",10);burst(tgt.x,tgt.y-26,"#ffffff",5);burst(tgt.x,tgt.y-26,"#ff9f1c",4);G.shake=Math.max(G.shake,3);sHit();
  if(att&&att.charId===8)att.hp=Math.min(att.maxhp,att.hp+dmg*0.25);
  if(opts.slow)tgt.slowT=Math.max(tgt.slowT,150);if(opts.freeze)tgt.freezeT=Math.max(tgt.freezeT,110);if(opts.stun)tgt.stunT=Math.max(tgt.stunT,80);
  if(att)gainXP(att,3);
@@ -392,7 +397,7 @@ function basicAttack(p){
  if(c.basic==="proj"){proj(p,p.face,0,9,atkOf(p)*(p.charId===8?1:1),c.pc,4);beep(500,0.04,"square",0.02)}
  else{const reach=p.charId===8?86:62;const t=nearestEnemy(p,9999);
    if(t&&Math.abs(t.y-p.y)<52&&Math.sign(t.x-p.x)===p.face&&Math.abs(t.x-p.x)<=reach)hurt(p,t,atkOf(p));
-   burst(p.x+p.face*reach*0.7,p.y-32,"#ffffff",3)}
+   burst(p.x+p.face*reach*0.7,p.y-32,"#ffffff",7);burst(p.x+p.face*reach*0.7,p.y-32,WT[p.wt].c,4)}
 }
 function usePotion(p){if(p.alive&&p.potions>0&&p.hp<p.maxhp){p.potions--;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.4);burst(p.x,p.y-30,"#ff8fab",12);dmgNum(p.x,p.y-58,"+POȚIUNE","#ff8fab");beep(740,0.12,"sine",0.05)}}
 </script>
@@ -409,7 +414,8 @@ function stepPlayer(p,dt){
  const spd=c.spd*p.fx.spd*(p.slowT>0?0.55:1)*(p.atkBuffT>0?1.25:1);
  const inp=p.input;
  if(!frozen){
-  if(inp.left){p.vx=-spd;p.face=-1}else if(inp.right){p.vx=spd;p.face=1}else p.vx*=0.6;
+  const mx=(inp.ax!=null&&Math.abs(inp.ax)>0.12)?inp.ax:((inp.right?1:0)-(inp.left?1:0)); // stick analog: viteza crește cu cât împingi mai tare
+  if(mx){p.vx=mx*spd;p.face=mx<0?-1:1}else p.vx*=0.6;
   if(inp.jump&&!p._jp){if(p.onGround){p.vy=-11.5;p.jumps=1}else if(p.jumps<2){p.vy=-10.5;p.jumps=2;burst(p.x,p.y,"#cfc6ee",6)}p._jp=true}
   if(!inp.jump)p._jp=false;
   if(inp.atk)basicAttack(p);
@@ -477,6 +483,7 @@ function update(){
   stepPlayer(G.me); // local movement feel; host snapshot corrects
  }
  G.parts.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.12;pt.life--});G.parts=G.parts.filter(pt=>pt.life>0);
+ if(G.phase!=="loot"&&Math.random()<0.4)G.parts.push({x:G.camX+rnd(0,960),y:rnd(430,535),vx:rnd(-0.3,0.3),vy:rnd(-0.85,-0.25),life:rnd(50,115),c:Math.random()<0.55?"#ff9f1c":"#b388ff",r:rnd(1.2,2.6)}); // scântei / cenușă plutind în arenă
  G.texts.forEach(t=>{t.y-=0.7;t.life--});G.texts=G.texts.filter(t=>t.life>0);
  if(G.shake>0)G.shake*=0.88;
  const focus=G.me.alive?G.me:(G.players.find(p=>p.alive)||G.me);
@@ -487,7 +494,10 @@ function update(){
 }
 function stepVisual(p){p.animT+=Math.abs(p.vx||0)*0.05;if(p.swingT>0)p.swingT--;if(p.hurtT>0)p.hurtT--;if(p.deadT>0)p.deadT--}
 /* ---------- DRAW ---------- */
-function drawStick(x,px,py,face,c,skin,animT,swing,hurtT,time,ghost){
+function drawStick(x,px,py,face,c,skin,animT,swing,hurtT,time,ghost,wt,at){
+ wt=wt||0;at=at||0;
+ const WC=["#b08968","#adb5bd","#eef2ff","#f5c542"]; // arma în mână: Lemn, Fier, Oțel (strălucește), Aur (luminează)
+ const AC=["#a9714b","#adb5bd","#e0e7ff","#f5c542"]; // armura pe corp: Piele, Fier, Oțel, Aur
  const col=skin==="gold"?"#f5c542":skin==="shadow"?"#14101f":c.color;
  const sw=Math.sin(animT)*7,run=Math.abs(Math.sin(animT))>0.05;
  const legA=run?sw:3,legB=run?-sw:-3,hipY=py-24,shY=py-40;
@@ -500,17 +510,30 @@ function drawStick(x,px,py,face,c,skin,animT,swing,hurtT,time,ghost){
  x.beginPath();x.arc(0,-50,8,0,7);x.stroke(); // head
  x.beginPath();x.moveTo(0,shY-py);x.lineTo(0,hipY-py);x.stroke(); // torso
  x.beginPath();x.moveTo(0,hipY-py);x.lineTo(legA,0);x.moveTo(0,hipY-py);x.lineTo(legB,0);x.stroke(); // legs
+ // ARMOUR — platoșă pe piept, culoarea tier-ului echipat
+ x.save();if(at===3){x.shadowColor="#f5c542";x.shadowBlur=9}
+ x.fillStyle=AC[at];x.fillRect(-4.6,shY-py+1,9.2,15);
+ x.fillStyle="rgba(0,0,0,.30)";x.fillRect(-4.6,shY-py+8.5,9.2,2.4);
+ x.fillStyle=AC[at];x.fillRect(-6.4,shY-py+1,2.6,5);x.fillRect(3.8,shY-py+1,2.6,5); // umeri
+ x.restore();
  const swA=swing>0?-1.9+ (14-swing)*0.16:Math.sin(animT)*0.5;
  x.beginPath();x.moveTo(0,shY-py+3);x.lineTo(face*13,shY-py+3+Math.cos(swA)*10);x.stroke(); // weapon arm
  x.beginPath();x.moveTo(0,shY-py+3);x.lineTo(-face*10,shY-py+13);x.stroke(); // back arm
- // weapon
+ // SCUTUL CAVALERULUI pe brațul din spate, culoarea armurii
+ if(c.name==="CAVALER"){x.save();x.translate(-face*12,shY-py+9);if(at===3){x.shadowColor="#f5c542";x.shadowBlur=9}x.fillStyle=AC[at];x.beginPath();x.moveTo(-5.5,-11);x.lineTo(5.5,-11);x.lineTo(5.5,3);x.lineTo(0,11.5);x.lineTo(-5.5,3);x.closePath();x.fill();x.strokeStyle="rgba(0,0,0,.45)";x.lineWidth=1.4;x.stroke();x.restore()}
+ // ARMA ÎN MÂNĂ — forma după personaj, materialul după tier-ul echipat
  x.save();x.translate(face*13,shY-py+3+Math.cos(swA)*10);x.rotate(face*(swing>0?-0.9:0.5));
- x.strokeStyle="#d8dee9";x.lineWidth=3;x.beginPath();
- if(c.basic==="proj"&&c.name==="ARCAȘ"){x.strokeStyle="#b08968";x.arc(0,0,11,-1.2,1.2);x.stroke()}
- else if(c.name==="MAG DE FOC"||c.name==="MAG DE GHEAȚĂ"||c.name==="NECROMANT"){x.moveTo(0,0);x.lineTo(face*4,-16);x.stroke();x.fillStyle=c.pc||"#fff";x.beginPath();x.arc(face*4,-18,3.6,0,7);x.fill()}
- else if(c.name==="CĂLUGĂR"){/* fists */}
- else{x.moveTo(0,0);x.lineTo(0,-20);x.stroke()}
+ const wc=WC[wt];x.lineCap="round";if(wt===3){x.shadowColor="#f5c542";x.shadowBlur=11}
+ if(c.basic==="proj"&&c.name==="ARCAȘ"){x.strokeStyle=wc;x.lineWidth=3;x.beginPath();x.arc(0,0,11,-1.2,1.2);x.stroke();x.strokeStyle="rgba(255,255,255,.65)";x.lineWidth=1;x.beginPath();x.moveTo(Math.cos(-1.2)*11,Math.sin(-1.2)*11);x.lineTo(Math.cos(1.2)*11,Math.sin(1.2)*11);x.stroke()}
+ else if(c.name==="MAG DE FOC"||c.name==="MAG DE GHEAȚĂ"||c.name==="NECROMANT"){x.strokeStyle="#8a5a2b";x.lineWidth=3;x.beginPath();x.moveTo(0,2);x.lineTo(face*4,-16);x.stroke();x.shadowColor=c.pc||"#fff";x.shadowBlur=10;x.fillStyle=c.pc||"#fff";x.beginPath();x.arc(face*4,-18,3.8,0,7);x.fill();x.strokeStyle=wc;x.lineWidth=1.6;x.beginPath();x.arc(face*4,-18,5.6,0,7);x.stroke()}
+ else if(c.name==="BARBAR"){x.strokeStyle="#8a5a2b";x.lineWidth=3.4;x.beginPath();x.moveTo(0,5);x.lineTo(0,-15);x.stroke();x.fillStyle=wc;x.beginPath();x.moveTo(0,-17);x.quadraticCurveTo(face*11,-15,face*11,-5);x.quadraticCurveTo(face*5,-8.5,0,-7);x.closePath();x.fill()}
+ else if(c.name==="PALADIN"){x.strokeStyle="#8a5a2b";x.lineWidth=3;x.beginPath();x.moveTo(0,3);x.lineTo(0,-12);x.stroke();x.fillStyle=wc;x.beginPath();x.arc(0,-15,5,0,7);x.fill();x.strokeStyle=wc;x.lineWidth=2;x.beginPath();for(let s=0;s<4;s++){const a=s*Math.PI/2+0.4;x.moveTo(Math.cos(a)*5,-15+Math.sin(a)*5);x.lineTo(Math.cos(a)*8.4,-15+Math.sin(a)*8.4)}x.stroke()}
+ else if(c.name==="LĂNCIER"){x.strokeStyle="#8a5a2b";x.lineWidth=3;x.beginPath();x.moveTo(0,7);x.lineTo(0,-27);x.stroke();x.fillStyle=wc;x.beginPath();x.moveTo(0,-37);x.lineTo(-3.4,-27);x.lineTo(3.4,-27);x.closePath();x.fill()}
+ else if(c.name==="ASASIN"){x.strokeStyle=wc;x.lineWidth=2.8;x.beginPath();x.moveTo(0,0);x.lineTo(0,-13);x.stroke();x.strokeStyle="#8a5a2b";x.beginPath();x.moveTo(-3.4,-1);x.lineTo(3.4,-1);x.stroke()}
+ else if(c.name==="CĂLUGĂR"){x.fillStyle=wc;x.beginPath();x.arc(0,0,4.4,0,7);x.fill()}
+ else{x.strokeStyle=wc;x.lineWidth=3.2;x.beginPath();x.moveTo(0,1);x.lineTo(0,-21);x.stroke();x.strokeStyle="#8a5a2b";x.lineWidth=2.6;x.beginPath();x.moveTo(-4.4,-1);x.lineTo(4.4,-1);x.stroke()}
  x.restore();
+ if(c.name==="ASASIN"){x.strokeStyle=WC[wt];x.lineWidth=2.6;x.beginPath();x.moveTo(-face*10,shY-py+13);x.lineTo(-face*15,shY-py+22);x.stroke()} // al doilea pumnal
  // accessory
  x.strokeStyle=col;x.fillStyle=col;x.lineWidth=2.4;
  if(c.acc==="plume"){x.beginPath();x.moveTo(0,-57);x.quadraticCurveTo(face*9,-64,face*13,-56);x.stroke()}
@@ -524,7 +547,41 @@ function drawStick(x,px,py,face,c,skin,animT,swing,hurtT,time,ghost){
  if(skin==="crown"){x.fillStyle="#f5c542";x.fillRect(-7,-63,14,5);x.fillRect(-7,-66,3,4);x.fillRect(-1.5,-66,3,4);x.fillRect(4,-66,3,4)}
  if(skin==="horns"){x.strokeStyle="#e63946";x.beginPath();x.moveTo(-6,-56);x.lineTo(-11,-65);x.moveTo(6,-56);x.lineTo(11,-65);x.stroke()}
  if(skin==="shadow"){x.fillStyle="#ff3355";x.beginPath();x.arc(face*3,-51,1.7,0,7);x.fill()}
+ // CASCĂ — tier-ul armurii, aurul luminează
+ x.save();if(at===3){x.shadowColor="#f5c542";x.shadowBlur=9}
+ x.strokeStyle=AC[at];x.lineWidth=3.2;x.beginPath();x.arc(0,-50,9.6,Math.PI*1.04,Math.PI*1.96);x.stroke();
+ x.beginPath();x.moveTo(-9.6,-50);x.lineTo(9.6,-50);x.stroke();x.restore();
  x.restore();
+}
+function drawGates(gx,t){
+ // cadrul de piatră al porților
+ ctx.fillStyle="#1c1428";ctx.fillRect(gx-172,118,54,382);ctx.fillRect(gx+118,118,54,382);ctx.fillRect(gx-188,94,376,44);
+ ctx.fillStyle="#2e2145";ctx.fillRect(gx-172,118,11,382);ctx.fillRect(gx+161,118,11,382);ctx.fillRect(gx-188,94,376,9);
+ ctx.strokeStyle="#0a0614";ctx.lineWidth=3;ctx.strokeRect(gx-172,118,54,382);ctx.strokeRect(gx+118,118,54,382);
+ // cele două uși masive
+ const dg=ctx.createLinearGradient(0,138,0,500);dg.addColorStop(0,"#251a33");dg.addColorStop(1,"#110a1c");
+ ctx.fillStyle=dg;ctx.fillRect(gx-118,138,114,362);ctx.fillRect(gx+4,138,114,362);
+ ctx.strokeStyle="rgba(0,0,0,.55)";ctx.lineWidth=2;
+ for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(gx-118+i*28.5,140);ctx.lineTo(gx-118+i*28.5,498);ctx.stroke();ctx.beginPath();ctx.moveTo(gx+4+i*28.5,140);ctx.lineTo(gx+4+i*28.5,498);ctx.stroke()}
+ ctx.fillStyle="#090614";[196,302,408].forEach(y=>{ctx.fillRect(gx-118,y,114,10);ctx.fillRect(gx+4,y,114,10)});
+ ctx.fillStyle="#3d3355";[196,302,408].forEach(y=>{for(let i=0;i<4;i++){ctx.fillRect(gx-104+i*30,y+3,4,4);ctx.fillRect(gx+18+i*30,y+3,4,4)}});
+ // SEMNUL «6» URIAȘ, ÎN SÂNGE
+ ctx.save();ctx.textAlign="center";ctx.shadowColor="#e63946";ctx.shadowBlur=30;
+ ctx.fillStyle="#c1121f";ctx.font="900 196px Georgia,'Times New Roman',serif";ctx.fillText("6",gx,368);
+ ctx.shadowBlur=0;ctx.fillStyle="rgba(120,8,22,.85)";ctx.fillText("6",gx,371);
+ ctx.restore();
+ // picături de sânge care curg din semn
+ ctx.strokeStyle="#a4133c";ctx.lineWidth=4;ctx.lineCap="round";
+ [[-32,52],[4,84],[36,38]].forEach((d,i)=>{const w=Math.sin(t*0.025+i*2)*3;ctx.beginPath();ctx.moveTo(gx+d[0],374);ctx.lineTo(gx+d[0]+w,374+d[1]);ctx.stroke();ctx.fillStyle="#a4133c";ctx.beginPath();ctx.arc(gx+d[0]+w,378+d[1],3,0,7);ctx.fill()});
+ // baltă de sânge la baza porților
+ ctx.fillStyle="rgba(150,12,30,.45)";ctx.beginPath();ctx.ellipse(gx,503,128,10,0,0,7);ctx.fill();
+ ctx.fillStyle="rgba(150,12,30,.30)";ctx.beginPath();ctx.ellipse(gx-190,506,44,6,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(gx+205,505,36,5,0,0,7);ctx.fill();
+ // torțe aprinse pe stâlpi
+ [-196,196].forEach(off=>{const tx=gx+off,ty=206,fl=7+Math.sin(t*0.3+off)*2.2;
+  const tg=ctx.createRadialGradient(tx,ty,2,tx,ty,52);tg.addColorStop(0,"rgba(255,170,60,.55)");tg.addColorStop(1,"rgba(255,110,40,0)");ctx.fillStyle=tg;ctx.fillRect(tx-52,ty-52,104,104);
+  ctx.strokeStyle="#3a2a18";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(tx,ty+10);ctx.lineTo(tx,ty+34);ctx.stroke();
+  ctx.fillStyle="#ff9f1c";ctx.beginPath();ctx.ellipse(tx,ty,5.4,fl+4,0,0,7);ctx.fill();
+  ctx.fillStyle="#ffe66d";ctx.beginPath();ctx.ellipse(tx,ty+2,2.6,fl*0.6,0,0,7);ctx.fill()});
 }
 function draw(){
  ctx.clearRect(0,0,960,540);if(!G)return;
@@ -535,22 +592,28 @@ function draw(){
  ctx.save();if(G.shake>0.4)ctx.translate(rnd(-G.shake,G.shake),rnd(-G.shake,G.shake));
  ctx.translate(-G.camX,0);
  // background silhouettes
- ctx.fillStyle=arena?"#170d2a":"#241a38";
- for(let i=0;i<14;i++){const bx=i*210+((i*37)%60);ctx.fillRect(bx,arena?300:250,26,290)}
- if(arena){ // stone circle + guardian
-  ctx.strokeStyle="#3d2b5c";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(600,505,330,26,0,0,7);ctx.stroke();
+ if(!arena){ctx.fillStyle="#241a38";for(let i=0;i<14;i++){const bx=i*210+((i*37)%60);ctx.fillRect(bx,250,26,290)}}
+ if(arena){ // ===== ARENA CA LA WELCOME TO 6: porțile însângerate cu «6», pavaj, ceață, lună =====
+  ctx.fillStyle="rgba(232,228,245,.14)";ctx.beginPath();ctx.arc(2180,78,54,0,7);ctx.fill();
+  ctx.fillStyle="#e8e4f5";ctx.beginPath();ctx.arc(2180,78,33,0,7);ctx.fill();
+  ctx.fillStyle="#150c24";ctx.beginPath();ctx.arc(2166,68,28,0,7);ctx.fill();
+  ctx.fillStyle="#10081d"; // turnuri gotice în depărtare
+  for(let i=0;i<10;i++){const bx=i*285+((i*53)%70);ctx.fillRect(bx,238,46,262);ctx.beginPath();ctx.moveTo(bx-3,238);ctx.lineTo(bx+23,172);ctx.lineTo(bx+49,238);ctx.closePath();ctx.fill();ctx.fillRect(bx+16,300,13,20)}
+  ctx.fillStyle="rgba(245,197,66,.35)";for(let i=0;i<10;i++){const bx=i*285+((i*53)%70);ctx.fillRect(bx+19,306,7,9)}
+  drawGates(1300,t);
+  ctx.strokeStyle="#4a3568";ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(1300,506,345,25,0,0,7);ctx.stroke(); // cercul de piatră din fața porților
   const bob=Math.sin(t*0.02)*4;
-  ctx.save();ctx.globalAlpha=G.phase==="guardian"?1:0.55;
-  drawStick(ctx,600,470+bob,1,{color:"#cdbcf5",acc:"hood",basic:"melee",name:"GARDIAN"}, "none",0,0,0,t,true);
-  ctx.restore();
-  ctx.save();ctx.translate(600,470+bob);ctx.scale(3.1,3.1);ctx.restore();
-  // draw guardian big manually:
-  ctx.save();ctx.translate(600,468+bob);ctx.scale(2.6,2.6);ctx.translate(-600,-468);
-  drawStick(ctx,600,468,1,{color:"#e6dcff",acc:"hood",basic:"proj",pc:"#b388ff",name:"G"}, "none",0,0,0,t,false);ctx.restore();
-  ctx.fillStyle="#e6dcff";ctx.font="bold 15px system-ui";ctx.textAlign="center";ctx.fillText("GARDIANUL",600,150+bob);
+  ctx.save();ctx.translate(1300,498+bob);ctx.scale(2.6,2.6);ctx.translate(-1300,-498);ctx.globalAlpha=G.phase==="guardian"?1:0.6;
+  drawStick(ctx,1300,498,1,{color:"#e6dcff",acc:"hood",basic:"proj",pc:"#b388ff",name:"GARDIAN"},"none",0,0,0,t,false,3,3);ctx.restore();
+  ctx.fillStyle="#e6dcff";ctx.font="bold 16px system-ui";ctx.textAlign="center";ctx.fillText("⚔ GARDIANUL ⚔",1300,296+bob);
  }
  // platforms
  G.plats.forEach(pl=>{ctx.fillStyle=arena?"#33244f":"#3d2c22";ctx.fillRect(pl.x,pl.y,pl.w,pl.h);ctx.fillStyle=arena?"#57407f":"#6d5138";ctx.fillRect(pl.x,pl.y,pl.w,5)});
+ if(arena){ // pavajul din fața porților: dale de piatră + crăpături
+  ctx.strokeStyle="rgba(0,0,0,.38)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,521);ctx.lineTo(2600,521);ctx.stroke();
+  for(let sx=44;sx<2600;sx+=92){ctx.beginPath();ctx.moveTo(sx,505);ctx.lineTo(sx-9,538);ctx.stroke()}
+  ctx.strokeStyle="rgba(0,0,0,.30)";ctx.beginPath();ctx.moveTo(340,512);ctx.lineTo(392,524);ctx.lineTo(430,520);ctx.moveTo(1980,530);ctx.lineTo(2036,518);ctx.stroke();
+ }
  // loots
  G.loots.forEach(l=>{const bobY=Math.sin(t*0.06+l.bob)*3;ctx.save();ctx.translate(l.x,l.y+bobY);
   if(l.type==="potion"){ctx.fillStyle="#e63946";ctx.fillRect(-5,-12,10,13);ctx.fillStyle="#ffd9a0";ctx.fillRect(-2,-16,4,4)}
@@ -567,7 +630,7 @@ function draw(){
   ctx.strokeStyle=RING[p.ring];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y+2,15,4.5,0,0,7);ctx.stroke();
   if(p.shieldT>0){ctx.strokeStyle="rgba(120,200,255,.75)";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(p.x,p.y-30,27,0,7);ctx.stroke()}
   if(p.freezeT>0){ctx.fillStyle="rgba(140,220,255,.4)";ctx.fillRect(p.x-14,p.y-62,28,64)}
-  drawStick(ctx,p.x,p.y,p.face,c,p.skin,p.animT,p.swingT,p.hurtT,t,!p.alive);
+  drawStick(ctx,p.x,p.y,p.face,c,p.skin,p.animT,p.swingT,p.hurtT,t,!p.alive,p.wt,p.at);
   // name + bars
   ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.fillStyle=p===G.me?"#f5c542":"#fff";
   ctx.fillText((p.isBot?"🤖 ":"")+p.name+" ·"+p.lvl,p.x,p.y-72);
@@ -580,6 +643,10 @@ function draw(){
  G.parts.forEach(pt=>{ctx.globalAlpha=clamp(pt.life/22,0,1);ctx.fillStyle=pt.c;ctx.fillRect(pt.x-pt.r/2,pt.y-pt.r/2,pt.r,pt.r)});ctx.globalAlpha=1;
  ctx.font="bold 14px system-ui";ctx.textAlign="center";
  G.texts.forEach(tx=>{ctx.globalAlpha=clamp(tx.life/30,0,1);ctx.fillStyle=tx.c;ctx.fillText(tx.t,tx.x,tx.y)});ctx.globalAlpha=1;
+ if(arena){ // ceață joasă care alunecă peste pavaj
+  for(let i=0;i<6;i++){const fx=((i*470+t*(0.22+i*0.05))%2950)-180,fy=448+((i*37)%54);
+   const fg=ctx.createRadialGradient(fx,fy,10,fx,fy,195);fg.addColorStop(0,"rgba(196,186,226,.11)");fg.addColorStop(1,"rgba(196,186,226,0)");ctx.fillStyle=fg;ctx.fillRect(fx-195,fy-72,390,144)}
+ }
  ctx.restore();
  // vignette in arena
  if(arena){const v=ctx.createRadialGradient(480,270,220,480,270,560);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.5)");ctx.fillStyle=v;ctx.fillRect(0,0,960,540)}
@@ -631,6 +698,17 @@ function bindInput(){
   const on=e=>{e.preventDefault();keys[k]=true;if(G)G.me.input[k]=true};
   const off=e=>{e.preventDefault();keys[k]=false;if(G)G.me.input[k]=false};
   b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);});
+ /* STICK ANALOG — tragi de el ca să te miști; cât împingi mai tare, atât alergi mai repede */
+ const stick=$("stick"),knob=$("stickKnob");let stickPid=null;
+ function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,max=r.width/2-4;
+  let dx=clamp(e.clientX-cx,-max,max);
+  knob.style.transform="translate(calc(-50% + "+dx+"px),-50%)";
+  const ax=Math.abs(dx/max)<0.14?0:dx/max;
+  keys.ax=ax;if(G)G.me.input.ax=ax}
+ function stickEnd(){stickPid=null;knob.style.transform="translate(-50%,-50%)";keys.ax=0;if(G)G.me.input.ax=0}
+ stick.addEventListener("pointerdown",e=>{e.preventDefault();stickPid=e.pointerId;try{stick.setPointerCapture(e.pointerId)}catch(err){}stickMove(e)});
+ stick.addEventListener("pointermove",e=>{if(e.pointerId===stickPid)stickMove(e)});
+ stick.addEventListener("pointerup",stickEnd);stick.addEventListener("pointercancel",stickEnd);
 }
 /* ---------- NETWORK (PeerJS, host-authoritative) ---------- */
 const NET={role:"solo",peer:null,conns:{},hostConn:null,code:null,guests:[],lastSnap:0,lastHb:0,snapSeq:0,inputSeq:0,watch:null};
@@ -743,7 +821,7 @@ function applySnapshot(m){
  if(m.seq&&NET.lastSeq&&m.seq<NET.lastSeq)return;NET.lastSeq=m.seq;
  G.phase=m.phase;G.timer=m.timer;G.loots=m.loots||G.loots;
  G.projs=(m.projs||[]).map(p=>({x:p.x,y:p.y,c:p.c,r:p.r,vx:0,vy:0,life:2,owner:null,dmg:0}));
- if(m.phase!=="loot"&&G.plats!==ARENA_PLAT&&(m.phase==="fight"||m.phase==="guardian")){G.plats=ARENA_PLAT;G.worldW=1200;
+ if(m.phase!=="loot"&&G.plats!==ARENA_PLAT&&(m.phase==="fight"||m.phase==="guardian")){G.plats=ARENA_PLAT;G.worldW=ARENA_W;
    if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent="Doar unul poate fi învingător.";setTimeout(()=>{if(G)$("bannerLine").textContent="LUPTAȚI!"},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}}
  m.players.forEach((s,i)=>{const p=G.players[i];if(!p)return;
    if(p===G.me){p.x+=(s.x-p.x)*0.4;p.y+=(s.y-p.y)*0.4}
