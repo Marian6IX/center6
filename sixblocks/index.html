@@ -338,7 +338,7 @@
 
 
     /* ---------------- texture atlas (hand-drawn in code) ---------------- */
-    const TILE = 32, ACOLS = 8, AROWS = 4;
+    const TILE = 32, ACOLS = 8, AROWS = 6;
     const atlasCanvas = document.createElement("canvas");
     atlasCanvas.width = ACOLS * TILE; atlasCanvas.height = AROWS * TILE;
     const actx = atlasCanvas.getContext("2d");
@@ -358,17 +358,25 @@
     const TI = { grassTop:0, grassSide:1, dirt:2, stone:3, cobble:4, planks:5, logSide:6, logTop:7,
       leaves:8, sand:9, glass:10, brick:11, bedrock:12, water:13, flower:14, mushStem:15, mushCap:16,
       stick:17, apple:18, bread:19, wpick:20, spick:21, waxe:22, saxe:23, wsword:24, ssword:25,
-      tuft:26, flowerY:27, flowerW:28, pork:29, beef:30, mutton:31 };
+      tuft:26, flowerY:27, flowerW:28, pork:29, beef:30, mutton:31,
+      grassTop2:32, grassTop3:33, dirt2:34, stone2:35, grassSide2:36, leaves2:37 };
     function drawAtlas() {
-      fillTile(TI.grassTop, "#6fae3f", [["#5d9a33",90,3],["#83c153",70,3],["#4e852c",40,2]], 11);
-      // grass blades: short vertical 1-2px strokes in lighter/darker greens
-      { const [ox,oy]=tileXY(TI.grassTop); const r=srand(12);
-        for (let k=0;k<80;k++){ const x=ox+Math.floor(r()*31), y=oy+Math.floor(r()*29);
-          actx.fillStyle = r()<0.5 ? "#8fce5a" : "#4c8229"; actx.fillRect(x, y, 1, 2+Math.floor(r()*2)); }
-        // richer turf: mossy dark patches, dry pale flecks, a couple of tiny pebbles
-        actx.fillStyle="#578f31"; for(let k=0;k<7;k++) actx.fillRect(ox+Math.floor(r()*26), oy+Math.floor(r()*26), 5, 4);
-        actx.fillStyle="#a9d97c"; for(let k=0;k<12;k++) actx.fillRect(ox+Math.floor(r()*29), oy+Math.floor(r()*29), 2, 1);
-        actx.fillStyle="#b9bfae"; for(let k=0;k<4;k++) actx.fillRect(ox+Math.floor(r()*28), oy+Math.floor(r()*28), 3, 2); }
+      // grass top: muted, earthy turf — three variants, picked per column by the
+      // mesher, so the ground never reads as one stamped cartoon tile
+      function grassTopTile(tile, base, speck, seed, dryCol, dryN) {
+        fillTile(tile, base, speck, seed);
+        const [ox, oy] = tileXY(tile); const r = srand(seed * 3 + 1);
+        // grass blades: short vertical 1-2px strokes in lighter/darker greens
+        for (let k = 0; k < 90; k++) { const x = ox + Math.floor(r() * 31), y = oy + Math.floor(r() * 29);
+          actx.fillStyle = r() < 0.5 ? "#93b364" : "#4f6d2c"; actx.fillRect(x, y, 1, 2 + Math.floor(r() * 2)); }
+        // mossy dark patches, dry worn patches, a couple of tiny pebbles
+        actx.fillStyle = "#5d7a38"; for (let k = 0; k < 6; k++) actx.fillRect(ox + Math.floor(r() * 26), oy + Math.floor(r() * 26), 5, 4);
+        actx.fillStyle = dryCol; for (let k = 0; k < dryN; k++) actx.fillRect(ox + Math.floor(r() * 27), oy + Math.floor(r() * 27), 4, 3);
+        actx.fillStyle = "#a9a294"; for (let k = 0; k < 3; k++) actx.fillRect(ox + Math.floor(r() * 28), oy + Math.floor(r() * 28), 3, 2);
+      }
+      grassTopTile(TI.grassTop,  "#74924a", [["#647e3c",100,3],["#86a45c",70,3],["#556f33",45,2]], 11, "#8a7a44", 5);
+      grassTopTile(TI.grassTop2, "#6d8a44", [["#5c743a",105,3],["#7f9c54",65,3],["#4f662e",50,2]], 13, "#7d6c3c", 8);
+      grassTopTile(TI.grassTop3, "#7c9850", [["#6b8443",95,3],["#8ca862",60,3],["#5d7439",42,2]], 15, "#96854c", 12);
       // dirt
       fillTile(TI.dirt, "#8a5f3c", [["#755031",80,3],["#9c7147",70,3],["#654628",30,2]], 22);
       // dirt clumps & pebbles
@@ -379,17 +387,36 @@
         // thin root hairs + a darker loam band for depth
         actx.fillStyle="#6d4c2c"; for(let k=0;k<7;k++){ const rx=ox+Math.floor(r()*29); actx.fillRect(rx, oy+Math.floor(r()*22), 1, 4+Math.floor(r()*5)); }
         actx.fillStyle="rgba(60,40,20,.35)"; actx.fillRect(ox, oy+24, TILE, 3); }
+      // dirt variant: stonier, greyer soil — mesher swaps it in per block
+      fillTile(TI.dirt2, "#84603d", [["#6f4e2e",85,3],["#96754c",65,3],["#5f4126",34,2]], 25);
+      { const [ox,oy]=tileXY(TI.dirt2); const r=srand(26);
+        actx.fillStyle="#54401f"; for(let k=0;k<8;k++) actx.fillRect(ox+Math.floor(r()*27), oy+Math.floor(r()*27), 4, 3);
+        actx.fillStyle="#8d8578"; for(let k=0;k<9;k++) actx.fillRect(ox+Math.floor(r()*28), oy+Math.floor(r()*28), 3, 2);
+        actx.fillStyle="#7a7264"; for(let k=0;k<7;k++) actx.fillRect(ox+Math.floor(r()*29), oy+Math.floor(r()*29), 2, 2);
+        actx.fillStyle="#c2b096"; for(let k=0;k<4;k++) actx.fillRect(ox+Math.floor(r()*29), oy+Math.floor(r()*29), 2, 1);
+        actx.fillStyle="#634628"; for(let k=0;k<5;k++){ const rx=ox+Math.floor(r()*29); actx.fillRect(rx, oy+Math.floor(r()*22), 1, 4+Math.floor(r()*5)); } }
       // grass side = dirt with green top strip + drips
       const [gx, gy] = tileXY(TI.grassSide);
       actx.drawImage(atlasCanvas, gx, gy, 0, 0); // noop keep
       actx.fillStyle = "#8a5f3c"; actx.fillRect(gx, gy, TILE, TILE);
       { const r = srand(23); actx.fillStyle = "#755031"; for (let k=0;k<70;k++) actx.fillRect(gx+Math.floor(r()*30), gy+Math.floor(r()*30), 3, 3);
-        actx.fillStyle = "#6fae3f"; actx.fillRect(gx, gy, TILE, 8);
-        actx.fillStyle = "#5d9a33"; for (let x=0;x<TILE;x+=4) actx.fillRect(gx+x, gy+8, 3, 2+Math.floor(r()*5));
+        actx.fillStyle = "#74924a"; actx.fillRect(gx, gy, TILE, 8);
+        actx.fillStyle = "#647e3c"; for (let x=0;x<TILE;x+=4) actx.fillRect(gx+x, gy+8, 3, 2+Math.floor(r()*5));
         actx.fillStyle = "#a08b74"; for (let k=0;k<8;k++) actx.fillRect(gx+Math.floor(r()*28), gy+11+Math.floor(r()*19), 3, 2); }
+      // grass side variant: same construction, different seed and wear
+      { const [ox,oy]=tileXY(TI.grassSide2); const r=srand(43);
+        actx.fillStyle="#84603d"; actx.fillRect(ox,oy,TILE,TILE);
+        actx.fillStyle="#6f4e2e"; for(let k=0;k<70;k++) actx.fillRect(ox+Math.floor(r()*30), oy+Math.floor(r()*30), 3, 3);
+        actx.fillStyle="#6d8a44"; actx.fillRect(ox, oy, TILE, 8);
+        actx.fillStyle="#5c743a"; for(let x=0;x<TILE;x+=4) actx.fillRect(ox+x, oy+8, 3, 2+Math.floor(r()*5));
+        actx.fillStyle="#8d8578"; for(let k=0;k<7;k++) actx.fillRect(ox+Math.floor(r()*28), oy+11+Math.floor(r()*19), 3, 2);
+        actx.fillStyle="rgba(60,40,20,.3)"; actx.fillRect(ox, oy+25, TILE, 3); }
       fillTile(TI.stone, "#7d7d7d", [["#6c6c6c",70,3],["#8e8e8e",60,3],["#5f5f5f",26,2]], 33);
-      // stone: thin crack lines
-      { const [ox,oy]=tileXY(TI.stone); actx.fillStyle="#545454";
+      // stone: sedimentary strata bands, then thin crack lines
+      { const [ox,oy]=tileXY(TI.stone);
+        actx.fillStyle="rgba(0,0,0,.10)"; actx.fillRect(ox, oy+9, TILE, 2); actx.fillRect(ox, oy+21, TILE, 2);
+        actx.fillStyle="rgba(255,255,255,.06)"; actx.fillRect(ox, oy+15, TILE, 1); actx.fillRect(ox, oy+27, TILE, 1);
+        actx.fillStyle="#545454";
         const cracks=[[5,3,1,4,-1,3,2,5,1,4],[20,8,-1,5,2,4,1,6],[12,20,2,4,-2,3,1,5]];
         for (const [sx,sy,...steps] of cracks) { let x=sx, y=sy; actx.fillRect(ox+x, oy+y, 1, 1);
           for (let k=0;k<steps.length;k+=2) { const dx=steps[k], dy=steps[k+1];
@@ -400,6 +427,21 @@
         const r2=srand(36); actx.fillStyle="rgba(255,255,255,.13)";
         for(let k=0;k<5;k++) actx.fillRect(ox+Math.floor(r2()*24), oy+Math.floor(r2()*24), 6, 3);
         actx.fillStyle="rgba(0,0,0,.16)"; for(let k=0;k<6;k++) actx.fillRect(ox+Math.floor(r2()*28), oy+Math.floor(r2()*28), 3, 2); }
+      // stone variant: different strata offsets and crack set
+      fillTile(TI.stone2, "#747474", [["#636363",75,3],["#858585",55,3],["#565656",30,2]], 34);
+      { const [ox,oy]=tileXY(TI.stone2);
+        actx.fillStyle="rgba(0,0,0,.10)"; actx.fillRect(ox, oy+6, TILE, 2); actx.fillRect(ox, oy+18, TILE, 2); actx.fillRect(ox, oy+28, TILE, 1);
+        actx.fillStyle="rgba(255,255,255,.06)"; actx.fillRect(ox, oy+12, TILE, 1); actx.fillRect(ox, oy+24, TILE, 1);
+        actx.fillStyle="#4e4e4e";
+        const cracks=[[3,14,2,3,1,5,-1,4],[24,4,-2,4,1,6,2,3],[14,24,1,4,-2,3,1,4]];
+        for (const [sx,sy,...steps] of cracks) { let x=sx, y=sy; actx.fillRect(ox+x, oy+y, 1, 1);
+          for (let k=0;k<steps.length;k+=2) { const dx=steps[k], dy=steps[k+1];
+            const n=Math.max(Math.abs(dx),Math.abs(dy));
+            for (let s2=1;s2<=n;s2++) actx.fillRect(ox+Math.round(x+dx*s2/n), oy+Math.round(y+dy*s2/n), 1, 1);
+            x+=dx; y+=dy; } }
+        const r2=srand(37); actx.fillStyle="rgba(255,255,255,.11)";
+        for(let k=0;k<4;k++) actx.fillRect(ox+Math.floor(r2()*24), oy+Math.floor(r2()*24), 6, 3);
+        actx.fillStyle="rgba(0,0,0,.15)"; for(let k=0;k<7;k++) actx.fillRect(ox+Math.floor(r2()*28), oy+Math.floor(r2()*28), 3, 2); }
       // cobblestone: chunky cells
       { const [ox,oy]=tileXY(TI.cobble); const r=srand(44); actx.fillStyle="#5a5a5a"; actx.fillRect(ox,oy,TILE,TILE);
         for (let cy=0;cy<4;cy++) for (let cx=0;cx<4;cx++){ const g=110+Math.floor(r()*40);
@@ -429,8 +471,9 @@
         actx.strokeStyle="#8a7440"; actx.lineWidth=2;
         [13,9,5].forEach(rad=>{ actx.beginPath(); actx.arc(ox+16,oy+16,rad,0,7); actx.stroke(); });
         actx.fillStyle="#66512e"; actx.fillRect(ox,oy,TILE,2); actx.fillRect(ox,oy+30,TILE,2); actx.fillRect(ox,oy,2,TILE); actx.fillRect(ox+30,oy,2,TILE); }
-      fillTile(TI.leaves, "#4c7d2b", [["#3d6623",110,3],["#5f9c38",80,3],["#2f521c",50,2],["#24471a",48,3],["#1d3a14",22,2]], 77);
-      fillTile(TI.sand, "#ddd29b", [["#cfc088",85,2],["#ece0b2",75,2],["#bfb078",42,2],["#a8945e",24,2],["#f6eed2",28,1]], 88);
+      fillTile(TI.leaves, "#5a6b3a", [["#4c5c30",110,3],["#687a46",80,3],["#3f4e28",50,2],["#35431f",48,3],["#2c3a1a",22,2]], 77);
+      fillTile(TI.leaves2, "#626f3e", [["#525f33",105,3],["#707f4a",75,3],["#46552c",55,2],["#3a4823",40,3],["#303d1c",20,2]], 78);
+      fillTile(TI.sand, "#d6c89e", [["#c6b489",85,2],["#e6dcba",70,2],["#b3a276",42,2],["#9c8a5e",24,2],["#f2ead0",24,1]], 88);
       // glass: mostly transparent, border + diagonal shine
       { const [ox,oy]=tileXY(TI.glass); actx.clearRect(ox,oy,TILE,TILE);
         actx.fillStyle="rgba(210,235,240,.16)"; actx.fillRect(ox,oy,TILE,TILE);
@@ -457,8 +500,8 @@
       // grass tuft (transparent bg, blades rising from the bottom edge)
       { const [ox,oy]=tileXY(TI.tuft); actx.clearRect(ox,oy,TILE,TILE);
         const blades=[[3,17],[7,24],[11,15],[14,27],[18,19],[21,25],[25,16],[28,22]];
-        for (const [bx,bh] of blades) { actx.fillStyle="#4c8229"; actx.fillRect(ox+bx, oy+TILE-bh, 2, bh);
-          actx.fillStyle="#83c153"; actx.fillRect(ox+bx, oy+TILE-bh, 1, Math.max(2, bh-4)); } }
+        for (const [bx,bh] of blades) { actx.fillStyle="#55702f"; actx.fillRect(ox+bx, oy+TILE-bh, 2, bh);
+          actx.fillStyle="#7f9c54"; actx.fillRect(ox+bx, oy+TILE-bh, 1, Math.max(2, bh-4)); } }
       // mushroom stem / cap
       fillTile(TI.mushStem, "#e8e0cc", [["#d5c9ac",50,3],["#f4eedd",40,2]], 121);
       { const [ox,oy]=tileXY(TI.mushCap); actx.fillStyle="#c22f22"; actx.fillRect(ox,oy,TILE,TILE);
@@ -505,6 +548,32 @@
         actx.fillStyle="#b8524f"; actx.fillRect(ox+5,oy+5,15,15); actx.fillRect(ox+3,oy+8,19,10);
         actx.fillStyle="#96403e"; actx.fillRect(ox+6,oy+7,5,5);
         actx.fillStyle="#f2ead8"; actx.fillRect(ox+18,oy+18,8,4); actx.fillRect(ox+23,oy+15,4,4); actx.fillRect(ox+23,oy+21,4,4); }
+      // weathering pass: per-pixel grain + soft low-frequency mottling + a touch of
+      // desaturation over the terrain tiles, so no tile reads as a flat cartoon fill
+      function grainTile(i, seed, amt, blotch, desat) {
+        const [ox, oy] = tileXY(i);
+        const img = actx.getImageData(ox, oy, TILE, TILE), d = img.data, r = srand(seed);
+        const grid = []; for (let k = 0; k < 25; k++) grid.push(r() * 2 - 1);
+        const nr = []; for (let k = 0; k < TILE * TILE; k++) nr.push(r() * 2 - 1);
+        for (let y = 0; y < TILE; y++) for (let x = 0; x < TILE; x++) {
+          const gx = x / (TILE - 1) * 4, gy = y / (TILE - 1) * 4;
+          const ix = Math.min(3, Math.floor(gx)), iy = Math.min(3, Math.floor(gy)), fx = gx - ix, fy = gy - iy;
+          const v = (grid[iy * 5 + ix] * (1 - fx) + grid[iy * 5 + ix + 1] * fx) * (1 - fy)
+                  + (grid[(iy + 1) * 5 + ix] * (1 - fx) + grid[(iy + 1) * 5 + ix + 1] * fx) * fy;
+          const p = (y * TILE + x) * 4; if (d[p + 3] === 0) continue;
+          const f = 1 + v * blotch + nr[y * TILE + x] * amt;
+          let R = d[p] * f, G = d[p + 1] * f, Bl = d[p + 2] * f;
+          if (desat) { const lum = R * 0.35 + G * 0.5 + Bl * 0.15;
+            R += (lum - R) * desat; G += (lum - G) * desat; Bl += (lum - Bl) * desat; }
+          d[p] = R; d[p + 1] = G; d[p + 2] = Bl;
+        }
+        actx.putImageData(img, ox, oy);
+      }
+      [TI.grassTop, TI.grassTop2, TI.grassTop3].forEach((ti, k) => grainTile(ti, 900 + k * 7, 0.09, 0.15, 0.16));
+      [TI.grassSide, TI.grassSide2, TI.dirt, TI.dirt2].forEach((ti, k) => grainTile(ti, 940 + k * 7, 0.10, 0.14, 0.08));
+      [TI.stone, TI.stone2, TI.cobble, TI.bedrock].forEach((ti, k) => grainTile(ti, 980 + k * 7, 0.09, 0.12, 0.05));
+      [TI.leaves, TI.leaves2].forEach((ti, k) => grainTile(ti, 1020 + k * 7, 0.11, 0.16, 0.18));
+      [TI.planks, TI.logSide, TI.logTop, TI.sand, TI.brick, TI.mushStem, TI.mushCap].forEach((ti, k) => grainTile(ti, 1060 + k * 7, 0.08, 0.10, 0.05));
       // baked bevel on every solid block tile: light rim top/left, shade bottom/right,
       // so each block reads as slightly raised without any shader or extra geometry
       function bevel(i) { const [ox, oy] = tileXY(i);
@@ -513,8 +582,9 @@
         actx.fillStyle = "rgba(0,0,0,.17)"; actx.fillRect(ox, oy + TILE - 2, TILE, 2); actx.fillRect(ox + TILE - 2, oy, 2, TILE);
         actx.fillStyle = "rgba(0,0,0,.07)"; actx.fillRect(ox, oy + TILE - 3, TILE, 1); actx.fillRect(ox + TILE - 3, oy, 1, TILE);
       }
-      [TI.grassTop, TI.grassSide, TI.dirt, TI.stone, TI.cobble, TI.planks, TI.logSide, TI.logTop,
-       TI.leaves, TI.sand, TI.brick, TI.bedrock, TI.mushStem, TI.mushCap].forEach(bevel);
+      [TI.grassTop, TI.grassTop2, TI.grassTop3, TI.grassSide, TI.grassSide2, TI.dirt, TI.dirt2,
+       TI.stone, TI.stone2, TI.cobble, TI.planks, TI.logSide, TI.logTop,
+       TI.leaves, TI.leaves2, TI.sand, TI.brick, TI.bedrock, TI.mushStem, TI.mushCap].forEach(bevel);
     }
     drawAtlas();
     const atlasURL = atlasCanvas.toDataURL();
@@ -893,7 +963,7 @@
       { d: [0, 0, -1], t: 2, b: 0.8, c: [[1, 0, 0], [0, 0, 0], [1, 1, 0], [0, 1, 0]] },  // back (north)
       { d: [0, 0, 1],  t: 2, b: 0.8, c: [[0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]] },  // front (south)
     ];
-    const AO_F = [1, 0.78, 0.6, 0.45]; // vertex ambient-occlusion factor per occlusion level 0..3
+    const AO_F = [1, 0.74, 0.52, 0.36]; // vertex ambient-occlusion factor per occlusion level 0..3 (deepened in v1.3 for stronger depth)
     function buildChunkMesh(cx, cz) {
       const c = chunks.get(ckey(cx, cz)); if (!c) return;
       const pos = [], norm = [], uv = [], idxA = [], col = [];
@@ -915,6 +985,9 @@
       for (let y = 0; y < WH; y++) for (let lz = 0; lz < CH; lz++) for (let lx = 0; lx < CH; lx++) {
         const id = c.data[(y * CH + lz) * CH + lx]; if (id === B.AIR) continue;
         const wx = baseX + lx, wz = baseZ + lz, def = BLOCK_DEF[id];
+        // slight per-block brightness jitter, baked into the vertex colours, so
+        // large flat areas break up instead of reading as one uniform sheet
+        const bjit = 0.93 + hash2(wx * 3 + y * 17, wz * 3 - y * 11) * 0.13;
         if (def.cross) { // flower: petal colour picked deterministically from position
           const hv = hash2(wx * 7 + 3, wz * 7 + 11);
           crossQuad(wx, y, wz, hv < 0.34 ? TI.flower : hv < 0.67 ? TI.flowerY : TI.flowerW, 1, 0.15);
@@ -932,8 +1005,18 @@
           else if (nb === B.WATER && id !== B.WATER && f.d[1] !== -1) { /* draw face against water */ }
           const arr = id === B.WATER ? W : (def.transparent ? T : A);
           const ilist = id === B.WATER ? widx : (def.transparent ? tidx : idxA);
+          // texture variants, chosen deterministically per position: grass tops
+          // cycle through three turf tiles; dirt / stone / leaves / grass sides
+          // swap to a worn second tile on a share of blocks
+          let tileI = def.tiles[f.t];
+          if (id === B.GRASS && f.t === 0) { const hv = hash2(wx * 5 + 31, wz * 5 + 7);
+            tileI = hv < 0.55 ? TI.grassTop : hv < 0.82 ? TI.grassTop2 : TI.grassTop3; }
+          else if (tileI === TI.grassSide) { if (hash2(wx * 11 + 3, wz * 11 + 19) < 0.4) tileI = TI.grassSide2; }
+          else if (tileI === TI.dirt) { if (hash2(wx * 9 + y * 3, wz * 9 - y) < 0.38) tileI = TI.dirt2; }
+          else if (tileI === TI.stone) { if (hash2(wx * 7 - y * 2, wz * 7 + y) < 0.42) tileI = TI.stone2; }
+          else if (tileI === TI.leaves) { if (hash2(wx * 13 + y, wz * 13 - y) < 0.45) tileI = TI.leaves2; }
           // water faces map the full 0..1 of the dedicated water texture (scrolls in the loop)
-          const [u0, v0, u1, v1] = id === B.WATER ? [0, 0, 1, 1] : tileUV(def.tiles[f.t]);
+          const [u0, v0, u1, v1] = id === B.WATER ? [0, 0, 1, 1] : tileUV(tileI);
           const s = arr.p.length / 3, shrink = id === B.WATER && f.t === 0 ? 0.12 : 0;
           for (const cc of f.c) arr.p.push(wx + cc[0], y + cc[1] - shrink, wz + cc[2]);
           for (let k = 0; k < 4; k++) arr.n.push(f.d[0], f.d[1], f.d[2]);
@@ -948,7 +1031,7 @@
               const s1o = isOpaque(getBlock(q1[0], q1[1], q1[2])), s2o = isOpaque(getBlock(q2[0], q2[1], q2[2]));
               const coo = isOpaque(getBlock(qc[0], qc[1], qc[2]));
               const occ = (s1o && s2o) ? 3 : (s1o ? 1 : 0) + (s2o ? 1 : 0) + (coo ? 1 : 0);
-              const br = f.b * AO_F[occ];
+              const br = f.b * AO_F[occ] * bjit;
               arr.col.push(br, br, br);
             }
           }
@@ -1260,8 +1343,8 @@
     const zombies = [];
     function zombieTexture() {
       const c = document.createElement("canvas"); c.width = 32; c.height = 32; const g = c.getContext("2d");
-      g.fillStyle = "#4a7c3a"; g.fillRect(0, 0, 32, 32);
-      const r = srand(777); g.fillStyle = "#3c662e"; for (let k = 0; k < 40; k++) g.fillRect(Math.floor(r() * 29), Math.floor(r() * 29), 3, 3);
+      g.fillStyle = "#5b7040"; g.fillRect(0, 0, 32, 32);
+      const r = srand(777); g.fillStyle = "#4a5a33"; for (let k = 0; k < 40; k++) g.fillRect(Math.floor(r() * 29), Math.floor(r() * 29), 3, 3);
       g.fillStyle = "#101010"; g.fillRect(7, 13, 5, 4); g.fillRect(20, 13, 5, 4); // eyes
       g.fillStyle = "#2c2418"; g.fillRect(11, 24, 10, 3); // mouth
       const tx = new THREE.CanvasTexture(c); tx.magFilter = THREE.NearestFilter; return tx;
@@ -1269,7 +1352,7 @@
     const zHeadTex = zombieTexture();
     function makeZombie(x, z) {
       const g = new THREE.Group();
-      const skin = new THREE.MeshLambertMaterial({ color: 0x4a7c3a });
+      const skin = new THREE.MeshLambertMaterial({ color: 0x5b7040 });
       const shirt = new THREE.MeshLambertMaterial({ color: 0x2e6f6a });
       const pants = new THREE.MeshLambertMaterial({ color: 0x3a3f8c });
       const head = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.55), new THREE.MeshLambertMaterial({ map: zHeadTex }));
@@ -1352,6 +1435,54 @@
       for (let y = Math.min(WH - 1, fromY); y >= 0; y--) if (isSolid(getBlock(bx, y, bz))) return y + 1;
       return 0;
     }
+    // getBlock() reads AIR outside generated chunks, so a mob placed beyond the
+    // loaded area used to get ground y=0 and end up buried under the terrain —
+    // one reason dinosaurs were never seen. Placement now generates the chunk
+    // data for its spot first, so ground scans are always real.
+    function ensureChunkData(x, z) {
+      const cx = Math.floor(x / CH), cz = Math.floor(z / CH), k = ckey(cx, cz);
+      if (!chunks.has(k)) chunks.set(k, { data: genChunk(cx, cz), mesh: null, tmesh: null, wmesh: null, dirty: true });
+    }
+    // a random dry-grass spot in a ring around (cx, cz), or null
+    function grassSpot(cx, cz, minD, maxD) {
+      for (let tries = 0; tries < 48; tries++) {
+        const a = Math.random() * Math.PI * 2, d = minD + Math.random() * (maxD - minD);
+        const x = Math.floor(cx + Math.cos(a) * d), z = Math.floor(cz + Math.sin(a) * d);
+        ensureChunkData(x, z);
+        const h = heightAt(x, z);
+        if (h > SEA + 1 && getBlock(x, h, z) === B.GRASS) return { x: x + 0.5, z: z + 0.5 };
+      }
+      return null;
+    }
+    // Guaranteed life around the world spawn, placed deliberately — not left to
+    // ambient spawn luck: a starter herd of six animals 8–18 blocks out (the
+    // first three in the view toward the mushroom landmark) and one bronto +
+    // one T-Rex 25–40 blocks out, so a short walk in any direction meets one.
+    // Idempotent: only tops up what is missing, so it can run on every Play.
+    function seedLife() {
+      const sp = worldSpawn(), sx = sp.sx + 0.5, sz = sp.sz + 0.5;
+      let near = 0;
+      for (const a of animals) if (Math.hypot(a.g.position.x - sx, a.g.position.z - sz) < 26) near++;
+      const kinds = ["pig", "cow", "sheep"];
+      const fwd = Math.atan2(SHROOM.x + 0.5 - sx, SHROOM.z + 0.5 - sz); // bearing convention: x=sin, z=cos
+      let guard = 0;
+      while (near < 6 && guard++ < 8) {
+        let s = null;
+        if (near < 3) { // first three in front of the player, toward the landmark
+          for (let tries = 0; tries < 48 && !s; tries++) {
+            const a = fwd + (Math.random() - 0.5) * 1.5, d = 9 + Math.random() * 8;
+            const x = Math.floor(sx + Math.sin(a) * d), z = Math.floor(sz + Math.cos(a) * d);
+            ensureChunkData(x, z);
+            const h = heightAt(x, z);
+            if (h > SEA + 1 && getBlock(x, h, z) === B.GRASS) s = { x: x + 0.5, z: z + 0.5 };
+          }
+        } else s = grassSpot(sx, sz, 8, 18);
+        if (!s) break;
+        makeAnimal(kinds[near % 3], s.x, s.z); near++;
+      }
+      if (!dinos.some(d => d.species === "bronto")) { const s = grassSpot(sx, sz, 25, 40) || grassSpot(sx, sz, 18, 46); if (s) makeDino("bronto", s.x, s.z); }
+      if (!dinos.some(d => d.species === "trex")) { const s = grassSpot(sx, sz, 25, 40) || grassSpot(sx, sz, 18, 46); if (s) makeDino("trex", s.x, s.z); }
+    }
     // walk a mob toward (tx, tz); steps up 1 block, blocked by taller walls; returns true if it moved
     function mobWalk(m, tx, tz, speed, dt, avoidWater) {
       const p = m.g.position;
@@ -1423,7 +1554,7 @@
       let head = null, headBaseY = 0;
       const lam = (color, map) => new THREE.MeshLambertMaterial(map ? { map } : { color });
       if (species === "pig") {
-        const skin = lam(0xe89bb0), dark = lam(0xd97f9c), legM = lam(0xdd8aa2);
+        const skin = lam(0xdb9eb2), dark = lam(0xc9859b), legM = lam(0xd194a6);
         const body = new THREE.Mesh(AGEO.pigBody, skin); body.position.y = 0.79; g.add(body);
         head = new THREE.Group(); head.position.set(0, 0.84, 0.6);
         const hm = new THREE.Mesh(AGEO.pigHead, skin); head.add(hm);
@@ -1472,13 +1603,18 @@
       animalTimer -= dt;
       if (animalTimer <= 0) {
         animalTimer = 2.5;
-        if (!isNight && animals.length < 8 && gameState === "playing") {
+        if (!isNight && gameState === "playing") {
+          // keep life visibly nearby: fewer than 4 animals within 48 blocks of
+          // the player → top up close by (12–24 blocks out, on grass) every tick
+          let near = 0;
+          for (const a of animals) if (Math.hypot(a.g.position.x - player.pos.x, a.g.position.z - player.pos.z) < 48) near++;
           const kinds = ["pig", "cow", "sheep"];
-          for (let tries = 0; tries < 10; tries++) {
-            const a = Math.random() * Math.PI * 2, d = 12 + Math.random() * 16;
-            const x = player.pos.x + Math.cos(a) * d, z = player.pos.z + Math.sin(a) * d;
-            const top = columnTop(x, z);
-            if (top && top.id === B.GRASS) { makeAnimal(kinds[Math.floor(Math.random() * 3)], x, z); break; }
+          if (near < 4 && animals.length < 10) {
+            const s = grassSpot(player.pos.x, player.pos.z, 12, 24);
+            if (s) makeAnimal(kinds[Math.floor(Math.random() * 3)], s.x, s.z);
+          } else if (animals.length < 8) {
+            const s = grassSpot(player.pos.x, player.pos.z, 12, 28);
+            if (s) makeAnimal(kinds[Math.floor(Math.random() * 3)], s.x, s.z);
           }
         }
       }
@@ -1611,18 +1747,14 @@
     function updateDinos(dt) {
       dinoTimer -= dt;
       if (dinoTimer <= 0) {
-        dinoTimer = 7;
-        if (dinos.length < 3 && gameState === "playing") {
-          const sp = worldSpawn();
-          const moved = Math.hypot(player.pos.x - (sp.sx + 0.5), player.pos.z - (sp.sz + 0.5));
-          if (playTime > 60 || moved > 30) { // never ambush a fresh spawn
-            for (let tries = 0; tries < 12; tries++) {
-              const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 30;
-              const x = player.pos.x + Math.cos(a) * d, z = player.pos.z + Math.sin(a) * d;
-              if (Math.hypot(x - (sp.sx + 0.5), z - (sp.sz + 0.5)) < 30) continue;
-              if (heightAt(Math.floor(x), Math.floor(z)) > SEA) { makeDino(Math.random() < 0.55 ? "bronto" : "trex", x, z); break; }
-            }
-          }
+        dinoTimer = 5;
+        if (dinos.length < 2 && gameState === "playing") {
+          // keep two dinosaurs in the world at all times: a missing one is
+          // replaced within seconds, 30–45 blocks from the player on grass —
+          // no time/distance gating, so they are always there to be found
+          const missing = dinos.some(d => d.species === "bronto") ? "trex" : "bronto";
+          const s = grassSpot(player.pos.x, player.pos.z, 30, 45);
+          if (s) makeDino(missing, s.x, s.z);
         }
       }
       for (let i = dinos.length - 1; i >= 0; i--) { const d = dinos[i]; d.t += dt; d.biteCd -= dt;
@@ -1929,6 +2061,7 @@
       mining = null; mineHeld = false; crackMesh.visible = false;
     }
     function startPlaying() {
+      seedLife(); // guaranteed herd + dinosaur pair around spawn (tops up what's missing)
       setState("playing");
       if (!isTouch) renderer.domElement.requestPointerLock();
     }
