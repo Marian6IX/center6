@@ -10,7 +10,7 @@
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0b0e14; }
       body {
-        font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+        font-family: "Trebuchet MS", "Segoe UI", Verdana, "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
         color: #f3e9d2;
         user-select: none; -webkit-user-select: none;
         touch-action: none;
@@ -244,6 +244,7 @@
       <div class="langrow">
         <button class="langbtn" id="lang-ro">RO</button>
         <button class="langbtn" id="lang-en">EN</button>
+        <button class="langbtn" id="lang-zh">繁體</button>
       </div>
       <div class="credit">Created by 6IX · © 2026 6IX</div>
     </div>
@@ -321,6 +322,24 @@
           stick:"Stick", apple:"Apple", bread:"Bread", wpick:"Wooden Pickaxe", spick:"Stone Pickaxe",
           waxe:"Wooden Axe", saxe:"Stone Axe", wsword:"Wooden Sword", ssword:"Stone Sword",
           porkchop:"Porkchop", beef:"Beef", mutton:"Mutton", dinomeat:"Dino Meat" }
+      },
+      zh: {
+        tagline: "你的世界。逐塊築起。", play: "開始遊戲", newWorld: "新世界",
+        confirmNew: "已儲存的世界將被永久刪除。確定要建立新世界嗎？",
+        yesNew: "是的，建立新世界", cancel: "取消", pause: "暫停", resume: "繼續",
+        save: "儲存", toMenu: "回主選單", youDied: "你死了！", respawn: "重生",
+        crafting: "合成", inventory: "物品欄", close: "關閉",
+        craftHint: "輕觸物品即可移動它。按滑鼠右鍵 = 只放置一個。",
+        jump: "跳躍", mine: "挖掘", place: "放置", saved: "世界已儲存", worldLoaded: "世界已載入",
+        newWorldMade: "已建立新世界", diedFall: "你從高處墜落了。", diedZombie: "你被殭屍抓到了。",
+        diedStarve: "你餓死了。", diedGeneric: "你死了。", eatFirst: "手持食物並按「放置」／按滑鼠右鍵進食。",
+        full: "你已經吃飽了。", needPick: "",
+        items: { grass:"草方塊", dirt:"泥土", stone:"石頭", cobble:"鵝卵石", planks:"橡木木板",
+          log:"橡木原木", leaves:"橡木樹葉", sand:"沙子", glass:"玻璃", brick:"磚塊", bedrock:"基岩",
+          water:"水", flower:"花", mushstem:"蘑菇莖", mushcap:"蘑菇菌蓋",
+          stick:"木棒", apple:"蘋果", bread:"麵包", wpick:"木鎬", spick:"石鎬",
+          waxe:"木斧", saxe:"石斧", wsword:"木劍", ssword:"石劍",
+          porkchop:"豬排", beef:"牛肉", mutton:"羊肉", dinomeat:"恐龍肉" }
       }
     };
     let lang = localStorage.getItem("sixblocks_lang") || "ro";
@@ -328,10 +347,11 @@
     const t = k => (STR[lang] && STR[lang][k]) || STR.ro[k] || k;
     const itemName = key => (STR[lang].items[key] || key);
     function applyLang() {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
       document.getElementById("lang-ro").classList.toggle("on", lang === "ro");
       document.getElementById("lang-en").classList.toggle("on", lang === "en");
+      document.getElementById("lang-zh").classList.toggle("on", lang === "zh");
       renderHotbar(); renderBars();
     }
     function setLang(l) { lang = l; localStorage.setItem("sixblocks_lang", l); applyLang(); }
@@ -2067,6 +2087,7 @@
     }
     document.getElementById("lang-ro").addEventListener("click", () => setLang("ro"));
     document.getElementById("lang-en").addEventListener("click", () => setLang("en"));
+    document.getElementById("lang-zh").addEventListener("click", () => setLang("zh"));
     document.getElementById("m-play").addEventListener("click", () => { startPlaying(); });
     document.getElementById("m-new").addEventListener("click", () => setState("confirm"));
     document.getElementById("c-no").addEventListener("click", () => setState("menu"));
