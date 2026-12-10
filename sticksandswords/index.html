@@ -107,7 +107,7 @@ body.is-portrait #rotateOverlay{display:flex}
   <div class="hint" id="rotHint">↻ Landscape · Ecran lat</div>
 </div>
 <div class="wrap" id="menu">
-  <div class="row menuHead" style="align-items:start"><div style="flex:1 1 180px;min-width:0"><h1>STICKS <span class="gold">AND SWORDS</span></h1><p class="sub" id="menuSub">10 luptători. 3 minute de loot. Un singur învingător.</p></div><span class="wide-badge noflex" id="wideBadge">▭ Doar widescreen</span><div class="lang-toggle noflex" role="group" aria-label="Language / Limbă"><button id="langRo" type="button" class="on">RO</button><button id="langEn" type="button">EN</button></div></div>
+  <div class="row menuHead" style="align-items:start"><div style="flex:1 1 180px;min-width:0"><h1>STICKS <span class="gold">AND SWORDS</span></h1><p class="sub" id="menuSub">10 luptători. 3 minute de loot. Un singur învingător.</p></div><span class="wide-badge noflex" id="wideBadge">▭ Doar widescreen</span><div class="lang-toggle noflex" role="group" aria-label="Language / Limbă"><button id="langRo" type="button" class="on">RO</button><button id="langEn" type="button">EN</button><button id="langZh" type="button">繁體</button></div></div>
   <div class="card">
     <div class="row">
       <div><label><b id="nameLabel">Numele tău</b></label><input id="pname" maxlength="14" placeholder="Ex: 6IX" value="Jucător"/></div>
@@ -201,17 +201,18 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* ---------- PERSISTENCE / SHOP ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tokens=LS.get("sa_tokens",0), owned=LS.get("sa_owned",[]), equipped=LS.get("sa_equipped",[]), mySkin=LS.get("sa_skin","none");
-/* ---------- LANGUAGE (RO default / EN) ---------- */
-let lang=LS.get("sa_lang","ro");if(lang!=="en")lang="ro";
+/* ---------- LANGUAGE (RO default / EN / 繁體中文) ---------- */
+let lang=LS.get("sa_lang","ro");if(lang!=="en"&&lang!=="zh")lang="ro";
 function EN(){return lang==="en"}
-function L(ro,en){return EN()?en:ro}
-function cName(c){return EN()&&c.en?c.en.name:c.name}
-function cDesc(c){return EN()&&c.en?c.en.desc:c.desc}
-function skName(c,w){return EN()&&c.en?(w===1?c.en.s1:c.en.s2):(w===1?c.s1.n:c.s2.n)}
-function itName(it){return EN()&&it.en?it.en.name:it.name}
-function itDesc(it){return EN()&&it.en?it.en.desc:it.desc}
-function wtName(t){return EN()?["Wood","Iron","Steel","Gold"][t]:WT[t].n}
-function atName(t){return EN()?["Leather","Iron","Steel","Gold"][t]:AT[t].n}
+function ZH(){return lang==="zh"}
+function L(ro,en,zh){if(ZH())return zh!==undefined?zh:en;return EN()?en:ro}
+function cName(c){return ZH()&&c.zh?c.zh.name:EN()&&c.en?c.en.name:c.name}
+function cDesc(c){return ZH()&&c.zh?c.zh.desc:EN()&&c.en?c.en.desc:c.desc}
+function skName(c,w){return ZH()&&c.zh?(w===1?c.zh.s1:c.zh.s2):EN()&&c.en?(w===1?c.en.s1:c.en.s2):(w===1?c.s1.n:c.s2.n)}
+function itName(it){return ZH()&&it.zh?it.zh.name:EN()&&it.en?it.en.name:it.name}
+function itDesc(it){return ZH()&&it.zh?it.zh.desc:EN()&&it.en?it.en.desc:it.desc}
+function wtName(t){return ZH()?["木","鐵","鋼","金"][t]:EN()?["Wood","Iron","Steel","Gold"][t]:WT[t].n}
+function atName(t){return ZH()?["皮革","鐵","鋼","金"][t]:EN()?["Leather","Iron","Steel","Gold"][t]:AT[t].n}
 const SKINS=[
  {id:"crown",name:"Coroană regală",price:100,desc:"O coroană de aur pe cap.",en:{name:"Royal Crown",desc:"A gold crown on your head."}},
  {id:"horns",name:"Coarne de demon",price:150,desc:"Coarne roșii, stil iad.",en:{name:"Demon Horns",desc:"Red horns, hell style."}},
@@ -229,19 +230,23 @@ const BONUSES=[
  {id:"charm",name:"Farmec de mană",price:150,desc:"+15% regenerare mană",fx:{mpRegen:1.15},en:{name:"Mana Charm",desc:"+15% mana regeneration"}},
  {id:"shield",name:"Scut mic",price:250,desc:"−5% damage primit",fx:{def:0.95},en:{name:"Small Shield",desc:"−5% damage taken"}},
  {id:"dragon",name:"Inimă de dragon",price:1000,desc:"+20% HP maxim",fx:{hp:1.20},en:{name:"Dragon Heart",desc:"+20% max HP"}}];
+const SKINS_ZH={crown:{name:"皇家皇冠",desc:"頭上戴著一頂金皇冠。"},horns:{name:"惡魔之角",desc:"紅色犄角，地獄風格。"},cape:{name:"紅色披風",desc:"奔跑時隨風飄揚的披風。"},gold:{name:"黃金史迪克",desc:"全身金色，閃閃發光。"},shadow:{name:"暗影史迪克",desc:"全身漆黑，紅色眼睛。"},rainbow:{name:"彩虹軌跡",desc:"在身後留下一道彩虹。"},wings:{name:"天使之翼",desc:"背上長著白色翅膀。"},fireaura:{name:"火焰光環",desc:"火焰環繞全身。"},iceaura:{name:"冰霜光環",desc:"冰冷水晶環繞全身。"}};
+SKINS.forEach(s=>{if(SKINS_ZH[s.id])s.zh=SKINS_ZH[s.id]});
+const BONUSES_ZH={amulet:{name:"生命護符",desc:"+10% 最大生命值"},boots:{name:"疾風之靴",desc:"+8% 速度"},ring:{name:"力量戒指",desc:"+8% 攻擊"},charm:{name:"法力護符",desc:"+15% 法力回復"},shield:{name:"小型盾牌",desc:"−5% 受到的傷害"},dragon:{name:"巨龍之心",desc:"+20% 最大生命值"}};
+BONUSES.forEach(b=>{if(BONUSES_ZH[b.id])b.zh=BONUSES_ZH[b.id]});
 function bonusFx(){const f={hp:1,spd:1,atk:1,mpRegen:1,def:1};equipped.forEach(id=>{const b=BONUSES.find(x=>x.id===id);if(b)for(const k in b.fx)f[k]*=b.fx[k]});return f}
 function saveMeta(){LS.set("sa_tokens",tokens);LS.set("sa_owned",owned);LS.set("sa_equipped",equipped);LS.set("sa_skin",mySkin)}
 function refreshTokens(){$("tokBal").textContent=tokens;$("tokBal2").textContent=tokens;$("bonusCount").textContent=equipped.length+"/3"}
 function renderShop(){
  const sg=$("skinGrid");sg.innerHTML="";
- [{id:"none",name:"Aspect clasic",price:0,desc:"Fără skin.",en:{name:"Classic Look",desc:"No skin."}}].concat(SKINS).forEach(it=>{
+ [{id:"none",name:"Aspect clasic",price:0,desc:"Fără skin.",en:{name:"Classic Look",desc:"No skin."},zh:{name:"經典外觀",desc:"無造型。"}}].concat(SKINS).forEach(it=>{
    const own=it.price===0||owned.includes(it.id), act=mySkin===it.id;
    const d=document.createElement("div");d.className="shopitem";
-   d.innerHTML="<b>"+esc(itName(it))+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(itDesc(it))+"</div>"+(it.price?"<div class='price'>🪙 "+it.price+"</div>":"<div class='price'>"+L("GRATIS","FREE")+"</div>");
+   d.innerHTML="<b>"+esc(itName(it))+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(itDesc(it))+"</div>"+(it.price?"<div class='price'>🪙 "+it.price+"</div>":"<div class='price'>"+L("GRATIS","FREE","免費")+"</div>");
    const b=document.createElement("button");b.style="width:100%;margin-top:8px";
-   if(act){b.textContent="✓ "+L("Echipat","Equipped");b.disabled=true}
-   else if(own){b.textContent=L("Echipează","Equip");b.onclick=()=>{mySkin=it.id;saveMeta();renderShop()}}
-   else{b.textContent=L("Cumpără","Buy");b.onclick=()=>{if(tokens<it.price){b.textContent=L("Nu ai destule jetoane!","Not enough tokens!");setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);mySkin=it.id;saveMeta();refreshTokens();renderShop()}}
+   if(act){b.textContent="✓ "+L("Echipat","Equipped","已裝備");b.disabled=true}
+   else if(own){b.textContent=L("Echipează","Equip","裝備");b.onclick=()=>{mySkin=it.id;saveMeta();renderShop()}}
+   else{b.textContent=L("Cumpără","Buy","購買");b.onclick=()=>{if(tokens<it.price){b.textContent=L("Nu ai destule jetoane!","Not enough tokens!","代幣不足！");setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);mySkin=it.id;saveMeta();refreshTokens();renderShop()}}
    d.appendChild(b);sg.appendChild(d);});
  const bg=$("bonusGrid");bg.innerHTML="";
  BONUSES.forEach(it=>{
@@ -249,9 +254,9 @@ function renderShop(){
    const d=document.createElement("div");d.className="shopitem";
    d.innerHTML="<b>"+esc(itName(it))+"</b><div style='color:var(--muted);font-size:13px;min-height:34px'>"+esc(itDesc(it))+"</div><div class='price'>🪙 "+it.price+"</div>";
    const b=document.createElement("button");b.style="width:100%;margin-top:8px";
-   if(act){b.textContent="✓ "+L("Echipat (apasă = scoate)","Equipped (tap = remove)");b.onclick=()=>{equipped=equipped.filter(x=>x!==it.id);saveMeta();refreshTokens();renderShop()}}
-   else if(own){b.textContent=L("Echipează","Equip");b.onclick=()=>{if(equipped.length>=3){b.textContent=L("Max. 3 bonusuri!","Max. 3 bonuses!");setTimeout(renderShop,1100);return}equipped.push(it.id);saveMeta();refreshTokens();renderShop()}}
-   else{b.textContent=L("Cumpără","Buy");b.onclick=()=>{if(tokens<it.price){b.textContent=L("Nu ai destule jetoane!","Not enough tokens!");setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);saveMeta();refreshTokens();renderShop()}}
+   if(act){b.textContent="✓ "+L("Echipat (apasă = scoate)","Equipped (tap = remove)","已裝備（點按 = 移除）");b.onclick=()=>{equipped=equipped.filter(x=>x!==it.id);saveMeta();refreshTokens();renderShop()}}
+   else if(own){b.textContent=L("Echipează","Equip","裝備");b.onclick=()=>{if(equipped.length>=3){b.textContent=L("Max. 3 bonusuri!","Max. 3 bonuses!","最多 3 個加成！");setTimeout(renderShop,1100);return}equipped.push(it.id);saveMeta();refreshTokens();renderShop()}}
+   else{b.textContent=L("Cumpără","Buy","購買");b.onclick=()=>{if(tokens<it.price){b.textContent=L("Nu ai destule jetoane!","Not enough tokens!","代幣不足！");setTimeout(renderShop,1100);return}tokens-=it.price;owned.push(it.id);saveMeta();refreshTokens();renderShop()}}
    d.appendChild(b);bg.appendChild(d);});
  refreshTokens();
 }
@@ -267,6 +272,8 @@ const CHARS=[
  {name:"NECROMANT",color:"#5ee06e",acc:"skull",hp:90,spd:3.0,atk:10,basic:"proj",pc:"#7dff6a",desc:"Gloanțe negre care fură viață.",s1:{n:"Drenaj de viață",mana:25,cd:8,kind:"drain"},s2:{n:"Explozie de oase",mana:45,cd:15,kind:"bone"},en:{name:"NECROMANCER",desc:"Dark bolts that steal life.",s1:"Life Drain",s2:"Bone Explosion"}},
  {name:"LĂNCIER",color:"#4cc9f0",acc:"plume",hp:105,spd:3.3,atk:12,basic:"melee",desc:"Lance lungă — lovește de departe.",s1:{n:"Aruncarea lăncii",mana:20,cd:5,kind:"spear"},s2:{n:"Șarjă",mana:40,cd:13,kind:"charge"},en:{name:"SPEARMAN",desc:"Long spear — hits from far away.",s1:"Spear Throw",s2:"Charge"}},
  {name:"CĂLUGĂR",color:"#f4a261",acc:"band",hp:100,spd:3.7,atk:8,basic:"melee",desc:"Pumni fulger, combo-uri rapide.",s1:{n:"Rafală de pumni",mana:20,cd:5,kind:"flurry"},s2:{n:"Undă chi",mana:40,cd:12,kind:"wave"},en:{name:"MONK",desc:"Lightning fists, fast combos.",s1:"Fist Flurry",s2:"Chi Wave"}}];
+const CHARS_ZH=[{name:"騎士",desc:"劍與盾。均衡又耐打。",s1:"盾擊",s2:"盾牆"},{name:"火焰法師",desc:"遠距離發射火球。",s1:"火球術",s2:"隕石雨"},{name:"冰霜法師",desc:"能減速敵人的冰碎片。",s1:"冰凍",s2:"冰風暴"},{name:"弓箭手",desc:"快速箭矢，步伐輕盈。",s1:"三連箭",s2:"箭雨"},{name:"刺客",desc:"雙匕首。速度最快，生命值低。",s1:"暗影步",s2:"致命一擊"},{name:"野蠻人",desc:"巨斧。生命值最高，速度慢。",s1:"旋風斬",s2:"狂怒"},{name:"聖騎士",desc:"神聖釘頭錘。可以自我治療。",s1:"治療",s2:"聖光"},{name:"死靈法師",desc:"能偷取生命的黑暗法球。",s1:"生命汲取",s2:"白骨爆裂"},{name:"槍兵",desc:"長槍——可從遠處攻擊。",s1:"投槍",s2:"衝鋒"},{name:"武僧",desc:"閃電拳法，快速連擊。",s1:"連環拳",s2:"氣功波"}];
+CHARS.forEach((c,i)=>{c.zh=CHARS_ZH[i]});
 const RING=["#ff595e","#ffca3a","#8ac926","#1982c4","#6a4c93","#ff924c","#4cc9f0","#f15bb5","#00f5d4","#e0aaff"];
 const BOTNAMES=["Vlad","Dragoș","Mihai","Rareș","Andrei","Tudor","Ștefan","Bogdan","Ionuț","Cosmin","Florin","Darius"];
 let selChar=0;
@@ -275,10 +282,10 @@ function renderChars(){
  const g=$("charGrid");g.innerHTML="";
  CHARS.forEach((c,i)=>{const d=document.createElement("div");d.className="char"+(i===selChar?" sel":"");const cv=document.createElement("canvas");d.appendChild(cv);
   const b=document.createElement("b");b.textContent=(i+1)+". "+cName(c);b.style.color=c.color;d.appendChild(b);
-  const s=document.createElement("small");s.textContent="HP "+c.hp+" · "+L("Viteză","Speed")+" "+c.spd.toFixed(1)+" · "+L("Atac","Attack")+" "+c.atk;d.appendChild(s);
+  const s=document.createElement("small");s.textContent="HP "+c.hp+" · "+L("Viteză","Speed","速度")+" "+c.spd.toFixed(1)+" · "+L("Atac","Attack","攻擊")+" "+c.atk;d.appendChild(s);
   d.onclick=()=>{selChar=i;renderChars()};g.appendChild(d);drawMini(cv,c,mySkin);});
  const c=CHARS[selChar];
- $("charDetail").innerHTML="<b style='color:"+c.color+"'>"+esc(cName(c))+"</b> — "+esc(cDesc(c))+"<br>⚔️ "+L("Atac de bază","Basic attack")+" · <b>K / 1:</b> "+esc(skName(c,1))+" ("+L("mană","mana")+" "+c.s1.mana+") · <b>L / 2:</b> "+esc(skName(c,2))+" ("+L("mană","mana")+" "+c.s2.mana+")";
+ $("charDetail").innerHTML="<b style='color:"+c.color+"'>"+esc(cName(c))+"</b> — "+esc(cDesc(c))+"<br>⚔️ "+L("Atac de bază","Basic attack","基本攻擊")+" · <b>K / 1:</b> "+esc(skName(c,1))+" ("+L("mană","mana","法力")+" "+c.s1.mana+") · <b>L / 2:</b> "+esc(skName(c,2))+" ("+L("mană","mana","法力")+" "+c.s2.mana+")";
 }
 /* ---------- AUDIO ---------- */
 let AC=null,muted=false;
@@ -309,7 +316,7 @@ function makePlayer(name,charId,ring,isBot,fx,skin,remote){
   input:{left:false,right:false,up:false,down:false,ax:null,ay:null,jump:false,atk:false,s1:false,s2:false,pot:false},botT:0,botTx:0,botLoot:null,botEnemy:null};
 }
 function atkOf(p){return Math.round(CHARS[p.charId].atk*p.fx.atk*WT[p.wt].m*(p.atkBuffT>0?1.4:1)*p.atkMul)}
-function gainXP(p,n){if(!p.alive)return;p.xp+=n;while(p.xp>=p.xpNext){p.xp-=p.xpNext;p.lvl++;p.xpNext=Math.round(p.xpNext*1.45);p.maxhp+=12;p.hp=Math.min(p.maxhp,p.hp+30);p.atkMul+=0.06;burst(p.x,p.y-30,"#f5c542",16);if(p===G.me){toast(L("⭐ NIVEL ","⭐ LEVEL ")+p.lvl+L("! +HP +Atac","! +HP +Attack"));beep(880,0.15,"triangle",0.06)}}}
+function gainXP(p,n){if(!p.alive)return;p.xp+=n;while(p.xp>=p.xpNext){p.xp-=p.xpNext;p.lvl++;p.xpNext=Math.round(p.xpNext*1.45);p.maxhp+=12;p.hp=Math.min(p.maxhp,p.hp+30);p.atkMul+=0.06;burst(p.x,p.y-30,"#f5c542",16);if(p===G.me){toast(L("⭐ NIVEL ","⭐ LEVEL ","⭐ 等級 ")+p.lvl+L("! +HP +Atac","! +HP +Attack","！+生命值 +攻擊"));beep(880,0.15,"triangle",0.06)}}}
 function burst(x,y,color,n){for(let i=0;i<(n||8);i++)G.parts.push({x:x,y:y,vx:rnd(-2.4,2.4),vy:rnd(-3.4,0.4),life:rnd(14,30),c:color,r:rnd(1.5,3.5)})}
 function dmgNum(x,y,t,c){G.texts.push({x:x,y:y,t:String(t),c:c||"#fff",life:42})}
 function spawnLoot(){
@@ -329,7 +336,7 @@ function startMatch(roster,online){
  for(let i=0;i<26;i++)G.loots.push(spawnLoot());
  $("menu").classList.add("hidden");$("shop").classList.add("hidden");$("gameWrap").classList.remove("hidden");$("endScreen").classList.add("hidden");
  $("hudName").textContent=G.me.name;$("hudName").style.color=RING[G.me.ring];
- toast(L("Faza de LOOT — 3 minute! Adună arme și armuri!","LOOT phase — 3 minutes! Collect weapons and armour!"));
+ toast(L("Faza de LOOT — 3 minute! Adună arme și armuri!","LOOT phase — 3 minutes! Collect weapons and armour!","搜刮階段——3 分鐘！收集武器和盔甲！"));
  if(G.online&&NET.role==="host")broadcast({t:"start",roster:roster.map(r=>({name:r.name,charId:r.charId,ring:r.ring,isBot:r.isBot,fx:r.fx,skin:r.skin,peerId:r.peerId}))});
  if(!window._rafOn){window._rafOn=true;requestAnimationFrame(loop)}
 }
@@ -337,13 +344,13 @@ function teleport(){
  G.phase="guardian";G.loots=[];G.projs=[];
  G.players.forEach((p,i)=>{if(p.alive){const a=(i/G.players.filter(q=>q.alive).length)*Math.PI*2;p.x=1300+Math.cos(a)*340;p.y=(GROUND_Y-170)+Math.sin(a)*105;p.vx=0;p.vy=0;p.z=0;p.vz=0;burst(p.x,p.y-20,"#b388ff",20)}});
  G.shake=14;beep(140,0.5,"sawtooth",0.08);setTimeout(()=>beep(70,0.7,"sine",0.09),200);
- $("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.");
+ $("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.","只有一人能成為贏家。");
  G.guardianT=200;
- setTimeout(()=>{if(!G||G.phase!=="guardian")return;$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!");beep(520,0.3,"square",0.08)},3400);
+ setTimeout(()=>{if(!G||G.phase!=="guardian")return;$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!","戰鬥！");beep(520,0.3,"square",0.08)},3400);
  setTimeout(()=>{if(!G)return;$("banner").classList.add("hidden");if(G.phase==="guardian"){G.phase="fight";G.players.forEach(p=>{if(p.alive)for(let i=0;i<5;i++)G.loots.push(spawnLoot())})}},4600);
 }
 function hurt(att,tgt,dmg,opts){
- opts=opts||{};if(!tgt.alive||G.phase==="loot"||G.phase==="guardian")return;if(tgt.shieldT>0){dmgNum(tgt.x,tgt.y-58,L("BLOCAT","BLOCKED"),"#9be7ff");return}
+ opts=opts||{};if(!tgt.alive||G.phase==="loot"||G.phase==="guardian")return;if(tgt.shieldT>0){dmgNum(tgt.x,tgt.y-58,L("BLOCAT","BLOCKED","已格擋"),"#9be7ff");return}
  dmg=Math.max(1,Math.round(dmg*tgt.defMul));tgt.hp-=dmg;tgt.hurtT=8;tgt.vx+=(att?Math.sign(tgt.x-att.x)||1:0)*2.2;
  dmgNum(tgt.x+rnd(-8,8),tgt.y-58,"-"+dmg,opts.c||"#ffd9a0");burst(tgt.x,tgt.y-26,"#e63946",10);burst(tgt.x,tgt.y-26,"#ffffff",5);burst(tgt.x,tgt.y-26,"#ff9f1c",4);G.shake=Math.max(G.shake,3);sHit();
  if(att&&att.charId===8)att.hp=Math.min(att.maxhp,att.hp+dmg*0.25);
@@ -353,9 +360,9 @@ function hurt(att,tgt,dmg,opts){
 }
 function kill(att,tgt){
  tgt.alive=false;tgt.ghost=true;tgt.hp=0;tgt.deadT=40;sDie();burst(tgt.x,tgt.y-24,"#ffffff",22);G.shake=Math.max(G.shake,7);
- feed("💀 "+tgt.name+(att?L(" a fost eliminat de "," was eliminated by ")+att.name:L(" a căzut"," fell")));
+ feed("💀 "+tgt.name+(att?L(" a fost eliminat de "," was eliminated by "," 被 ")+att.name+(ZH()?" 淘汰":""):L(" a căzut"," fell"," 倒下了")));
  if(att&&att!==tgt){att.kills++;gainXP(att,30)}
- if(tgt===G.me)toast(L("Ai murit! Privești ca fantomă 👻","You died! You are watching as a ghost 👻"));
+ if(tgt===G.me)toast(L("Ai murit! Privești ca fantomă 👻","You died! You are watching as a ghost 👻","你死了！你正以幽靈身份觀戰 👻"));
  checkWin();
 }
 function checkWin(){
@@ -366,10 +373,10 @@ function checkWin(){
 function showEnd(){
  const w=G.winner,me=G.me,iWon=!!w&&w===me;
  let tokMsg="";
- if(iWon){tokens+=20;saveMeta();refreshTokens();tokMsg=L("+20 Jetoane Victorie 🪙 (sold: ","+20 Victory Tokens 🪙 (balance: ")+tokens+")";sWin()}
+ if(iWon){tokens+=20;saveMeta();refreshTokens();tokMsg=L("+20 Jetoane Victorie 🪙 (sold: ","+20 Victory Tokens 🪙 (balance: ","+20 勝利代幣 🪙（餘額：")+tokens+")";sWin()}
  $("endEmoji").textContent=iWon?"🏆":"💀";
- $("endTitle").textContent=w?("🏆 "+w.name+" ("+cName(CHARS[w.charId])+") "+L("câștigă!","wins!")):L("Remiză!","Draw!");
- $("endSub").textContent=L("Ucideri: ","Kills: ")+me.kills+L(" · Nivel atins: "," · Level reached: ")+me.lvl+L(" · XP câștigat în meci. "," · XP earned in the match. ")+(me.alive?"":L("Ai privit finalul ca fantomă.","You watched the ending as a ghost."));
+ $("endTitle").textContent=w?("🏆 "+w.name+" ("+cName(CHARS[w.charId])+") "+L("câștigă!","wins!","獲勝！")):L("Remiză!","Draw!","平手！");
+ $("endSub").textContent=L("Ucideri: ","Kills: ","擊殺：")+me.kills+L(" · Nivel atins: "," · Level reached: "," · 達到等級：")+me.lvl+L(" · XP câștigat în meci. "," · XP earned in the match. "," · 本場比賽獲得的經驗值。")+(me.alive?"":L("Ai privit finalul ca fantomă.","You watched the ending as a ghost.","你以幽靈身份看完了結局。"));
  $("endTokens").textContent=tokMsg;
  $("endScreen").classList.remove("hidden");
  if(G.online&&NET.role==="host")broadcast({t:"end",winner:w?w.name:null});
@@ -381,7 +388,7 @@ function useSkill(p,which){
  const c=CHARS[p.charId],sk=which===1?c.s1:c.s2,cdk=which===1?"cd1":"cd2";
  if(!p.alive||G.phase==="loot"||G.phase==="guardian")return;
  if(p[cdk]>0||p.mp<sk.mana)return;
- if(p===G.me&&p.mp<sk.mana)toast(L("Mană insuficientă!","Not enough mana!"));
+ if(p===G.me&&p.mp<sk.mana)toast(L("Mană insuficientă!","Not enough mana!","法力不足！"));
  p.mp-=sk.mana;p[cdk]=sk.cd*60;sSkill();p.swingT=14;
  const D=atkOf(p),E=nearestEnemy(p);
  switch(sk.kind){
@@ -396,8 +403,8 @@ function useSkill(p,which){
   case "dash":{const t=nearestEnemy(p,420);if(t){p.x=t.x-t.face*36;p.y=t.y;p.face=t.face;p.z=0;burst(p.x,p.y-26,"#9d4edd",14);hurt(p,t,D*0.8)}else{p.x+=p.aimX*110;p.y+=p.aimY*110;burst(p.x,p.y-26,"#9d4edd",10)}break}
   case "crit":{const t=nearestEnemy(p,78);if(t)hurt(p,t,D*2.6,{c:"#ff4d6d"});break}
   case "spin":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<78)hurt(p,q,D*1.2)});burst(p.x,p.y-28,"#ff924c",20);break;
-  case "rage":p.atkBuffT=480;burst(p.x,p.y-30,"#ff595e",14);if(p===G.me)toast(L("FURIE! +atac și viteză 8s","RAGE! +attack and speed for 8s"));break;
-  case "heal":p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.3);burst(p.x,p.y-30,"#7dff6a",16);dmgNum(p.x,p.y-58,L("+VINDECARE","+HEALING"),"#7dff6a");break;
+  case "rage":p.atkBuffT=480;burst(p.x,p.y-30,"#ff595e",14);if(p===G.me)toast(L("FURIE! +atac și viteză 8s","RAGE! +attack and speed for 8s","狂怒！8 秒內 +攻擊與速度"));break;
+  case "heal":p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.3);burst(p.x,p.y-30,"#7dff6a",16);dmgNum(p.x,p.y-58,L("+VINDECARE","+HEALING","+治療"),"#7dff6a");break;
   case "holy":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<130)hurt(p,q,D*1.4,{c:"#ffd93d"})});p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.15);burst(p.x,p.y-30,"#ffd93d",24);G.shake=Math.max(G.shake,5);break;
   case "drain":{const t=nearestEnemy(p,230);if(t){hurt(p,t,D*1.1);p.hp=Math.min(p.maxhp,p.hp+D*0.8)}break}
   case "bone":G.players.forEach(q=>{if(q!==p&&q.alive&&Math.hypot(q.x-p.x,q.y-p.y)<110)hurt(p,q,D*1.5,{c:"#e8e8f0"})});burst(p.x,p.y-26,"#e8e8f0",22);G.shake=Math.max(G.shake,6);break;
@@ -416,7 +423,7 @@ function basicAttack(p){
    if(t)hurt(p,t,atkOf(p));
    burst(p.x+p.aimX*reach*0.7,p.y-30+p.aimY*reach*0.7,"#ffffff",7);burst(p.x+p.aimX*reach*0.7,p.y-30+p.aimY*reach*0.7,WT[p.wt].c,4)}
 }
-function usePotion(p){if(p.alive&&p.potions>0&&p.hp<p.maxhp){p.potions--;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.4);burst(p.x,p.y-30,"#ff8fab",12);dmgNum(p.x,p.y-58,L("+POȚIUNE","+POTION"),"#ff8fab");beep(740,0.12,"sine",0.05)}}
+function usePotion(p){if(p.alive&&p.potions>0&&p.hp<p.maxhp){p.potions--;p.hp=Math.min(p.maxhp,p.hp+p.maxhp*0.4);burst(p.x,p.y-30,"#ff8fab",12);dmgNum(p.x,p.y-58,L("+POȚIUNE","+POTION","+藥水"),"#ff8fab");beep(740,0.12,"sine",0.05)}}
 </script>
 <script>
 /* ---------- UPDATE ---------- */
@@ -475,9 +482,9 @@ function botThink(p){
 function pickupCheck(p){
  for(let i=G.loots.length-1;i>=0;i--){const l=G.loots[i];
   if(Math.abs(l.x-p.x)<26&&Math.abs(l.y-p.y)<32){
-   if(l.type==="potion"){p.potions++;if(p===G.me){toast(L("🧪 Poțiune adăugată (H)","🧪 Potion added (H)"));sPick()}gainXP(p,4)}
-   else if(l.type==="weapon"){if(l.tier>p.wt){if(p===G.me){toast(EN()?("⚔️ "+wtName(l.tier)+" Sword! Attack x"+WT[l.tier].m):("⚔️ Sabie de "+WT[l.tier].n+"! Atac x"+WT[l.tier].m));sPick()}p.wt=l.tier;gainXP(p,10)}else{gainXP(p,3);if(p===G.me)toast(L("Armă mai slabă — +XP","Weaker weapon — +XP"))}}
-   else{if(l.tier>p.at){const old=p.maxhp;p.at=l.tier;p.maxhp+=AT[l.tier].hp-(p.at>0?0:0);p.maxhp=Math.round(CHARS[p.charId].hp*p.fx.hp)+AT[p.at].hp+(p.lvl-1)*12;p.hp=Math.min(p.maxhp,p.hp+(p.maxhp-old));if(p===G.me){toast(EN()?("🛡️ "+atName(l.tier)+" Armour! +HP"):("🛡️ Armură de "+AT[l.tier].n+"! +HP"));sPick()}gainXP(p,10)}else gainXP(p,3)}
+   if(l.type==="potion"){p.potions++;if(p===G.me){toast(L("🧪 Poțiune adăugată (H)","🧪 Potion added (H)","🧪 已加入藥水（H）"));sPick()}gainXP(p,4)}
+   else if(l.type==="weapon"){if(l.tier>p.wt){if(p===G.me){toast(L("⚔️ Sabie de "+WT[l.tier].n+"! Atac x"+WT[l.tier].m,"⚔️ "+wtName(l.tier)+" Sword! Attack x"+WT[l.tier].m,"⚔️ "+wtName(l.tier)+"之劍！攻擊 x"+WT[l.tier].m));sPick()}p.wt=l.tier;gainXP(p,10)}else{gainXP(p,3);if(p===G.me)toast(L("Armă mai slabă — +XP","Weaker weapon — +XP","武器較弱——+經驗值"))}}
+   else{if(l.tier>p.at){const old=p.maxhp;p.at=l.tier;p.maxhp+=AT[l.tier].hp-(p.at>0?0:0);p.maxhp=Math.round(CHARS[p.charId].hp*p.fx.hp)+AT[p.at].hp+(p.lvl-1)*12;p.hp=Math.min(p.maxhp,p.hp+(p.maxhp-old));if(p===G.me){toast(L("🛡️ Armură de "+AT[l.tier].n+"! +HP","🛡️ "+atName(l.tier)+" Armour! +HP","🛡️ "+atName(l.tier)+"盔甲！+生命值"));sPick()}gainXP(p,10)}else gainXP(p,3)}
    G.loots.splice(i,1);burst(l.x,l.y-6,"#f5c542",8);
   }}
 }
@@ -661,7 +668,7 @@ function draw(){
   if(e.g){const bob=Math.sin(t*0.02)*4,gy=GROUND_Y-150;
    ctx.save();ctx.translate(1300,gy+bob);ctx.scale(2.6,2.6);ctx.translate(-1300,-gy);ctx.globalAlpha=G.phase==="guardian"?1:0.55;
    drawStick(ctx,1300,gy,1,{color:"#e6dcff",acc:"hood",basic:"proj",pc:"#b388ff",name:"GARDIAN"},"none",0,0,0,t,false,3,3);ctx.restore();
-   ctx.fillStyle="#e6dcff";ctx.font="bold 16px system-ui";ctx.textAlign="center";ctx.fillText(L("⚔ GARDIANUL ⚔","⚔ THE GUARDIAN ⚔"),1300,gy-178+bob);
+   ctx.fillStyle="#e6dcff";ctx.font="bold 16px system-ui";ctx.textAlign="center";ctx.fillText(L("⚔ GARDIANUL ⚔","⚔ THE GUARDIAN ⚔","⚔ 守衛者 ⚔"),1300,gy-178+bob);
    return}
   const p=e.p,c=CHARS[p.charId],pz=p.z||0,sh=clamp(1-pz/230,0.5,1);
   ctx.fillStyle="rgba(0,0,0,.35)";ctx.beginPath();ctx.ellipse(p.x,p.y+4,15*sh,5*sh,0,0,7);ctx.fill();
@@ -698,9 +705,9 @@ function updateHUD(){
  $("hudLvl").textContent=me.lvl;$("hudGear").textContent=wtName(me.wt)+" · "+atName(me.at);
  $("aliveTxt").textContent=G.players.filter(p=>p.alive).length;
  const tm=$("timer");
- if(G.phase==="loot"){const s=Math.max(0,Math.ceil(G.timer));tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");tm.className=s<=10?"flash":"";$("phaseTxt").textContent=L("FAZA DE LOOT","LOOT PHASE")}
- else if(G.phase==="guardian"){tm.textContent="⚔️";tm.className="";$("phaseTxt").textContent=L("GARDIANUL VORBEȘTE…","THE GUARDIAN SPEAKS…")}
- else{tm.textContent="💀";tm.className="";$("phaseTxt").textContent=L("LUPTĂ PÂNĂ LA MOARTE","FIGHT TO THE DEATH")}
+ if(G.phase==="loot"){const s=Math.max(0,Math.ceil(G.timer));tm.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");tm.className=s<=10?"flash":"";$("phaseTxt").textContent=L("FAZA DE LOOT","LOOT PHASE","搜刮階段")}
+ else if(G.phase==="guardian"){tm.textContent="⚔️";tm.className="";$("phaseTxt").textContent=L("GARDIANUL VORBEȘTE…","THE GUARDIAN SPEAKS…","守衛者正在說話…")}
+ else{tm.textContent="💀";tm.className="";$("phaseTxt").textContent=L("LUPTĂ PÂNĂ LA MOARTE","FIGHT TO THE DEATH","戰鬥至死")}
  // skill cooldown overlays on touch buttons
  document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k,ov=b.querySelector(".cd");if(!ov)return;
   const cd=k==="s1"?me.cd1:k==="s2"?me.cd2:0,max=k==="s1"?CHARS[me.charId].s1.cd*60:CHARS[me.charId].s2.cd*60;
@@ -756,18 +763,18 @@ const NET={role:"solo",peer:null,conns:{},hostConn:null,code:null,guests:[],last
 function netErr(m){$("netErr").textContent=m||""}
 function randCode(){const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
 function broadcast(msg){Object.values(NET.conns).forEach(c=>{try{if(c.open)c.send(msg)}catch(e){}})}
-function myJoinData(){return {name:($("pname").value||L("Jucător","Player")).slice(0,14),charId:selChar,fx:bonusFx(),skin:mySkin}}
+function myJoinData(){return {name:($("pname").value||L("Jucător","Player","玩家")).slice(0,14),charId:selChar,fx:bonusFx(),skin:mySkin}}
 function renderLobby(){
  const list=[myJoinData()].concat(NET.guests.map(g=>g.data));
  $("seatCount").textContent=list.length+"/10";
- $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(cName(CHARS[g.charId]))+"</span></div>").join("")+Array.from({length:Math.max(0,10-list.length)},()=>"<div class='seat' style='opacity:.5'><span>"+L("Loc liber","Empty seat")+"</span><span>"+L("🤖 bot la start","🤖 bot at start")+"</span></div>").join("");
+ $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(cName(CHARS[g.charId]))+"</span></div>").join("")+Array.from({length:Math.max(0,10-list.length)},()=>"<div class='seat' style='opacity:.5'><span>"+L("Loc liber","Empty seat","空位")+"</span><span>"+L("🤖 bot la start","🤖 bot at start","🤖 開始時加入機器人")+"</span></div>").join("");
  $("lobby").classList.remove("hidden");
  $("btnStart").classList.toggle("hidden",NET.role!=="host");
 }
 function hostCreate(){
- if(!navigator.onLine){netErr(L("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.","No internet connection — ONLINE mode won't work. SOLO works."));return}
- if(typeof Peer==="undefined"){netErr(L("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.","The network didn't load. Check your internet or play SOLO."));return}
- netErr(L("Se creează camera…","Creating the room…"));
+ if(!navigator.onLine){netErr(L("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.","No internet connection — ONLINE mode won't work. SOLO works.","沒有網路連線——線上模式無法使用。單人模式可以玩。"));return}
+ if(typeof Peer==="undefined"){netErr(L("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.","The network didn't load. Check your internet or play SOLO.","網路未能載入。請檢查網路連線或玩單人模式。"));return}
+ netErr(L("Se creează camera…","Creating the room…","正在建立房間…"));
  NET.code=randCode();NET.role="host";NET.guests=[];
  NET.peer=new Peer("stick6-"+NET.code);
  NET.peer.on("open",()=>{netErr("");$("roomCode").textContent=NET.code;renderLobby();
@@ -783,16 +790,16 @@ function hostCreate(){
      if(msg.t==="input"&&G){const p=G.players.find(q=>q.peerId===conn.peer);if(p)p.input=msg.input}
      if(msg.t==="resync"&&G)sendSnapshot();
    });
-   conn.on("close",()=>{delete NET.conns[conn.peer];NET.guests=NET.guests.filter(g=>g.peerId!==conn.peer);renderLobby();if(G)feed(L("Un jucător a ieșit","A player left"))});
+   conn.on("close",()=>{delete NET.conns[conn.peer];NET.guests=NET.guests.filter(g=>g.peerId!==conn.peer);renderLobby();if(G)feed(L("Un jucător a ieșit","A player left","一位玩家離開了"))});
  });
- NET.peer.on("error",e=>{netErr(L("Eroare de rețea: ","Network error: ")+(e.type==="unavailable-id"?L("cod ocupat, încearcă din nou","code taken, try again"):e.type))});
+ NET.peer.on("error",e=>{netErr(L("Eroare de rețea: ","Network error: ","網路錯誤：")+(e.type==="unavailable-id"?L("cod ocupat, încearcă din nou","code taken, try again","代碼已被占用，請重試"):e.type))});
 }
 function guestJoin(code){
- if(!navigator.onLine){netErr(L("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.","No internet connection — ONLINE mode won't work. SOLO works."));return}
- if(typeof Peer==="undefined"){netErr(L("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.","The network didn't load. Check your internet or play SOLO."));return}
+ if(!navigator.onLine){netErr(L("Nu ai conexiune la internet — modul ONLINE nu merge. SOLO funcționează.","No internet connection — ONLINE mode won't work. SOLO works.","沒有網路連線——線上模式無法使用。單人模式可以玩。"));return}
+ if(typeof Peer==="undefined"){netErr(L("Rețeaua nu s-a încărcat. Verifică internetul sau joacă SOLO.","The network didn't load. Check your internet or play SOLO.","網路未能載入。請檢查網路連線或玩單人模式。"));return}
  code=(code||"").trim().toUpperCase();
- if(code.length!==5){netErr(L("Codul trebuie să aibă 5 caractere.","The code must have 5 characters."));return}
- netErr(L("Se conectează…","Connecting…"));NET.role="guest";NET.code=code;
+ if(code.length!==5){netErr(L("Codul trebuie să aibă 5 caractere.","The code must have 5 characters.","代碼必須是 5 個字元。"));return}
+ netErr(L("Se conectează…","Connecting…","正在連線…"));NET.role="guest";NET.code=code;
  NET.peer=new Peer();
  NET.peer.on("open",()=>{
    const conn=NET.peer.connect("stick6-"+code,{reliable:true});NET.hostConn=conn;
@@ -803,7 +810,7 @@ function guestJoin(code){
        if(now-NET.lastHb>10000){clearInterval(NET.watch);hostGone()}},1000);});
    conn.on("data",msg=>{
      if(msg.t==="hb"){NET.lastHb=Date.now()}
-     if(msg.t==="error"){netErr(msg.code==="full"?L("Camera este plină (10/10).","The room is full (10/10)."):msg.msg);leaveOnline()}
+     if(msg.t==="error"){netErr(msg.code==="full"?L("Camera este plină (10/10).","The room is full (10/10).","房間已滿（10/10）。"):msg.msg);leaveOnline()}
      if(msg.t==="lobby"){NET.guests=msg.list.slice(1).map(d=>({data:d}));renderLobbyGuest(msg.list)}
      if(msg.t==="start")guestStart(msg.roster);
      if(msg.t==="snap"){NET.lastSnap=Date.now();applySnapshot(msg)}
@@ -812,14 +819,14 @@ function guestJoin(code){
    });
    conn.on("close",()=>hostGone());
  });
- NET.peer.on("error",e=>{if(e.type==="peer-unavailable")netErr(L("Cod greșit sau camera nu mai există.","Wrong code or the room no longer exists."));else netErr(L("Eroare de rețea: ","Network error: ")+e.type)});
+ NET.peer.on("error",e=>{if(e.type==="peer-unavailable")netErr(L("Cod greșit sau camera nu mai există.","Wrong code or the room no longer exists.","代碼錯誤或房間已不存在。"));else netErr(L("Eroare de rețea: ","Network error: ","網路錯誤：")+e.type)});
 }
 function renderLobbyGuest(list){
  $("seatCount").textContent=list.length+"/10";
  $("seatList").innerHTML=list.map((g,i)=>"<div class='seat'><span>"+(i===0?"👑 ":"")+esc(g.name)+"</span><span style='color:"+CHARS[g.charId].color+"'>"+esc(cName(CHARS[g.charId]))+"</span></div>").join("");
- $("lobby").classList.remove("hidden");$("btnStart").classList.add("hidden");netErr(L("Conectat! Așteaptă ca gazda să dea START…","Connected! Wait for the host to press START…"));
+ $("lobby").classList.remove("hidden");$("btnStart").classList.add("hidden");netErr(L("Conectat! Așteaptă ca gazda să dea START…","Connected! Wait for the host to press START…","已連線！等待房主按下開始…"));
 }
-function hostGone(){if(!G||G.over){netErr(L("Gazda s-a deconectat. Camera s-a închis.","The host disconnected. The room has closed."))}else{netErr(L("Conexiunea cu gazda s-a pierdut.","The connection to the host was lost."));toast(L("Gazda s-a deconectat","The host disconnected"))}leaveOnline(true)}
+function hostGone(){if(!G||G.over){netErr(L("Gazda s-a deconectat. Camera s-a închis.","The host disconnected. The room has closed.","房主已斷線。房間已關閉。"))}else{netErr(L("Conexiunea cu gazda s-a pierdut.","The connection to the host was lost.","與房主的連線中斷。"));toast(L("Gazda s-a deconectat","The host disconnected","房主已斷線"))}leaveOnline(true)}
 function leaveOnline(keepGame){
  clearInterval(NET.watch);clearInterval(NET.hbTimer);
  try{if(NET.peer)NET.peer.destroy()}catch(e){}
@@ -862,7 +869,7 @@ function applySnapshot(m){
  if(m.seq&&NET.lastSeq&&m.seq<NET.lastSeq)return;NET.lastSeq=m.seq;
  G.phase=m.phase;G.timer=m.timer;G.loots=m.loots||G.loots;
  G.projs=(m.projs||[]).map(p=>({x:p.x,y:p.y,c:p.c,r:p.r,vx:0,vy:0,life:2,owner:null,dmg:0}));
- if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.");setTimeout(()=>{if(G)$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!")},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}
+ if(m.phase==="guardian"&&!G._gShown){G._gShown=true;$("banner").classList.remove("hidden");$("bannerLine").textContent=L("Doar unul poate fi învingător.","Only one can be a winner.","只有一人能成為贏家。");setTimeout(()=>{if(G)$("bannerLine").textContent=L("LUPTAȚI!","FIGHT!","戰鬥！")},3400);setTimeout(()=>{if(G)$("banner").classList.add("hidden")},4600)}
  m.players.forEach((s,i)=>{const p=G.players[i];if(!p)return;
    if(p===G.me){p.x+=(s.x-p.x)*0.4;p.y+=(s.y-p.y)*0.4}
    else{p.x=s.x;p.y=s.y;p.vx=s.vx}
@@ -879,59 +886,68 @@ const HOWTO_EN="<li><b>Phase 1 — LOOT (3:00):</b> run through the ruins and co
 +"<li><b>Phone controls (landscape):</b> left: <b>analogue stick</b> — drag it to roam freely in any direction; push a little = walk, push hard = run. The stick moves you in exactly the direction you push it (up = forward). No jumping — just like Welcome to 6. Right: ⚔️ attack, 1 / 2 skills, 🧪 potion. No arrow buttons.</li>"
 +"<li><b>PC controls:</b> <span class=\"kbd\">W</span><span class=\"kbd\">A</span><span class=\"kbd\">S</span><span class=\"kbd\">D</span> or arrow keys = move in any direction · <span class=\"kbd\">J</span> = attack · <span class=\"kbd\">K</span> = skill 1 · <span class=\"kbd\">L</span> = skill 2 · <span class=\"kbd\">H</span> = potion.</li>"
 +"<li><b>Shop:</b> with Victory Tokens you buy skins and permanent bonuses (up to 3 active bonuses at once). Your bonuses apply online too.</li>";
+const HOWTO_ZH="<li><b>階段 1 — 搜刮（3:00）：</b>在廢墟中奔跑，收集劍、盔甲、中世紀武器和藥水。更好的武器或盔甲會自動裝備。等級：木 → 鐵 → 鋼 → 金。此階段禁止戰鬥——只有搜刮和經驗值！</li>"
++"<li><b>傳送：</b>時間到 0:00 時，所有玩家都會被傳送到一個巨大的競技場，就像 Welcome to 6 一樣：黑暗的石板路、迷霧，身後是刻有「6」標誌的血色大門，由巨人守衛者看守，他宣告法則：<i>「只有一人能成為贏家。」</i>你可以在整張地圖上自由移動，朝任何方向——就像在 Welcome to 6 中一樣。</li>"
++"<li><b>可見裝備：</b>劍、斧、槍、弓、匕首、釘頭錘或法杖都會顯示在戰士手中，頭盔和胸甲穿在身上——木頭看起來像木頭，鋼會發亮，金子會發光。一眼就能看出每個人的裝備。</li>"
++"<li><b>階段 2 — 戰鬥至死：</b>自由混戰，各自為戰。最後站著的史迪克贏得 <b>+20 🪙 勝利代幣</b>。死者會變成幽靈觀看比賽。</li>"
++"<li><b>狀態條：</b>❤️ 生命值（HP）· 🔵 法力（技能消耗法力，會自動回復）· ⭐ 經驗值 + 等級（來自搜刮、命中和擊殺；升級 = +生命值和 +攻擊）。</li>"
++"<li><b>僅限寬螢幕：</b>遊戲只能以橫向模式遊玩。在手機上，請將螢幕橫放——直立時遊戲會暫停。</li>"
++"<li><b>手機控制（橫向）：</b>左側：<b>類比搖桿</b>——拖動它即可朝任何方向自由移動；輕推 = 步行，用力推 = 奔跑；搖桿會讓你朝著推動的方向移動（上 = 前進）。沒有跳躍——就像 Welcome to 6 一樣。右側：⚔️ 攻擊、1 / 2 技能、🧪 藥水。沒有方向按鈕。</li>"
++"<li><b>電腦控制：</b><span class=\"kbd\">W</span><span class=\"kbd\">A</span><span class=\"kbd\">S</span><span class=\"kbd\">D</span> 或方向鍵 = 朝任何方向移動 · <span class=\"kbd\">J</span> = 攻擊 · <span class=\"kbd\">K</span> = 技能 1 · <span class=\"kbd\">L</span> = 技能 2 · <span class=\"kbd\">H</span> = 藥水。</li>"
++"<li><b>商店：</b>用勝利代幣購買造型和永久加成（一次最多啟用 3 個加成）。你的加成在線上模式中也有效。</li>";
 let _howtoRO=null;
 function S(id,txt){const e=$(id);if(e)e.textContent=txt}
 function SH(id,html){const e=$(id);if(e)e.innerHTML=html}
 function applyLang(){
- document.documentElement.lang=lang;
- document.title=L("Sticks and Swords — Creat de 6IX","Sticks and Swords — Created by 6IX");
- const lr=$("langRo"),le=$("langEn");if(lr)lr.classList.toggle("on",!EN());if(le)le.classList.toggle("on",EN());
- SH("rotTitle",L("Rotește telefonul<br/>pentru a juca","Rotate your phone<br/>to play"));
- SH("rotText",L("Sticks and Swords se joacă doar <b style=\"color:var(--text)\">widescreen</b> — întoarce telefonul pe orizontală (landscape). Jocul e în pauză cât timp ecranul e pe verticală.","Sticks and Swords is played only in <b style=\"color:var(--text)\">widescreen</b> — turn your phone sideways (landscape). The game stays paused while the screen is in portrait."));
- S("rotHint",L("↻ Landscape · Ecran lat","↻ Landscape · Wide screen"));
- S("menuSub",L("10 luptători. 3 minute de loot. Un singur învingător.","10 fighters. 3 minutes of loot. Only one winner."));
- S("wideBadge",L("▭ Doar widescreen","▭ Widescreen only"));
- S("nameLabel",L("Numele tău","Your name"));
- S("tokLabel",L("Jetoane Victorie","Victory Tokens"));
- S("chooseLabel",L("Alege-ți luptătorul","Choose your fighter"));
- S("chooseNote",L("(mai mulți jucători pot alege același personaj — vă deosebiți după nume și inelul colorat)","(several players can pick the same character — you are told apart by name and the coloured ring)"));
- S("btnSolo",L("▶ JOACĂ SOLO (tu + 9 boți)","▶ PLAY SOLO (you + 9 bots)"));
- S("btnShop",L("🛒 Magazin","🛒 Shop"));
- S("btnCreate",L("🌐 Creează cameră online","🌐 Create online room"));
- S("btnJoin",L("Intră","Join"));
- S("roomCodeLabel",L("Cod cameră:","Room code:"));
- S("seatsLabel",L("Locuri:","Seats:"));
- S("btnStart",L("START MECI (gazda)","START MATCH (host)"));
- S("btnLeave",L("Părăsește","Leave"));
- S("lobbyNote",L("Locurile goale sunt ocupate automat de boți la start. Până la 10 jucători în total.","Empty seats are filled automatically by bots at the start. Up to 10 players in total."));
- S("howtoTitle",L("Cum se joacă","How to play"));
- const hl=$("howtoList");if(hl){if(_howtoRO===null)_howtoRO=hl.innerHTML;hl.innerHTML=EN()?HOWTO_EN:_howtoRO}
- S("shopTitle",L("🛒 Magazin","🛒 Shop"));
- S("btnShopBack",L("← Înapoi","← Back"));
- S("shopSubPre",L("Câștigă +20 🪙 la fiecare victorie. Bonusuri active: ","Win +20 🪙 for every victory. Active bonuses: "));
- SH("skinsTitle",L("🎨 Skinuri și nebunii <small style=\"color:var(--muted)\">(doar aspect)</small>","🎨 Skins &amp; extras <small style=\"color:var(--muted)\">(looks only)</small>"));
- SH("bonusesTitle",L("⚡ Bonusuri <small style=\"color:var(--muted)\">(cu efect real în meci, max. 3 echipate)</small>","⚡ Bonuses <small style=\"color:var(--muted)\">(real effect in the match, max. 3 equipped)</small>"));
- S("lvlLabel",L("Nv.","Lv."));
- S("aliveLabel",L("În viață:","Alive:"));
- S("btnQuit",L("Ieși","Quit"));
- S("bannerWho",L("⚔️ GARDIANUL ARENEI ⚔️","⚔️ THE ARENA GUARDIAN ⚔️"));
- S("jumpLbl",L("SALT","JUMP"));
- S("btnAgain",L("Joacă din nou","Play again"));
- S("btnMenu",L("Meniu","Menu"));
- S("footerTxt",L("Creat de 6IX · © 2026 6IX","Created by 6IX · © 2026 6IX"));
- const jc=$("joinCode");if(jc)jc.placeholder=L("COD","CODE");
- const st=$("stick");if(st)st.setAttribute("aria-label",L("Stick analog de mișcare","Analogue movement stick"));
- const tc=$("touch");if(tc)tc.setAttribute("aria-label",L("Controale tactile landscape","Landscape touch controls"));
- document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k;b.setAttribute("aria-label",k==="jump"?L("Salt","Jump"):k==="pot"?L("Poțiune","Potion"):k==="s1"?L("Abilitate 1","Skill 1"):k==="s2"?L("Abilitate 2","Skill 2"):L("Atac","Attack"))});
+ document.documentElement.lang=ZH()?"zh-Hant":lang;
+ document.title=L("Sticks and Swords — Creat de 6IX","Sticks and Swords — Created by 6IX","Sticks and Swords — 6IX 作品");
+ const lr=$("langRo"),le=$("langEn"),lz=$("langZh");if(lr)lr.classList.toggle("on",lang==="ro");if(le)le.classList.toggle("on",EN());if(lz)lz.classList.toggle("on",ZH());
+ SH("rotTitle",L("Rotește telefonul<br/>pentru a juca","Rotate your phone<br/>to play","旋轉手機<br/>開始遊戲"));
+ SH("rotText",L("Sticks and Swords se joacă doar <b style=\"color:var(--text)\">widescreen</b> — întoarce telefonul pe orizontală (landscape). Jocul e în pauză cât timp ecranul e pe verticală.","Sticks and Swords is played only in <b style=\"color:var(--text)\">widescreen</b> — turn your phone sideways (landscape). The game stays paused while the screen is in portrait.","Sticks and Swords 只能以 <b style=\"color:var(--text)\">寬螢幕</b> 遊玩——請將手機橫放（橫向）。螢幕直立時遊戲會暫停。"));
+ S("rotHint",L("↻ Landscape · Ecran lat","↻ Landscape · Wide screen","↻ 橫向 · 寬螢幕"));
+ S("menuSub",L("10 luptători. 3 minute de loot. Un singur învingător.","10 fighters. 3 minutes of loot. Only one winner.","10 位戰士。3 分鐘搜刮。只有一位贏家。"));
+ S("wideBadge",L("▭ Doar widescreen","▭ Widescreen only","▭ 僅限寬螢幕"));
+ S("nameLabel",L("Numele tău","Your name","你的名字"));
+ S("tokLabel",L("Jetoane Victorie","Victory Tokens","勝利代幣"));
+ S("chooseLabel",L("Alege-ți luptătorul","Choose your fighter","選擇你的戰士"));
+ S("chooseNote",L("(mai mulți jucători pot alege același personaj — vă deosebiți după nume și inelul colorat)","(several players can pick the same character — you are told apart by name and the coloured ring)","（多位玩家可以選擇同一角色——以名字和彩色光環區分）"));
+ S("btnSolo",L("▶ JOACĂ SOLO (tu + 9 boți)","▶ PLAY SOLO (you + 9 bots)","▶ 單人遊戲（你 + 9 個機器人）"));
+ S("btnShop",L("🛒 Magazin","🛒 Shop","🛒 商店"));
+ S("btnCreate",L("🌐 Creează cameră online","🌐 Create online room","🌐 建立線上房間"));
+ S("btnJoin",L("Intră","Join","加入"));
+ S("roomCodeLabel",L("Cod cameră:","Room code:","房間代碼："));
+ S("seatsLabel",L("Locuri:","Seats:","座位："));
+ S("btnStart",L("START MECI (gazda)","START MATCH (host)","開始比賽（房主）"));
+ S("btnLeave",L("Părăsește","Leave","離開"));
+ S("lobbyNote",L("Locurile goale sunt ocupate automat de boți la start. Până la 10 jucători în total.","Empty seats are filled automatically by bots at the start. Up to 10 players in total.","空位在開始時會自動由機器人填補。最多 10 位玩家。"));
+ S("howtoTitle",L("Cum se joacă","How to play","玩法說明"));
+ const hl=$("howtoList");if(hl){if(_howtoRO===null)_howtoRO=hl.innerHTML;hl.innerHTML=ZH()?HOWTO_ZH:EN()?HOWTO_EN:_howtoRO}
+ S("shopTitle",L("🛒 Magazin","🛒 Shop","🛒 商店"));
+ S("btnShopBack",L("← Înapoi","← Back","← 返回"));
+ S("shopSubPre",L("Câștigă +20 🪙 la fiecare victorie. Bonusuri active: ","Win +20 🪙 for every victory. Active bonuses: ","每次勝利贏得 +20 🪙。已啟用的加成："));
+ SH("skinsTitle",L("🎨 Skinuri și nebunii <small style=\"color:var(--muted)\">(doar aspect)</small>","🎨 Skins &amp; extras <small style=\"color:var(--muted)\">(looks only)</small>","🎨 造型與配件 <small style=\"color:var(--muted)\">(僅外觀)</small>"));
+ SH("bonusesTitle",L("⚡ Bonusuri <small style=\"color:var(--muted)\">(cu efect real în meci, max. 3 echipate)</small>","⚡ Bonuses <small style=\"color:var(--muted)\">(real effect in the match, max. 3 equipped)</small>","⚡ 加成 <small style=\"color:var(--muted)\">(在比賽中有實際效果，最多裝備 3 個)</small>"));
+ S("lvlLabel",L("Nv.","Lv.","等級"));
+ S("aliveLabel",L("În viață:","Alive:","存活："));
+ S("btnQuit",L("Ieși","Quit","退出"));
+ S("bannerWho",L("⚔️ GARDIANUL ARENEI ⚔️","⚔️ THE ARENA GUARDIAN ⚔️","⚔️ 競技場守衛者 ⚔️"));
+ S("jumpLbl",L("SALT","JUMP","跳躍"));
+ S("btnAgain",L("Joacă din nou","Play again","再玩一次"));
+ S("btnMenu",L("Meniu","Menu","選單"));
+ S("footerTxt",L("Creat de 6IX · © 2026 6IX","Created by 6IX · © 2026 6IX","6IX 作品 · © 2026 6IX"));
+ const jc=$("joinCode");if(jc)jc.placeholder=L("COD","CODE","代碼");
+ const st=$("stick");if(st)st.setAttribute("aria-label",L("Stick analog de mișcare","Analogue movement stick","類比移動搖桿"));
+ const tc=$("touch");if(tc)tc.setAttribute("aria-label",L("Controale tactile landscape","Landscape touch controls","橫向觸控控制"));
+ document.querySelectorAll(".tbtn").forEach(b=>{const k=b.dataset.k;b.setAttribute("aria-label",k==="jump"?L("Salt","Jump","跳躍"):k==="pot"?L("Poțiune","Potion","藥水"):k==="s1"?L("Abilitate 1","Skill 1","技能 1"):k==="s2"?L("Abilitate 2","Skill 2","技能 2"):L("Atac","Attack","攻擊"))});
  if(typeof renderChars==="function")renderChars();
  if(typeof renderShop==="function")renderShop();
  const lb=$("lobby");if(lb&&!lb.classList.contains("hidden")&&(NET.role==="host"||NET.role==="guest"))renderLobby();
  if(G)updateHUD();
 }
-function setLang(l){lang=l==="en"?"en":"ro";LS.set("sa_lang",lang);applyLang()}
+function setLang(l){lang=(l==="en"||l==="zh")?l:"ro";LS.set("sa_lang",lang);applyLang()}
 /* ---------- WIRING ---------- */
 function soloRoster(){
- const me=myJoinData();const roster=[{name:me.name||L("Jucător","Player"),charId:me.charId,ring:0,isBot:false,fx:me.fx,skin:me.skin,peerId:"me"}];
+ const me=myJoinData();const roster=[{name:me.name||L("Jucător","Player","玩家"),charId:me.charId,ring:0,isBot:false,fx:me.fx,skin:me.skin,peerId:"me"}];
  for(let i=1;i<10;i++)roster.push({name:BOTNAMES[(i-1)%BOTNAMES.length],charId:Math.floor(Math.random()*10),ring:i%10,isBot:true,fx:{hp:1,spd:1,atk:1,mpRegen:1,def:1},skin:"none",peerId:null});
  return roster;
 }
@@ -945,15 +961,16 @@ $("btnShopBack").onclick=()=>{$("shop").classList.add("hidden");$("menu").classL
 $("btnMute").onclick=()=>{muted=!muted;$("btnMute").textContent=muted?"🔇":"🔊"};
 $("btnQuit").onclick=()=>quitToMenu();
 $("btnMenu").onclick=()=>quitToMenu();
-$("btnAgain").onclick=()=>{if(G&&G.online&&NET.role==="host"){$("endScreen").classList.add("hidden");startMatch(buildRoster(),true)}else if(G&&G.online){toast(L("Așteaptă ca gazda să repornească meciul","Wait for the host to restart the match"))}else startMatch(soloRoster(),false)};
+$("btnAgain").onclick=()=>{if(G&&G.online&&NET.role==="host"){$("endScreen").classList.add("hidden");startMatch(buildRoster(),true)}else if(G&&G.online){toast(L("Așteaptă ca gazda să repornească meciul","Wait for the host to restart the match","等待房主重新開始比賽"))}else startMatch(soloRoster(),false)};
 function quitToMenu(){G=null;$("gameWrap").classList.add("hidden");$("menu").classList.remove("hidden");if(NET.role==="guest"||NET.role==="host")leaveOnline();renderChars();refreshTokens()}
 $("pname").value=LS.get("sa_name","6IX");
 $("pname").addEventListener("change",()=>LS.set("sa_name",$("pname").value));
 $("langRo").onclick=()=>setLang("ro");
 $("langEn").onclick=()=>setLang("en");
+$("langZh").onclick=()=>setLang("zh");
 bindInput();renderChars();renderShop();refreshTokens();applyLang();
 addEventListener("online",()=>netErr(""));
-addEventListener("offline",()=>{if(NET.role!=="solo")netErr(L("Nu ai conexiune la internet","No internet connection"))});
+addEventListener("offline",()=>{if(NET.role!=="solo")netErr(L("Nu ai conexiune la internet","No internet connection","沒有網路連線"))});
 </script>
 </body>
 </html>
