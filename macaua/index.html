@@ -19,7 +19,7 @@
       }
       html,body{ margin:0; padding:0; }
       body{
-        font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+        font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans TC", "Noto Sans SC", sans-serif;
         background:#04170d radial-gradient(1200px 700px at 50% -10%, #0a3d22 0%, #04170d 60%);
         color:var(--ink); min-height:100vh;
       }
@@ -583,7 +583,7 @@
         <button class="navbtn" data-nav="rules" data-i18n="nav_rules">Cum se joacă</button>
         <button class="navbtn" data-nav="board" data-i18n="nav_board">Clasament</button>
         <button class="navbtn" id="muteBtn" title="Sunet pornit/oprit" aria-label="Sound on or off">🔊</button>
-        <span class="langtoggle" role="group" aria-label="Language / Limbă"><button type="button" id="langRo" class="on">RO</button><button type="button" id="langEn">EN</button></span>
+        <span class="langtoggle" role="group" aria-label="Language / Limbă / 語言"><button type="button" id="langRo" class="on">RO</button><button type="button" id="langEn">EN</button><button type="button" id="langZh">繁體</button></span>
       </nav>
     </header>
 
@@ -884,10 +884,232 @@
 
     <script>
     "use strict";
-    /* ================= LANGUAGE RO/EN ================= */
+    /* ================= LANGUAGE RO/EN/繁體中文 ================= */
     let LANG = "ro";
-    try{ LANG = localStorage.getItem("macaua_lang") === "en" ? "en" : "ro"; }catch(e){}
-    function L(ro, en){ return LANG === "en" ? en : ro; }
+    try{ const _sl = localStorage.getItem("macaua_lang"); LANG = (_sl === "en" || _sl === "zh") ? _sl : "ro"; }catch(e){}
+    const ZH = {
+      " (":"（還剩 ",
+      " Wait for at least one friend to join.":" 請等至少一位朋友加入。",
+      " Wait for the others to turn their voice on too.":" 等其他人也開啟語音。",
+      " When you are ready, press Start.":" 準備好後，按開始。",
+      " You hear ":" 你聽到 ",
+      " answers with ":" 以此回應 ",
+      " at the player behind!":" 打向後面的玩家！",
+      " attack is CANCELLED!":" 攻擊已被取消！",
+      " card":" 張牌",
+      " cards":" 張牌",
+      " cards!":" 張牌！",
+      " cards! 😖":" 張牌！😖",
+      " championship points!":" 錦標賽積分！",
+      " did not answer — draws ":" 沒有回應 — 抽 ",
+      " did not shout MACAOA! in time — draws 5 penalty cards!":" 沒有及時喊 MACAOA！— 抽 5 張懲罰牌！",
+      " disconnected — a bot takes their place 🤖, the match goes on.":" 已斷線 — 由機器人接替 🤖，比賽繼續。",
+      " drew a card.":" 抽了一張牌。",
+      " drew a card: ":" 抽了一張牌：",
+      " ended their turn.":" 結束了回合。",
+      " for ":" 針對 ",
+      " forgot to shout MACAOA! — 5 penalty cards.":" 忘記喊 MACAOA！— 5 張懲罰牌。",
+      " is down to one card — they must shout MACAOA! (the button on their side)":" 只剩一張牌 — 必須喊 MACAOA！（按自己那邊的按鈕）",
+      " is open!":" 已開啟！",
+      " joined the room!":" 加入了房間！",
+      " left — a bot takes their place.":" 離開了 — 由機器人接替。",
+      " matches played · ":" 場比賽 · ",
+      " must skip":" 必須跳過",
+      " of 5 rounds won.":" / 5 輪已獲勝。",
+      " on you. Answer with a 2, a 3, a Joker (adds) or a 7 (cancels all) — or draw the cards.":" 壓在你身上。用 2、3、鬼牌（增加）或 7（全部取消）回應 — 或抽牌。",
+      " on you: answer with a 2, 3, Joker or 7.":" 壓在你身上：用 2、3、鬼牌或 7 回應。",
+      " played ":" 出了 ",
+      " played 7":" 出了 7",
+      " player":" 位玩家",
+      " players":" 位玩家",
+      " players — phone flat, everyone on their own side. Good luck, everyone!":" 位玩家 — 手機平放，每人坐在自己那邊。祝大家好運！",
+      " points":" 分",
+      " points + bonus ":" 分 + 獎勵 ",
+      " points!":" 分！",
+      " points.":" 分。",
+      " points</b>.":" 分</b>。",
+      " seats":" 個座位",
+      " seats at the table).":" 個桌邊座位）。",
+      " shed all their cards and wins the hand with ":" 出完所有牌，以 ",
+      " shouted MACAOA! (one card left)":" 喊了 MACAOA！（剩一張牌）",
+      " shouted MACAOA! in time. Well done!":" 及時喊了 MACAOA！做得好！",
+      " shouted in time!":" 及時喊了！",
+      " skips a turn.":" 跳過一回合。",
+      " skips left, moving on)":" 次跳過，繼續傳下去）",
+      " turn":" 回合",
+      " turn!":" 回合！",
+      " turns":" 回合",
+      " turns!":" 回合！",
+      " was first to shed all their cards and takes <b class=\"gold\">":" 第一個出完所有牌，獲得 <b class=\"gold\">",
+      " wins · best in one match: ":" 場勝利 · 單場最佳：",
+      " won the hand":" 贏了這一手",
+      " won the hand!":" 贏了這一手！",
+      " · unlocks after the previous round":" · 完成上一輪後解鎖",
+      " · waiting for you at the table":" · 在桌邊等你",
+      " · ✅ Won with ":" · ✅ 以 ",
+      " — answer with a 2, 3, Joker or 7!":" — 用 2、3、鬼牌或 7 回應！",
+      " — attack +":" — 攻擊 +",
+      " — attack incoming!":" — 攻擊來了！",
+      " — empty seats will be filled by bots (Medium difficulty).":" — 空位將由機器人填補（中等難度）。",
+      " — everyone on their own phone. Good luck, everyone!":" — 每人用自己的手機。祝大家好運！",
+      " — must skip!":" — 必須跳過！",
+      " — passing a 4 on avoids the skip!":" — 傳出一張 4 就能避開跳過！",
+      " — requests suit ":" — 指定花色 ",
+      " — shout MACAOA! Quick, on your side!":" — 快喊 MACAOA！在你那邊，快！",
+      " — the +":" — +",
+      " — the attack grows to +":" — 攻擊增加到 +",
+      " — the next player skips ":" — 下一位玩家跳過 ",
+      " — the others can hear you.":" — 其他人能聽到你。",
+      " — you are muted, the others cannot hear you.":" — 你已靜音，其他人聽不到你。",
+      " — you have only one card!":" — 你只剩一張牌！",
+      " — you play with just as many as you are.":" — 就以目前人數進行。",
+      ". Good luck!":"。祝好運！",
+      ". Solo rankings do not change.":"。個人排名不變。",
+      ". You can retry it any time from the Championship page.":"。你可以隨時在錦標賽頁面重試。",
+      "A single 7 is enough to cancel the attack.":"一張 7 就足以取消攻擊。",
+      "All players are human":"所有玩家都是真人",
+      "All statistics (wins, matches, points, records, titles) will be permanently deleted.":"所有統計資料（勝利、比賽、積分、紀錄、冠軍頭銜）將被永久刪除。",
+      "An attack is on you — you can only answer with a 2, 3, Joker or 7.":"有攻擊壓在你身上 — 只能用 2、3、鬼牌或 7 回應。",
+      "Attack +":"攻擊 +",
+      "Attack: +":"攻擊：+",
+      "BLACK":"黑色",
+      "Black Joker":"黑鬼牌",
+      "Cancelled! 🛡️":"已取消！🛡️",
+      "Cards left":"剩餘牌數",
+      "Championship progress (rounds won and champion status) will be deleted. Ranking points remain.":"錦標賽進度（已贏輪次和冠軍狀態）將被刪除。排名積分保留。",
+      "Climb the 5-round ladder, from the easy tables to the Final. Progress: ":"攀登 5 輪階梯，從簡單牌桌到決賽。進度：",
+      "Close chat":"關閉聊天",
+      "Connecting to room ":"正在連接房間 ",
+      "Dealing the cards…":"正在發牌…",
+      "Delete the rankings?":"刪除排名？",
+      "Difficulty":"難度",
+      "Difficulty: ":"難度：",
+      "Draw +":"抽 +",
+      "Draw a card":"抽一張牌",
+      "Draw the ":"抽 ",
+      "End turn":"結束回合",
+      "First card on the table: ":"桌上第一張牌：",
+      "Good selection — press “Play cards”.":"選擇正確 — 按「出牌」。",
+      "Good selection — press “Play selected cards”.":"選擇正確 — 按「打出所選牌」。",
+      "Guest":"訪客",
+      "Host":"房主",
+      "In answer to an attack you can play cards of the same rank (multiple 2s, multiple 3s).":"回應攻擊時只能出相同點數的牌（多張 2、多張 3）。",
+      "MACAUA CHAMPION!":"MACAUA 冠軍！",
+      "Main menu":"主選單",
+      "New match — difficulty ":"新比賽 — 難度 ",
+      "No messages yet. Write the first message at the table — the others see it right away. 👋":"還沒有訊息。在桌邊寫下第一條訊息 — 其他人會立即看到。👋",
+      "Online match won by ":"線上比賽由 ",
+      "Opening the room…":"正在開啟房間…",
+      "Ouch! +":"哎呀！+",
+      "Pass the 4 on":"把 4 傳下去",
+      "Play ":"開始 ",
+      "Play again":"再玩一次",
+      "Play cards":"出牌",
+      "Play selected cards":"打出所選牌",
+      "Play the next round":"玩下一輪",
+      "Player":"玩家",
+      "Player ":"玩家 ",
+      "Points":"分數",
+      "Quick match":"快速比賽",
+      "Quick, ":"快，",
+      "RED":"紅色",
+      "Red Joker":"紅鬼牌",
+      "Replay (practice)":"重玩（練習）",
+      "Requested suit: ":"指定花色：",
+      "Reset the championship?":"重置錦標賽？",
+      "Result":"結果",
+      "Room ":"房間 ",
+      "Round":"輪次",
+      "Round bonus: +":"輪次獎勵：+",
+      "Select a 4 to pass the skip on, or press “Skip a turn”.":"選擇一張 4 把跳過傳下去，或按「跳過一回合」。",
+      "Sets can only contain cards of the same rank.":"牌組只能包含相同點數的牌。",
+      "Skip a turn":"跳過一回合",
+      "Skipping a turn… 😴":"跳過一回合… 😴",
+      "Sound on/off":"聲音開/關",
+      "Tabletop":"桌邊對戰",
+      "Tabletop match won by ":"桌邊比賽由 ",
+      "Tap a highlighted card to select it.":"點一張亮起的牌來選擇它。",
+      "Tap a highlighted card to select it. Cards of the same rank can be played together.":"點一張亮起的牌來選擇它。相同點數的牌可以一起出。",
+      "Tell your friends the room code. The table has ":"把房間代碼告訴朋友。桌邊有 ",
+      "That selection is not valid.":"這個選擇無效。",
+      "The black Joker":"黑鬼牌",
+      "The championship has been reset.":"錦標賽已重置。",
+      "The drawn card matches — you can play it or end your turn.":"抽到的牌符合 — 你可以出它或結束回合。",
+      "The hand is over.":"這一手結束了。",
+      "The host started the match — dealing the cards…":"房主開始了比賽 — 正在發牌…",
+      "The match has already started — wait for it to finish or ask the host for a new room.":"比賽已經開始 — 等它結束或請房主開新房間。",
+      "The microphone is not available on this device or in this browser.":"此裝置或瀏覽器無法使用麥克風。",
+      "The microphone is not available — permission was denied or the phone has no accessible microphone.":"麥克風無法使用 — 權限被拒絕或手機沒有可用的麥克風。",
+      "The rankings have been deleted.":"排名已刪除。",
+      "The red Joker":"紅鬼牌",
+      "The room code has 5 characters — check it and try again.":"房間代碼有 5 個字元 — 請檢查後再試。",
+      "The room is full":"房間已滿",
+      "To pass the skip on you can only play a 4.":"要把跳過傳下去，只能出一張 4。",
+      "Turn: ":"回合：",
+      "Voice is off. Turn it on to talk to the other players.":"語音已關閉。開啟它與其他玩家交談。",
+      "Wins at ":"在 ",
+      "You":"你",
+      "You already drew — you can only play the drawn card, if it matches.":"你已經抽牌了 — 只能出抽到的牌（如果符合）。",
+      "You already drew — you can only play the drawn card.":"你已經抽牌了 — 只能出抽到的牌。",
+      "You are a guest at the table":"你是桌邊的訪客",
+      "You are in the room. Wait for the host to press Start — the match starts automatically on your phone.":"你已在房間裡。等房主按開始 — 比賽會自動在你的手機上開始。",
+      "You are the host 🌐":"你是房主 🌐",
+      "You cannot play that — it must match suit or rank.":"不能出這張牌 — 必須符合花色或點數。",
+      "You could not join the room.":"你無法加入房間。",
+      "You drew a card. You can play it if it matches, or press “End turn”.":"你抽了一張牌。如果符合可以出它，或按「結束回合」。",
+      "You drew a card: play it if it matches, or end your turn.":"你抽了一張牌：如果符合就出它，或結束回合。",
+      "You have an attack of +":"你受到 +",
+      "You joined room ":"你加入了房間 ",
+      "You lost ":"你輸了 ",
+      "You must skip":"你必須跳過",
+      "You must skip — only a 4 played on saves you.":"你必須跳過 — 只有出一張 4 才能救你。",
+      "You must skip — play a 4 to pass it on, or skip a turn.":"你必須跳過 — 出一張 4 傳下去，或跳過一回合。",
+      "You won ":"你贏了 ",
+      "You won the championship! 🏆 Reset it on the Championship page to play it again.":"你贏了錦標賽！🏆 在錦標賽頁面重置它以再次遊玩。",
+      "You won this round again (replay — no new championship points).":"你再次贏了這一輪（重玩 — 沒有新的錦標賽積分）。",
+      "Your wins, points and records, saved on this device.":"你的勝利、積分和紀錄，保存在此裝置上。",
+      "difficulty ":"難度 ",
+      "drew a card.":"抽了一張牌。",
+      "players":"位玩家",
+      "you":"你",
+      "— none —":"— 無 —",
+      "— not played or lost —":"— 未玩或已輸 —",
+      "⏳ Wait for the host to start another match":"⏳ 等房主開始另一場比賽",
+      "♻️ The draw pile ran out — the table cards were shuffled into a new pile.":"♻️ 抽牌堆用完了 — 桌上的牌已洗入新牌堆。",
+      "⚔️ The attack is coming at you!":"⚔️ 攻擊正朝你來！",
+      "⛔ You must skip — or pass a 4 on!":"⛔ 你必須跳過 — 或傳出一張 4！",
+      "❌ The room is not responding. Wrong code or the host is no longer online.":"❌ 房間沒有回應。代碼錯誤或房主已離線。",
+      "❌ Wrong code or the room does not exist. Check the code and try again.":"❌ 代碼錯誤或房間不存在。請檢查代碼後再試。",
+      "⭐ Championship points":"⭐ 錦標賽積分",
+      "🌐 Online match in room ":"🌐 房間 ",
+      "🌐 Online match — solo rankings do not change.":"🌐 線上比賽 — 個人排名不變。",
+      "🎉 You won the hand!":"🎉 你贏了這一手！",
+      "🎙️ Start voice":"🎙️ 開啟語音",
+      "🎙️ The microphone is not available on this device.":"🎙️ 此裝置無法使用麥克風。",
+      "🎙️ The microphone is not available — check the microphone permission.":"🎙️ 麥克風無法使用 — 請檢查麥克風權限。",
+      "🎙️ Voice is on":"🎙️ 語音已開啟",
+      "🎙️ Voice is on — you are talking to the whole table.":"🎙️ 語音已開啟 — 你正在與全桌交談。",
+      "🎴 Matches played":"🎴 已玩比賽",
+      "🏆 MACAUA CHAMPION! The title is yours — it is saved in the rankings. Congratulations!":"🏆 MACAUA 冠軍！頭銜屬於你 — 已保存在排名中。恭喜！",
+      "🏆 Wins":"🏆 勝利",
+      "👑 Champion titles":"👑 冠軍頭銜",
+      "📡 Could not open the room — the game service is not responding. Check your internet and try again.":"📡 無法開啟房間 — 遊戲服務沒有回應。請檢查網路後再試。",
+      "📡 The host closed the room.":"📡 房主關閉了房間。",
+      "📡 The internet connection dropped. Check your signal and try again.":"📡 網路連接中斷。請檢查訊號後再試。",
+      "📡 You have no internet connection — online mode needs internet.":"📡 你沒有網路連接 — 線上模式需要網路。",
+      "📡 You have no internet connection — online mode needs internet. The other modes work without it.":"📡 你沒有網路連接 — 線上模式需要網路。其他模式不需要網路也能玩。",
+      "📡 You have no internet connection — try again when you have signal.":"📡 你沒有網路連接 — 有訊號時再試。",
+      "🔇 Mute":"🔇 靜音",
+      "🔊 Unmute":"🔊 取消靜音",
+      "🔥 Best points in one match":"🔥 單場最佳分數",
+      "🔴 Stop voice":"🔴 停止語音",
+      "🟢 Your turn!":"🟢 輪到你了！",
+      "🪑 Tabletop match with ":"🪑 桌邊比賽，共 "
+    };
+    function L(ro, en, zh){
+      if(LANG === "zh") return zh !== undefined ? zh : (Object.prototype.hasOwnProperty.call(ZH, en) ? ZH[en] : en);
+      return LANG === "en" ? en : ro;
+    }
     const T = {
       ro: {
         brand_sub:"JOC DE CĂRȚI ROMÂNESC", nav_play:"Joacă", nav_champ:"Campionat", nav_rules:"Cum se joacă", nav_board:"Clasament",
@@ -996,22 +1218,77 @@
         hostdown_title:"📡 The host disconnected", hostdown_desc:"The connection to the host was lost, so the match has ended for everyone. Ask for a new code and play again.", back_menu:"Back to menu",
         chat_word:"Chat", chat_title:"💬 Table chat", voice_off_status:"Voice is off. Turn it on to talk to the other players.", chat_send:"Send",
         name_ph:"e.g. Marian", chat_ph:"Write a message…", dealing:"Dealing the cards…", badge_quick:"Quick match"
+      },
+      zh: {
+        brand_sub:"羅馬尼亞紙牌遊戲", nav_play:"開始玩", nav_champ:"錦標賽", nav_rules:"玩法說明", nav_board:"排名",
+        hero_text:"經典羅馬尼亞紙牌遊戲：第一個出完所有牌，在最後一張牌時喊 <b>MACAOA!</b>，讓其他人背上懲罰分。可以單人對戰對手，或與朋友在同一部手機上桌邊對戰。",
+        choose_diff:"選擇難度，入座開玩",
+        diff_easy:"簡單", diff_easy_desc:"輕鬆的對手：幾乎隨機出牌，會忘記手中的好牌，也會很早浪費鬼牌。非常適合學習遊戲。",
+        diff_med:"中等", diff_med_desc:"出牌正確而謹慎：先出掉重牌，回應攻擊，並在你牌少時打擊你。一桌公平的對局。",
+        diff_hard:"困難", diff_hard_desc:"數清每一張棄牌，記住你的弱花色，並在你只剩 2–3 張牌時傾瀉所有攻擊。毫不留情。",
+        start_quick:"🎴 開始比賽（單人，對戰機器人）",
+        table_title:"👥 桌邊對戰 — 2、3 或 4 位玩家，同一部手機",
+        table_desc:"把手機<b>平放在桌上</b>，每位玩家坐在一邊。每個人在自己那邊看到自己的手牌和按鈕，<b>朝向自己旋轉</b> — 對面的玩家看到的是倒置的，就像在真實牌桌上一樣。牌堆和桌上的牌留在中央，供所有人使用。不用傳遞手機，不用遮擋畫面。",
+        players_word:"位玩家", start_table:"🪑 入座",
+        table_note:"玩家 1 在下方 · 玩家 2 在對面（上方，旋轉 180°）· 3–4 位玩家時，其他人坐在左右兩邊，各自朝外旋轉。",
+        online_box_title:"🌐 線上 — 每人用自己的手機，隨時隨地",
+        online_box_desc:"房主創建房間並獲得一個 <b>5 字元代碼</b>；朋友用代碼在自己的手機上加入，所有人坐在同一張桌邊，各自持有自己的牌，各自坐在自己那邊。2–4 位玩家，空位可由機器人填補。需要網路連接。",
+        go_online:"🌐 線上遊玩",
+        home_champ_title:"🏆 錦標賽", home_champ_btn:"查看錦標賽",
+        home_rules_title:"📖 玩法說明", home_rules_desc:"完整規則，通俗易懂：特殊牌、可疊加的攻擊、MACAOA! 規則和計分。", home_rules_btn:"閱讀規則",
+        home_board_title:"📊 排名", home_board_btn:"查看排名",
+        quit_table:"離開牌桌", pile_draw:"抽牌", pile_table:"桌上", log_title:"牌桌日誌", btn_end:"結束回合", btn_skip:"跳過一回合",
+        online_title:"🌐 線上 Macaua — 每人用自己的手機",
+        online_desc:"不用再圍著同一部手機：房主創建房間並獲得一個 <b>代碼</b>，朋友用代碼在自己的手機上從任何地方加入。房主的手機保管牌堆並執行規則 — 與桌邊完全相同：54 張牌、可疊加攻擊、7 取消、4 = 跳過一回合、最後一張牌喊 MACAOA!。在房間和比賽中，螢幕角落的 <b>💬 聊天</b> 按鈕可開啟文字聊天和麥克風語音聊天，讓你們像在真實牌桌一樣交談。",
+        online_offline:"📡 你目前沒有網路連接。線上模式需要網路 — 其他模式（單人、錦標賽、桌邊）沒有網路也能完美運行。",
+        your_name:"你在桌邊的名字", create_title:"👑 創建房間", create_desc:"你會獲得一個 5 字元代碼，告訴朋友。所有人都進來後由你按開始。",
+        seats_label:"桌邊座位", fill_label:"空位", fill_yes:"🤖 由機器人填補", fill_no:"僅真人", create_btn:"創建房間",
+        join_title:"🚪 用代碼加入", join_desc:"朋友已經創建房間了嗎？輸入他給你的代碼即可入座。", join_code_label:"房間代碼", join_btn:"加入房間",
+        lobby_start:"▶ 開始比賽", lobby_leave:"離開房間", room_word:"房間",
+        champ_title:"🏆 Macaua 錦標賽",
+        champ_desc:"五輪比賽，牌桌越來越難。贏了這一手，你就晉級。輸了，重試同一輪。每贏一輪，你獲得 <b>該手分數 + 輪次獎勵</b>。再贏下決賽，你就是 <b class=\"gold\">MACAUA 冠軍</b>。",
+        reset_champ:"重置錦標賽",
+        rules_title:"📖 Macaua 玩法說明", rules_goal_t:"遊戲目標",
+        rules_goal:"Macaua 是一個出完牌的遊戲。第一個手中無牌的玩家贏得這一手。其他人按剩餘牌獲得懲罰分，贏家拿走所有這些分數。很簡單：出完你的牌，但不能隨便出 — 特殊牌隨時可以扭轉局勢。",
+        rules_prep_t:"準備",
+        rules_prep:"4 位玩家，使用一副 <b>54 張牌</b>（52 張普通牌 + 紅鬼牌 + 黑鬼牌）。每位玩家獲得 <b>5 張牌</b>。一張牌面朝上放在桌上 — 如果是特殊牌，就把它埋到牌堆下面再翻另一張。其餘牌堆作為抽牌堆。抽牌堆用完時，桌上的牌（除最上面一張外）洗牌組成新的抽牌堆。",
+        rules_turn_t:"回合如何進行",
+        rules_turn1:"輪到你時，出一張與桌上牌<b>花色</b>（♠ ♥ ♦ ♣）或<b>點數</b>相符的牌（例如任何 9 壓在 9 上）。你也可以<b>一次出多張相同點數的牌</b> — 其中第一張必須相符。如果你不能或不想出牌，就<b>抽一張牌</b>；如果抽到的牌相符，你可以立即出它或結束回合。",
+        rules_turn2:"在 A 或鬼牌之後，生效的花色是<b>玩家指定的</b>花色，而不是牌上印的花色 — 注意牌堆旁的「指定花色」標記。",
+        rules_special_t:"特殊牌", rules_macaoa_t:"MACAOA! 規則",
+        rules_macaoa:"當一次出牌讓你手中<b>正好剩一張牌</b>時，你必須喊 <b>「MACAOA!」</b>。在本遊戲中，你有大約 4 秒時間按下紅色的大 MACAOA! 按鈕。如果沒有及時喊，你將抽 <b>5 張懲罰牌</b>。如果你出完了所有牌，你就贏了 — 不需要喊任何東西。",
+        rules_score_t:"計分（在本手結束時）",
+        rules_score:"手中每張剩餘牌都有懲罰分：數字牌 = 其點數（2–10），<b>A = 1</b>，<b>J = 2</b>，<b>Q = 3</b>，<b>K = 4</b>，<b>7 = 25</b>，<b>鬼牌 = 50</b>。本手贏家獲得所有對手懲罰分的總和。所以在結束時手中留有 7 或鬼牌真的很痛！",
+        rules_table_t:"「桌邊」模式（2–4 位玩家，同一部手機）",
+        rules_table:"在主畫面選擇玩家人數，把手機平放在桌上。每位玩家坐在一邊：他的手牌和按鈕（<b>出牌</b>、<b>抽一張牌</b>、<b>MACAOA!</b>）出現在那一邊，朝向他旋轉 — 下方正常，上方旋轉 180°，兩側朝外旋轉。只有輪到的玩家牌是亮起的、按鈕是啟用的；其他人能看到自己的手牌但不能出牌。規則、攻擊和計分與單人遊戲完全相同。沒有傳遞手機的畫面：每個人只能從自己的位置看到自己的牌，就像在真實牌桌上一樣。",
+        rules_online_t:"「線上」模式（每人用自己的手機）",
+        rules_online:"在主畫面按 <b>線上遊玩</b>：房主創建房間並獲得一個 5 字元代碼，其他人用代碼在自己的手機上從任何地方加入。房主的手機保管牌堆並為所有人執行規則，每位玩家在下方自己那邊看到自己的手牌。如果玩家在比賽中斷線，機器人會接替他的位置，比賽繼續；如果房主斷線，比賽對所有人結束。線上模式需要網路連接。",
+        rules_note_t:"關於規則的話",
+        rules_note:"Macaua 沒有官方聯合會，規則因地區和家庭而異。本遊戲中的版本是羅馬尼亞最常玩的線上版本：<b>4 = 跳過一回合</b>，<b>7 = 取消攻擊</b>，<b>A 和鬼牌改變花色</b>。在某些地區，7 改變花色、A 讓你跳過一回合 — 那是不同的變體，不適用於此。",
+        rules_cta:"入座吧！",
+        board_title:"📊 你的排名", board_by_diff:"按難度統計的勝利", board_champ_res:"錦標賽成績", reset_stats:"刪除排名",
+        suit_title:"選擇指定花色", suit_desc:"下一位玩家必須跟隨你選擇的花色。",
+        confirm_title:"你確定嗎？", confirm_no:"不，返回", confirm_yes:"是，繼續",
+        hostdown_title:"📡 房主已斷線", hostdown_desc:"與房主的連接已中斷，因此比賽對所有人結束。索取新代碼再玩一次。", back_menu:"返回選單",
+        chat_word:"聊天", chat_title:"💬 桌邊聊天", voice_off_status:"語音已關閉。開啟它與其他玩家交談。", chat_send:"發送",
+        name_ph:"例如：Marian", chat_ph:"寫一條訊息…", dealing:"正在發牌…", badge_quick:"快速比賽"
       }
     };
     function t(k){ return (T[LANG] && T[LANG][k]) || (T.ro && T.ro[k]) || k; }
     function refreshLangNames(){
       try{
-        if(typeof SUIT_NAME !== "undefined"){ const sn = LANG==="en" ? {S:"spades",H:"hearts",D:"diamonds",C:"clubs"} : {S:"pică",H:"inimă",D:"romb",C:"treflă"}; ["S","H","D","C"].forEach(k=>{ SUIT_NAME[k]=sn[k]; }); }
-        if(typeof RANK_NAME !== "undefined"){ const rn = LANG==="en" ? {A:"Ace",J:"Jack",Q:"Queen",K:"King"} : {A:"As",J:"Valet",Q:"Damă",K:"Popă"}; Object.keys(rn).forEach(k=>{ RANK_NAME[k]=rn[k]; }); }
+        if(typeof SUIT_NAME !== "undefined"){ const sn = LANG==="zh" ? {S:"黑桃",H:"紅桃",D:"方塊",C:"梅花"} : (LANG==="en" ? {S:"spades",H:"hearts",D:"diamonds",C:"clubs"} : {S:"pică",H:"inimă",D:"romb",C:"treflă"}); ["S","H","D","C"].forEach(k=>{ SUIT_NAME[k]=sn[k]; }); }
+        if(typeof RANK_NAME !== "undefined"){ const rn = LANG==="zh" ? {A:"A",J:"傑克",Q:"皇后",K:"國王"} : (LANG==="en" ? {A:"Ace",J:"Jack",Q:"Queen",K:"King"} : {A:"As",J:"Valet",Q:"Damă",K:"Popă"}); Object.keys(rn).forEach(k=>{ RANK_NAME[k]=rn[k]; }); }
         if(typeof DIFF_LABEL !== "undefined"){ DIFF_LABEL.usor=t("diff_easy"); DIFF_LABEL.mediu=t("diff_med"); DIFF_LABEL.greu=t("diff_hard"); }
       }catch(e){}
     }
     function applyLang(){
-      document.documentElement.lang = LANG;
-      document.title = LANG==="en" ? "Macaua — Romanian Card Game" : "Macaua — Joc de Cărți Românesc";
-      const rb=document.getElementById("langRo"), eb=document.getElementById("langEn");
+      document.documentElement.lang = LANG==="zh" ? "zh-Hant" : LANG;
+      document.title = LANG==="zh" ? "Macaua — 羅馬尼亞紙牌遊戲" : (LANG==="en" ? "Macaua — Romanian Card Game" : "Macaua — Joc de Cărți Românesc");
+      const rb=document.getElementById("langRo"), eb=document.getElementById("langEn"), zb=document.getElementById("langZh");
       if(rb) rb.classList.toggle("on", LANG==="ro");
       if(eb) eb.classList.toggle("on", LANG==="en");
+      if(zb) zb.classList.toggle("on", LANG==="zh");
       document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=t(el.dataset.i18n); if(v) el.textContent=v; });
       document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=t(el.dataset.i18nHtml); if(v) el.innerHTML=v; });
       document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ const v=t(el.dataset.i18nPh); if(v) el.placeholder=v; });
@@ -1027,7 +1304,7 @@
       try{ if(typeof updateVoiceUI==="function") updateVoiceUI(); }catch(e){}
       try{ if(typeof renderChatMsgs==="function") renderChatMsgs(); }catch(e){}
     }
-    function setLang(l){ LANG = (l==="en" ? "en" : "ro"); try{ localStorage.setItem("macaua_lang", LANG); }catch(e){} applyLang(); }
+    function setLang(l){ LANG = (l==="en" || l==="zh") ? l : "ro"; try{ localStorage.setItem("macaua_lang", LANG); }catch(e){} applyLang(); }
     /* ================= UTILITIES & CARDS ================= */
     const $ = (s, el) => (el || document).querySelector(s);
     const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
@@ -1067,6 +1344,7 @@
     function cardLong(c){
       if(c.joker) return c.joker === "red" ? L("Jokerul roșu","The red Joker") : L("Jokerul negru","The black Joker");
       const rn = RANK_NAME[c.rank] || c.rank;
+      if(LANG==="zh") return SUIT_NAME[c.suit] + rn;
       return LANG==="en" ? rn + " of " + SUIT_NAME[c.suit] : rn + " de " + SUIT_NAME[c.suit];
     }
     function attackValue(c){ // how much this card adds to a pending attack (0 = not an attack card)
@@ -1124,7 +1402,7 @@
       { name:"Runda 4", diff:"greu", bonus:200, names:["Nea Costel","Marioara Vrăjitoarea","Gheorghe"], avatars:["🥸","👵","😤"] },
       { name:"Finala", diff:"greu", bonus:300, names:["Nea Costel — Campionul","Marioara — Regina","Gheorghe — Asasinul"], avatars:["🕶️","👑","😤"] }
     ];
-    function roundName(i){ const rn=["Runda 1","Runda 2","Runda 3","Runda 4","Finala"]; const en=["Round 1","Round 2","Round 3","Round 4","Final"]; return LANG==="en"?en[i]:rn[i]; }
+    function roundName(i){ const rn=["Runda 1","Runda 2","Runda 3","Runda 4","Finala"]; const en=["Round 1","Round 2","Round 3","Round 4","Final"]; const zh=["第 1 輪","第 2 輪","第 3 輪","第 4 輪","決賽"]; return LANG==="zh"?zh[i]:(LANG==="en"?en[i]:rn[i]); }
     const BASE_NAMES = ["Vasile","Marioara","Gheorghe"];
     const BASE_AVATARS = ["🤠","👵","🧢"];
 
@@ -1552,7 +1830,7 @@
       if(G.pendingSkip > 0 && !G.pendingAttack && !G.over){
         const target = G.players[G.turn];
         sb.className = "banner skipb show";
-        sb.textContent = "⛔ " + (G.mode === "online" ? (G.turn === 0 ? L("Tu ai","You must skip") : target.name + L(" are"," must skip")) : (G.mode === "table" ? target.name + L(" are"," must skip") : (target.human ? L("Tu ai","You must skip") : target.name + L(" are"," must skip")))) + (LANG==="en" ? " " : " de stat ") + G.pendingSkip + (G.pendingSkip === 1 ? L(" tură"," turn") : L(" ture"," turns")) + L(" — un 4 dat mai departe scapă de stat!"," — passing a 4 on avoids the skip!");
+        sb.textContent = "⛔ " + (G.mode === "online" ? (G.turn === 0 ? L("Tu ai","You must skip") : target.name + L(" are"," must skip")) : (G.mode === "table" ? target.name + L(" are"," must skip") : (target.human ? L("Tu ai","You must skip") : target.name + L(" are"," must skip")))) + (LANG==="zh" ? "" : (LANG==="en" ? " " : " de stat ")) + G.pendingSkip + (G.pendingSkip === 1 ? L(" tură"," turn") : L(" ture"," turns")) + L(" — un 4 dat mai departe scapă de stat!"," — passing a 4 on avoids the skip!");
       } else sb.className = "banner skipb";
       // turn text
       const tt = $("#turnText");
@@ -2363,7 +2641,17 @@
     function renderRulesSpecials(){
       const demo = (c) => '<span class="minicard">' + cardHTML(c, "minicard") + "</span>";
       const byId = (id) => buildDeck().find(c => c.id === id);
-      const rows = LANG==="en" ? [
+      const rows = LANG==="zh" ? [
+        { c: byId("2-H"), t: "<b>2 — 攻擊 +2。</b> 下一位玩家抽 2 張牌。他可以用 2、3 或鬼牌回應（攻擊疊加並繼續傳下去），或用 7 回應（取消一切）。" },
+        { c: byId("3-S"), t: "<b>3 — 攻擊 +3。</b> 與 2 相同，但抽 3 張牌。攻擊可以疊加：+2 上加 +3 意味著下一位玩家 +5！" },
+        { c: byId("7-D"), t: "<b>7 — 取消攻擊。</b> 作為回應出牌時，它會完全消除待處理的攻擊 — 沒有人抽牌，7 以其花色留在桌上。正常出牌時，它是一張普通牌。注意：結束時留在手中值 25 分！" },
+        { c: byId("4-C"), t: "<b>4 — 跳過一回合。</b> 下一位玩家失去他的回合。如果他也有一張 4，他可以傳下去 — 跳過可以疊加（兩張 4 = 跳過兩回合，依次由後續玩家分擔）。" },
+        { c: byId("A-H"), t: "<b>A — 改變花色。</b> 可以壓在任何牌上（不回應攻擊時），你指定下一位玩家必須跟隨的花色。" },
+        { c: byId("JOK-B"), t: "<b>黑鬼牌 — 攻擊 +5 並改變花色。</b> 可以壓在任何牌上，迫使下一位玩家抽 5 張（如果他不回應），並由你指定花色。也可作為攻擊的回應，增加 +5。" },
+        { c: byId("JOK-R"), t: "<b>紅鬼牌 — 攻擊 +10 並改變花色。</b> 黑鬼牌的大哥：下一位玩家 +10 張牌，花色由你選擇。結束時留在手中：50 分！" },
+        { c: byId("K-H"), t: "<b>紅桃 K（K♥）— 攻擊 +5。</b> 下一位玩家抽 5 張牌；攻擊可以像任何攻擊一樣被回應或取消。" },
+        { c: byId("K-S"), t: "<b>黑桃 K（K♠）— 攻擊 +5 向後。</b> 唯一向後打的牌：你前面的玩家抽 5 張。他可以繼續向後回應或用 7 取消。K♦ 和 K♣ 是普通牌。" }
+      ] : (LANG==="en" ? [
         { c: byId("2-H"), t: "<b>2 — Attack +2.</b> The next player draws 2 cards. They can answer with a 2, a 3 or a Joker (the attack stacks and moves on) or with a 7 (cancels everything)." },
         { c: byId("3-S"), t: "<b>3 — Attack +3.</b> Just like the 2, but with 3 cards. Attacks stack: a +3 on a +2 means +5 for the next player!" },
         { c: byId("7-D"), t: "<b>7 — Cancels the attack.</b> Played as an answer, it completely wipes the pending attack — nobody draws anything, and the 7 stays on the table with its suit. Played normally, it is an ordinary card. Careful: caught in hand at the end it is worth 25 points!" },
@@ -2383,7 +2671,7 @@
         { c: byId("JOK-R"), t: "<b>Joker roșu — Atac +10 și schimbă culoarea.</b> Fratele mai mare al Jokerului negru: +10 cărți pentru următorul și culoarea o alegi tu. Prins în mână la final: 50 de puncte!" },
         { c: byId("K-H"), t: "<b>Popă de inimă (K♥) — Atac +5.</b> Următorul jucător trage 5 cărți; atacul poate fi răspuns sau anulat ca orice atac." },
         { c: byId("K-S"), t: "<b>Popă de pică (K♠) — Atac +5 înapoi.</b> Singura carte care lovește în spate: jucătorul DINAINTEA ta trage 5. El poate răspunde mai departe în spate sau poate anula cu un 7. K♦ și K♣ sunt cărți normale." }
-      ];
+      ]);
       $("#rulesSpecials").innerHTML = rows.map(r => '<div class="spec">' + demo(r.c) + "<p style='margin:.15rem 0;'>" + r.t + "</p></div>").join("");
     }
 
@@ -2623,7 +2911,7 @@
         over: !!G.over, winner: G.winner,
         rows: G.over ? G.players.map(p => p.hand.reduce((a,c) => a + cardPoints(c), 0)) : null,
         hands: G.over ? G.players.map(p => p.hand) : null,
-        log: G.log.slice(-30).map(l => l.replace(/a tras o carte: .*/, L("a tras o carte.","drew a card.")).replace(/drew a card: .*/, "drew a card."))
+        log: G.log.slice(-30).map(l => l.replace(/a tras o carte: .*/, L("a tras o carte.","drew a card.")).replace(/drew a card: .*/, "drew a card.").replace(/抽了一張牌：.*/, L("a tras o carte.","drew a card.")))
       };
     }
     /* fiecare captură poartă un număr de ordine (seq) și locul real al oaspetelui (you) —
@@ -3119,9 +3407,10 @@
       }
     }
     function init(){
-      const _lr=document.getElementById('langRo'), _le=document.getElementById('langEn');
+      const _lr=document.getElementById('langRo'), _le=document.getElementById('langEn'), _lz=document.getElementById('langZh');
       if(_lr) _lr.addEventListener('click', ()=>{ setLang('ro'); });
       if(_le) _le.addEventListener('click', ()=>{ setLang('en'); });
+      if(_lz) _lz.addEventListener('click', ()=>{ setLang('zh'); });
       spawnDust();
       renderRulesSpecials();
       renderHomeTeasers();
