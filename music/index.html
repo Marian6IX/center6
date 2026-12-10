@@ -202,82 +202,152 @@
       .foot .mark { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.95rem; }
       .foot .mark b { color: var(--gold-bright); }
       .foot p { margin: 8px 0 0; font-size: 0.85rem; color: var(--ink-faint); }
+
+      /* ---------- Language gate + switcher ---------- */
+      .lang-gate {
+        position: fixed; inset: 0; z-index: 200;
+        background: rgba(5, 5, 6, 0.94);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 22px;
+      }
+      .lang-gate[hidden] { display: none; }
+      .gate-box { text-align: center; width: 100%; max-width: 620px; }
+      .gate-brand {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        letter-spacing: 0.12em; font-size: 1.05rem; color: var(--ink);
+      }
+      .gate-brand b { color: var(--gold-bright); }
+      .gate-title {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(1.6rem, 6.5vw, 2.4rem); letter-spacing: 0.04em;
+        margin: 16px 0 4px; color: var(--ink);
+      }
+      .gate-sub { margin: 0 0 28px; color: var(--ink-dim); font-weight: 500; }
+      .gate-opts { display: grid; gap: 14px; }
+      @media (min-width: 560px) { .gate-opts { grid-template-columns: repeat(3, 1fr); } }
+      .gate-opt {
+        appearance: none; cursor: pointer;
+        background: linear-gradient(180deg, #17171b 0%, var(--card) 55%);
+        border: 1px solid rgba(216, 171, 74, 0.45);
+        border-radius: 16px; padding: 26px 10px;
+        color: var(--ink); font-family: "Manrope", system-ui, sans-serif;
+        font-size: 1.22rem; font-weight: 800; letter-spacing: 0.03em;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .gate-opt:hover { border-color: var(--gold-bright); background: #1b1b20; }
+      .gate-opt:active { transform: scale(0.97); }
+      .gate-opt:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .lang-switch { display: flex; gap: 6px; align-items: center; }
+      .lang-switch button {
+        appearance: none; cursor: pointer;
+        background: #121215; border: 1px solid var(--card-edge);
+        color: var(--ink-dim); font-family: "Manrope", system-ui, sans-serif;
+        font-weight: 800; font-size: 0.78rem; letter-spacing: 0.05em;
+        padding: 8px 11px; border-radius: 999px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lang-switch button.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+      }
+      .navrow, .topbar { flex-wrap: wrap; gap: 10px; }
     </style>
   </head>
-  <body>
+  <body data-cs-page="music">
+    <div class="lang-gate" id="langGate" hidden>
+      <div class="gate-box">
+        <div class="gate-brand">CENTER <b>SIX</b></div>
+        <p class="gate-title" data-i18n="gate_title">Choose your language</p>
+        <p class="gate-sub" data-i18n="gate_sub">Games &amp; music by 6IX</p>
+        <div class="gate-opts">
+          <button type="button" class="gate-opt" data-setlang="en">English</button>
+          <button type="button" class="gate-opt" data-setlang="ro">Română</button>
+          <button type="button" class="gate-opt" data-setlang="zh">繁體中文</button>
+        </div>
+      </div>
+    </div>
+
     <div class="wrap">
       <nav class="topbar">
         <span class="brandmark">CENTER <b>SIX</b></span>
         <div class="tabs">
-          <a class="tab" href="../">Games</a>
-          <a class="tab on" href="./">Music</a>
+          <a class="tab" href="../" data-i18n="nav_games">Games</a>
+          <a class="tab on" href="./" data-i18n="nav_music">Music</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-setlang="en">EN</button>
+          <button type="button" data-setlang="ro">RO</button>
+          <button type="button" data-setlang="zh">繁體</button>
         </div>
       </nav>
 
       <header class="hero">
-        <p class="kicker">The Music</p>
+        <p class="kicker" data-i18n="kicker">The Music</p>
         <h1>IMPULSURI <span class="six">— 6IX</span></h1>
-        <p class="tagline">The full album. All 15 tracks with their videos, in one player — press play and let it run.</p>
+        <p class="tagline" data-i18n="tagline_music">The full album. All 15 tracks with their videos, in one player — press play and let it run.</p>
         <div class="hero-meta">
-          <span><b>15</b> Tracks</span>
-          <span><b>38:51</b> Runtime</span>
-          <span>Album <b>2026</b></span>
+          <span><b>15</b> <span data-i18n="meta_tracks_word">Tracks</span></span>
+          <span><b>38:51</b> <span data-i18n="meta_runtime_word">Runtime</span></span>
+          <span><span data-i18n="meta_album_word">Album</span> <b>2026</b></span>
         </div>
         <div class="rule" aria-hidden="true"></div>
       </header>
 
-      <section class="player-card" aria-label="Album player">
+      <section class="player-card" data-i18n-aria="aria_player" aria-label="Album player">
         <div class="screen">
           <div id="ytplayer"></div>
-          <img class="screen-cover" id="cover" src="https://i.ytimg.com/vi/7rIQs0R_riw/hqdefault.jpg" alt="IMPULSURI album artwork — video still" />
-          <button class="screen-play" id="bigPlay" aria-label="Play the album">
+          <img class="screen-cover" id="cover" src="https://i.ytimg.com/vi/7rIQs0R_riw/hqdefault.jpg" data-i18n-alt="alt_cover" alt="IMPULSURI album artwork — video still" />
+          <button class="screen-play" id="bigPlay" data-i18n-aria="aria_bigplay" aria-label="Play the album">
             <span class="disc">
               <svg width="34" height="34" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.1v11.8c0 .7.8 1.2 1.4.8l9-5.9c.6-.4.6-1.2 0-1.6l-9-5.9C4.8.9 4 1.4 4 2.1z"/></svg>
             </span>
-            <span>Play the album</span>
+            <span data-i18n="bigplay_text">Play the album</span>
           </button>
         </div>
         <div class="now">
-          <span class="label">Now playing</span>
+          <span class="label" data-i18n="radio_now">Now playing</span>
           <span class="title" id="nowTitle">1. FOCU</span>
         </div>
         <div class="seek">
-          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek" />
+          <input type="range" id="seek" min="0" max="1000" value="0" data-i18n-aria="aria_seek" aria-label="Seek" />
         </div>
         <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
         <div class="controls">
-          <button class="cbtn" id="shuffleBtn" aria-label="Shuffle" title="Shuffle">
+          <button class="cbtn" id="shuffleBtn" data-i18n-aria="aria_shuffle" data-i18n-title="aria_shuffle" aria-label="Shuffle" title="Shuffle">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
           </button>
-          <button class="cbtn" id="prevBtn" aria-label="Previous track">
+          <button class="cbtn" id="prevBtn" data-i18n-aria="aria_prev" aria-label="Previous track">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5.8v12.4c0 .8-.9 1.3-1.6.9L9 12.9a1.05 1.05 0 0 1 0-1.8l9.4-6.2c.7-.4 1.6.1 1.6.9z"/></svg>
           </button>
-          <button class="cbtn main" id="playBtn" aria-label="Play or pause">
+          <button class="cbtn main" id="playBtn" data-i18n-aria="aria_playpause" aria-label="Play or pause">
             <svg id="playIcon" width="28" height="28" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.1v11.8c0 .7.8 1.2 1.4.8l9-5.9c.6-.4.6-1.2 0-1.6l-9-5.9C4.8.9 4 1.4 4 2.1z"/></svg>
             <svg id="pauseIcon" width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display:none"><path d="M3.5 2h3.4v12H3.5zM9.1 2h3.4v12H9.1z"/></svg>
           </button>
-          <button class="cbtn" id="nextBtn" aria-label="Next track">
+          <button class="cbtn" id="nextBtn" data-i18n-aria="aria_next" aria-label="Next track">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5.8v12.4c0 .8.9 1.3 1.6.9L15 12.9a1.05 1.05 0 0 0 0-1.8L5.6 4.9C4.9 4.5 4 5 4 5.8z"/></svg>
           </button>
           <label class="vol">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
-            <input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume" />
+            <input type="range" id="vol" min="0" max="100" value="100" data-i18n-aria="aria_volume" aria-label="Volume" />
           </label>
         </div>
       </section>
 
       <section class="tracks">
-        <h2>The <em>Tracklist</em></h2>
-        <p class="sub">Tap any track to play it here. The album plays through on its own, top to bottom.</p>
+        <h2 data-i18n-html="tracklist_html">The <em>Tracklist</em></h2>
+        <p class="sub" data-i18n="tracks_sub">Tap any track to play it here. The album plays through on its own, top to bottom.</p>
         <ol class="tlist" id="tlist"></ol>
-        <a class="yt-link" href="https://youtube.com/playlist?list=PLJ_DjTrGWAx0" target="_blank" rel="noopener">Open the album on YouTube →</a>
+        <a class="yt-link" href="https://youtube.com/playlist?list=PLJ_DjTrGWAx0" target="_blank" rel="noopener" data-i18n="yt_link">Open the album on YouTube →</a>
       </section>
     </div>
 
     <footer>
       <div class="wrap foot">
         <div class="mark">CENTER <b>SIX</b></div>
-        <p>Created by 6IX · © 2026 6IX</p>
+        <p data-i18n="footer_created">Created by 6IX · © 2026 6IX</p>
       </div>
     </footer>
 
@@ -420,6 +490,313 @@
         if (player && ready) player.setVolume(parseInt(this.value, 10));
       });
       markRow();
+    </script>
+    <script>
+      /* Center Six i18n — shared by the storefront pages. */
+      var CS_I18N = {
+  "en": {
+    "album_desc": "All 15 tracks by 6IX with their videos, in one player. FOCU, LUNA, MEDUSA, TRAUME, GROAPA and the rest — press play and let it run.",
+    "album_title": "IMPULSURI — the album",
+    "alt_avioane": "Avioane cover — the classic paper planes game on a maths notebook grid",
+    "alt_cover": "IMPULSURI album artwork — video still",
+    "alt_logo": "Official 6IX logo — stone 6IX emblem with a red heart, skulls and smoke",
+    "alt_macaua": "Macaua cover — an oval green casino table under a spotlight, playing cards fanned out with stacks of gold and red chips",
+    "alt_sixblocks": "SixBlocks cover — voxel sandbox world with a giant mushroom",
+    "alt_sixcloud": "SixCloud cover — a glowing path winding through clouds past a school, an office, a house, a wedding arch and a bank toward a gravestone at sunrise",
+    "alt_sticks": "Sticks and Swords cover — stick fighters with medieval swords facing the Guardian in his arena",
+    "alt_w6": "Welcome to 6 cover — a hooded hunter with a knife before bloody iron gates carved with a 6, demons on one side and pale ghosts on the other",
+    "alt_wemmbu": "Wemmbu cover — a purple blocky hero with a golden crown swinging a giant mace at waves of zombies, skeletons and slimes, a glowing purple totem behind him",
+    "aria_bigplay": "Play the album",
+    "aria_next": "Next track",
+    "aria_player": "Album player",
+    "aria_playpause": "Play or pause",
+    "aria_prev": "Previous track",
+    "aria_seek": "Seek",
+    "aria_shuffle": "Shuffle",
+    "aria_volume": "Volume",
+    "avioane_desc": "The classic game from the maths notebook page: 3 planes on a 10×10 board, hit the cockpit to shoot them down. Solo against the computer or online with friends, with text and voice chat.",
+    "bigplay_text": "Play the album",
+    "btn_play": "PLAY",
+    "chip_action": "Action",
+    "chip_arena": "Arena",
+    "chip_battleroyale": "Battle Royale",
+    "chip_cards": "Cards",
+    "chip_casino": "Casino",
+    "chip_championship": "Championship",
+    "chip_choices": "Choices",
+    "chip_classic": "Classic",
+    "chip_family": "Family",
+    "chip_horror": "Horror",
+    "chip_lifesim": "Life Sim",
+    "chip_medieval": "Medieval",
+    "chip_multiplayer": "Multiplayer",
+    "chip_romania": "Romania",
+    "chip_story": "Story",
+    "chip_strategy": "Strategy",
+    "chip_survival": "Survival",
+    "chip_tracks": "15 Tracks",
+    "chip_waves": "Waves",
+    "doc_title_index": "Center Six — Games by 6IX",
+    "doc_title_music": "Music — IMPULSURI by 6IX | Center Six",
+    "footer_created": "Created by 6IX · © 2026 6IX",
+    "gate_sub": "Games & music by 6IX",
+    "gate_title": "Choose your language",
+    "kicker": "The Music",
+    "macaua_desc": "Romania's Macao, played for keeps. Take on Vasile, Gheorghe and Marioara across three difficulty levels — the hardest one genuinely plays hard — then fight through the 5-round championship and climb the leaderboard.",
+    "meta_album_word": "Album",
+    "meta_browser_word": "Browser",
+    "meta_desc_index": "Center Six — games by 6IX. Play in your browser or grab the Android APK.",
+    "meta_desc_music": "IMPULSURI — the album by 6IX. All 15 tracks with videos, in one player. Center Six Music.",
+    "meta_free_b": "Free",
+    "meta_free_rest": "to play",
+    "meta_games_word": "Games",
+    "meta_runtime_word": "Runtime",
+    "meta_tracks_word": "Tracks",
+    "nav_games": "Games",
+    "nav_music": "Music",
+    "play_track": "Play track",
+    "radio_full": "Full album page →",
+    "radio_listen": "LISTEN",
+    "radio_now": "Now playing",
+    "radio_pause": "PAUSE",
+    "sec_games_html": "The <em>Games</em>",
+    "sec_music_html": "The <em>Music</em>",
+    "sixblocks_desc": "Minecraft in 6IX's vision: a procedurally generated block world where you mine and build, classic crafting, survival with hunger and zombies at night — plus animals, birds and dinosaurs.",
+    "sixcloud_desc": "A whole life in your hands. Build a character, go to school, chase jobs and love, take bank loans with real rules — push your luck too far and it's prison. In Romanian and English.",
+    "sticks_desc": "Multiplayer battle royale with stickmen: 3 minutes of looting medieval swords and armour, then the Guardian teleports you into his arena — fight to the death, 10 players, one winner.",
+    "tagline": "Games by 6IX. Play in your browser or grab the Android APK.",
+    "tagline_music": "The full album. All 15 tracks with their videos, in one player — press play and let it run.",
+    "tracklist_html": "The <em>Tracklist</em>",
+    "tracks_sub": "Tap any track to play it here. The album plays through on its own, top to bottom.",
+    "w6_desc": "A masked hunter, a knife, and the bloody gates of the 6. Hack through demons and pale ghosts across 40 levels — from the gates to FOCU castle, all the way to the final fight in Bucharest.",
+    "wemmbu_desc": "A purple blocky hero with a golden crown, a giant mace and a grappling fishing rod. Smash waves of zombies, skeletons and slimes — and when you fall, the magic totem brings you back.",
+    "yt_link": "Open the album on YouTube →"
+  },
+  "ro": {
+    "album_desc": "Toate cele 15 piese de 6IX cu videoclipurile lor, într-un singur player. FOCU, LUNA, MEDUSA, TRAUME, GROAPA și restul — apasă play și lasă-l să curgă.",
+    "album_title": "IMPULSURI — albumul",
+    "alt_avioane": "Coperta Avioane — jocul clasic al avioanelor de hârtie pe o foaie de matematică cu linii",
+    "alt_cover": "Coperta albumului IMPULSURI — cadru video",
+    "alt_logo": "Logo-ul oficial 6IX — emblemă 6IX din piatră cu o inimă roșie, cranii și fum",
+    "alt_macaua": "Coperta Macaua — o masă ovală verde de cazino sub un reflector, cărți de joc evantai cu teancuri de jetoane aurii și roșii",
+    "alt_sixblocks": "Coperta SixBlocks — lume sandbox din voxeli cu o ciupercă uriașă",
+    "alt_sixcloud": "Coperta SixCloud — o potecă luminoasă șerpuind printre nori pe lângă o școală, un birou, o casă, o arcadă de nuntă și o bancă, spre o piatră funerară la răsărit",
+    "alt_sticks": "Coperta Sticks and Swords — luptători stick cu săbii medievale înfruntându-l pe Gardian în arena lui",
+    "alt_w6": "Coperta Welcome to 6 — un vânător cu glugă și cuțit în fața porților de fier însângerate sculptate cu un 6, demoni de o parte și fantome palide de cealaltă",
+    "alt_wemmbu": "Coperta Wemmbu — un erou mov din blocuri cu coroană de aur, legănând un buzdugan uriaș spre valuri de zombi, schelete și slime-uri, cu un totem mov strălucitor în spate",
+    "aria_bigplay": "Redă albumul",
+    "aria_next": "Piesa următoare",
+    "aria_player": "Player de album",
+    "aria_playpause": "Redare sau pauză",
+    "aria_prev": "Piesa anterioară",
+    "aria_seek": "Derulare",
+    "aria_shuffle": "Aleatoriu",
+    "aria_volume": "Volum",
+    "avioane_desc": "Jocul clasic de pe foaia de matematică: 3 avioane pe o tablă 10×10, nimerește cabina ca să le dobori. Solo contra calculatorului sau online cu prietenii, cu chat text și vocal.",
+    "bigplay_text": "Redă albumul",
+    "btn_play": "JOACĂ",
+    "chip_action": "Acțiune",
+    "chip_arena": "Arenă",
+    "chip_battleroyale": "Battle Royale",
+    "chip_cards": "Cărți",
+    "chip_casino": "Cazino",
+    "chip_championship": "Campionat",
+    "chip_choices": "Alegeri",
+    "chip_classic": "Clasic",
+    "chip_family": "Familie",
+    "chip_horror": "Groază",
+    "chip_lifesim": "Sim de viață",
+    "chip_medieval": "Medieval",
+    "chip_multiplayer": "Multiplayer",
+    "chip_romania": "România",
+    "chip_story": "Poveste",
+    "chip_strategy": "Strategie",
+    "chip_survival": "Supraviețuire",
+    "chip_tracks": "15 piese",
+    "chip_waves": "Valuri",
+    "doc_title_index": "Center Six — Jocuri de 6IX",
+    "doc_title_music": "Muzică — IMPULSURI de 6IX | Center Six",
+    "footer_created": "Creat de 6IX · © 2026 6IX",
+    "gate_sub": "Jocuri și muzică de 6IX",
+    "gate_title": "Alege limba",
+    "kicker": "Muzica",
+    "macaua_desc": "Macaua României, jucată pe bune. Înfruntă-i pe Vasile, Gheorghe și Marioara pe trei niveluri de dificultate — cel mai greu chiar joacă tare — apoi luptă prin campionatul de 5 runde și urcă în clasament.",
+    "meta_album_word": "Album",
+    "meta_browser_word": "Browser",
+    "meta_desc_index": "Center Six — jocuri de 6IX. Joacă în browser sau descarcă APK-ul Android.",
+    "meta_desc_music": "IMPULSURI — albumul de 6IX. Toate cele 15 piese cu videoclipuri, într-un singur player. Center Six Muzică.",
+    "meta_free_b": "Gratuit",
+    "meta_free_rest": "de jucat",
+    "meta_games_word": "Jocuri",
+    "meta_runtime_word": "Durată",
+    "meta_tracks_word": "Piese",
+    "nav_games": "Jocuri",
+    "nav_music": "Muzică",
+    "play_track": "Redă piesa",
+    "radio_full": "Pagina completă a albumului →",
+    "radio_listen": "ASCULTĂ",
+    "radio_now": "Acum se redă",
+    "radio_pause": "PAUZĂ",
+    "sec_games_html": "<em>Jocurile</em>",
+    "sec_music_html": "<em>Muzica</em>",
+    "sixblocks_desc": "Minecraft în viziunea 6IX: lume din blocuri generată procedural, minezi și construiești, crafting clasic, supraviețuire cu foame și zombi noaptea — plus animale, păsări și dinozauri.",
+    "sixcloud_desc": "O viață întreagă în mâinile tale. Creează un personaj, mergi la școală, aleargă după joburi și dragoste, ia credite bancare cu reguli reale — împinge-ți norocul prea departe și ajungi la închisoare. În română și engleză.",
+    "sticks_desc": "Battle royale multiplayer cu stickmani: 3 minute de loot cu săbii și armuri medievale, apoi Gardianul vă teleportează în arena lui — luptă până la moarte, 10 jucători, un singur câștigător.",
+    "tagline": "Jocuri de 6IX. Joacă în browser sau descarcă APK-ul Android.",
+    "tagline_music": "Albumul complet. Toate cele 15 piese cu videoclipurile lor, într-un singur player — apasă play și lasă-l să curgă.",
+    "tracklist_html": "<em>Lista de piese</em>",
+    "tracks_sub": "Apasă pe orice piesă ca s-o asculți aici. Albumul se redă singur, de sus până jos.",
+    "w6_desc": "Un vânător mascat, un cuțit și porțile însângerate ale lui 6. Taie-ți drum prin demoni și fantome palide de-a lungul a 40 de niveluri — de la porți la castelul FOCU, până la lupta finală din București.",
+    "wemmbu_desc": "Un erou mov din blocuri, cu coroană de aur, un buzdugan uriaș și o undiță cu cârlig de agățat. Zdrobește valuri de zombi, schelete și slime-uri — iar când cazi, totemul magic te aduce înapoi.",
+    "yt_link": "Deschide albumul pe YouTube →"
+  },
+  "zh": {
+    "album_desc": "6IX 的全部 15 首歌曲與影片，集中在一個播放器中。FOCU、LUNA、MEDUSA、TRAUME、GROAPA 以及其餘歌曲 — 按下播放，讓它一直播下去。",
+    "album_title": "IMPULSURI — 這張專輯",
+    "alt_avioane": "Avioane 封面 — 數學筆記本方格紙上的經典紙飛機遊戲",
+    "alt_cover": "IMPULSURI 專輯封面 — 影片截圖",
+    "alt_logo": "6IX 官方標誌 — 石刻 6IX 徽章，配有紅心、骷髏和煙霧",
+    "alt_macaua": "Macaua 封面 — 聚光燈下的一張橢圓形綠色賭場桌，紙牌扇形展開，旁邊堆著金色和紅色籌碼",
+    "alt_sixblocks": "SixBlocks 封面 — 有一朵巨型蘑菇的體素沙盒世界",
+    "alt_sixcloud": "SixCloud 封面 — 一條發光的小路蜿蜒穿過雲層，經過學校、辦公室、房子、婚禮拱門和銀行，通向日出時的一塊墓碑",
+    "alt_sticks": "Sticks and Swords 封面 — 拿著中世紀劍的火柴人戰士在競技場中對抗守護者",
+    "alt_w6": "Welcome to 6 封面 — 一位戴兜帽、持刀的獵人站在刻有 6 的血腥鐵門前，一側是惡魔，另一側是蒼白幽靈",
+    "alt_wemmbu": "Wemmbu 封面 — 一位戴金色皇冠的紫色方塊英雄，揮舞巨型狼牙棒迎擊一波波殭屍、骷髏和史萊姆，身後有一根發光的紫色圖騰",
+    "aria_bigplay": "播放專輯",
+    "aria_next": "下一首",
+    "aria_player": "專輯播放器",
+    "aria_playpause": "播放或暫停",
+    "aria_prev": "上一首",
+    "aria_seek": "進度",
+    "aria_shuffle": "隨機播放",
+    "aria_volume": "音量",
+    "avioane_desc": "數學筆記本頁上的經典遊戲：10×10 棋盤上的 3 架飛機，擊中駕駛艙就能把它們打下來。可單人對電腦，也可與朋友線上對戰，附文字和語音聊天。",
+    "bigplay_text": "播放專輯",
+    "btn_play": "開始玩",
+    "chip_action": "動作",
+    "chip_arena": "競技場",
+    "chip_battleroyale": "大逃殺",
+    "chip_cards": "紙牌",
+    "chip_casino": "賭場",
+    "chip_championship": "錦標賽",
+    "chip_choices": "選擇",
+    "chip_classic": "經典",
+    "chip_family": "家庭",
+    "chip_horror": "恐怖",
+    "chip_lifesim": "人生模擬",
+    "chip_medieval": "中世紀",
+    "chip_multiplayer": "多人遊戲",
+    "chip_romania": "羅馬尼亞",
+    "chip_story": "故事",
+    "chip_strategy": "策略",
+    "chip_survival": "生存",
+    "chip_tracks": "15 首歌曲",
+    "chip_waves": "波次",
+    "doc_title_index": "Center Six — 6IX 的遊戲",
+    "doc_title_music": "音樂 — 6IX 的 IMPULSURI | Center Six",
+    "footer_created": "由 6IX 創作 · © 2026 6IX",
+    "gate_sub": "6IX 的遊戲與音樂",
+    "gate_title": "選擇你的語言",
+    "kicker": "音樂",
+    "macaua_desc": "羅馬尼亞的 Macao 紙牌遊戲，真金白銀地玩。在三個難度等級中對戰 Vasile、Gheorghe 和 Marioara — 最高難度真的很強 — 然後打完 5 輪錦標賽，爬上排行榜。",
+    "meta_album_word": "專輯",
+    "meta_browser_word": "瀏覽器",
+    "meta_desc_index": "Center Six — 6IX 的遊戲。在瀏覽器中遊玩，或下載 Android APK。",
+    "meta_desc_music": "IMPULSURI — 6IX 的專輯。全部 15 首歌曲連同影片，集中在一個播放器中。Center Six 音樂。",
+    "meta_free_b": "免費",
+    "meta_free_rest": "遊玩",
+    "meta_games_word": "款遊戲",
+    "meta_runtime_word": "總長度",
+    "meta_tracks_word": "首歌曲",
+    "nav_games": "遊戲",
+    "nav_music": "音樂",
+    "play_track": "播放歌曲",
+    "radio_full": "完整專輯頁面 →",
+    "radio_listen": "聆聽",
+    "radio_now": "正在播放",
+    "radio_pause": "暫停",
+    "sec_games_html": "<em>遊戲</em>",
+    "sec_music_html": "<em>音樂</em>",
+    "sixblocks_desc": "6IX 版本的 Minecraft：程序生成的方塊世界，你可以挖掘和建造，經典合成系統，帶有飢餓與夜晚殭屍的生存模式 — 還有動物、鳥類和恐龍。",
+    "sixcloud_desc": "一整個人生掌握在你手中。建立角色、上學、追逐工作與愛情、用真實規則申請銀行貸款 — 運氣推得太過頭，就會進監獄。提供羅馬尼亞語和英語。",
+    "sticks_desc": "火柴人大逃殺多人遊戲：3 分鐘搜集的中世紀劍與盔甲，然後守護者會把你們傳送進他的競技場 — 決一死戰，10 名玩家，只有一位贏家。",
+    "tagline": "6IX 的遊戲。在瀏覽器中遊玩，或下載 Android APK。",
+    "tagline_music": "完整專輯。全部 15 首歌曲連同影片，集中在一個播放器中 — 按下播放，讓它一直播下去。",
+    "tracklist_html": "<em>曲目列表</em>",
+    "tracks_sub": "點按任何一首歌曲即可在此播放。專輯會自動從頭到尾依序播放。",
+    "w6_desc": "一位蒙面獵人、一把刀，以及 6 號血腥大門。穿越 40 個關卡，砍殺惡魔與蒼白幽靈 — 從大門到 FOCU 城堡，一路打到布加勒斯特的最終決戰。",
+    "wemmbu_desc": "一位戴著金色皇冠的紫色方塊英雄，拿著巨型狼牙棒和抓鉤魚竿。粉碎一波波殭屍、骷髏和史萊姆 — 當你倒下時，魔法圖騰會把你帶回來。",
+    "yt_link": "在 YouTube 上開啟專輯 →"
+  }
+};
+      var CS_LANG_KEY = "center6-lang";
+      var CS_LANGS = { en: "en", ro: "ro", zh: "zh-Hant" };
+      var csLang = "en";
+      function csT(k) { var d = CS_I18N[csLang] || CS_I18N.en; return (k in d) ? d[k] : (CS_I18N.en[k] || k); }
+      window.csT = csT; window.CS_I18N = CS_I18N;
+      window.csCurrentLang = function () { return csLang; };
+      function csApply(lang) {
+        if (!CS_I18N[lang]) lang = "en";
+        csLang = lang;
+        document.documentElement.lang = CS_LANGS[lang] || lang;
+        var d = CS_I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n")]; if (v != null) el.textContent = v;
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-html")]; if (v != null) el.innerHTML = v;
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-alt")]; if (v != null) el.setAttribute("alt", v);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-aria")]; if (v != null) el.setAttribute("aria-label", v);
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-title")]; if (v != null) el.setAttribute("title", v);
+        });
+        var page = document.body.getAttribute("data-cs-page");
+        var tk = page === "music" ? "doc_title_music" : "doc_title_index";
+        var mk = page === "music" ? "meta_desc_music" : "meta_desc_index";
+        if (d[tk]) document.title = d[tk];
+        var md = document.querySelector('meta[name="description"]');
+        if (md && d[mk]) md.setAttribute("content", d[mk]);
+        document.querySelectorAll("[data-setlang]").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-setlang") === lang);
+        });
+        if (window.onLangApplied) window.onLangApplied(lang, d);
+      }
+      function csSetLang(lang, save) {
+        csApply(lang);
+        if (save) { try { localStorage.setItem(CS_LANG_KEY, lang); } catch (e) {} }
+        var g = document.getElementById("langGate");
+        if (g) g.hidden = true;
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll("[data-setlang]").forEach(function (b) {
+        b.addEventListener("click", function () { csSetLang(b.getAttribute("data-setlang"), true); });
+      });
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem(CS_LANG_KEY); } catch (e) {}
+        if (saved && CS_I18N[saved]) {
+          csApply(saved);
+        } else {
+          csApply("en");
+          var g = document.getElementById("langGate");
+          if (g) { g.hidden = false; document.body.style.overflow = "hidden"; }
+        }
+      })();
+    </script>
+    <script>
+      /* Keep the generated track buttons' aria-labels in the chosen language. */
+      window.onLangApplied = function () {
+        document.querySelectorAll(".track").forEach(function (b, i) {
+          if (typeof TRACKS !== "undefined" && TRACKS[i])
+            b.setAttribute("aria-label", csT("play_track") + " " + TRACKS[i].n + ": " + TRACKS[i].title);
+        });
+      };
+      if (window.csCurrentLang) window.onLangApplied();
     </script>
   </body>
 </html>
