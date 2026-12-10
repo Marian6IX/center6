@@ -248,6 +248,7 @@
         <div class="lang-toggle" role="group" aria-label="Language / Limbă">
           <button type="button" id="lang-ro" class="on" aria-pressed="true">RO</button>
           <button type="button" id="lang-en" aria-pressed="false">EN</button>
+          <button type="button" id="lang-zh" aria-pressed="false">繁體</button>
         </div>
         <canvas class="hero-canvas" id="hero-preview" width="96" height="120"></canvas>
         <h1 class="game-title">WEMMBU</h1>
@@ -380,13 +381,39 @@
           "The legend grows! Wave after wave, the mace whooshed and the grapple flew, and the gooey monsters stood no chance. In the kingdom they now say: “As long as Wemmbu watches, the crown is untouchable!”",
           "INCREDIBLE! Wemmbu has become the legend of the purple kingdom: no monster, however gooey, can steal his golden crown. The kingdom's children now play “Wemmbu” and dream of being as brave as him!"
         ]
+      },
+      zh: {
+        pageTitle: "Wemmbu — 紫色國王",
+        subtitle: "紫色國王與黃金王冠",
+        hp: "生命", wave: "波次", score: "分數", totems: "圖騰",
+        soundLabel: "開啟或關閉聲音",
+        grapple: "鉤爪", mace: "狼牙棒", grappleAria: "鉤爪", maceAria: "狼牙棒",
+        skip: "跳過", next: "下一步", play: "開始玩！", playAgain: "再玩一次",
+        gameOver: "遊戲結束", endSub: "王冠依然屬於 Wemmbu！",
+        waveReached: "到達波次", monstersDefeated: "擊敗的怪物", newRecord: "★ 新紀錄！ ★",
+        waveBanner: "波次 ", totemGain: "+1 圖騰！", totemRevive: "圖騰讓你復活了！", waveCleared: "波次完成！ +",
+        best: function (w, s) { return "最佳紀錄：第 " + w + " 波 · 分數 " + s; },
+        controlsPc: "<b>WASD / 方向鍵</b> 移動 &nbsp; <b>點擊</b> 或 <b>空白鍵</b> 狼牙棒 &nbsp; <b>右鍵</b> 或 <b>Shift</b> 鉤爪",
+        controlsTouch: "<b>搖桿</b> 移動 &nbsp; <b>按鈕</b> 狼牙棒與鉤爪 &nbsp; <b>點按螢幕</b> 鉤爪會飛向那裡",
+        story: [
+          "從前，在一個歡樂的紫色王國裡，住著一位個子小卻非常勇敢的國王：WEMMBU。他戴著黃金王冠，上面有一顆像糖果一樣閃亮的粉紅色寶石。",
+          "某天早晨，黏糊糊的怪物們——綠色殭屍、喀啦作響的骷髏和黏黏的史萊姆——一波接一波地湧來，想偷走他的王冠！噁，到處都是黏液！",
+          "但是 Wemmbu 一點也不害怕！他有巨大的狼牙棒、能讓他在空中飛翔的魔法鉤爪……還有一個古老的圖騰，能用盛大的紫色爆炸讓他復活。",
+          "守護王冠吧，紫色國王！打擊怪物，用鉤爪飛翔，別讓黏液獲勝。整個王國都在看著你！"
+        ],
+        endStories: [
+          "黏糊糊的怪物們夾著尾巴逃跑了……這一次。Wemmbu 擦了擦王冠，微笑著說：「下次你們逃不掉！」王國安全了——直到下一波來襲！",
+          "好一場大戰！綠色黏液飛得到處都是，但 Wemmbu 把王冠牢牢戴在頭上。怪物們一邊抱怨一邊撤退，紫色王國鬆了一口氣。我們的國王是真正的英雄！",
+          "傳說不斷成長！一波又一波，狼牙棒呼呼作響，鉤爪四處飛翔，黏糊糊的怪物們毫無勝算。現在王國裡的人都說：「只要 Wemmbu 在守護，王冠就無人能碰！」",
+          "太不可思議了！Wemmbu 成了紫色王國的傳奇：再黏的怪物也偷不走他的黃金王冠。王國的孩子們現在都玩著「Wemmbu」的遊戲，夢想著像他一樣勇敢！"
+        ]
       }
     };
     var lang = "ro";
-    try { var savedLang = localStorage.getItem("wemmbu-lang"); if (savedLang === "en" || savedLang === "ro") lang = savedLang; } catch (e) {}
+    try { var savedLang = localStorage.getItem("wemmbu-lang"); if (savedLang === "en" || savedLang === "ro" || savedLang === "zh") lang = savedLang; } catch (e) {}
     function t() { return STRINGS[lang]; }
     function setLang(newLang) {
-      if (newLang !== "en" && newLang !== "ro") return;
+      if (newLang !== "en" && newLang !== "ro" && newLang !== "zh") return;
       lang = newLang;
       try { localStorage.setItem("wemmbu-lang", lang); } catch (e) {}
       applyLang();
@@ -398,7 +425,7 @@
     }
     function applyLang() {
       var s = t();
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
       document.title = s.pageTitle;
       var el;
       el = document.getElementById("game-sub"); if (el) el.textContent = s.subtitle;
@@ -421,9 +448,10 @@
       el = document.getElementById("end-label-score"); if (el) el.textContent = s.score;
       el = document.getElementById("end-label-kills"); if (el) el.textContent = s.monstersDefeated;
       el = document.getElementById("new-record"); if (el) el.textContent = s.newRecord;
-      var roBtn = document.getElementById("lang-ro"), enBtn = document.getElementById("lang-en");
+      var roBtn = document.getElementById("lang-ro"), enBtn = document.getElementById("lang-en"), zhBtn = document.getElementById("lang-zh");
       if (roBtn) { roBtn.classList.toggle("on", lang === "ro"); roBtn.setAttribute("aria-pressed", lang === "ro" ? "true" : "false"); }
       if (enBtn) { enBtn.classList.toggle("on", lang === "en"); enBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false"); }
+      if (zhBtn) { zhBtn.classList.toggle("on", lang === "zh"); zhBtn.setAttribute("aria-pressed", lang === "zh" ? "true" : "false"); }
       if (typeof showStoryPage === "function" && typeof storyPage !== "undefined") showStoryPage();
       updateBestLines();
     }
@@ -1360,6 +1388,7 @@
     }
     document.getElementById("lang-ro").addEventListener("click", function () { setLang("ro"); });
     document.getElementById("lang-en").addEventListener("click", function () { setLang("en"); });
+    document.getElementById("lang-zh").addEventListener("click", function () { setLang("zh"); });
     showStoryPage();
     applyLang();
 
