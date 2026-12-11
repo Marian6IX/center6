@@ -316,6 +316,39 @@
       .wact{ background:rgba(38,20,64,.9); color:#e6d9ff; border:1px solid #6d3fa0; border-radius:99px; padding:2px 9px; font-family:inherit; font-size:.74rem; cursor:pointer; min-height:24px; white-space:nowrap; }
       .wact:hover{ border-color:#d9b8ff; }
 
+      /* ---------- Round 2: alignment meter, epithet, laws, book, cult, caravan ---------- */
+      .alignmeter{ width:110px; }
+      .alignmeter .abar{ position:relative; height:7px; margin-top:3px; border-radius:99px; border:1px solid #2c3157;
+        background:linear-gradient(90deg,#f6e096 0%,#cbb98a 38%,#6a6f8f 50%,#5a3a5e 62%,#2a1030 100%); }
+      .alignmeter .amark{ position:absolute; top:-3px; width:3px; height:11px; background:#fff; border:1px solid #111; border-radius:2px; transform:translateX(-50%); transition:left .5s ease; box-shadow:0 0 5px rgba(255,255,255,.7); }
+      .alignmeter .albls{ display:flex; justify-content:space-between; font-size:.48rem; letter-spacing:.08em; color:#a9a58f; margin-top:1px; }
+      #hEpithet{ font-style:italic; color:var(--gold2); }
+      .lawrow{ background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:8px; }
+      .lawrow .lt{ font-weight:600; font-size:.95rem; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+      .lawrow .ld{ font-size:.82rem; color:var(--ink-dim); line-height:1.35; margin-top:2px; }
+      .lawrow .lm{ font-size:.78rem; margin-top:4px; }
+      .lawrow .lstr{ height:5px; background:rgba(0,0,0,.35); border-radius:99px; overflow:hidden; margin-top:4px; }
+      .lawrow .lstr div{ height:100%; background:linear-gradient(90deg,#8a6a1f,#e3bc5e); transition:width .4s ease; }
+      .lawbtn{ background:var(--panel); border:1px solid var(--gold); color:var(--gold); border-radius:99px; padding:4px 12px; font-family:inherit; font-size:.8rem; cursor:pointer; min-height:30px; }
+      .lawbtn:hover{ background:var(--gold); color:#191204; }
+      .lawbtn.ghost{ border-color:var(--line); color:var(--ink-dim); }
+      .lawbtn.ghost:hover{ background:var(--panel2); color:var(--ink); }
+      #bookList{ max-height:300px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
+      .chap-row{ border-bottom:1px dashed var(--line); padding:5px 2px 7px; font-size:.88rem; line-height:1.4; }
+      .chap-row .cn{ color:var(--gold); font-family:"Marcellus",serif; font-size:.8rem; letter-spacing:.06em; }
+      .chap-row .ct{ font-style:italic; }
+      .cultbox{ background:rgba(30,12,44,.35); border:1px solid #6d3fa0; border-radius:10px; padding:9px 11px; margin:8px 0; font-size:.9rem; line-height:1.45; }
+      @media (prefers-color-scheme: light){ .cultbox{ background:rgba(109,63,160,.1); } }
+      .caravanprompt{
+        position:absolute; left:50%; bottom:8px; transform:translateX(-50%); z-index:8; width:430px; max-width:calc(100% - 16px);
+        background:var(--panel); border:1px solid var(--gold); border-radius:12px; box-shadow:var(--shadow); padding:11px 14px;
+        -webkit-backdrop-filter:blur(15px) saturate(1.4); backdrop-filter:blur(15px) saturate(1.4); display:none;
+      }
+      .caravanprompt.show{ display:block; }
+      .caravanprompt h4{ margin:0 0 4px; font-family:"Marcellus",serif; font-weight:400; color:var(--gold); font-size:1rem; }
+      .caravanprompt p{ margin:4px 0; font-size:.88rem; line-height:1.4; }
+      .caravanprompt .row{ display:flex; gap:6px; flex-wrap:wrap; margin-top:7px; }
+
       /* ---------- Landscape / widescreen: compact bars, village takes the height ---------- */
       @media (orientation:landscape) and (max-height:520px){
         .topbar{ padding:2px 8px 3px; gap:2px 8px; }
@@ -343,6 +376,8 @@
         <div class="stat meter"><span class="k">Awareness</span><div class="bar"><div class="fill aware" id="hAware"></div></div></div>
         <div class="stat"><span class="k">Age</span><span class="v" id="hAge">First Fire</span></div>
         <div class="stat"><span class="k">Alignment</span><span class="v" id="hAlign">Neutral</span></div>
+        <div class="stat alignmeter"><span class="k">Radiant ↔ Dread</span><div class="abar"><div class="amark" id="hAlignMark" style="left:50%"></div></div><div class="albls"><span>Radiant</span><span>Dread</span></div></div>
+        <div class="stat"><span class="k">Known as</span><span class="v" id="hEpithet">the Watcher</span></div>
         <div class="stat"><span class="k">Food</span><span class="v" id="hFood">0</span></div>
         <div class="stat"><span class="k">Wood</span><span class="v" id="hWood">0</span></div>
         <div class="stat"><span class="k">Divine Power</span><span class="v gold">∞</span></div>
@@ -368,6 +403,16 @@
       </div>
 
       <div class="personpanel" id="personPanel"></div>
+
+      <div class="caravanprompt" id="caravanPrompt" role="region" aria-label="Travelling caravan">
+        <h4>A Travelling Caravan</h4>
+        <p id="caravanText"></p>
+        <div class="row">
+          <button class="lawbtn" id="caravanAccept">Accept the trade</button>
+          <button class="lawbtn ghost" id="caravanRefuse">Send them on their way</button>
+        </div>
+        <p style="font-size:.76rem; color:var(--ink-dim); font-style:italic;">You may also answer in your own words — speak “accept the trade” or “send them away”.</p>
+      </div>
       </div>
 
       <div class="bottombar" id="godBar">
@@ -446,6 +491,7 @@
             <button class="tab active" data-tab="powers">Powers</button>
             <button class="tab" data-tab="people">Your People</button>
             <button class="tab" data-tab="world">World &amp; Discoveries</button>
+            <button class="tab" data-tab="laws">Laws &amp; Book</button>
             <button class="tab" data-tab="chronicle">Chronicle</button>
             <button class="tab" data-tab="time">Time &amp; Settings</button>
           </div>
@@ -464,6 +510,17 @@
               <h3>Things hidden in the world</h3>
               <p style="font-size:.88rem; color:var(--ink-dim); margin-top:0;">Your people do not know where these lie. You do. Guide them with your words — <i>“Go east, search by the river”</i> — tap a hidden place to raise a pillar of light over it, or use the power <b>Reveal a Discovery</b>.</p>
               <div id="discList"></div>
+              <div id="cultBox"></div>
+              <h3>Relics &amp; holy sites</h3>
+              <div id="relicList"></div>
+            </div>
+            <div class="tabpage" data-page="laws" style="display:none">
+              <h3>Divine Commandments — speak your law, and the village lives by it</h3>
+              <p style="font-size:.88rem; color:var(--ink-dim); margin-top:0;">At most <b>3 laws</b> stand at once. Proclaiming is free, as all your acts are. The devout obey; doubters sometimes defy. Laws fade from memory over the years — proclaim one again to refresh it. Your spoken words can proclaim them too: speak of sharing bread, of rest, of offerings, and the scribes will know the law you mean.</p>
+              <div id="lawsList"></div>
+              <h3 style="margin-top:16px;">The Book of Words — scripture written from your own mouth</h3>
+              <p style="font-size:.88rem; color:var(--ink-dim); margin-top:0;">The scribes record your actual spoken words and the village's great days as chapters. The Book is read aloud in the lanes, and faith spreads from it, slowly, the way fire spreads through dry grass — the good kind.</p>
+              <div id="bookList"></div>
             </div>
             <div class="tabpage" data-page="chronicle" style="display:none">
               <h3>Chronicle of the village</h3>
@@ -874,6 +931,11 @@ function newState(){
     alignment: 0, lastAlignDay: -99, guardian: null, hills: [], springs: [], scorches: [],
     age: 0, prayers: [], festival: null, lastFestivalDay: -99, harvestFestYear: -1,
     calamity: null, nextCalamity: 70, bitterUntil: 0,
+    /* ---- Round 2: laws, the Book, epithet, counter-cult, travellers, relics, legends, houses ---- */
+    laws: [], book: [], bookSeq: 0, epithet: "the Watcher", deeds: { rain: 0, heal: 0, smite: 0, quake: 0, feast: 0, storm: 0 },
+    cult: null, nextCultDay: 55, cultCrisisDone: false,
+    relics: [], memorials: [], visitors: [], caravanOffer: null,
+    nextPilgrim: 60, nextCaravan: 85, nextBookRead: 6, nextLawVoice: 4, nextOfferDay: 8, firstProphetDone: false,
     idSeq: 1, muted: false, started: false
   };
 }
@@ -964,7 +1026,8 @@ function addVillager(x, y, age, belief){
     personalWarn: null, warnExpires: 0, heardVoice: false,
     state: "idle", waitT: rand(0, 2), phase: rand(0, TAU), seek: null, convoT: 0,
     tunic: choice(TUNICS), skin: choice(SKIN), hair: choice(HAIR),
-    dead: false, mark: null
+    dead: false, mark: null,
+    house: null, legend: null, cult: false, answeredCount: 0, warDeeds: 0, pilgrim: null
   };
   v.tx = v.x; v.ty = v.y;
   makeMind(v);
@@ -974,12 +1037,18 @@ function addVillager(x, y, age, belief){
 }
 
 /* pair up the founding villagers and give the children parents, so every soul has a family */
+const HOUSE_NAMES = ["Ember","Stone","River","Oak","Ash","Barley","Thorn","Wolf","Star","Mill","Hearth","Raven","Field","Well","Hill","Song"];
 function linkFamilies(){
   const adults = S.villagers.filter(v => v.age >= 18 && v.age <= 50);
   const kids = S.villagers.filter(v => v.age < 15);
   for (let i = 0; i + 1 < adults.length; i += 2){
     adults[i].partner = adults[i + 1].id; adults[i + 1].partner = adults[i].id;
+    // each founding couple founds a House — a surname lineage the village will carry for generations
+    const hn = HOUSE_NAMES[(i / 2) % HOUSE_NAMES.length];
+    if (!adults[i].house) adults[i].house = hn;
+    if (!adults[i + 1].house) adults[i + 1].house = hn;
   }
+  S.villagers.forEach(v => { if (!v.house) v.house = choice(HOUSE_NAMES); });
   kids.forEach(k => {
     const pairs = [];
     for (let i = 0; i + 1 < adults.length; i += 2)
@@ -1132,7 +1201,8 @@ function economy(dt){
   const seasonBoost = season === "Winter" ? lerp(.5, .08, (D.winter - .5) / 1.1) : season === "Autumn" ? 1.15 : 1;
   S.fields.forEach(f => {
     const nearWater = (S.springs || []).some(sp => dist2(f.x + f.w / 2, f.y + f.h / 2, sp.x, sp.y) < 155 * 155) ? 1.35 : 1;
-    f.growth += dt * (1 / 7) * water * seasonBoost * (farmers > 0 ? 1 : .25) * nearWater;
+    const restFactor = (typeof lawOn === "function" && lawOn("rest")) ? .88 : 1; // the Day of Rest: gentler hands, slightly slower fields
+    f.growth += dt * (1 / 7) * water * seasonBoost * (farmers > 0 ? 1 : .25) * nearWater * restFactor;
     if (f.growth >= 1){
       f.growth = 0;
       if (farmers > 0) S.food += rand(7, 11) * (S.drought > 0 ? .4 : 1) * (S.age >= 1 ? 1.15 : 1) * nearWater;
@@ -1154,7 +1224,7 @@ function economy(dt){
   if (S.food > 999) S.food = 999;
   a.forEach(v => {
     if (S.food > 0){ v.hunger = Math.max(0, v.hunger - dt * 30); }
-    else { v.hunger = Math.min(100, v.hunger + dt * 26 * D.hunger); }
+    else { v.hunger = Math.min(100, v.hunger + dt * 26 * D.hunger * ((typeof lawOn === "function" && lawOn("share")) ? .5 : 1)); } // Share Thy Bread: no belly empties while a neighbour's is full
     if (v.hunger > 75) v.health -= dt * 7 * D.hunger;
     else if (!v.sick) v.health = Math.min(100, v.health + dt * (3.5 + (S.age >= 3 ? 1.4 : 0) + (v.mark === "bless" ? 1.6 : 0) - (v.mark === "curse" ? 1.2 : 0)));
     if (v.sick) v.health -= dt * (S.plague ? 3.2 : 1.4) * D.severity;
@@ -1204,6 +1274,7 @@ function dailyTick(){
       v.dead = true;
       log("<b>" + v.name + "</b> has died of " + why + ", aged " + Math.floor(v.age) + ". The village mourns.", "bad");
       if (v.prophet) log("The prophet " + v.name + " is gone. Who will carry the Voice now?", "bad");
+      if (typeof round2OnDeath === "function") round2OnDeath(v, why);
       const kin = a.filter(o => o.partner === v.id || o.motherId === v.id || o.fatherId === v.id || v.children.includes(o.id));
       kin.forEach(k => { remember(k, v.name + " died, and the house feels emptier", 2); addBelief(k, k.piety > .5 ? 1.5 : -2); });
       for (let i = 0; i < 10; i++) S.parts.push({ x: v.x, y: v.y, vx: rand(-8, 8), vy: rand(-16, -4), life: rand(.5, 1.2), col: "#cfc8b0", r: rand(1, 2.4) });
@@ -1231,7 +1302,7 @@ function dailyTick(){
   const adults = alive().filter(v => v.age >= 18 && v.age <= 42);
   const women = adults.filter(v => !v.male);
   const housingSpace = S.houses.filter(h => h.built >= 1 && !h.damaged).length * 4 - alive().length;
-  const birthChance = .62 * (S.day < S.fertilityUntil ? 2.1 : 1) * (S.war ? .45 : 1);
+  const birthChance = .62 * (S.day < S.fertilityUntil ? 2.1 : 1) * (S.war ? .45 : 1) * ((typeof lawOn === "function" && lawOn("fruitful")) ? 1.8 : 1); // Be Fruitful
   if (adults.length >= 2 && housingSpace > 0 && alive().length < 120 && S.food > alive().length * 1.15 && Math.random() < birthChance){
     const mother = women.length ? choice(women) : choice(adults);
     let father = mother.partner ? S.villagers.find(v => v.id === mother.partner && !v.dead) : null;
@@ -1243,6 +1314,7 @@ function dailyTick(){
     const newBabies = [];
     for (let bi = 0; bi < (twins ? 2 : 1); bi++){
       const baby = addVillager(mother.x + rand(-8, 8), mother.y + rand(-8, 8), 0, clamp(mother.belief + rand(-12, 12), 0, 100));
+      baby.house = mother.house || (father && father.house) || baby.house; // born into their mother's House
       baby.job = "none";
       baby.motherId = mother.id; mother.children.push(baby.id);
       if (father){ baby.fatherId = father.id; father.children.push(baby.id); }
@@ -1299,6 +1371,7 @@ function dailyTick(){
       remember(v, "I rose and spoke His words in the square. My voice did not shake", 3);
       log("<b>" + v.name + "</b> has risen as a <b>prophet</b>, speaking of the Voice in the square.", "good");
       villagerSay(v, choice(LINES.prophet));
+      if (typeof round2OnProphet === "function") round2OnProphet(v);
     }
     if (!v.heretic && !v.prophet && v.belief < 7 && v.age > 18 && Math.random() < .06){
       v.heretic = true;
@@ -1311,6 +1384,7 @@ function dailyTick(){
   warTensionUpdate();
   checkExpansion();
   dailyNewSystems();
+  if (typeof dailyRound2 === "function") dailyRound2();
 }
 
 /* ============================== VILLAGER BEHAVIOUR ============================== */
@@ -1358,6 +1432,25 @@ function updateVillager(v, dt){
       if (dist2(v.x, v.y, d.x, d.y) < 26 * 26){ v.seek = null; discover(d, v); }
     }
   }
+  // a small pilgrimage of their own: walk to a holy site, pray, and walk home changed
+  if (v.pilgrim){
+    const pg = v.pilgrim;
+    if (S.day > pg.until){ v.pilgrim = null; }
+    else {
+      setTarget(v, pg.x, pg.y);
+      v.state = "pilgrim";
+      if (dist2(v.x, v.y, pg.x, pg.y) < 24 * 24){
+        if (!pg.prayed){
+          pg.prayed = true;
+          addBelief(v, 3.5);
+          remember(v, "I walked to " + pg.name + " and prayed there, alone with Him", 2);
+          if (Math.random() < .75) villagerSay(v, choice(["I walked to " + pg.name + " and prayed. The way home felt shorter, somehow.", "At " + pg.name + " I knelt, and the quiet there was full of Him — " + (S.epithet || "the Watcher") + ", watching kindly.", "They call it holy ground. Standing there, I understood why."]));
+        }
+        pg.x = SHRINE.x + rand(-30, 30); pg.y = SHRINE.y + rand(0, 30); pg.until = Math.min(pg.until, S.day + .4);
+        if (dist2(v.x, v.y, SHRINE.x, SHRINE.y) < 40 * 40) v.pilgrim = null;
+      }
+    }
+  }
   // stumbling on hidden things while wandering near them
   if (!v.seek && v.state !== "sleep"){
     for (const d of S.discoveries){
@@ -1377,7 +1470,7 @@ function updateVillager(v, dt){
       const hd = dist2(v.x, v.y, hh.x, hh.y), hr = hh.r * .92;
       if (hd < hr * hr && hd > .01){ const dd = Math.sqrt(hd); v.x = hh.x + (v.x - hh.x) / dd * hr; v.y = hh.y + (v.y - hh.y) / dd * hr; }
     }
-  } else if (v.waitT <= 0 && !v.seek){
+  } else if (v.waitT <= 0 && !v.seek && !v.pilgrim){
     v.waitT = rand(.04, .22);
     if (S.festival && S.day < S.festival.until && v.age >= 4){
       const ang = (v.id % 14) / 14 * TAU + S.day * .9;
@@ -1547,6 +1640,8 @@ function answeredPrayer(actId){
     const p = list.splice(idx, 1)[0];
     const v = byId(p.vid);
     if (v && !v.dead){
+      v.answeredCount = (v.answeredCount || 0) + 1;
+      if (typeof round2OnAnswered === "function") round2OnAnswered(v);
       addBelief(v, 11); allBelief(2.5);
       S.awareness = Math.min(100, S.awareness + 3);
       addAlignment(4);
@@ -1577,7 +1672,7 @@ function answeredPrayer(actId){
 /* Easy: words only. Normal: words + tricks. Hard: words + tricks + deeds through human hands. */
 function wispWhisperTo(v, text, fromPlayer){
   if (!v || v.dead) return;
-  const dmg = S.D.wispTalk * rand(.8, 1.25) * (hasMemory(v, "came true") ? .5 : 1) * (v.piety > .7 ? .6 : 1) * (v.mark === "bless" ? .55 : v.mark === "curse" ? 1.25 : 1);
+  const dmg = S.D.wispTalk * rand(.8, 1.25) * (hasMemory(v, "came true") ? .5 : 1) * (v.piety > .7 ? .6 : 1) * (v.mark === "bless" ? .55 : v.mark === "curse" ? 1.25 : 1) * ((typeof lawOn === "function" && lawOn("shadow")) ? .42 : 1) * (v.cult ? 1.3 : 1); // Fear Not the Shadow steels them; the cult-bound hear him gladly
   addBelief(v, -dmg);
   remember(v, "A cold voice whispered to me: “" + text + "”", 2);
   bubble(v, text, true);
@@ -1849,7 +1944,8 @@ function warTensionUpdate(){
   const avgSin = a.reduce((s, v) => s + (v.sin || 0), 0) / a.length;
   const hungerPressure = S.food < a.length * .8 ? 6 : 0;
   if (!S.war){
-    S.warTension = clamp(S.warTension + (avgSin - 34) * .09 * S.D.warRate + hungerPressure * .12 * S.D.warRate + rand(-1.6, 2.1) * S.D.warRate - S.temple * .5, 0, 100);
+    const noWarLaw = (typeof lawOn === "function" && lawOn("nowar")) ? .18 : 1; // Thou Shalt Not War holds the spears down
+    S.warTension = clamp(S.warTension + ((avgSin - 34) * .09 * S.D.warRate + hungerPressure * .12 * S.D.warRate + rand(-1.6, 2.1) * S.D.warRate) * noWarLaw - S.temple * .5 - (noWarLaw < 1 ? 2.2 : 0), 0, 100);
     if (S.warTension >= 85 && a.filter(v => v.age >= 14).length >= 8) startWar();
   } else {
     S.warTension = clamp(S.warTension + rand(-2.2, 1.1), 0, 100); // wars burn themselves out, slowly
@@ -1869,6 +1965,7 @@ function warTick(dt){
   setTarget(A, B.x + rand(-10, 10), B.y + rand(-6, 6));
   setTarget(B, A.x + rand(-10, 10), A.y + rand(-6, 6));
   A.health -= rand(2, 11); B.health -= rand(2, 11);
+  A.warDeeds = (A.warDeeds || 0) + 1; B.warDeeds = (B.warDeeds || 0) + 1; // deeds done in the fighting are remembered — some become legend
   if (Math.random() < .32) villagerSay(Math.random() < .5 ? A : B, choice(Math.random() < .6 ? WAR_LINES.shout : WAR_LINES.fear));
   else if (Math.random() < .3){
     const bystander = choice(alive().filter(v => !v.faction || v.age < 14));
@@ -2084,6 +2181,7 @@ function speak(raw){
   log("You speak: <span class='god'>“" + esc(text) + "”</span>", "god");
   chat("god", "You", "“" + esc(text) + "”");
   chime();
+  if (typeof round2OnSpeak === "function") round2OnSpeak(text);
   let matched = false; const kinds = [];
   for (const it of INTENTS){
     if (!it.re.test(t)) continue;
@@ -2444,6 +2542,7 @@ const WISP_LINES = {
 function wispReply(text){
   const M = S.wispMind || (S.wispMind = { turns: 0, nerve: 0 });
   M.turns++;
+  if (S.cult && Math.random() < .5) return choice(["My little flock grows, sky-voice. " + S.cult.name + " — a prettier name than yours, I think.", "Ask your people about " + S.cult.name + ", god. Oh — some of them no longer call them YOUR people.", "You have a temple. I have a congregation. Mine chose me freely — can you say the same?", "The apostate preaches better than your prophets, god. He has something you lack: he is THERE."]);
   const t = " " + text.toLowerCase() + " ";
   if ((S.alignment || 0) >= 45 && Math.random() < .45) return choice(WISP_LINES.soft);
   if ((S.alignment || 0) <= -45 && Math.random() < .5) return choice(WISP_LINES.dread);
@@ -2528,7 +2627,7 @@ function inspireSoul(v){
   if (!v || v.dead) return;
   addBelief(v, 13);
   remember(v, "His light filled me like sunrise through a door. I am His", 3);
-  if (!v.prophet && v.belief > 80 && v.age >= 16 && Math.random() < .6){ v.prophet = rand(16, 28); log("<b>" + v.name + "</b> is inspired — and rises, shining, as a prophet!", "good"); banner("A PROPHET RISES"); }
+  if (!v.prophet && v.belief > 80 && v.age >= 16 && Math.random() < .6){ v.prophet = rand(16, 28); log("<b>" + v.name + "</b> is inspired — and rises, shining, as a prophet!", "good"); banner("A PROPHET RISES"); if (typeof round2OnProphet === "function") round2OnProphet(v); }
   else log("You pour inspiration into <b>" + v.name + "</b>. Their eyes shine with a new certainty.", "good");
   villagerSay(v, "I feel it — light, in my chest, like a second sun! He is with me!");
 }
@@ -2590,7 +2689,7 @@ const ACTS = [
   { id: "reveal", name: "Revelation", chip: "Revelation", desc: "Blaze in the sky. +Awareness.",
     run(){ S.awareness = Math.min(100, S.awareness + 7); allBelief(4); S.flashT = .5; alive().forEach(v => remember(v, "The sky burned gold at noon and I SAW. I cannot unsee it", 3)); log("The sky itself burns gold at noon. Every face turns upward. They cannot unsee it.", "good"); banner("REVELATION"); } },
   { id: "anoint", name: "Anoint a Prophet", chip: "Anoint", desc: "Raise your most devout soul as prophet.",
-    run(){ const c = alive().filter(v => v.belief >= 55 && !v.prophet && v.age >= 16).sort((a, b) => b.belief - a.belief)[0]; if (c){ c.prophet = 26; remember(c, "He laid His hand on me. My voice is His trumpet now", 3); villagerSay(c, choice(LINES.prophet)); log("You lay your hand upon <b>" + c.name + "</b>. Their voice will carry yours.", "good"); } else log("No soul is yet devout enough to carry the anointing. Win one first.", "bad"); } },
+    run(){ const c = alive().filter(v => v.belief >= 55 && !v.prophet && v.age >= 16).sort((a, b) => b.belief - a.belief)[0]; if (c){ c.prophet = 26; remember(c, "He laid His hand on me. My voice is His trumpet now", 3); villagerSay(c, choice(LINES.prophet)); log("You lay your hand upon <b>" + c.name + "</b>. Their voice will carry yours.", "good"); if (typeof round2OnProphet === "function") round2OnProphet(c); } else log("No soul is yet devout enough to carry the anointing. Win one first.", "bad"); } },
   { id: "feastAct", name: "Call a Feast", chip: "Feast", desc: "They eat in your name under the lanterns.",
     run(){ if (S.food > alive().length * 1.2){ S.food -= alive().length * .8; S.feastDay = S.day; allBelief(3.4); alive().forEach(v => v.hunger = 0); log("You call a feast, and they eat in your name under the lanterns. Joy is a kind of prayer.", "good"); } else log("A feast is called — but the stores are thin, and it rings hollow.", "bad"); } },
   { id: "forest", name: "Plant Forest", chip: "Forest", desc: "Trees rise on open grass and slowly spread; cutters gather wood there.",
@@ -2624,6 +2723,7 @@ function runAct(a){
     allBelief(3); S.awareness = Math.min(100, S.awareness + 2); addAlignment(3);
     log("Your blessing falls upon the festival itself — and counts double in every heart dancing there.", "good");
   }
+  if (typeof round2ActHook === "function") round2ActHook(a);
   refreshPanelStats();
 }
 const actsEl = document.getElementById("acts");
@@ -2635,7 +2735,7 @@ ACTS.forEach(a => {
   b.addEventListener("click", () => runAct(a));
   actsEl.appendChild(b);
 });
-["rain","storm","smite","heal","cure","harvest","quake","rainbow","dream","inspire","fertility","discover","reveal","templeBtn"].forEach(id => {
+["rain","storm","smite","heal","cure","harvest","quake","rainbow","dream","inspire","fertility","discover","reveal","anoint","feastAct","forest","tspring","hill","templeBtn"].forEach(id => {
   const a = ACTS.find(x => x.id === id);
   const b = document.createElement("button");
   b.className = "qact"; b.textContent = a.chip; b.title = a.name + " — " + a.desc;
@@ -2905,6 +3005,8 @@ function drawVillager(g, v){
   g.beginPath(); g.arc(x, y - 10 * s, 4.3 * s, Math.PI, TAU); g.fill();
   if (v.age > 55 && v.male){ g.fillStyle = "#c9c4b8"; g.beginPath(); g.arc(x, y - 6.4 * s, 2.6 * s, 0, Math.PI); g.fill(); }
   if (v.heretic){ g.fillStyle = "#241a30"; g.beginPath(); g.moveTo(x - 5 * s, y - 9 * s); g.lineTo(x, y - 16 * s); g.lineTo(x + 5 * s, y - 9 * s); g.closePath(); g.fill(); }
+  if (v.cult){ g.fillStyle = "#17102a"; g.beginPath(); g.moveTo(x - 5.4 * s, y - 8 * s); g.lineTo(x, y - 17.5 * s); g.lineTo(x + 5.4 * s, y - 8 * s); g.closePath(); g.fill(); g.fillStyle = "rgba(160,95,230,.9)"; g.beginPath(); g.arc(x, y - 11.5 * s, 1.15 * s, 0, TAU); g.fill(); } // the counter-cult's dark hood and violet eye
+  if (v.legend){ const tw2 = .55 + .45 * Math.sin(performance.now() / 420 + v.id); g.strokeStyle = "rgba(255,214,110," + tw2 + ")"; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, v.y + 7.5 * s, 8.5 * s, 3 * s, 0, 0, TAU); g.stroke(); } // a Legend walks in a ring of gold
   if (v.sin > 55 && S.diff === "hard"){ g.fillStyle = "rgba(120,40,30,.35)"; g.beginPath(); g.arc(x, y - 8.5 * s, 5.6 * s, 0, TAU); g.fill(); }
   if (v.prophet > 0){ g.strokeStyle = "#caa64f"; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y - 8.5 * s, 6.4 * s, 0, TAU); g.stroke(); g.strokeStyle = "#7a5c2e"; g.beginPath(); g.moveTo(x + 7 * s, y + 7 * s); g.lineTo(x + 8.4 * s, y - 12 * s); g.stroke(); }
   else if (v.belief >= 50){ g.strokeStyle = "rgba(255,222,130,.75)"; g.lineWidth = 1.1; g.beginPath(); g.arc(x, y - 8.5 * s, 5.8 * s, 0, TAU); g.stroke(); }
@@ -3021,8 +3123,10 @@ function render(){
     g.fillStyle = rg; g.beginPath(); g.arc(w.x, w.y, 26 * p + 10, 0, TAU); g.fill();
     g.fillStyle = "#ff5a4a"; g.beginPath(); g.arc(w.x - 4, w.y - 2, 1.8, 0, TAU); g.fill(); g.beginPath(); g.arc(w.x + 4, w.y - 2, 1.8, 0, TAU); g.fill();
   }
+  if (typeof drawRound2 === "function") drawRound2(g);
   if (S.guardian) drawGuardian(g);
   alive().slice().sort((a, b) => a.y - b.y).forEach(v => { if (!(v.state === "sleep" && v.home && Math.abs(v.x - v.home.x) < 10 && Math.abs(v.y - v.home.y) < 14)) drawVillager(g, v); });
+  (S.visitors || []).forEach(v => drawVillager(g, v));
   S.parts = S.parts.filter(p => p.life > 0);
   S.parts.forEach(p => {
     if (p.zzz){ g.fillStyle = "rgba(190,210,255," + clamp(p.life, 0, 1) + ")"; g.font = "bold 9px Georgia"; g.fillText("z", p.x, p.y); }
@@ -3156,6 +3260,7 @@ function ageCheck(){
     if (target === 1) S.food += 10;
     if (target === 2) allBelief(4);
     if (target === 3) alive().forEach(v => { v.health = Math.min(100, v.health + 12); });
+    if (typeof addChapter === "function") addChapter("An Age Dawns", "The village entered the " + A.name + ". " + A.blurb);
     maybeFestival("a new age", .5);
     chime();
   }
@@ -3389,6 +3494,7 @@ function startCalamity(){
   chatSys("A calamity is foretold: " + C.name + ". Repeat the warning to your people in your own words, or prepare them with the matching act — plague: Heal or Cure · meteor: Rainbow or Revelation · flood: a Spring or raised land · winter: a Feast or a blessed Harvest. Ignore it, and it will not ignore them.");
 }
 function resolveCalamity(c){
+  if (typeof round2CalamityHook === "function") round2CalamityHook(c);
   const sev = S.diff === "easy" ? .55 : S.D.severity, a = alive();
   const C = CALAMITIES[c.type];
   S.nextCalamity = S.day + (S.diff === "easy" ? rand(42, 70) : S.diff === "hard" ? rand(20, 36) : rand(28, 50));
@@ -3527,6 +3633,744 @@ WISP_LINES.dread = ["…Your temple wears horns now, sky-voice. Even I walk arou
 </script>
 <script>
 "use strict";
+/* ================= ROUND 2 — LAWS · THE BOOK · EPITHETS · COUNTER-CULT · TRAVELLERS · RELICS · LEGENDS & HOUSES ================= */
+/* Additive systems only. Every field defaults safely; old saves are back-filled by
+   round2Backfill() and round2Ensure() guards every daily path, so nothing here can
+   crash a village saved by an earlier build. Multiplayer snapshots simply do not
+   carry this state — the host stays authoritative and sessions are unaffected. */
+
+function round2Ensure(){
+  if (!S) return;
+  if (!Array.isArray(S.laws)) S.laws = [];
+  if (!Array.isArray(S.book)) S.book = [];
+  if (typeof S.bookSeq !== "number") S.bookSeq = S.book.length;
+  if (!S.deeds || typeof S.deeds !== "object") S.deeds = { rain: 0, heal: 0, smite: 0, quake: 0, feast: 0, storm: 0 };
+  if (typeof S.epithet !== "string" || !S.epithet) S.epithet = "the Watcher";
+  if (!Array.isArray(S.relics)) S.relics = [];
+  if (!Array.isArray(S.memorials)) S.memorials = [];
+  if (!Array.isArray(S.visitors)) S.visitors = [];
+  if (S.caravanOffer === undefined) S.caravanOffer = null;
+  if (typeof S.nextPilgrim !== "number") S.nextPilgrim = S.day + rand(14, 30);
+  if (typeof S.nextCaravan !== "number") S.nextCaravan = S.day + rand(30, 55);
+  if (typeof S.nextBookRead !== "number") S.nextBookRead = S.day + rand(2, 4);
+  if (typeof S.nextLawVoice !== "number") S.nextLawVoice = S.day + rand(2, 4);
+  if (typeof S.nextOfferDay !== "number") S.nextOfferDay = S.day + 6;
+  if (typeof S.nextCultDay !== "number") S.nextCultDay = Math.max(S.day + 6, 55);
+  if (S.cult === undefined) S.cult = null;
+}
+function round2Backfill(){
+  round2Ensure();
+  S.villagers.forEach(v => {
+    if (v.house === undefined || v.house === null){
+      const mom = v.motherId ? byId(v.motherId) : null, dad = v.fatherId ? byId(v.fatherId) : null;
+      v.house = (mom && mom.house) || (dad && dad.house) || choice(HOUSE_NAMES);
+    }
+    if (v.legend === undefined) v.legend = null;
+    if (v.cult === undefined) v.cult = false;
+    if (typeof v.answeredCount !== "number") v.answeredCount = 0;
+    if (typeof v.warDeeds !== "number") v.warDeeds = 0;
+    if (v.pilgrim === undefined) v.pilgrim = null;
+  });
+  if (S.cult){
+    if (!S.cult.shrine) S.cult = null;
+    else {
+      if (typeof S.cult.shrineHp !== "number") S.cult.shrineHp = 2;
+      const leaderAlive = S.villagers.some(v => v.id === S.cult.leaderId && !v.dead && v.cult);
+      if (!leaderAlive){
+        const next = S.villagers.find(v => !v.dead && v.cult);
+        if (next) S.cult.leaderId = next.id; else S.cult = null;
+      }
+    }
+  }
+  const ep = document.getElementById("hEpithet"); if (ep) ep.textContent = S.epithet;
+}
+
+/* ---------------- 1 · DIVINE COMMANDMENTS ---------------- */
+const LAWS = [
+  { id: "share", name: "Share Thy Bread", desc: "What one house has, the hungry house shares. Starvation bites half as hard, food-resentment withers, and quiet gratitude rises.",
+    obey: ["I gave half my loaf to the widow's house, as the Law says. It felt… right. Like sunlight.", "The Law says share. So we share. No child on our lane cries hungry tonight."],
+    defy: "took a double portion from the stores and hid it, defying the law of shared bread" },
+  { id: "nowar", name: "Thou Shalt Not War", desc: "No spear is raised against a neighbour. War-fever is held down hard while this law stands in their hearts.",
+    obey: ["My cousin insulted my father's name at the well. The Law held my hand down. I walked away.", "We do not war. He commanded it. My spear stays in the dirt, and gladly."],
+    defy: "sharpened a spear in secret and spoke of settling scores, defying the law against war" },
+  { id: "rest", name: "Keep the Day of Rest", desc: "One stretch in every few, hands stop and hearts mend. Happiness and health rise; the fields grow a little slower.",
+    obey: ["The Day of Rest. I sat with my children and did NOTHING, and it was holy.", "We rested, as the Law commands. Even the Guardian seemed to approve."],
+    defy: "worked through the Day of Rest and boasted of it, defying the law of rest" },
+  { id: "offer", name: "Offerings to the Temple", desc: "Every few days the village lays food and wood at the temple steps. The stores dip a little; faith climbs.",
+    obey: ["I laid my offering at the temple steps — good grain, freely given, as the Law says.", "The offerings pile sweet at His door. The whole village smells of fresh bread and thanks."],
+    defy: "kept back the temple offering and ate it alone, defying the law of offerings" },
+  { id: "shadow", name: "Fear Not the Shadow", desc: "No ear bends to the cold whisper. The Whisperer's words lose more than half their poison, and the counter-cult finds hard soil.",
+    obey: ["The cold voice came in the night. The Law says fear not — so I sang, and it left.", "Whisper all you like, shadow. He told us not to fear you, and we do NOT."],
+    defy: "listened long to the cold whisper in the night, defying the law that says fear not" },
+  { id: "fruitful", name: "Be Fruitful", desc: "Children are a blessing and a command. Births come far more often while this law is kept.",
+    obey: ["Another cradle filled on our lane! Be fruitful, He said — and the village blooms.", "We named the baby for the Law itself. A fruitful year, truly."],
+    defy: "turned a young couple from their door with mocking words, defying the law of fruitfulness" }
+];
+const lawDef = id => LAWS.find(l => l.id === id) || null;
+function lawOn(id){ return !!(S && Array.isArray(S.laws) && S.laws.some(l => l.id === id && l.strength > 0)); }
+function lawStrength(id){ const l = (S.laws || []).find(x => x.id === id); return l ? l.strength : 0; }
+function proclaimLaw(id, viaSpeech){
+  round2Ensure();
+  const def = lawDef(id); if (!def) return;
+  const existing = S.laws.find(l => l.id === id);
+  if (existing){
+    existing.strength = 100;
+    log("The law <b>“" + def.name + "”</b> is proclaimed anew, and the village straightens like a field after rain. It will be remembered.", "good");
+    if (viaSpeech) chatSys("Your words renew the law: " + def.name + ".");
+    renderLawsBook(); saveGameSoon();
+    return;
+  }
+  if (S.laws.length >= 3){
+    log("Three laws already stand. The village can hold no more in its heart at once — revoke one in the Laws & Book tab before proclaiming <b>“" + def.name + "”</b>.", "bad");
+    chatSys("Three laws already stand. Revoke one before proclaiming another.");
+    return;
+  }
+  S.laws.push({ id, since: S.day, strength: 100 });
+  banner("A LAW IS GIVEN");
+  log("You proclaim the law: <b>“" + def.name + ".”</b> " + def.desc, "god");
+  addChapter("A Law Is Given", "And God gave the law: “" + def.name + ".” " + def.desc);
+  const herald = alive().filter(v => v.age > 12).sort((a, b) => b.belief - a.belief)[0];
+  if (herald) setTimeout(() => { if (S && !herald.dead) villagerSay(herald, "A LAW! He has given us a LAW — “" + def.name + "!” I will keep it all my days!"); }, 900);
+  renderLawsBook(); saveGameSoon();
+}
+function revokeLaw(id){
+  const def = lawDef(id); if (!def) return;
+  S.laws = S.laws.filter(l => l.id !== id);
+  log("The law <b>“" + def.name + "”</b> is lifted. The village breathes differently — freer, and a little less sure of itself.", "");
+  renderLawsBook(); saveGameSoon();
+}
+const LAW_THEMES = [
+  { id: "share", re: /\b(share|sharing|shared)\b|\bgive (food|bread|to the hungry)|\bfeed the hungry\b|\bno one (goes )?hungry\b|\bbread for all\b/ },
+  { id: "nowar", re: /\bthou shalt not (war|fight|kill)\b|\bno war\b|\bnever war\b|\bdo not (war|fight|make war)\b|\bshall not war\b|\blay down your spears?\b.*\bforever\b/ },
+  { id: "rest", re: /\b(day of rest|sabbath|seventh day)\b|\brest (on|every|one day)\b|\bkeep the rest\b/ },
+  { id: "offer", re: /\boffering|\btithe\b|\bgive to the temple\b|\blay .* at the temple\b|\boffer (food|wood|grain) to\b/ },
+  { id: "shadow", re: /\bfear not\b|\bdo not fear (the|him|it)\b|\bfear no shadow\b|\bnot listen to the whisper|\bwhisperer shall not\b|\bno fear of the shadow\b/ },
+  { id: "fruitful", re: /\bbe fruitful\b|\bgo forth and multiply\b|\bmany children\b|\bfruitful\b/ }
+];
+function lawDaily(){
+  // laws fade from memory, generation by generation — and the village starts to say so
+  for (let i = S.laws.length - 1; i >= 0; i--){
+    const l = S.laws[i], def = lawDef(l.id);
+    l.strength = Math.max(0, l.strength - rand(.5, 1.1) * (avgBelief() < 30 ? 1.5 : 1));
+    if (l.strength <= 0){
+      S.laws.splice(i, 1);
+      log("The law <b>“" + (def ? def.name : l.id) + "”</b> has faded from living memory. No grandmother left can recite it whole. Proclaim it again, if you would have it live.", "bad");
+      addChapter("A Law Forgotten", "The law “" + (def ? def.name : l.id) + "” faded from the people's memory, as all unwritten things must.");
+      continue;
+    }
+    if (l.strength < 45 && Math.random() < .3){
+      const elder = alive().filter(v => v.age > 30)[0];
+      if (elder) overhear(elder, choice(["The law of " + (def ? def.name : "old") + "… my mother kept it strictly. We are… looser now.", "Was it 'share thy bread' or 'share thy burden'? The old law slips from me, year by year.", "Someone should ask Him to speak the law again. We are forgetting the words."]));
+    }
+  }
+  // obedience and defiance — the law lives in named people, or dies in them
+  if (S.laws.length && S.day >= S.nextLawVoice){
+    S.nextLawVoice = S.day + rand(2.5, 5);
+    const l = choice(S.laws), def = lawDef(l.id);
+    if (def){
+      const a = alive().filter(v => v.age >= 14);
+      const faith = avgBelief();
+      const obeyChance = clamp(.35 + faith / 130 + (S.alignment || 0) / 400 + l.strength / 500, .15, .92);
+      if (a.length && Math.random() < obeyChance){
+        const v = choice(a.filter(x => x.belief >= 45).concat(a));
+        villagerSay(v, choice(def.obey));
+        addBelief(v, 1.6);
+      } else if (a.length){
+        const doubters = a.filter(x => x.belief < 32);
+        if (doubters.length){
+          const v = choice(doubters);
+          log("<b>" + v.name + "</b> " + def.defy + ". The neighbours mutter; the law feels thinner for it.", "bad");
+          addBelief(v, -1.5); addAlignment(-.4);
+          remember(v, "I defied His law — " + def.name + ". It sits on me like a stone I chose", 1);
+          if (Math.random() < .6) villagerSay(v, choice(["The law? Laws are for those who hear voices. I hear my belly.", "He commands from far away. I live HERE. Let Him come and share the bread Himself.", "Old words. The world has moved on — why hasn't He?"]));
+        }
+      }
+    }
+  }
+  // standing effects that tick by the day
+  if (lawOn("offer") && S.temple >= 1 && S.day >= S.nextOfferDay){
+    S.nextOfferDay = S.day + rand(5, 8);
+    const foodGift = Math.min(S.food, rand(2, 4)), woodGift = Math.min(S.wood, rand(1, 3));
+    S.food -= foodGift; S.wood -= woodGift;
+    allBelief(1.5);
+    log("The village lays its offering at the temple steps, as the law commands — " + Math.round(foodGift) + " food and " + Math.round(woodGift) + " wood, given freely. Faith rises with the smoke of it.", "good");
+  }
+  if (lawOn("share") && S.food > 0){
+    alive().forEach(v => { if (v.hunger > 55){ v.hunger = Math.max(20, v.hunger - 18); if (v.sin > 10) v.sin -= 2; } });
+  }
+  if (lawOn("rest")){
+    const a = alive().filter(v => v.age > 10);
+    for (let i = 0; i < Math.min(2, a.length); i++){ const v = choice(a); v.health = Math.min(100, v.health + 4); addBelief(v, .5); }
+  }
+  if (lawOn("shadow")){
+    alive().forEach(v => { if (v.belief < 40 && Math.random() < .3) addBelief(v, .5); });
+  }
+  if (lawOn("nowar") && S.war) S.warTension = Math.max(0, S.warTension - 5);
+}
+
+/* ---------------- 2 · THE BOOK OF WORDS ---------------- */
+function addChapter(title, text){
+  round2Ensure();
+  S.bookSeq++;
+  S.book.push({ n: S.bookSeq, title, text, day: S.day });
+  while (S.book.length > 140) S.book.shift();
+}
+function bookDaily(){
+  if (S.day < S.nextBookRead) return;
+  S.nextBookRead = S.day + rand(2.5, 5);
+  const chapters = (S.book || []).filter(c => c.title === "The Words of God");
+  const a = alive().filter(v => v.age > 11);
+  if (!chapters.length || !a.length) return;
+  const c = choice(chapters), reader = choice(a);
+  villagerSay(reader, "From the Book of Words, chapter " + c.n + ": " + c.text);
+  allBelief(.9);
+  addBelief(reader, 2);
+}
+
+/* ---------------- 3 · DIVINE EPITHETS ---------------- */
+function computeEpithet(){
+  const d = S.deeds || { rain: 0, heal: 0, smite: 0, quake: 0, feast: 0, storm: 0 };
+  const silentFor = S.day - (S.lastSpeakDay || 0);
+  if (S.messages >= 2 && silentFor > 34 && (d.rain + d.heal + d.smite + d.quake + d.feast) < 6) return "the Silent One";
+  const al = S.alignment || 0;
+  if (al <= -25){
+    if (d.smite + d.quake >= 3) return "the Burning Sky";
+    if (d.storm >= 3) return "the Voice of Thunder";
+    return "the Iron Voice";
+  }
+  if (al >= 25){
+    if (d.heal >= 3 && d.heal >= d.rain) return "the Merciful Hand";
+    if (d.rain >= 3 && d.rain > d.heal) return "the Gentle Rain";
+    if (d.feast >= 3) return "the Bountiful";
+    return "the Kind Hand";
+  }
+  if (d.rain >= 4) return "the Rain-Bringer";
+  if (d.heal >= 4) return "the Healer";
+  return "the Watcher";
+}
+function epithetDaily(){
+  const next = computeEpithet();
+  if (next !== S.epithet){
+    const old = S.epithet;
+    S.epithet = next;
+    log("The village no longer calls you " + old + ". In their prayers and their arguments, a new name has taken root: you are <b>" + next + "</b> now.", "god");
+    chatSys("The village has named you anew: " + next + " (you were " + old + "). Their name for you follows your deeds — change the deeds, and the name will follow.");
+    addChapter("A New Name for God", "The people ceased to call Him " + old + ", and named Him " + next + ", for His deeds had taught them the name.");
+    const herald = alive().filter(v => v.age > 12)[0];
+    if (herald) setTimeout(() => { if (S && !herald.dead) villagerSay(herald, "We have a new name for Him in our prayers now — " + next + ". It fits. It truly fits."); }, 1100);
+  }
+}
+
+/* ---------------- 7 · LEGENDS & GREAT HOUSES ---------------- */
+function makeLegend(v, deed){
+  if (!v || v.dead || v.legend) return;
+  v.legend = deed;
+  remember(v, "They call me a legend now: " + deed + ". I only did what the moment asked", 3);
+  banner("A LEGEND RISES");
+  log("★ <b>" + v.name + "</b>" + (v.house ? " of the House of " + v.house : "") + " has become a <b>LEGEND</b> — " + deed + ". Children will be named for them.", "good");
+  addChapter("The Legend of " + v.name, v.name + (v.house ? ", of the House of " + v.house + "," : "") + " became a legend of the village: " + deed + ".");
+  const herald = alive().filter(x => x.age > 12 && x !== v)[0];
+  if (herald) setTimeout(() => { if (S && !herald.dead) villagerSay(herald, "Mark this day — " + v.name + " is a LEGEND now. " + deed.charAt(0).toUpperCase() + deed.slice(1) + ". I was THERE."); }, 1300);
+  saveGameSoon();
+}
+function round2OnProphet(v){ if (!S.firstProphetDone){ S.firstProphetDone = true; makeLegend(v, "the First Prophet, who first carried the Voice to the people"); } }
+function round2OnAnswered(v){
+  addChapter("A Prayer Answered", v.name + " prayed, and " + (S.epithet || "the Watcher") + " answered. It is written here so no one can say it did not happen.");
+  if ((v.answeredCount || 0) >= 3) makeLegend(v, "the much-answered, whose prayers the sky never left hanging");
+  if (v.cult) winBackCultMember(v, "their answered prayer");
+}
+function round2OnDeath(v, why){
+  round2Ensure();
+  if (v.prophet) addRelic("Relic of the Prophet " + v.name, "prophet");
+  if (v.legend){
+    const mx = clamp(SHRINE.x + rand(-52, 52), 30, W - 220), my = clamp(SHRINE.y + rand(26, 52), 30, H - 20);
+    S.memorials.push({ x: mx, y: my, name: v.name });
+    if (S.memorials.length > 24) S.memorials.shift();
+    log("A memorial stone is raised for the legend <b>" + v.name + "</b> near the " + (S.temple ? "temple" : "stone circle") + ". Passers-by touch it for luck, and tell the story right.", "good");
+    addChapter("The Stone of " + v.name, "The legend " + v.name + " died, and a stone was raised for them by the temple, so the story would have somewhere to live.");
+  }
+  if (v.cult && S.cult){
+    if (S.cult.leaderId === v.id){
+      const next = alive().find(x => x.cult && x !== v);
+      if (next){ S.cult.leaderId = next.id; log("The apostate is dead — but the schism is not. <b>" + next.name + "</b> takes up the dark preaching of " + S.cult.name + ".", "whisper"); }
+      else destroyCult("its founder died and no voice rose to take the dark pulpit");
+    }
+  }
+}
+function legendDaily(){
+  alive().forEach(v => {
+    if (v.legend) return;
+    if (v.age >= 78) makeLegend(v, "lived to the great age of " + Math.floor(v.age) + ", and remembers the village when it was sixteen souls and a fire");
+    else if ((v.warDeeds || 0) >= 6) makeLegend(v, "a hero of the war, who stood in the worst of the fighting and did not run");
+  });
+  // a House with a living legend lends its name a little weight in every heart that carries it
+  const legendHouses = new Set(alive().filter(v => v.legend && v.house).map(v => v.house));
+  if (legendHouses.size) alive().forEach(v => { if (v.house && legendHouses.has(v.house) && !v.legend && Math.random() < .4) addBelief(v, .35); });
+}
+
+/* ---------------- 6 · RELICS & HOLY SITES ---------------- */
+function addRelic(name, kind){
+  round2Ensure();
+  if (S.relics.some(r => r.name === name)) return;
+  S.relics.push({ name, kind: kind || "wonder", day: S.day });
+  log("✦ A RELIC: <b>" + name + "</b> is " + (S.temple ? "laid up in the temple, where the faithful file past it in wonder." : "kept wrapped in cloth at the stone circle, waiting for a temple worthy of it."), "good");
+  addChapter("A Relic Is Kept", name + " came into the village's keeping, and is treasured at the " + (S.temple ? "temple" : "stone circle") + " to this day.");
+  allBelief(2);
+  saveGameSoon();
+}
+function holySites(){
+  const sites = [];
+  (S.springs || []).forEach((sp, i) => sites.push({ name: "the Spring of God", x: sp.x, y: sp.y }));
+  (S.scorches || []).forEach(sc => sites.push({ name: "the Meteor Scar", x: sc.x, y: sc.y }));
+  (S.discoveries || []).forEach(d => { if (d.found && (d.id === "star" || (d.id || "").indexOf("scar") === 0)) sites.push({ name: d.name, x: d.x, y: d.y }); });
+  if (S.temple >= 1) sites.push({ name: "the Temple", x: SHRINE.x, y: SHRINE.y });
+  return sites;
+}
+function relicDaily(){
+  if ((S.relics || []).length) allBelief(Math.min(.5, .12 * S.relics.length)); // the quiet aura of holy things
+  // short in-village pilgrimages to holy sites
+  if (Math.random() < .3){
+    const sites = holySites().filter(s => !(Math.abs(s.x - SHRINE.x) < 5 && Math.abs(s.y - SHRINE.y) < 5));
+    const a = alive().filter(v => v.age >= 13 && !v.sick && !v.pilgrim && !v.seek && v.state !== "sleep");
+    if (sites.length && a.length){
+      const v = choice(a), s = choice(sites);
+      v.pilgrim = { x: s.x + rand(-8, 8), y: s.y + rand(6, 12), name: s.name, until: S.day + 1.1, prayed: false };
+    }
+  }
+}
+function round2CalamityHook(c){
+  if (!c || !c.prepared) return;
+  const names = { plague: "the Foretold Plague", meteor: "the Falling Star", flood: "the Foretold Flood", winter: "the Bitter Winter" };
+  addRelic("Relic of " + (names[c.type] || "the Survived Calamity"), "calamity");
+  const witness = alive().filter(v => v.age >= 16).sort((a, b) => b.belief - a.belief)[0];
+  if (witness) makeLegend(witness, "stood unshaken through " + (names[c.type] || "the calamity") + ", exactly as it was foretold");
+}
+
+/* ---------------- 4 · THE COUNTER-CULT ---------------- */
+const CULT_NAMES = ["The Hollow Path", "The Quiet Below", "The Second Silence", "The Ashen Covenant", "The Low Choir", "The Unlit Door"];
+function cultMembers(){ return alive().filter(v => v.cult); }
+function cultCheck(){
+  if (S.cult || S.over) return;
+  const year = Math.floor(S.day / DAYS_PER_YEAR) + 1;
+  if (year < 2 || S.day < S.nextCultDay) return; // never in year 1
+  const a = alive().filter(v => v.age >= 16);
+  if (a.length < 8) return;
+  const doubters = a.filter(v => v.belief < 28);
+  const heretics = a.filter(v => v.heretic);
+  const pressure = doubters.length + heretics.length * 2 + (avgBelief() < 34 ? 3 : 0);
+  const need = S.diff === "easy" ? 9 : S.diff === "hard" ? 4 : 6;
+  const lateEnough = S.diff === "easy" ? year >= 4 : true; // on Easy it can only rise late, and weak
+  if (!lateEnough || pressure < need || Math.random() < .45) return;
+  const founder = doubters.slice().sort((x, y) => x.belief - y.belief)[0] || heretics[0];
+  if (!founder) return;
+  // a dark shrine at the village edge — try a few spots, keep it clear of homes and fields
+  let shrine = null;
+  for (let i = 0; i < 30 && !shrine; i++){
+    const x = choice([rand(46, 130), rand(150, 320)]), y = choice([rand(H - 150, H - 60), rand(50, 130)]);
+    if (S.houses.some(h => dist2(x, y, h.x, h.y) < 70 * 70)) continue;
+    if (S.fields.some(f => x > f.x - 40 && x < f.x + f.w + 40 && y > f.y - 40 && y < f.y + f.h + 40)) continue;
+    if (dist2(x, y, SHRINE.x, SHRINE.y) < 170 * 170) continue;
+    shrine = { x, y };
+  }
+  if (!shrine) shrine = { x: 70, y: H - 80 };
+  founder.cult = true; founder.heretic = true;
+  remember(founder, "I have founded a truer path. The sky had its chance with me", 3);
+  S.cult = { name: choice(CULT_NAMES), leaderId: founder.id, shrine, shrineHp: 2, foundedDay: S.day, tauntDay: -99 };
+  S.cultCrisisDone = false;
+  const seed = a.filter(v => v !== founder && v.belief < 34).slice(0, S.diff === "easy" ? 1 : 2);
+  seed.forEach(v => { v.cult = true; remember(v, "I listened at the dark shrine, and what I heard made a terrible kind of sense", 2); });
+  banner("A SCHISM — " + S.cult.name.toUpperCase(), true);
+  log("☾ <b>SCHISM.</b> <b>" + founder.name + "</b> has renounced the Voice and founded a counter-cult — <b>" + S.cult.name + "</b> — raising a small dark shrine at the village edge. " + (seed.length + 1) + " souls already gather there. The Whisperer is… pleased.", "whisper");
+  addChapter("The Schism", founder.name + " renounced the Voice and founded " + S.cult.name + ", and raised a dark shrine at the village edge. It is the saddest chapter in this book.");
+  chatSys("A counter-cult has risen: " + S.cult.name + ", led by " + founder.name + ". Win them back with mercy, revelation and answered prayers — or tap the dark shrine on the map and smite it, and wear the dread of it.");
+  saveGameSoon();
+}
+function winBackCultMember(v, how){
+  if (!v || !v.cult) return;
+  v.cult = false;
+  addBelief(v, 14);
+  remember(v, "I left the dark shrine behind — " + how + " reached me where the cold words could not", 3);
+  log("<b>" + v.name + "</b> has left " + (S.cult ? S.cult.name : "the counter-cult") + " and come back to the Voice — won back by " + how + ".", "good");
+  if (S.cult && S.cult.leaderId === v.id){
+    const next = cultMembers()[0];
+    if (next) S.cult.leaderId = next.id;
+  }
+  if (S.cult && cultMembers().length === 0) destroyCult("its last member came home to the Voice");
+}
+function destroyCult(reason){
+  if (!S.cult) return;
+  const name = S.cult.name;
+  cultMembers().forEach(v => { v.cult = false; });
+  S.villagers.forEach(v => { if (v.cult) v.cult = false; });
+  S.cult = null;
+  S.nextCultDay = S.day + rand(50, 90);
+  log("☾ <b>" + name + " has fallen</b> — " + reason + ". The dark shrine stands empty, and one by one its people drift back to the lanes and the light.", "good");
+  addChapter("The Fall of " + name, "The counter-cult called " + name + " fell: " + reason + ". Its shrine stands empty, and the village does not speak of it at supper.");
+  saveGameSoon();
+}
+function smiteShrine(){
+  if (!S.cult) return;
+  const sh = S.cult.shrine, name = S.cult.name;
+  lightning(sh.x, sh.y);
+  S.shakeT = Math.max(S.shakeT, .4);
+  for (let i = 0; i < 18; i++) S.parts.push({ x: sh.x + rand(-12, 12), y: sh.y + rand(-8, 8), vx: rand(-18, 18), vy: rand(-26, -6), life: rand(.4, 1.1), col: choice(["#3a2c4a", "#17102a", "#b48ce0", "#666"]), r: rand(1.4, 3) });
+  addAlignment(-7);
+  allBelief(-2);
+  alive().forEach(v => { if (v.courage < .4) addBelief(v, -1.5); remember(v, "He SMOTE the dark shrine. The sound it made going down… I will hear it in dreams", 2); });
+  banner("THE DARK SHRINE IS SMITED", true);
+  destroyCult("God smote its shrine from the sky, and its people scattered in terror of Him");
+  log("Your lightning takes the dark shrine of <b>" + name + "</b> apart stone by stone. The cult is broken — but the village flinches at the sound of it, and something in their love for you now has fear mixed in.", "bad");
+  closePanel();
+}
+function cultDaily(){
+  cultCheck();
+  if (!S.cult) return;
+  const members = cultMembers();
+  if (!members.length){ destroyCult("its members drifted away, one by one, like smoke"); return; }
+  const leader = byId(S.cult.leaderId);
+  if (!leader || leader.dead || !leader.cult){
+    const next = members[0];
+    if (next){ S.cult.leaderId = next.id; log("<b>" + next.name + "</b> now leads " + S.cult.name + " from the dark shrine.", "whisper"); }
+  }
+  // the cult drains faith, quietly, every day it stands
+  const drain = Math.min(1.6, .3 + members.length * .22) * (S.diff === "easy" ? .5 : 1);
+  alive().forEach(v => { if (!v.cult && Math.random() < .5) addBelief(v, -drain * .4); });
+  // conversion: members work on the neighbours nearest the shrine and nearest their own hearts
+  const resist = lawOn("shadow") ? .35 : 1;
+  const rate = (S.diff === "easy" ? .1 : S.diff === "hard" ? .3 : .2) * resist;
+  if (Math.random() < rate){
+    const preacher = choice(members);
+    const near = alive().filter(v => !v.cult && v.age >= 14 && dist2(preacher.x, preacher.y, v.x, v.y) < 130 * 130).sort((a, b) => a.belief - b.belief);
+    const target = near[0];
+    if (target && target.belief < 55 && Math.random() > target.piety * .5){
+      target.cult = true;
+      remember(target, "At the dark shrine they said the thing I was already thinking. I belong there now", 2);
+      log("☾ <b>" + target.name + "</b> has been won over to <b>" + S.cult.name + "</b> at the dark shrine. The schism grows.", "whisper");
+      if (Math.random() < .7) villagerSay(target, choice(["I have heard a truer word than the sky's. Do not look at me like that.", "The shrine below asks nothing of me. The sky asks EVERYTHING. I know which I choose.", "You kneel upward. I kneel downward. We will see whose knees were wise."]));
+    }
+  }
+  // the Whisperer favours his flock — and says so where God can hear it
+  if (S.day - (S.cult.tauntDay || -99) > 6 && Math.random() < .5){
+    S.cult.tauntDay = S.day;
+    chat("wisp", "The Whisperer", "“" + choice(["My little flock prays downward tonight, god. Such devotion. You should try earning some.", "They built ME a shrine without being asked. Yours took a commandment, I believe?", "Count your followers, sky-voice. Then count mine. We will compare again at winter."]) + "”");
+  }
+  // a cult holding the majority of adults is a crisis of the whole world
+  const adults = alive().filter(v => v.age >= 16);
+  if (!S.cultCrisisDone && adults.length >= 6 && members.length > adults.length / 2){
+    S.cultCrisisDone = true;
+    S.awareness = Math.max(0, S.awareness - 8);
+    allBelief(-5);
+    S.warTension = Math.min(100, S.warTension + 26);
+    banner("A CRISIS OF FAITH", true);
+    log("☾ <b>A CRISIS OF FAITH.</b> <b>" + S.cult.name + "</b> now holds the majority of the village's adults. More souls kneel at the dark shrine than at your temple. The story of this village hangs by a thread.", "bad");
+    addChapter("The Crisis", "The counter-cult held the majority of the village, and for a time it seemed the Book would end there, mid-sentence.");
+    chatSys("CRISIS: the counter-cult holds the majority of your adults. Answer prayers, hold feasts, reveal yourself — or smite the shrine and wear the dread.");
+  }
+}
+function cultActHook(a){
+  if (!S.cult) return;
+  if (["reveal", "feastAct", "rainbow", "heal", "cure", "inspire", "dream"].includes(a.id)){
+    const members = cultMembers();
+    if (members.length && Math.random() < .55) winBackCultMember(choice(members), a.id === "reveal" ? "the Revelation no heart could argue with" : a.id === "feastAct" ? "the feast, and the laughter at a full table" : "a wonder worked before their own eyes");
+  }
+  if (a.id === "smite" || a.id === "quake"){
+    S.cult.shrineHp = (S.cult.shrineHp || 2) - 1;
+    lightning(S.cult.shrine.x, S.cult.shrine.y);
+    if (S.cult.shrineHp <= 0){ smiteShrine(); }
+    else log("Your wrath cracks the dark shrine of <b>" + S.cult.name + "</b> — its stones smoke and split. Once more would finish it.", "bad");
+  }
+}
+function buildCultPanel(){
+  if (!S.cult) return;
+  const leader = byId(S.cult.leaderId);
+  S.selected = null; pvId = "cult";
+  const box = document.getElementById("personPanel");
+  box.innerHTML = '<div class="pv-head"><h3>☾ ' + esc(S.cult.name) + '</h3><button class="pv-close" id="pvClose" aria-label="Close panel" title="Close">✕</button></div>' +
+    '<div class="vrow"><span>Founded by</span><b>' + (leader ? leader.name : "—") + ", the apostate</b></div>" +
+    '<div class="vrow"><span>Followers</span><b>' + cultMembers().length + " souls</b></div>" +
+    '<div class="vrow"><span>The shrine</span><b>' + ((S.cult.shrineHp || 2) >= 2 ? "Standing, dark and patient" : "Cracked — one more blow ends it") + "</b></div>" +
+    '<div class="pv-acts"><button id="pvSmiteShrine">⚡ Smite the Shrine</button></div>' +
+    '<div class="pv-note">Smiting ends the cult at a stroke — and shifts you toward Dread, and frightens the whole village. The slower road also works: Revelations, feasts, healings and answered prayers win its members back one heart at a time, and the law Fear Not the Shadow hardens the soil it grows in.</div>';
+  box.classList.add("show");
+  document.getElementById("pvClose").addEventListener("click", closePanel);
+  document.getElementById("pvSmiteShrine").addEventListener("click", () => { S.miracles++; smiteShrine(); });
+}
+
+/* ---------------- 5 · PILGRIMS & THE TRAVELLING CARAVAN ---------------- */
+const CARAVAN_NEWS = [
+  "Beyond the hills there is a village where the sky has never spoken. They think us mad, or blessed — they cannot decide.",
+  "A great river-city far away has raised a tower to touch the clouds. Its king dreams of meeting whatever lives up there.",
+  "Wolves grow bold in the north country, and three villages have joined their spears. Hard times make neighbours of strangers.",
+  "They say a star fell in the far east last winter, and the people there keep its black glass in a house of stone — like yours, some say.",
+  "A wandering singer passes this way with songs of a voice in the sky. Half the words are wrong. The tune, though — the tune is lovely."
+];
+function makeVisitor(x, y, kind){
+  const male = Math.random() < .5;
+  return { id: -(S.idSeq++), male, name: choice(male ? MALE : FEMALE), x, y, tx: x, ty: y, face: 1, age: rand(20, 48), belief: rand(30, 70), health: 100, hunger: 0, sick: false, job: "none", prophet: 0, heretic: false, state: "idle", waitT: 0, phase: rand(0, TAU), seek: null, tunic: kind === "caravan" ? "#6e5136" : "#8a7a5d", skin: choice(SKIN), hair: choice(HAIR), dead: false, mark: null, cult: false, legend: null, visKind: kind, visState: "enter", visT: 0, home: null };
+}
+function spawnPilgrims(){
+  const n = randi(3, 5);
+  const fromLeft = Math.random() < .5;
+  const sx = fromLeft ? -16 : W + 16, sy = rand(120, H - 140);
+  const relicPull = Math.min(2, (S.relics || []).length);
+  for (let i = 0; i < n; i++){
+    const v = makeVisitor(sx + rand(-8, 8), sy + i * 16, "pilgrim");
+    v.tx = SHRINE.x + rand(-26, 26); v.ty = SHRINE.y + rand(14, 30);
+    S.visitors.push(v);
+  }
+  if (S.visitors.length > 10) S.visitors.splice(0, S.visitors.length - 10);
+  log("Strangers are seen on the path — <b>pilgrims</b>, " + n + " of them, walking for days toward " + (S.temple ? "your temple" : "the rumour of a speaking sky") + (relicPull ? ", drawn by word of the relics kept here" : "") + ".", "good");
+  chatSys("Pilgrims approach the village. If a temple stands and faith is healthy, they will pray, leave an offering — and some may stay for good.");
+}
+function spawnCaravan(){
+  const fromLeft = Math.random() < .5;
+  const sx = fromLeft ? -16 : W + 16, sy = rand(140, H - 120);
+  for (let i = 0; i < 2; i++){
+    const v = makeVisitor(sx + rand(-6, 6), sy + i * 18, "caravan");
+    v.tx = SHRINE.x + rand(30, 55); v.ty = SHRINE.y + rand(28, 44);
+    S.visitors.push(v);
+  }
+  const foodForWood = Math.random() < .5;
+  S.caravanOffer = foodForWood
+    ? { give: "food", giveN: 14, take: "wood", takeN: 10, expires: S.day + 2.2 }
+    : { give: "wood", giveN: 12, take: "food", takeN: 10, expires: S.day + 2.2 };
+  const o = S.caravanOffer;
+  log("A <b>travelling caravan</b> rolls into the village — pack animals, bright cloth, and news from beyond the hills. They offer a trade: <b>" + o.giveN + " " + o.give + "</b> for <b>" + o.takeN + " " + o.take + "</b> of yours.", "good");
+  const newsCarrier = alive().filter(v => v.age > 12)[0];
+  if (newsCarrier) setTimeout(() => { if (S && !newsCarrier.dead) overhear(newsCarrier, choice(CARAVAN_NEWS)); }, 2500);
+  showCaravanPrompt();
+  saveGameSoon();
+}
+function showCaravanPrompt(){
+  const o = S.caravanOffer; if (!o) return;
+  const box = document.getElementById("caravanPrompt"); if (!box) return;
+  document.getElementById("caravanText").innerHTML = "The traders offer <b>" + o.giveN + " " + o.give + "</b> in exchange for <b>" + o.takeN + " " + o.take + "</b> from the village stores. They will wait a little while for the sky's answer.";
+  box.classList.add("show");
+}
+function hideCaravanPrompt(){ const box = document.getElementById("caravanPrompt"); if (box) box.classList.remove("show"); }
+function resolveCaravan(accept, silent){
+  const o = S.caravanOffer; if (!o) return;
+  S.caravanOffer = null;
+  hideCaravanPrompt();
+  S.visitors.forEach(v => { if (v.visKind === "caravan" && v.visState === "wait"){ v.visState = "leave"; v.tx = v.x < W / 2 ? -20 : W + 20; v.ty = v.y; } });
+  if (accept){
+    if (o.take === "food") S.food = Math.max(0, S.food - o.takeN); else S.wood = Math.max(0, S.wood - o.takeN);
+    if (o.give === "food") S.food += o.giveN; else S.wood += o.giveN;
+    allBelief(1);
+    log("You accept the caravan's trade — " + o.takeN + " " + o.take + " for " + o.giveN + " " + o.give + " — and the traders bow to the sky before they bow to anyone. Word of a god who trades fair will travel far on their tongues.", "good");
+    addChapter("The Fair Trade", "A caravan came from beyond the hills, and God traded fairly with them, and they carried the story away with their goods.");
+  } else if (!silent){
+    log("You send the caravan on its way. The traders shrug, pack their bright cloth, and take their news to a village that wants it.", "");
+  }
+  saveGameSoon();
+}
+function travellersDaily(){
+  if (S.day >= S.nextPilgrim && !S.visitors.some(v => v.visKind === "pilgrim")){
+    S.nextPilgrim = S.day + rand(55, 110) - Math.min(25, (S.relics || []).length * 6); // relics draw the faithful from far away
+    spawnPilgrims();
+  }
+  if (S.day >= S.nextCaravan && !S.caravanOffer){
+    S.nextCaravan = S.day + rand(70, 130);
+    spawnCaravan();
+  }
+  if (S.caravanOffer && S.day > S.caravanOffer.expires){
+    log("The caravan waited for the sky's answer until waiting made fools of them, and rolled away unanswered.", "");
+    resolveCaravan(false, true);
+  }
+}
+function updateVisitors(dt){
+  if (!S.visitors || !S.visitors.length) return;
+  for (let i = S.visitors.length - 1; i >= 0; i--){
+    const v = S.visitors[i];
+    const d2 = dist2(v.x, v.y, v.tx, v.ty);
+    if (d2 > 36){
+      const d = Math.sqrt(d2), step = Math.min(d, 52 * dt);
+      const mx = (v.tx - v.x) / d * step;
+      v.x += mx; v.y += (v.ty - v.y) / d * step;
+      if (Math.abs(mx) > .05) v.face = mx > 0 ? 1 : -1;
+      v.phase += dt * 9;
+      v.state = "walk";
+    } else if (v.visState === "enter"){
+      v.visState = "pray"; v.visT = rand(1.2, 2); v.state = "pray";
+      if (v.visKind === "caravan"){
+        if (S.caravanOffer){ v.visState = "wait"; v.state = "idle"; }
+        else { v.visState = "leave"; v.tx = v.x < W / 2 ? -20 : W + 20; v.ty = v.y; }
+      }
+    } else if (v.visState === "pray"){
+      v.state = "pray";
+      v.visT -= dt;
+      if (v.visT <= 0){
+        v.visState = "done";
+        if (v.visKind === "pilgrim") settlePilgrimGroup();
+      }
+    } else if (v.visState === "leave" || v.visState === "done"){
+      if (v.x < -24 || v.x > W + 24 || v.y < -24 || v.y > H + 24) S.visitors.splice(i, 1);
+    } else v.state = "idle";
+  }
+}
+let pilgrimSettled = false;
+function settlePilgrimGroup(){
+  if (pilgrimSettled) return;
+  pilgrimSettled = true;
+  setTimeout(() => { pilgrimSettled = false; }, 4000);
+  const group = S.visitors.filter(v => v.visKind === "pilgrim");
+  if (!group.length) return;
+  const welcome = S.temple >= 1 && avgBelief() >= 34;
+  if (welcome){
+    S.food += rand(4, 9);
+    allBelief(2.5);
+    const staying = group.slice(0, randi(1, 2));
+    staying.forEach(v => {
+      const nv = addVillager(v.x, v.y, v.age, clamp(avgBelief() + rand(4, 14), 10, 95));
+      nv.name = v.name; nv.house = choice(HOUSE_NAMES);
+      remember(nv, "I walked here as a pilgrim, and the Voice was real. I am staying. This is my home now", 3);
+      const idx = S.visitors.indexOf(v); if (idx >= 0) S.visitors.splice(idx, 1);
+    });
+    group.forEach(v => { if (S.visitors.includes(v)){ v.visState = "leave"; v.tx = v.x < W / 2 ? -20 : W + 20; v.ty = v.y + rand(-20, 20); } });
+    log("The pilgrims pray at your temple, leave an offering of food, and weep with joy — the rumours were TRUE. " + (staying.length ? "<b>" + staying.map(v => v.name).join(" and ") + "</b> ask to stay, and are welcomed as kin." : "They take the road home carrying fire in their chests."), "good");
+    addChapter("The Pilgrims", "Pilgrims came from far away to the temple of " + (S.epithet || "the Watcher") + ", and found the rumours true, and some of them never left.");
+    const greeter = alive().filter(v => v.age > 12)[0];
+    if (greeter) setTimeout(() => { if (S && !greeter.dead) villagerSay(greeter, "They walked for DAYS to reach Him — and He was worth the walking. Imagine living where He SPEAKS."); }, 1600);
+  } else {
+    group.forEach(v => { v.visState = "leave"; v.tx = v.x < W / 2 ? -20 : W + 20; v.ty = v.y + rand(-20, 20); });
+    log("The pilgrims look on " + (S.temple < 1 ? "a bare stone circle where a temple should be" : "a village whose faith is guttering like a candle") + ", and their faces fall. They leave gifts of nothing, and are gone by dusk.", "bad");
+    addChapter("The Pilgrims Who Turned Back", "Pilgrims came seeking the speaking sky, and found too little to hold them, and turned back on the long road.");
+  }
+  saveGameSoon();
+}
+
+/* ---------------- hooks: God's speech, God's acts ---------------- */
+function round2OnSpeak(text){
+  round2Ensure();
+  const t = " " + text.toLowerCase() + " ";
+  // the caravan waits for an answer in God's own words
+  if (S.caravanOffer){
+    if (/\b(accept|agree|trade|deal|yes|take it|fair)\b/.test(t)){ resolveCaravan(true); return; }
+    if (/\b(refuse|send them away|no trade|begone|be gone|leave us|not interested)\b/.test(t)){ resolveCaravan(false); return; }
+  }
+  // laws live in His speech as much as in the menu
+  for (const lt of LAW_THEMES){ if (lt.re.test(t)){ proclaimLaw(lt.id, true); break; } }
+  // and every word He speaks to the village becomes scripture
+  if (text.trim().length >= 3) addChapter("The Words of God", "And God spoke: “" + text.trim().slice(0, 130) + "”");
+}
+function round2ActHook(a){
+  round2Ensure();
+  const d = S.deeds;
+  if (a.id === "rain" || a.id === "storm") d.rain++;
+  if (a.id === "heal" || a.id === "cure") d.heal++;
+  if (a.id === "smite") d.smite++;
+  if (a.id === "quake") d.quake++;
+  if (a.id === "feastAct") d.feast++;
+  if (a.id === "storm") d.storm++;
+  cultActHook(a);
+}
+
+/* ---------------- drawing: dark shrine, memorials, relics ---------------- */
+function drawRound2(g){
+  (S.memorials || []).forEach(m => {
+    g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.ellipse(m.x, m.y + 3, 9, 3, 0, 0, TAU); g.fill();
+    g.fillStyle = "#8f887a"; g.fillRect(m.x - 3.4, m.y - 9, 6.8, 12);
+    g.fillStyle = "#a89f8a"; g.fillRect(m.x - 3.4, m.y - 9, 6.8, 2.6);
+    g.fillStyle = "#e3bc5e"; g.fillRect(m.x - .8, m.y - 6.4, 1.6, 1.6);
+  });
+  if (S.cult && S.cult.shrine){
+    const sh = S.cult.shrine, x = sh.x, y = sh.y;
+    const pulse = .5 + .5 * Math.sin(performance.now() / 480);
+    const rg = g.createRadialGradient(x, y - 4, 2, x, y - 4, 44);
+    rg.addColorStop(0, "rgba(52,26,84," + (.4 + .18 * pulse) + ")"); rg.addColorStop(1, "rgba(52,26,84,0)");
+    g.fillStyle = rg; g.beginPath(); g.arc(x, y - 4, 44, 0, TAU); g.fill();
+    g.fillStyle = "#241a30";
+    for (let i = 0; i < 6; i++){ const a2 = i / 6 * TAU; g.beginPath(); g.ellipse(x + Math.cos(a2) * 15, y + Math.sin(a2) * 8, 3.6, 5, 0, 0, TAU); g.fill(); }
+    g.fillStyle = "#17102a"; g.fillRect(x - 2.6, y - 15, 5.2, 13);
+    g.fillStyle = "rgba(160,95,230," + (.65 + .35 * pulse) + ")"; g.beginPath(); g.arc(x, y - 17, 2.6 + pulse, 0, TAU); g.fill();
+    if ((S.cult.shrineHp || 2) < 2){ g.strokeStyle = "rgba(230,220,255,.65)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x - 3, y - 14); g.lineTo(x + 1, y - 8); g.lineTo(x - 2, y - 3); g.stroke(); }
+    g.font = "bold 10px Georgia"; g.textAlign = "center"; g.fillStyle = "rgba(217,184,255,.85)";
+    g.fillText("☾ " + S.cult.name, x, y - 26);
+    g.textAlign = "left";
+  }
+  if ((S.relics || []).length && S.temple >= 1){
+    const tw = .5 + .5 * Math.sin(performance.now() / 700);
+    g.fillStyle = "rgba(255,224,120," + (.35 + .3 * tw) + ")";
+    for (let i = 0; i < Math.min(5, S.relics.length + 1); i++){
+      const rx = SHRINE.x + Math.cos(i * 2.4 + performance.now() / 2600) * 20, ry = SHRINE.y - 16 + Math.sin(i * 2.4 + performance.now() / 2600) * 7;
+      g.beginPath(); g.arc(rx, ry, 1.5, 0, TAU); g.fill();
+    }
+  }
+}
+
+/* ---------------- menu rendering: laws, book, world lists ---------------- */
+function renderLawsBook(){
+  round2Ensure();
+  const lawsBox = document.getElementById("lawsList"), bookBox = document.getElementById("bookList");
+  if (lawsBox){
+    lawsBox.innerHTML = "";
+    LAWS.forEach(def => {
+      const active = (S.laws || []).find(l => l.id === def.id);
+      const row = document.createElement("div");
+      row.className = "lawrow";
+      row.innerHTML = '<div class="lt"><span>' + (active ? "⚖ " : "") + def.name + '</span>' +
+        (active ? '<button class="lawbtn ghost" data-revoke="' + def.id + '">Revoke</button>' : '<button class="lawbtn" data-proclaim="' + def.id + '">Proclaim</button>') + '</div>' +
+        '<div class="ld">' + def.desc + '</div>' +
+        (active ? '<div class="lm">Standing for ' + Math.max(0, Math.floor((S.day - active.since) / DAYS_PER_YEAR * 10) / 10) + ' years · memory ' + Math.round(active.strength) + '%' + (active.strength < 45 ? ' — <b>fading! Proclaim it again to refresh it.</b>' : '') + '</div><div class="lstr"><div style="width:' + Math.round(active.strength) + '%"></div></div>' : "");
+      lawsBox.appendChild(row);
+    });
+    const note = document.createElement("p");
+    note.style.cssText = "font-size:.84rem; color:var(--ink-dim); margin:2px 0 0;";
+    note.textContent = (S.laws || []).length + " of 3 laws standing." + ((S.laws || []).length >= 3 ? " Revoke one to make room for another." : "");
+    lawsBox.appendChild(note);
+    lawsBox.querySelectorAll("[data-proclaim]").forEach(b => b.addEventListener("click", () => proclaimLaw(b.dataset.proclaim, false)));
+    lawsBox.querySelectorAll("[data-revoke]").forEach(b => b.addEventListener("click", () => revokeLaw(b.dataset.revoke)));
+  }
+  if (bookBox){
+    if (!S.book.length) bookBox.innerHTML = '<p style="color:var(--ink-dim); font-style:italic; font-size:.88rem;">The Book is blank — for now. Speak, and the scribes will begin it with your own words.</p>';
+    else bookBox.innerHTML = S.book.slice().reverse().map(c =>
+      '<div class="chap-row"><span class="cn">Chapter ' + c.n + " · " + esc(c.title) + '</span><br><span class="ct">' + esc(c.text) + "</span></div>"
+    ).join("");
+  }
+}
+function renderRound2World(){
+  round2Ensure();
+  const cultBox = document.getElementById("cultBox"), relicBox = document.getElementById("relicList");
+  if (cultBox){
+    if (S.cult){
+      const leader = byId(S.cult.leaderId);
+      cultBox.innerHTML = '<div class="cultbox"><b>☾ The Counter-Cult — ' + esc(S.cult.name) + '</b><br>' +
+        'Led by the apostate <b>' + (leader ? esc(leader.name) : "—") + '</b> · <b>' + cultMembers().length + '</b> followers at the dark shrine. It drains faith every day it stands. Win them back with mercy, feasts, revelation and answered prayers — or smite the shrine and wear the dread of it.<br>' +
+        '<button class="lawbtn" id="cultSmiteBtn" style="margin-top:7px;">⚡ Smite the Shrine</button></div>';
+      const btn = document.getElementById("cultSmiteBtn");
+      if (btn) btn.addEventListener("click", () => { S.miracles++; smiteShrine(); renderRound2World(); });
+    } else cultBox.innerHTML = "";
+  }
+  if (relicBox){
+    const sites = holySites();
+    const relicHtml = (S.relics || []).length
+      ? S.relics.map(r => '<div class="disc-row found"><span class="st">RELIC</span><span><b>' + esc(r.name) + '</b> — kept at the ' + (S.temple ? "temple" : "stone circle") + '. Its quiet aura lifts every heart a little, and pilgrims cross hills to see it.</span></div>').join("")
+      : '<div class="disc-row"><span class="st">NONE YET</span><span><span class="hint-t">Survive a foretold calamity prepared, and a relic remains. A prophet\'s death leaves one too.</span></span></div>';
+    const siteHtml = sites.length
+      ? sites.map(s => '<div class="disc-row found"><span class="st">HOLY SITE</span><span><b>' + esc(s.name) + '</b> — your people walk there to pray, on their own feet, in their own time.</span></div>').join("")
+      : '<div class="disc-row"><span class="st">NONE YET</span><span><span class="hint-t">Call a Spring with your own hand, or let a meteor scar the earth, and the land itself becomes holy.</span></span></div>';
+    relicBox.innerHTML = relicHtml + siteHtml;
+  }
+}
+
+/* ---------------- the daily round of all Round 2 systems ---------------- */
+document.getElementById("caravanAccept").addEventListener("click", () => resolveCaravan(true));
+document.getElementById("caravanRefuse").addEventListener("click", () => resolveCaravan(false));
+function dailyRound2(){
+  if (!S || S.over || !S.running) return;
+  round2Ensure();
+  lawDaily();
+  epithetDaily();
+  cultDaily();
+  bookDaily();
+  travellersDaily();
+  relicDaily();
+  legendDaily();
+}
+</script>
+
+<script>
+"use strict";
 /* ============================== MAIN LOOP ============================== */
 const DAY_SECONDS = 7;
 const el = id => document.getElementById(id);
@@ -3535,6 +4379,7 @@ function simStep(dt){
   if (Math.floor(S.day) !== S.lastDayInt){ S.lastDayInt = Math.floor(S.day); dailyTick(); }
   economy(dt);
   alive().forEach(v => updateVillager(v, dt));
+  if (typeof updateVisitors === "function") updateVisitors(dt);
   warTick(dt);
   updateWisp(dt);
   if (S.guardian) updateGuardian(dt);
@@ -3666,6 +4511,8 @@ function updateHUD(){
   const alEl = el("hAlign");
   alEl.textContent = alignTitle();
   alEl.style.color = (S.alignment || 0) >= 25 ? "#f6e096" : (S.alignment || 0) <= -25 ? "#ff9a8a" : "";
+  const amk = el("hAlignMark"); if (amk) amk.style.left = ((100 - clamp(S.alignment || 0, -100, 100)) / 2) + "%"; // left end is Radiant (+100), right end is Dread (−100)
+  const hep = el("hEpithet"); if (hep) hep.textContent = S.epithet || "the Watcher";
   el("hDiff").textContent = S.D.label + (MP.role === "wisp" ? " · You are the Whisperer" : "");
   const hint = el("hint");
   if (MP.role === "wisp") hint.innerHTML = "You are the cold voice. <b>Whisper, trick, corrupt</b> — undo the sky's work.";
@@ -3699,6 +4546,7 @@ function moodOf(v){
 }
 function activityOf(v){
   const h = hourOfDay();
+  if (v.pilgrim) return "On a small pilgrimage to " + v.pilgrim.name;
   if (v.seek) return "Seeking what you hid";
   if (v.state === "sleep") return "Sleeping at home";
   if (v.state === "pray") return "Praying at the " + (S.temple ? "temple" : "stone circle");
@@ -3740,6 +4588,9 @@ function panelStats(v){
     '<div class="vrow"><span>Home</span><b>' + (v.home ? "Housed" : "Homeless") + "</b></div>" +
     '<div class="vrow"><span>Heard your voice</span><b>' + (v.heardVoice ? "Yes — alone" : "Not yet") + "</b></div>" +
     (v.faction ? '<div class="vrow"><span>War camp</span><b>' + FACTION_NAMES[v.faction] + "</b></div>" : "") +
+    (v.house ? '<div class="vrow"><span>House</span><b>House of ' + esc(v.house) + "</b></div>" : "") +
+    (v.legend ? '<div class="vrow"><span>Legend</span><b>★ ' + esc(v.legend) + "</b></div>" : "") +
+    (v.cult ? '<div class="vrow"><span>Secret allegiance</span><b style="color:#b48ce0;">☾ ' + (S.cult ? esc(S.cult.name) : "the counter-cult") + "</b></div>" : "") +
     '<div class="fam"><span>Partner:</span> ' + (partner || "—") + "</div>" +
     '<div class="fam"><span>Parents:</span> ' + (parents || "—") + "</div>" +
     '<div class="fam"><span>Children:</span> ' + (kids.length ? kids.join(", ") : "—") + "</div>" +
@@ -3815,6 +4666,7 @@ cv.addEventListener("click", e => {
       return;
     }
   }
+  if (MP.role !== "wisp" && S.cult && S.cult.shrine && dist2(x, y, S.cult.shrine.x, S.cult.shrine.y) < 40 * 40){ if (typeof buildCultPanel === "function") buildCultPanel(); return; } // tap the dark shrine to face the schism
   if (MP.role !== "wisp" && S.guardian && dist2(x, y, S.guardian.x, S.guardian.y) < 48 * 48){ buildGuardianPanel(); return; } // tap the great beast to open its heart
   if (MP.role !== "wisp" && S.wisp && dist2(x, y, S.wisp.x, S.wisp.y) < 36 * 36){ setWispMode(true); return; } // tap the shadow itself to address it
   let best = null, bd = 36 * 36;
@@ -3828,6 +4680,7 @@ function openMenu(){
   S.menuOpen = true;
   el("menuOverlay").classList.remove("hidden");
   renderPeople(); refreshDiscList();
+  if (typeof renderLawsBook === "function") renderLawsBook();
   el("menuDiff").textContent = S.D.label;
   el("storyState").innerHTML = "Awareness stands at <b>" + Math.round(S.awareness) + "%</b>. " +
     (S.chapter >= CHAPTERS.length ? "The final chapter has begun — they stand at the very door." :
@@ -3850,6 +4703,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   document.querySelectorAll(".tabpage").forEach(p => p.style.display = p.dataset.page === t.dataset.tab ? "" : "none");
   if (t.dataset.tab === "people") renderPeople();
   if (t.dataset.tab === "world") openMenuRefreshWorld();
+  if (t.dataset.tab === "laws" && typeof renderLawsBook === "function") renderLawsBook();
 }));
 function openMenuRefreshWorld(){ refreshDiscList(); }
 function renderPeople(){
@@ -3860,7 +4714,7 @@ function renderPeople(){
   a.forEach(v => {
     const b = document.createElement("button");
     b.className = "person-row";
-    b.innerHTML = "<span><b>" + v.name + "</b> <span class='meta'>" + Math.floor(v.age) + " · " + ({ farmer:"Farmer", woodcutter:"Woodcutter", builder:"Builder", gatherer:"Gatherer", none: v.age < 16 ? "Child" : "Elder" })[v.job] + (v.prophet ? " · Prophet" : v.heretic ? " · Heretic" : "") + "</span></span><span class='meta'>Faith " + Math.round(v.belief) + "%</span>";
+    b.innerHTML = "<span><b>" + v.name + "</b> <span class='meta'>" + Math.floor(v.age) + " · " + ({ farmer:"Farmer", woodcutter:"Woodcutter", builder:"Builder", gatherer:"Gatherer", none: v.age < 16 ? "Child" : "Elder" })[v.job] + (v.prophet ? " · Prophet" : v.heretic ? " · Heretic" : "") + (v.legend ? " · ★ Legend" : "") + (v.cult ? " · ☾ Cult" : "") + (v.house ? " · House of " + v.house : "") + "</span></span><span class='meta'>Faith " + Math.round(v.belief) + "%</span>";
     b.addEventListener("click", () => { closeMenu(); buildPanel(v); });
     list.appendChild(b);
   });
@@ -3873,6 +4727,7 @@ function refreshDiscList(){
     '<div class="disc-row' + (d.found ? " found" : "") + '"><span class="st">' + (d.found ? "FOUND" : "HIDDEN") + '</span><span>' +
     (d.found ? "<b>" + d.name + "</b> — " + d.foundText : '<span class="hint-t">' + d.hint + "</span>") + "</span></div>"
   ).join("");
+  if (typeof renderRound2World === "function") renderRound2World();
 }
 
 /* ============================== INPUT ============================== */
@@ -4193,6 +5048,7 @@ function loadSave(){
   if (S.alignment === undefined) S.alignment = 0;
   if (S.age === undefined) S.age = 0;
   S.villagers.forEach(v => { if (v.mark === undefined) v.mark = null; });
+  if (typeof round2Backfill === "function") round2Backfill();
   S.menuOpen = false; S.storyPause = false;
   if (!S.clouds || !S.clouds.length){ S.clouds = []; for (let i = 0; i < 6; i++) S.clouds.push({ x: rand(0, W), y: rand(10, 130), s: rand(.7, 1.5), v: rand(2, 6) }); }
   prerenderTerrain();
