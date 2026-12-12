@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The World Got Tales — Find Us</title>
+<meta name="description" content="The World Got Tales — classic tales retold for kids, with colouring books. Follow us on TikTok, Instagram and Facebook.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #101623;
+    background-image: radial-gradient(ellipse at 50% -10%, #24304d 0%, #101623 60%);
+    color: #f5efdd;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 40px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .stars span { position: absolute; color: #c8a664; opacity: .8; }
+  .stars .moon { color: #d9c98f; }
+  .stars .blue { color: #7894b4; }
+  main { position: relative; z-index: 1; width: 100%; max-width: 420px; text-align: center; }
+  .moon-big { font-size: 44px; color: #d9c98f; line-height: 1; }
+  h1 { font-size: 34px; letter-spacing: .5px; margin: 14px 0 6px; color: #fdf8ea; }
+  .tagline { font-size: 16px; color: #cdbf9d; font-style: italic; margin-bottom: 34px; }
+  a.btn {
+    display: block;
+    text-decoration: none;
+    color: #101623;
+    background: #fdf8ea;
+    border: 2px solid #c8a664;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 0 0 16px;
+    font-size: 19px;
+    font-weight: bold;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  }
+  a.btn small { display: block; font-weight: normal; font-size: 13px; color: #5a5342; margin-top: 3px; }
+  a.btn:active { transform: scale(.98); }
+  a.btn.amazon { background: #c8a664; border-color: #a8873f; color: #101623; }
+  footer { position: relative; z-index: 1; margin-top: 26px; font-size: 13px; color: #8d97ad; text-align: center; }
+
+  /* Wide-screen decorative backdrop */
+  @media (min-width: 1200px) {
+    html { background-color: #101623; }
+    body { background: transparent; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(36,48,77,.55) 0%, rgba(16,22,35,.55) 60%),
+        url("assets/site-backdrop.webp") center center / cover no-repeat;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true">
+  <span style="top:6%;  left:8%;  font-size:14px;">&#10022;</span>
+  <span class="moon" style="top:4%;  right:10%; font-size:22px;">&#9790;</span>
+  <span class="blue" style="top:16%; left:16%; font-size:11px;">&#10022;</span>
+  <span style="top:22%; right:7%;  font-size:12px;">&#10022;</span>
+  <span class="blue" style="top:34%; left:5%;  font-size:13px;">&#10022;</span>
+  <span style="top:44%; right:13%; font-size:10px;">&#10022;</span>
+  <span class="moon" style="top:58%; left:9%;  font-size:17px;">&#9790;</span>
+  <span style="top:66%; right:6%;  font-size:13px;">&#10022;</span>
+  <span class="blue" style="top:76%; left:14%; font-size:11px;">&#10022;</span>
+  <span style="top:86%; right:16%; font-size:12px;">&#10022;</span>
+  <span style="top:92%; left:6%;  font-size:10px;">&#10022;</span>
+</div>
+<main>
+  <div class="moon-big">&#9790;</div>
+  <h1>The World Got Tales</h1>
+  <p class="tagline">Classic tales retold for kids &mdash; with colouring books to match.</p>
+
+  <a class="btn" href="https://www.tiktok.com/@WorldgotTales">TikTok<small>@WorldgotTales</small></a>
+
+  <a class="btn" href="https://www.instagram.com/worldgottales">Instagram<small>@worldgottales</small></a>
+
+  <a class="btn" href="https://www.facebook.com/profile.php?id=61597632442665">Facebook<small>The World Got Tales page</small></a>
+
+  <!-- TODO: point to the Amazon series page once the books are published. -->
+  <a class="btn amazon" href="#">Colouring Books — Coming Soon to Amazon<small>Get the books</small></a>
+</main>
+<footer>Stories from around the world, retold for little readers.<div class="online-now" style="text-align:center;padding:12px 0 4px;font-size:13px;letter-spacing:.04em;opacity:.9"><span style="color:#3ddc84">●</span> online now: <script id="_wau11x">var _wau = _wau || []; _wau.push(["dynamic", "gfssrh52tc", "11x", "c4302bffffff", "small"]);</script><script async src="//waust.at/d.js"></script></div>
+</footer>
+</body>
+</html>
