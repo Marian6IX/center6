@@ -1,0 +1,1701 @@
+[data-testid="world"] {
+  --glass: #0b1726de;
+  --rim: inset 0 0 0 1px #ffffff21, 0 3px 12px #0a15202b;
+  isolation: isolate;
+  background: #17212c;
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-testid="world"]:active {
+  cursor: grabbing;
+}
+[data-testid="city-pose"] {
+  display: none !important;
+}
+[data-testid="world"] > canvas[data-surface] {
+  opacity: 0;
+}
+[data-testid="world"] button {
+  cursor: pointer;
+  color: white;
+  touch-action: none;
+}
+[data-testid="world"] button:focus-visible {
+  outline: 2px solid #93ffdc;
+  outline-offset: 3px;
+}
+[data-testid="dashboard"],
+[data-testid="world"] button,
+.road-help,
+.notice:not(:empty) {
+  box-shadow: var(--rim);
+  background: var(--glass) !important;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
+}
+[data-testid="dashboard"] {
+  pointer-events: none;
+  padding: 8px 18px !important;
+  border-radius: 18px;
+  line-height: 1.2;
+  color: #baccdd !important;
+  font-weight: 500;
+}
+[data-testid="speed"] {
+  font-weight: 550;
+  min-width: 24px;
+  color: #fff !important;
+  letter-spacing: -1px;
+  text-align: right;
+}
+[data-reverse="true"] [data-testid="dashboard"]::before {
+  content: "R";
+  color: #ffcf79;
+  font-weight: 650;
+  font-size: 16px;
+}
+[data-testid="restart"],
+[data-testid="interact"],
+.road-view button {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 24px;
+  padding: 0 16px !important;
+  height: 42px;
+  font-size: 14px !important;
+  font-weight: 500;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+[data-testid="restart"] {
+  width: 88px;
+}
+[data-testid="interact"] {
+  font-size: 0 !important;
+  gap: 0;
+}
+[data-testid="interact"] > *,
+[data-walking="true"] [data-testid="drive"] > * {
+  display: none !important;
+}
+[data-testid="interact"]::after {
+  content: "Get out";
+  font-size: 14px;
+}
+[data-testid="interact"]::before,
+.road-help b,
+.map-control {
+  font: 600 11px/1.5 system-ui;
+  border-radius: 5px;
+  padding: 1px 6px;
+  background: #ffffff23;
+}
+[data-testid="interact"]::before {
+  content: "E";
+  margin-right: 8px;
+}
+[data-walking="true"] [data-testid="interact"]::after {
+  content: "Get in";
+}
+[data-walking="true"] [data-testid="drive"] {
+  font-size: 0 !important;
+}
+[data-walking="true"] [data-testid="drive"]::after {
+  content: "Walk";
+  font-size: 15px;
+}
+[data-near="false"] [data-testid="interact"],
+[data-walking="true"] :is(.drift, .camera, [data-testid="brake"], [data-testid="dashboard"]) {
+  display: none !important;
+}
+@media (hover: hover) {
+  [data-testid="world"] button:hover {
+    background: #19324af5 !important;
+  }
+}
+.road-view {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+  color: #fff;
+}
+.road-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tools {
+  position: absolute;
+  right: 116px;
+  top: 20px;
+  display: flex;
+  gap: 8px;
+}
+.tools .sound {
+  width: 42px;
+  padding: 0 !important;
+}
+.tools svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sound[aria-pressed="true"] .mute,
+.sound[aria-pressed="false"] .waves {
+  display: none;
+}
+.road-view .atlas {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: block !important;
+  padding: 0 !important;
+  width: 206px;
+  height: 165px;
+  overflow: hidden;
+  border-radius: 18px;
+  text-align: left;
+  outline: 1px solid #fffa;
+  outline-offset: -1px;
+}
+.atlas canvas {
+  height: calc(100% - 38px);
+}
+.map-footer {
+  padding: 0 12px;
+  height: 38px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+.street {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 550;
+}
+.road-view .atlas[aria-expanded="true"] {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  opacity: 1;
+  width: min(84vw, 94vh, 960px);
+  height: min(calc(62vw + 38px), calc(70vh + 38px), 750px);
+  box-shadow: 0 0 0 200vmax #06101c85;
+}
+.road-help,
+.notice {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  border-radius: 22px;
+  padding: 10px 16px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.road-help span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.notice {
+  bottom: 90px;
+  font-weight: 550;
+}
+.road-view a {
+  position: absolute;
+  right: 18px;
+  bottom: 7px;
+  color: white;
+  text-shadow:
+    0 1px 4px #000,
+    0 0 3px #000b;
+  font-size: 11px;
+  text-decoration: none;
+}
+.road-view a:hover {
+  text-decoration: underline;
+}
+.road-view .loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #111b27;
+  text-align: center;
+  padding: 24px;
+  cursor: default;
+}
+.road-view .loading:before {
+  content: "";
+  width: 130px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white, transparent) -130px 0 / 120px 100% no-repeat #44515d;
+  animation: load 1.6s ease-in-out infinite;
+}
+.road-view .loading:has(button):before {
+  display: none;
+}
+[data-testid="world"]:has(.loading) > [data-testid] {
+  visibility: hidden;
+}
+@keyframes load {
+  to {
+    background-position: 130px 0;
+  }
+}
+@media (max-width: 1050px) {
+  .road-help {
+    display: none;
+  }
+}
+@media (pointer: coarse), (max-width: 800px), (max-height: 520px) {
+  .road-help,
+  .tools .camera span,
+  [data-testid="interact"]::before {
+    display: none;
+  }
+  .tools {
+    right: 92px;
+    top: 12px;
+    gap: 5px;
+  }
+  .tools .sound,
+  .tools .camera {
+    width: 38px;
+    padding: 0 !important;
+  }
+  [data-testid="restart"],
+  [data-testid="interact"],
+  .road-view button {
+    height: 38px;
+    padding: 0 11px !important;
+    font-size: 13px !important;
+  }
+  [data-testid="restart"] {
+    right: 10px !important;
+    top: 12px !important;
+    width: 76px;
+  }
+  [data-testid="interact"] {
+    left: 10px !important;
+    top: 12px !important;
+  }
+  [data-testid="interact"]::after {
+    font-size: 13px;
+  }
+  .road-view .atlas {
+    left: 12px;
+    bottom: 26px;
+    width: 145px;
+    height: 110px;
+    border-radius: 14px;
+  }
+  .atlas canvas {
+    height: calc(100% - 30px);
+  }
+  .map-footer {
+    height: 30px;
+    padding: 0 9px;
+  }
+  .atlas:not([aria-expanded="true"]) .map-control {
+    display: none;
+  }
+  .street {
+    font-size: 12px;
+  }
+  [data-testid="dashboard"] {
+    right: 14px !important;
+    padding: 7px 13px !important;
+    gap: 6px !important;
+    border-radius: 14px;
+  }
+  [data-testid="speed"] {
+    font-size: 24px !important;
+  }
+  .notice {
+    bottom: auto;
+    top: 64px;
+  }
+  [data-walking="true"] .notice {
+    top: 104px;
+  }
+  .road-view .atlas[aria-expanded="true"] {
+    width: min(94vw, 103vh);
+    height: min(calc(69vw + 30px), calc(74vh + 30px));
+  }
+}
+@media (pointer: coarse) {
+  .road-view .atlas {
+    bottom: 145px;
+  }
+  [data-testid="dashboard"] {
+    bottom: 145px !important;
+  }
+  [data-testid="drive"] {
+    box-shadow:
+      inset 0 0 0 1px #ffffff65,
+      inset 0 0 0 22px #ffffff12 !important;
+  }
+  [data-testid="brake"]:active,
+  [data-testid="drive"]:active {
+    background: #17615ad9 !important;
+  }
+  [data-testid="world"]:has(.atlas[aria-expanded="true"])
+    :is([data-testid="drive"], [data-testid="brake"], [data-testid="dashboard"]) {
+    visibility: hidden;
+  }
+  [data-walking="true"] .atlas:not([aria-expanded="true"]) {
+    bottom: 28px;
+  }
+}
+@media (pointer: coarse) and (max-height: 520px) {
+  .road-view .atlas {
+    top: 64px;
+    height: 86px;
+  }
+  .road-view .atlas[aria-expanded="true"] {
+    top: 54%;
+    height: 72vh;
+    width: 90vh;
+  }
+  [data-testid="dashboard"] {
+    bottom: 32px !important;
+    right: 145px !important;
+  }
+  [data-testid="drive"] {
+    bottom: 24px !important;
+  }
+}
+@media (max-width: 365px) {
+  .tools {
+    right: 80px;
+    gap: 3px;
+  }
+  [data-testid="restart"] {
+    width: 66px;
+  }
+  .tools .look {
+    font-size: 12px !important;
+    padding-inline: 6px !important;
+  }
+  [data-testid="interact"] {
+    padding-inline: 7px !important;
+  }
+}
+body:has(a[href^="/__dev/open"]) .road-view a {
+  right: auto;
+  left: 27px;
+  bottom: 4px;
+}
+body:has(a[href^="/__dev/open"]) [data-testid="dashboard"] {
+  bottom: 60px !important;
+}
+
+/* drive instruments and race overlays */
+[data-testid="parked"],
+[data-testid="broken"],
+[data-testid="ticks"],
+.racing [hidden],
+[data-walking="true"] .tach,
+[data-testid="dashboard"]::before,
+.atlas:not([aria-expanded="true"]) .pin-help {
+  display: none !important;
+}
+[data-testid="dashboard"] {
+  background: transparent !important;
+  box-shadow: none;
+  justify-content: flex-end;
+  right: 24px !important;
+  bottom: 39px !important;
+  padding-right: 17px !important;
+}
+.tach {
+  position: absolute;
+  right: 24px;
+  bottom: 36px;
+  background: var(--glass);
+  box-shadow: var(--rim);
+  border-radius: 18px;
+  height: 67px;
+  width: 175px;
+  pointer-events: none;
+}
+.tach b {
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #73ffcc9c;
+  color: #73ffcc;
+  font: 650 18px/1 system-ui;
+}
+.tach i,
+.tach::after {
+  content: "";
+  position: absolute;
+  bottom: 9px;
+  left: 16px;
+  right: 16px;
+  height: 4px;
+  border-radius: 3px;
+  background: #e6f8ff28;
+}
+.tach i {
+  background: #72f6d2;
+  transform-origin: left;
+}
+.tach.redline i {
+  background: #ff6454;
+  box-shadow: 0 0 10px #fa434f88;
+}
+.road-view .atlas[aria-expanded="true"] {
+  width: min(90vw, 98vh, 1140px);
+  height: min(calc(75vw + 38px), calc(82vh + 38px), 990px);
+  z-index: 6;
+}
+.pin-help {
+  color: #bbd4de;
+  font-size: 12px;
+}
+.road-view .events {
+  position: absolute;
+  top: 20px;
+  left: 136px;
+  gap: 8px;
+  transition: left 0.18s;
+}
+[data-near="false"] .events {
+  left: 20px;
+}
+.events svg,
+.guide svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #7af8d7;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.guide,
+.timing {
+  position: absolute;
+  background: var(--glass);
+  box-shadow: var(--rim);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.guide {
+  left: 24px;
+  bottom: 197px;
+  min-width: 178px;
+}
+.guide small,
+.timing small,
+.event-list small {
+  color: #c2d4e3;
+  display: block;
+  font-size: 12px;
+}
+.guide strong,
+.event-list strong {
+  font-size: 15px;
+  letter-spacing: -0.15px;
+  display: block;
+  font-weight: 600;
+}
+.guide .arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #72f6d228;
+  display: grid;
+  place-items: center;
+}
+.guide svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.4;
+}
+.timing {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 11px 17px;
+  display: grid;
+  gap: 3px 16px;
+  grid-template-columns: auto auto;
+  align-items: center;
+  white-space: nowrap;
+}
+.timing .course-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05px;
+  color: #8df8d8;
+  line-height: 1;
+}
+.timing strong {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.timing[data-phase="complete"] {
+  top: 18%;
+  background: #0a2132f0;
+  border: 1px solid #83ffd377;
+}
+.timing[data-phase="complete"] strong {
+  font-size: 30px;
+  color: #86ffdc;
+}
+.event-picker {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #04111e83;
+  z-index: 9;
+  cursor: default;
+  overflow: auto;
+  padding: 14px;
+}
+.event-list {
+  width: min(400px, calc(100vw - 28px));
+  box-sizing: border-box;
+  background: #0c1927f7;
+  border: 1px solid #ffffff30;
+  box-shadow: 0 16px 65px #02111d59;
+  border-radius: 24px;
+  padding: 24px;
+}
+.event-header,
+.event-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.event-header small {
+  color: #80f4d0;
+  font-weight: 650;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+}
+.event-header h2 {
+  line-height: 1.2;
+  font-size: 27px;
+  margin: 4px 0 0;
+  letter-spacing: -0.8px;
+}
+.event-list p {
+  color: #bbccd9;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 16px 0 0;
+}
+.event-list .event-header button {
+  font-size: 24px !important;
+  width: 38px;
+  height: 38px;
+  padding: 0 !important;
+}
+.courses {
+  margin: 20px 0;
+  display: grid;
+  gap: 8px;
+}
+.road-view .courses button {
+  display: grid !important;
+  grid-template-columns: 72px 1fr auto;
+  justify-items: start;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  height: 80px;
+  border-radius: 14px;
+  padding: 0 15px 0 10px !important;
+  background: #1a2a3a !important;
+}
+.road-view .courses button:hover {
+  background: #233e50 !important;
+  box-shadow: inset 0 0 0 1px #72f6d2;
+}
+.courses :is(canvas, svg) {
+  width: 72px;
+  height: auto;
+  color: #ffd17c;
+}
+.courses .best {
+  font: 600 13px system-ui;
+  color: #87f4d6;
+  font-variant-numeric: tabular-nums;
+}
+.event-actions button {
+  flex: 1;
+  padding: 0 8px !important;
+}
+.event-actions .directions {
+  background: #72f6d2 !important;
+  color: #082c2b !important;
+}
+.event-actions .directions:hover {
+  background: #97fce2 !important;
+}
+[data-testid="world"]:has(.event-picker:not([hidden]))
+  :is(
+    [data-testid="drive"],
+    [data-testid="brake"],
+    [data-testid="dashboard"],
+    [data-testid="interact"],
+    [data-testid="restart"]
+  ),
+[data-testid="world"]:has(.atlas[aria-expanded="true"])
+  :is([data-testid="dashboard"], [data-testid="interact"], [data-testid="restart"]) {
+  visibility: hidden;
+}
+@media (max-width: 1120px) {
+  .timing {
+    top: 74px;
+  }
+}
+@media (pointer: coarse), (max-width: 800px), (max-height: 520px) {
+  .tach {
+    right: 14px;
+    bottom: 30px;
+    width: 137px;
+    height: 51px;
+    border-radius: 14px;
+  }
+  .tach b {
+    width: 22px;
+    height: 22px;
+    left: 11px;
+    top: 9px;
+    font-size: 15px;
+  }
+  .tach i,
+  .tach::after {
+    bottom: 7px;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+  }
+  [data-testid="dashboard"] {
+    right: 14px !important;
+    bottom: 35px !important;
+    padding-right: 12px !important;
+  }
+  .road-view .events {
+    left: 84px;
+    top: 12px;
+    width: 38px;
+    padding: 0 !important;
+  }
+  [data-near="false"] .events {
+    left: 10px;
+  }
+  .events span,
+  .guide .arrow {
+    display: none;
+  }
+  .guide {
+    left: 12px;
+    bottom: 142px;
+    min-width: 125px;
+    line-height: 1.4;
+    gap: 6px;
+    padding: 9px 10px;
+    border-radius: 13px;
+  }
+  .guide strong {
+    font-size: 13px;
+  }
+  .guide small {
+    font-size: 10.5px;
+  }
+  .timing {
+    top: 59px;
+    padding: 9px 13px;
+  }
+  .timing strong {
+    font-size: 19px;
+  }
+  .timing small {
+    font-size: 11px;
+  }
+  .road-view .atlas[aria-expanded="true"] {
+    width: min(94vw, 94vh);
+    height: min(calc(79vw + 30px), calc(79vh + 30px));
+  }
+  .event-list {
+    padding: 18px;
+  }
+  .road-view .courses button {
+    grid-template-columns: 54px 1fr auto;
+    gap: 7px;
+    height: 70px;
+  }
+  .courses :is(canvas, svg) {
+    width: 54px;
+  }
+  .event-list strong {
+    font-size: 14px;
+  }
+  .pin-help {
+    font-size: 10px;
+  }
+}
+@media (pointer: coarse) {
+  .tach {
+    bottom: 142px;
+  }
+  [data-testid="dashboard"] {
+    bottom: 147px !important;
+  }
+  .guide {
+    bottom: 262px;
+  }
+}
+@media (max-height: 640px) {
+  .event-picker {
+    place-items: start center;
+    padding-block: 8px;
+  }
+  .event-list {
+    padding: 12px;
+  }
+  .event-list p,
+  .event-header small {
+    display: none;
+  }
+  .event-header h2 {
+    font-size: 21px;
+    margin: 0;
+  }
+  .courses {
+    margin: 10px 0;
+    gap: 5px;
+  }
+  .road-view .courses button {
+    height: clamp(48px, calc((100vh - 172px) / 4), 70px);
+  }
+}
+@media (pointer: coarse) and (max-height: 520px) {
+  .guide {
+    bottom: auto;
+    top: 156px;
+  }
+  .tach {
+    bottom: 27px;
+    right: 145px;
+  }
+  [data-testid="dashboard"] {
+    right: 145px !important;
+    bottom: 32px !important;
+  }
+  .timing {
+    top: 62px;
+  }
+  .event-list strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 389px) {
+  .tools {
+    gap: 3px;
+    right: 78px;
+  }
+  .tools .look {
+    font-size: 12px !important;
+    padding-inline: 7px !important;
+  }
+  [data-testid="restart"] {
+    width: 66px;
+  }
+  [data-testid="interact"] {
+    padding-inline: 6px !important;
+  }
+  .road-view .events {
+    left: 74px;
+  }
+  .tools .camera,
+  .tools .sound {
+    width: 35px;
+  }
+  .event-list {
+    padding: 12px;
+  }
+  .pin-help {
+    display: none;
+  }
+}
+/* keep audio and the event flag separate when landmark names are long. */
+@media (max-width: 430px) {
+  .road-view .tools .look {
+    width: 38px;
+    padding: 0 !important;
+    gap: 0;
+    font-size: 0 !important;
+  }
+  .tools .look::before {
+    content: "";
+    width: 19px;
+    height: 19px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M2 12Q12 -3 22 12Q12 27 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+@media (max-width: 345px) {
+  .event-list strong {
+    font-size: 12px;
+  }
+}
+.road-view:has(.event-picker:not([hidden]), .atlas[aria-expanded="true"])
+  :is(.tach, .guide, .road-help, .notice, .timing, .tools, .events) {
+  visibility: hidden;
+}
+@media (max-width: 510px) {
+  .timing[data-phase="complete"] {
+    top: 75px;
+  }
+  .timing[data-phase="complete"] strong {
+    font-size: 21px;
+  }
+  .guide {
+    max-width: 150px;
+  }
+}
+
+/* plane selection, flight instruments and landing controls */
+[data-testid="flight"],
+.flight-deck,
+[data-flight="true"]
+  :is(
+    .racing,
+    .road-help,
+    .notice,
+    .tach,
+    .pin-help,
+    [data-testid="restart"],
+    [data-testid="interact"],
+    [data-testid="dashboard"]
+  ) {
+  display: none !important;
+}
+[data-testid="world"]:has(.event-picker:not([hidden]), .atlas[aria-expanded="true"])
+  :is(
+    [data-testid="plane"],
+    [data-testid="relaunch"],
+    [data-testid="approach"],
+    [data-testid="climb"],
+    [data-testid="descend"],
+    .flight-deck
+  ) {
+  visibility: hidden;
+}
+[data-testid="world"]
+  :is(
+    [data-testid="plane"],
+    [data-testid="relaunch"],
+    [data-testid="approach"],
+    [data-testid="climb"],
+    [data-testid="descend"]
+  ) {
+  box-sizing: border-box;
+  height: 42px;
+  padding: 0 16px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px !important;
+  font-weight: 500;
+  gap: 8px;
+}
+[data-testid="plane"] {
+  left: 248px !important;
+  transition: left 0.18s;
+}
+[data-near="false"] [data-testid="plane"] {
+  left: 132px !important;
+}
+[data-testid="plane"]::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  background: #7af8d7;
+  clip-path: polygon(
+    44% 4%,
+    50% 0%,
+    56% 4%,
+    61% 35%,
+    99% 60%,
+    99% 70%,
+    60% 59%,
+    57% 84%,
+    72% 93%,
+    72% 100%,
+    50% 96%,
+    28% 100%,
+    28% 93%,
+    43% 84%,
+    40% 59%,
+    1% 70%,
+    1% 60%,
+    39% 35%
+  );
+  transform: rotate(35deg);
+}
+[data-flight="true"] [data-testid="plane"] {
+  left: 20px !important;
+}
+[data-flight="true"] [data-testid="plane"]::before {
+  clip-path: polygon(0% 46%, 38% 8%, 48% 19%, 23% 43%, 100% 43%, 100% 57%, 23% 57%, 48% 81%, 38% 92%, 0% 54%);
+  transform: none;
+}
+[data-testid="relaunch"] {
+  width: 88px;
+}
+[data-testid="approach"] {
+  left: 125px !important;
+}
+[data-flight="true"] .flight-deck {
+  display: block !important;
+  pointer-events: none;
+}
+.flight-help,
+.flight-message,
+.flight-data,
+.flight-bearing {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  background: var(--glass);
+  box-shadow: var(--rim);
+  border-radius: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.flight-help,
+.flight-message,
+.flight-bearing {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.flight-bearing {
+  top: 20px;
+  height: 42px;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: 24px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.compass {
+  color: #7af8d7;
+}
+.flight-data {
+  bottom: 36px;
+  right: 24px;
+  padding: 13px 17px 20px;
+  gap: 17px;
+  font-size: 12px;
+  color: #c7d6e4;
+}
+.flight-data span {
+  display: block;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.15px;
+}
+.flight-data strong {
+  color: white;
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: 550;
+}
+.power-bar {
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  bottom: 11px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff28;
+  overflow: hidden;
+}
+.power-bar i {
+  display: block;
+  background: #77f8d6;
+  height: 100%;
+  transform-origin: left;
+}
+.flight-help {
+  bottom: 36px;
+  gap: 16px;
+  padding: 11px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.flight-help b {
+  display: inline-block;
+  background: #ffffff23;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  margin-right: 4px;
+}
+.flight-message {
+  bottom: 92px;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.flight-message:has(strong:empty) {
+  display: none;
+}
+.flight-message strong {
+  color: #83fadb;
+  font-weight: 600;
+}
+.flight-deck:is([data-state="3"], [data-state="5"]) .flight-message strong {
+  color: #ffbd6e;
+}
+[data-flight="true"] .road-view .atlas:not([aria-expanded="true"]) {
+  height: 204px;
+  width: 185px;
+}
+[data-flight="true"] .road-view .atlas[aria-expanded="true"] {
+  width: min(90vw, 76vh);
+  height: min(calc(99vw + 38px), 88vh);
+}
+[data-flight="true"] .street {
+  font-size: 12px;
+}
+@media (max-width: 1110px) {
+  .flight-help {
+    display: none;
+  }
+  .flight-message {
+    bottom: 130px;
+  }
+  .flight-bearing {
+    top: 75px;
+  }
+  .road-view:has(.timing:not([hidden])) .timing {
+    top: 74px;
+  }
+}
+@media (pointer: coarse), (max-width: 800px), (max-height: 520px) {
+  [data-testid="world"] :is([data-testid="plane"], [data-testid="approach"], [data-testid="relaunch"]) {
+    top: 12px !important;
+    height: 38px;
+    font-size: 13px !important;
+    padding: 0 12px !important;
+  }
+  [data-testid="plane"] {
+    left: 128px !important;
+  }
+  [data-near="false"] [data-testid="plane"] {
+    left: 54px !important;
+  }
+  [data-flight="true"] [data-testid="plane"] {
+    left: 10px !important;
+  }
+  [data-testid="approach"] {
+    left: 106px !important;
+  }
+  [data-testid="relaunch"] {
+    width: 76px;
+    right: 10px !important;
+  }
+  .flight-help {
+    display: none;
+  }
+  .flight-bearing {
+    top: 62px;
+    height: 34px;
+    font-size: 12px;
+  }
+  .flight-message {
+    top: 104px;
+    bottom: auto;
+    font-size: 12px;
+    padding: 8px 11px;
+    gap: 6px;
+  }
+  .flight-data {
+    bottom: 26px;
+    right: 12px;
+    gap: 10px;
+    padding: 11px 12px 15px;
+  }
+  .flight-data strong {
+    font-size: 19px;
+  }
+  .flight-data span {
+    font-size: 10px;
+  }
+  .power-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+  }
+  [data-flight="true"] .road-view .atlas:not([aria-expanded="true"]) {
+    width: 142px;
+    height: 147px;
+  }
+  [data-testid="world"] [data-testid="climb"],
+  [data-testid="world"] [data-testid="descend"] {
+    width: 89px;
+    padding: 0 !important;
+  }
+  [data-flight="true"] [data-testid="brake"] {
+    left: 114px !important;
+    height: 42px !important;
+  }
+}
+@media (pointer: coarse) {
+  .flight-data {
+    bottom: 145px;
+  }
+}
+@media (max-width: 560px) {
+  [data-testid="world"]:not([data-flight="true"]) [data-testid="plane"] {
+    top: 59px !important;
+    left: 10px !important;
+    transition: none;
+  }
+  [data-flight="true"] [data-testid="approach"] {
+    top: 59px !important;
+    left: 10px !important;
+  }
+  [data-flight="true"] .flight-bearing {
+    left: auto;
+    right: 10px;
+    transform: none;
+  }
+  [data-flight="true"] .flight-data {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 9px;
+    width: 151px;
+    font-size: 10px;
+  }
+  .flight-data .power {
+    grid-column: span 2;
+    display: flex;
+    align-items: baseline;
+  }
+  .power strong {
+    font-size: 13px;
+    margin-left: auto;
+  }
+  .flight-message {
+    flex-direction: column;
+    gap: 1px;
+    border-radius: 13px;
+  }
+  .timing:not([hidden]) {
+    left: 56%;
+  }
+  [data-flight="true"] .tools .look {
+    padding: 0 9px !important;
+  }
+}
+@media (max-width: 365px) {
+  [data-flight="true"] .tools .look {
+    display: none !important;
+  }
+  [data-flight="true"] .road-view .atlas:not([aria-expanded="true"]) {
+    width: 132px;
+    height: 134px;
+  }
+  [data-flight="true"] [data-testid="brake"] {
+    width: 64px !important;
+  }
+}
+@media (max-height: 520px) {
+  [data-flight="true"] .road-view .atlas:not([aria-expanded="true"]) {
+    top: 62px;
+    height: 132px;
+    width: 134px;
+  }
+  [data-flight="true"] .road-view .atlas[aria-expanded="true"] {
+    top: 50%;
+    width: 78vh;
+    height: 94vh;
+  }
+  .flight-bearing {
+    top: 61px;
+    left: auto;
+    right: 10px;
+    transform: none;
+  }
+  .flight-message {
+    top: 61px;
+  }
+  .flight-data {
+    bottom: 28px;
+    right: 148px;
+  }
+}
+@media (max-width: 735px) and (max-height: 520px) {
+  .flight-data {
+    bottom: 144px;
+    right: 12px;
+    display: block;
+    padding: 8px;
+    width: 114px;
+  }
+  .flight-data span {
+    display: inline-block;
+    margin-right: 4px;
+  }
+  .flight-data strong {
+    font-size: 13px;
+  }
+  .flight-data .power,
+  .power-bar {
+    display: none;
+  }
+  .flight-message {
+    flex-direction: column;
+    gap: 0;
+    border-radius: 12px;
+  }
+  [data-flight="true"] .road-view .atlas:not([aria-expanded="true"]) {
+    height: 100px;
+  }
+}
+/* leave the instrument panel visible when seated at the controls */
+[data-flight="true"] .road-view[data-camera="driver"] .flight-help {
+  display: none;
+}
+@media (min-width: 801px) and (min-height: 521px) {
+  [data-flight="true"] .road-view[data-camera="driver"] .flight-message {
+    top: 15%;
+    bottom: auto;
+  }
+}
+@media (min-aspect-ratio: 3/2) {
+  [data-flight="true"] .road-view[data-camera="driver"] .flight-data {
+    display: none;
+  }
+}
+@media (min-height: 521px) {
+  [data-flight="true"] .road-view[data-camera="driver"] .atlas:not([aria-expanded="true"]) {
+    top: 12%;
+    bottom: auto;
+    width: 146px;
+    height: 146px;
+  }
+}
+@media (max-aspect-ratio: 149/100) and (min-height: 521px) {
+  [data-flight="true"] .road-view[data-camera="driver"] .flight-data {
+    bottom: auto;
+    top: max(165px, 22%);
+    font-size: 10px;
+    right: 12px;
+  }
+  [data-flight="true"] .road-view[data-camera="driver"] .atlas:not([aria-expanded="true"]) {
+    top: max(165px, 22%);
+    width: 132px;
+    height: 108px;
+  }
+}
+@media (max-width: 560px) {
+  [data-flight="true"] .road-view .atlas:not([aria-expanded="true"]) {
+    height: 106px;
+  }
+  .flight-data div {
+    white-space: nowrap;
+  }
+}
+
+/* local time and lighting */
+.tools .daylight {
+  font-variant-numeric: tabular-nums;
+  padding: 0 13px !important;
+}
+.daylight svg:first-child {
+  color: #ffcf74;
+}
+.daylight svg:nth-child(2) {
+  color: #bcd6ff;
+}
+.daylight.moon svg:first-child,
+.daylight:not(.moon) svg:nth-child(2) {
+  display: none;
+}
+.time-panel {
+  position: absolute;
+  z-index: 9;
+  top: 72px;
+  right: 116px;
+  width: min(316px, calc(100% - 20px));
+  box-sizing: border-box;
+  padding: 16px;
+  background: #091625f2;
+  box-shadow:
+    var(--rim),
+    0 12px 44px #00162940;
+  border-radius: 20px;
+  cursor: default;
+  pointer-events: auto;
+}
+.time-panel header,
+.time-presets,
+.clock-modes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.time-panel header {
+  justify-content: space-between;
+  font-size: 16px;
+}
+.time-panel time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #ffda98;
+}
+.time-panel input {
+  appearance: none;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  height: 30px;
+  background: linear-gradient(to right, #435296, #ffb880 25%, #86cef5 52%, #ffb86e 83%, #5955a4) center / 100%
+    6px no-repeat;
+  accent-color: #fff;
+  touch-action: none;
+}
+[data-testid="world"] .time-panel button {
+  flex: 1;
+  height: 35px;
+  padding: 0 !important;
+  font-size: 13px !important;
+  border-radius: 10px;
+  box-shadow: none;
+  background: #ffffff0f !important;
+}
+[data-testid="world"] .time-panel button:hover {
+  background: #ffffff24 !important;
+}
+[data-testid="world"] .time-panel button[aria-pressed="true"] {
+  color: #0e2135;
+  background: #ffe0ac !important;
+  font-weight: 650;
+}
+.clock-modes {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff1f;
+}
+.time-panel small {
+  display: block;
+  color: #c0d0df;
+  font-size: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 1270px) {
+  .road-view:has(.timing:not([hidden])) .timing,
+  .flight-bearing {
+    top: 74px;
+  }
+}
+@media (pointer: coarse), (max-width: 970px), (max-height: 520px) {
+  .tools .daylight span,
+  .tools .camera span {
+    display: none;
+  }
+  .tools .daylight,
+  .tools .camera {
+    width: 38px;
+    padding: 0 !important;
+  }
+  .time-panel {
+    right: 10px;
+  }
+}
+@media (max-width: 800px) {
+  .time-panel {
+    top: 64px;
+  }
+}
+@media (max-width: 560px) {
+  .tools .daylight {
+    position: fixed;
+    right: 10px;
+    top: 59px;
+  }
+  [data-flight="true"] .tools {
+    right: 92px;
+  }
+  [data-flight="true"] .flight-bearing {
+    top: 61px;
+    right: 58px;
+  }
+  .time-panel {
+    top: 104px;
+  }
+}
+@media (max-height: 355px) {
+  .time-panel {
+    max-height: calc(100% - 110px);
+    overflow: auto;
+  }
+}
+
+/* the two airport tabs launch departures. the service card follows the selected flight. */
+[data-flight="true"] :is([data-testid="bishop"], [data-testid="pearson"]) {
+  height: 42px;
+  box-sizing: border-box;
+  top: 20px !important;
+  width: 67px;
+  padding: 0 !important;
+  font-weight: 650;
+  font-size: 13px !important;
+  border: 0;
+  letter-spacing: 0.45px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+[data-testid="world"] [data-testid="bishop"] {
+  left: 198px !important;
+  border-radius: 22px 7px 7px 22px !important;
+}
+[data-testid="world"] [data-testid="pearson"] {
+  left: 267px !important;
+  border-radius: 7px 22px 22px 7px !important;
+}
+[data-testid="world"][data-aircraft="prop"] [data-testid="bishop"],
+[data-testid="world"][data-aircraft="jet"] [data-testid="pearson"] {
+  background: #84f4dc !important;
+  color: #0b2b32 !important;
+  box-shadow: 0 2px 8px #071d2c33;
+}
+[data-testid="world"]:has(.atlas[aria-expanded="true"]) :is([data-testid="bishop"], [data-testid="pearson"]) {
+  visibility: hidden;
+}
+.service {
+  position: absolute;
+  top: 78px;
+  left: 20px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  background: var(--glass);
+  box-shadow: var(--rim);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.service div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.service strong {
+  color: #8afae0;
+  font-size: 15px;
+}
+.service span {
+  font-weight: 620;
+}
+.service small {
+  display: block;
+  margin-top: 4px;
+  color: #c5d5e4;
+  font-size: 12px;
+}
+[data-flight="true"] .road-view .atlas[aria-expanded="true"] {
+  width: min(92vw, 1080px, 118vh);
+  height: min(68vw, 767px, 85vh);
+}
+@media (min-height: 521px) {
+  [data-flight="true"] .road-view[data-camera="driver"] .atlas:not([aria-expanded="true"]) {
+    top: max(165px, 21%);
+  }
+}
+@media (max-width: 970px), (pointer: coarse), (max-height: 520px) {
+  [data-flight="true"] :is([data-testid="bishop"], [data-testid="pearson"]) {
+    width: 55px;
+    height: 38px;
+    top: 12px !important;
+  }
+  [data-testid="world"] [data-testid="bishop"] {
+    left: 171px !important;
+  }
+  [data-testid="world"] [data-testid="pearson"] {
+    left: 228px !important;
+  }
+  [data-flight="true"] :is([data-testid="plane"], [data-testid="approach"]) {
+    top: 12px !important;
+    height: 38px;
+    font-size: 13px !important;
+    padding: 0 12px !important;
+  }
+  [data-flight="true"] [data-testid="plane"] {
+    left: 10px !important;
+  }
+  [data-flight="true"] [data-testid="approach"] {
+    left: 105px !important;
+  }
+  .service {
+    top: 61px;
+    left: 10px;
+    padding: 8px 10px;
+    font-size: 11px;
+    border-radius: 12px;
+  }
+  .service strong {
+    font-size: 12px;
+  }
+  .service small {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+}
+@media (max-width: 685px) {
+  [data-testid="world"] [data-testid="bishop"] {
+    left: 76px !important;
+    top: 59px !important;
+  }
+  [data-testid="world"] [data-testid="pearson"] {
+    left: 133px !important;
+    top: 59px !important;
+  }
+  [data-flight="true"] [data-testid="approach"] {
+    left: 10px !important;
+    top: 59px !important;
+  }
+  .service {
+    top: 106px;
+  }
+  [data-flight="true"] .flight-bearing {
+    right: 58px;
+    left: auto;
+    transform: none;
+  }
+  [data-flight="true"] .flight-message {
+    top: 106px;
+    left: auto;
+    right: 10px;
+    transform: none;
+    max-width: 48%;
+    flex-direction: column;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
+@media (max-height: 520px) {
+  .service {
+    left: auto;
+    right: 10px;
+    top: 104px;
+  }
+  [data-flight="true"] .flight-message {
+    top: 62px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+@media (max-height: 520px) and (max-width: 685px) {
+  .service {
+    display: none;
+  }
+  [data-flight="true"] .road-view .atlas:not([aria-expanded="true"]) {
+    top: 106px;
+  }
+}
+@media (max-width: 355px) {
+  [data-flight="true"] .flight-bearing {
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .service div {
+    gap: 6px;
+  }
+  .service {
+    font-size: 10px;
+  }
+}
+
+.conditions .air-toggle[hidden] {
+  display: none !important;
+}
+
+.road-view .boarding {
+  position: absolute;
+  z-index: 4;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #88e8d58a;
+  border-radius: 24px;
+  padding: 12px 18px;
+  white-space: nowrap;
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.road-view .boarding[hidden],
+.road-view[data-regional="true"] .guide,
+.road-view[data-transit-open="true"] .boarding,
+[data-testid="world"]:has(.road-view[data-transit-open="true"]) :is([data-testid="plane"], [data-testid="interact"], [data-testid="restart"], .tools, .journey-dock) {
+  display: none !important;
+}
+@media (max-width: 820px), (max-height: 560px), (pointer: coarse) {
+  [data-flight="true"] .road-view .journey-dock:has(.journey-guide[hidden]) {
+    bottom: 35%;
+    top: auto;
+    left: 12px;
+  }
+  [data-flight="true"] .road-view .boarding:not([hidden]) {
+    top: 24%;
+  }
+}
