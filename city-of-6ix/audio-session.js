@@ -1,1 +1,0 @@
-{let e=document.getElementById(`exact-root`)?.dataset.audioSession;e&&navigator.audioSession&&(navigator.audioSession.type=e===`playback-mix`?`ambient`:e)}
