@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="The Center Six digital shop — digital products by 6IX, coming soon." />
+    <link rel="icon" href="data:," />
+    <title>Digital Shop | Center Six</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #070708;
+        --bg-raise: #0e0e10;
+        --card: #121215;
+        --card-edge: #26262c;
+        --ink: #f2ede3;
+        --ink-dim: #b7b0a1;
+        --ink-faint: #8a8478;
+        --gold: #d8ab4a;
+        --gold-bright: #f0c96a;
+        --red: #c22730;
+        --green: #1fa84a;
+        --green-bright: #2bc45e;
+        --green-ink: #04150a;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      button { font-family: inherit; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 0 4px;
+      }
+      .brandmark {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        letter-spacing: 0.1em; font-size: 0.95rem;
+      }
+      .brandmark b { color: var(--gold-bright); }
+
+      .tabs { display: flex; gap: 8px; }
+      .tab {
+        text-decoration: none; font-weight: 800; font-size: 0.88rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 9px 18px; border-radius: 999px;
+        border: 1px solid var(--card-edge); color: var(--ink-dim); background: #121215;
+      }
+      .tab.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+        box-shadow: 0 4px 16px rgba(216, 171, 74, 0.35);
+      }
+      .hero { position: relative; text-align: center; padding: 30px 0 8px; overflow: hidden; }
+      .hero::before {
+        content: ""; position: absolute; inset: -40% -20% auto; height: 130%;
+        background:
+          radial-gradient(ellipse 55% 45% at 50% 38%, rgba(194, 39, 48, 0.20), transparent 65%),
+          radial-gradient(ellipse 40% 32% at 50% 30%, rgba(216, 171, 74, 0.13), transparent 70%);
+        pointer-events: none;
+      }
+      .kicker {
+        position: relative; margin: 0; font-size: 0.82rem; font-weight: 800;
+        letter-spacing: 0.3em; text-transform: uppercase; color: var(--red);
+      }
+      .hero h1 {
+        position: relative; font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(2.4rem, 10vw, 4.2rem); letter-spacing: 0.06em;
+        line-height: 1.05; margin: 10px 0 0;
+      }
+      .hero h1 .six { color: var(--gold-bright); text-shadow: 0 0 26px rgba(216, 171, 74, 0.45); }
+      .tagline { position: relative; margin: 12px auto 0; max-width: 36rem; color: var(--ink-dim); font-weight: 500; }
+      .rule {
+        height: 1px; margin: 30px auto 0; max-width: 1060px;
+        background: linear-gradient(90deg, transparent, rgba(216, 171, 74, 0.45), rgba(194, 39, 48, 0.45), transparent);
+      }
+
+      /* ---------- Product grid ---------- */
+      .shop { padding: 34px 0 10px; }
+      .grid {
+        display: grid; gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      }
+      .shop-empty {
+        border: 1px dashed #3a3a42; border-radius: var(--radius);
+        padding: 44px 22px; text-align: center;
+        color: var(--ink-faint); font-weight: 600;
+        background: linear-gradient(180deg, #101013, var(--card));
+      }
+
+      footer { margin-top: 40px; border-top: 1px solid #1e1e23; background: var(--bg-raise); }
+      .foot { padding: 26px 0 34px; text-align: center; }
+      .foot .mark { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.95rem; }
+      .foot .mark b { color: var(--gold-bright); }
+      .foot p { margin: 8px 0 0; font-size: 0.85rem; color: var(--ink-faint); }
+
+      /* ---------- Language gate + switcher ---------- */
+      .lang-gate {
+        position: fixed; inset: 0; z-index: 200;
+        background: rgba(5, 5, 6, 0.94);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 22px;
+      }
+      .lang-gate[hidden] { display: none; }
+      .gate-box { text-align: center; width: 100%; max-width: 620px; }
+      .gate-brand {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        letter-spacing: 0.12em; font-size: 1.05rem; color: var(--ink);
+      }
+      .gate-brand b { color: var(--gold-bright); }
+      .gate-title {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(1.6rem, 6.5vw, 2.4rem); letter-spacing: 0.04em;
+        margin: 16px 0 4px; color: var(--ink);
+      }
+      .gate-sub { margin: 0 0 28px; color: var(--ink-dim); font-weight: 500; }
+      .gate-opts { display: grid; gap: 14px; }
+      @media (min-width: 560px) { .gate-opts { grid-template-columns: repeat(3, 1fr); } }
+      .gate-opt {
+        appearance: none; cursor: pointer;
+        background: linear-gradient(180deg, #17171b 0%, var(--card) 55%);
+        border: 1px solid rgba(216, 171, 74, 0.45);
+        border-radius: 16px; padding: 26px 10px;
+        color: var(--ink); font-family: "Manrope", system-ui, sans-serif;
+        font-size: 1.22rem; font-weight: 800; letter-spacing: 0.03em;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .gate-opt:hover { border-color: var(--gold-bright); background: #1b1b20; }
+      .gate-opt:active { transform: scale(0.97); }
+      .gate-opt:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .lang-switch { display: flex; gap: 6px; align-items: center; }
+      .lang-switch button {
+        appearance: none; cursor: pointer;
+        background: #121215; border: 1px solid var(--card-edge);
+        color: var(--ink-dim); font-family: "Manrope", system-ui, sans-serif;
+        font-weight: 800; font-size: 0.78rem; letter-spacing: 0.05em;
+        padding: 8px 11px; border-radius: 999px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lang-switch button.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+      }
+      .navrow, .topbar { flex-wrap: wrap; gap: 10px; }
+
+      /* ---------- Wide-screen decorative backdrop ---------- */
+      @media (min-width: 1200px) {
+        html { background-color: var(--bg); }
+        body { background: transparent; }
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          background: url("../assets/site-backdrop.webp") center center / cover no-repeat;
+          opacity: 0.7;
+          pointer-events: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-cs-page="shop">
+    <div class="lang-gate" id="langGate" hidden>
+      <div class="gate-box">
+        <div class="gate-brand">CENTER <b>SIX</b></div>
+        <p class="gate-title" data-i18n="gate_title">Choose your language</p>
+        <p class="gate-sub" data-i18n="gate_sub">Games &amp; music by 6IX</p>
+        <div class="gate-opts">
+          <button type="button" class="gate-opt" data-setlang="en">English</button>
+          <button type="button" class="gate-opt" data-setlang="ro">Română</button>
+          <button type="button" class="gate-opt" data-setlang="zh">繁體中文</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="topbar">
+        <span class="brandmark">CENTER <b>SIX</b></span>
+        <div class="tabs">
+          <a class="tab" href="../" data-i18n="nav_home">Home</a>
+          <a class="tab" href="../games/" data-i18n="nav_games">Games</a>
+          <a class="tab" href="../music/" data-i18n="nav_music">Music</a>
+          <a class="tab" href="../tales.html" data-i18n="nav_tales">Tales</a>
+          <a class="tab on" href="./" data-i18n="nav_shop">Digital Shop</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-setlang="en">EN</button>
+          <button type="button" data-setlang="ro">RO</button>
+          <button type="button" data-setlang="zh">繁體</button>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <p class="kicker" data-i18n="shop_kicker">The Shop</p>
+        <h1 data-i18n="shop_title">Digital Shop</h1>
+        <p class="tagline" data-i18n="shop_soon">Digital products by 6IX are coming soon — the shop is being stocked. Check back shortly.</p>
+        <div class="rule"></div>
+      </header>
+
+      <main class="shop">
+        <!-- ============================================================
+             SHOPIFY PRODUCTS GO HERE.
+             Paste the Shopify Buy Button embed code for each product
+             INSIDE the #shopify-products container below (and remove
+             the .shop-empty placeholder once real products are in).
+             No products, prices or store URL exist yet — do not add
+             placeholder buy buttons.
+             ============================================================ -->
+        <div id="shopify-products" class="grid">
+          <!-- SHOPIFY BUY BUTTON EMBEDS: paste here -->
+        </div>
+        <p class="shop-empty" data-i18n="shop_empty">No products yet — the first ones land here as soon as the shop opens.</p>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap foot">
+        <div class="mark">CENTER <b>SIX</b></div>
+        <p data-i18n="footer_created">Created by 6IX · © 2026 6IX</p>
+      </div>
+    <div class="online-now" style="text-align:center;padding:12px 0 4px;font-size:13px;letter-spacing:.04em;opacity:.9"><span style="color:#3ddc84">●</span> <span data-i18n="online_now">online now</span>: <script id="_wau11x">var _wau = _wau || []; _wau.push(["dynamic", "gfssrh52tc", "11x", "c4302bffffff", "small"]);</script><script async src="//waust.at/d.js"></script></div>
+</footer>
+
+    <script>
+      var CS_I18N = {
+  "en": {
+    "doc_title_shop": "Digital Shop | Center Six",
+    "footer_created": "Created by 6IX · © 2026 6IX",
+    "gate_sub": "Games & music by 6IX",
+    "gate_title": "Choose your language",
+    "meta_desc_shop": "The Center Six digital shop — digital products by 6IX, coming soon.",
+    "nav_games": "Games",
+    "nav_home": "Home",
+    "nav_music": "Music",
+    "nav_shop": "Digital Shop",
+    "nav_tales": "Tales",
+    "online_now": "online now",
+    "shop_empty": "No products yet — the first ones land here as soon as the shop opens.",
+    "shop_kicker": "The Shop",
+    "shop_soon": "Digital products by 6IX are coming soon — the shop is being stocked. Check back shortly.",
+    "shop_title": "Digital Shop"
+  },
+  "ro": {
+    "doc_title_shop": "Magazin Digital | Center Six",
+    "footer_created": "Creat de 6IX · © 2026 6IX",
+    "gate_sub": "Jocuri și muzică de 6IX",
+    "gate_title": "Alege limba",
+    "meta_desc_shop": "Magazinul digital Center Six — produse digitale de la 6IX, în curând.",
+    "nav_games": "Jocuri",
+    "nav_home": "Acasă",
+    "nav_music": "Muzică",
+    "nav_shop": "Magazin Digital",
+    "nav_tales": "Povești",
+    "online_now": "online acum",
+    "shop_empty": "Niciun produs încă — primele apar aici imediat ce se deschide magazinul.",
+    "shop_kicker": "Magazinul",
+    "shop_soon": "Produsele digitale de la 6IX vin în curând — magazinul se pregătește. Revino în scurt timp.",
+    "shop_title": "Magazin Digital"
+  },
+  "zh": {
+    "doc_title_shop": "數位商店 | Center Six",
+    "footer_created": "由 6IX 創作 · © 2026 6IX",
+    "gate_sub": "6IX 的遊戲與音樂",
+    "gate_title": "選擇你的語言",
+    "meta_desc_shop": "Center Six 數位商店 — 6IX 的數位產品,即將推出。",
+    "nav_games": "遊戲",
+    "nav_home": "主頁",
+    "nav_music": "音樂",
+    "nav_shop": "數位商店",
+    "nav_tales": "故事",
+    "online_now": "目前在線",
+    "shop_empty": "目前尚無產品 — 商店開幕後,首批產品就會出現在這裡。",
+    "shop_kicker": "商店",
+    "shop_soon": "6IX 的數位產品即將推出 — 商店正在備貨中,請稍後再回來看看。",
+    "shop_title": "數位商店"
+  }
+};
+      var CS_LANG_KEY = "center6-lang";
+      var CS_LANGS = { en: "en", ro: "ro", zh: "zh-Hant" };
+      var csLang = "en";
+      function csT(k) { var d = CS_I18N[csLang] || CS_I18N.en; return (k in d) ? d[k] : (CS_I18N.en[k] || k); }
+      window.csT = csT; window.CS_I18N = CS_I18N;
+      window.csCurrentLang = function () { return csLang; };
+      function csApply(lang) {
+        if (!CS_I18N[lang]) lang = "en";
+        csLang = lang;
+        document.documentElement.lang = CS_LANGS[lang] || lang;
+        var d = CS_I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n")]; if (v != null) el.textContent = v;
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-html")]; if (v != null) el.innerHTML = v;
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-alt")]; if (v != null) el.setAttribute("alt", v);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-aria")]; if (v != null) el.setAttribute("aria-label", v);
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-title")]; if (v != null) el.setAttribute("title", v);
+        });
+        var page = document.body.getAttribute("data-cs-page");
+        var tk = page === "shop" ? "doc_title_shop" : "doc_title_index";
+        var mk = page === "shop" ? "meta_desc_shop" : "meta_desc_index";
+        if (d[tk]) document.title = d[tk];
+        var md = document.querySelector('meta[name="description"]');
+        if (md && d[mk]) md.setAttribute("content", d[mk]);
+        document.querySelectorAll("[data-setlang]").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-setlang") === lang);
+        });
+        if (window.onLangApplied) window.onLangApplied(lang, d);
+      }
+      function csSetLang(lang, save) {
+        csApply(lang);
+        if (save) { try { localStorage.setItem(CS_LANG_KEY, lang); } catch (e) {} }
+        var g = document.getElementById("langGate");
+        if (g) g.hidden = true;
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll("[data-setlang]").forEach(function (b) {
+        b.addEventListener("click", function () { csSetLang(b.getAttribute("data-setlang"), true); });
+      });
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem(CS_LANG_KEY); } catch (e) {}
+        if (saved && CS_I18N[saved]) {
+          csApply(saved);
+        } else {
+          csApply("en");
+          var g = document.getElementById("langGate");
+          if (g) { g.hidden = false; document.body.style.overflow = "hidden"; }
+        }
+      })();
+    </script>
+  </body>
+</html>
