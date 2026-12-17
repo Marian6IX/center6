@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="The Center Six shop — TRIPPIN? hoodies, sweatshirts, t-shirts, caps and beanies by 6IX. Order securely on Shopify." />
+    <meta name="description" content="The Center Six shop — GRUMPY? Christmas merch and the TRIPPIN? line by 6IX. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order." />
     <link rel="icon" href="data:," />
     <title>Shop | Center Six</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,8 +90,23 @@
         background: linear-gradient(90deg, transparent, rgba(216, 171, 74, 0.45), rgba(194, 39, 48, 0.45), transparent);
       }
 
+      /* ---------- Catalogue sections ---------- */
+      .shop { padding: 10px 0 10px; }
+      .shop-block { padding: 26px 0 6px; }
+      .section-head { text-align: center; margin: 0 auto 22px; max-width: 40rem; }
+      .section-head h2 {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(1.7rem, 6vw, 2.5rem); letter-spacing: 0.05em;
+        line-height: 1.1; margin: 0;
+      }
+      .section-head h2 .accent { color: var(--gold-bright); text-shadow: 0 0 22px rgba(216, 171, 74, 0.4); }
+      .section-head p { margin: 10px 0 0; color: var(--ink-dim); font-weight: 500; }
+      .section-rule {
+        height: 1px; margin: 34px auto 0; max-width: 1060px;
+        background: linear-gradient(90deg, transparent, rgba(216, 171, 74, 0.35), transparent);
+      }
+
       /* ---------- Product grid ---------- */
-      .shop { padding: 34px 0 10px; }
       .grid {
         display: grid; gap: 18px;
         grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -116,6 +131,21 @@
         transition: transform 0.25s ease;
       }
       .pcard:hover .pcard-img img { transform: scale(1.04); }
+      /* Front + back side by side, both visible on the page */
+      .pcard-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #000; }
+      .pcard-imgs figure { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+      .pcard-imgs img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+        transition: transform 0.25s ease;
+      }
+      .pcard:hover .pcard-imgs img { transform: scale(1.04); }
+      .pcard-imgs figcaption {
+        position: absolute; left: 8px; bottom: 8px;
+        font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ink); background: rgba(5, 5, 6, 0.72);
+        border: 1px solid rgba(216, 171, 74, 0.5); border-radius: 999px;
+        padding: 3px 9px; pointer-events: none;
+      }
       .pcard-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
       .pcard-body h3 {
         font-family: "Cinzel", Georgia, serif; font-size: 1.02rem; font-weight: 700;
@@ -137,6 +167,24 @@
       .buy:hover { filter: brightness(1.08); }
       .buy:active { transform: scale(0.97); }
       .buy:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      /* Placeholder chip shown until a product's buy component is wired in */
+      .soon {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 10px 18px; border-radius: 12px;
+        border: 1px dashed rgba(216, 171, 74, 0.55); color: var(--gold-bright);
+        font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+        background: rgba(216, 171, 74, 0.06); white-space: nowrap;
+      }
+      /* Zone holding the embedded Shopify Buy Button collection */
+      .buy-zone {
+        margin-top: 30px; border: 1px solid var(--card-edge); border-radius: var(--radius);
+        background: linear-gradient(180deg, #101013, var(--card));
+        padding: 24px 18px 8px;
+      }
+      .buy-zone h3 {
+        font-family: "Cinzel", Georgia, serif; font-size: 1.25rem; font-weight: 700;
+        letter-spacing: 0.03em; text-align: center; margin: 0 0 18px;
+      }
       .store-banner {
         margin-top: 26px; text-align: center;
         border: 1px solid rgba(216, 171, 74, 0.45); border-radius: var(--radius);
@@ -248,7 +296,7 @@
           <a class="tab" href="../" data-i18n="nav_home">Home</a>
           <a class="tab" href="../games/" data-i18n="nav_games">Games</a>
           <a class="tab" href="../music/" data-i18n="nav_music">Music</a>
-          <a class="tab on" href="./" data-i18n="nav_shop">Digital Shop</a>
+          <a class="tab on" href="./" data-i18n="nav_shop">The Shop</a>
           <a class="tab" href="../tales.html" data-i18n="nav_tales">Tales</a>
         </div>
       </nav>
@@ -256,122 +304,564 @@
       <header class="hero">
         <p class="kicker" data-i18n="shop_kicker">The Shop</p>
         <h1 data-i18n="shop_title">SHOP</h1>
-        <p class="tagline" data-i18n="shop_soon">TRIPPIN? merch by 6IX — hoodies, sweatshirts, t-shirts, caps and beanies. Printed to order and shipped worldwide. Tap BUY to order securely on Shopify.</p>
+        <p class="tagline" data-i18n="shop_soon">GRUMPY? Christmas merch first, then the TRIPPIN? line — hoodies, sweatshirts, t-shirts, caps and beanies by 6IX. Printed to order and shipped worldwide. Browse, pick your size and check out right here.</p>
         <div class="rule"></div>
       </header>
 
       <main class="shop">
-        <!-- TRIPPIN? products — each BUY button opens the product on the
-             Center 6 Shopify store, where checkout happens. -->
-        <div id="shopify-products" class="grid">
+        <!-- ================= SECTION 1: GRUMPY? — Christmas line =================
+             One card per model A–O. Front + back photos both shown on the card.
+             Buy buttons are NOT wired yet: the Shopify products are being
+             created in parallel. Each card carries a clearly marked
+             GRUMPY BUY SLOT comment, keyed by model letter — when a product
+             goes live in Shopify, paste its Buy Button product component
+             into that slot, replacing the "Coming soon" chip. -->
+        <section class="shop-block" id="grumpy">
+          <div class="section-head">
+            <h2 data-i18n="grumpy_title">GRUMPY? — <span class="accent">Christmas Line</span></h2>
+            <p data-i18n="grumpy_sub">Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale here very soon.</p>
+          </div>
+          <div class="grid">
+          <article class="pcard" data-grumpy-model="a">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-a-front.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-a-back.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Hoodie — Dragging the Christmas Tree</h3>
+              <p class="pcard-note">Black</p>
+              <div class="pcard-row"><span class="price">£45</span>
+                <!-- GRUMPY BUY SLOT [model=a] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="b">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-b-front.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-b-back.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? T-Shirt — Stuffing the Present Sack</h3>
+              <p class="pcard-note">White · Women's</p>
+              <div class="pcard-row"><span class="price">£30</span>
+                <!-- GRUMPY BUY SLOT [model=b] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="c">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-c-front.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-c-back.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Sweatshirt — Tangled in Christmas Lights</h3>
+              <p class="pcard-note">Navy</p>
+              <div class="pcard-row"><span class="price">£40</span>
+                <!-- GRUMPY BUY SLOT [model=c] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="d">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-d-front.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-d-back.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? T-Shirt — Stuck in the Chimney</h3>
+              <p class="pcard-note">Burgundy</p>
+              <div class="pcard-row"><span class="price">£30</span>
+                <!-- GRUMPY BUY SLOT [model=d] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="e">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-e-front.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-e-back.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Hoodie — The Stolen Stocking</h3>
+              <p class="pcard-note">Forest green</p>
+              <div class="pcard-row"><span class="price">£45</span>
+                <!-- GRUMPY BUY SLOT [model=e] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="f">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-f-front.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-f-back.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? T-Shirt — Sledging Too Fast</h3>
+              <p class="pcard-note">Mustard · Women's</p>
+              <div class="pcard-row"><span class="price">£30</span>
+                <!-- GRUMPY BUY SLOT [model=f] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="g">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-g-front.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-g-back.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Sweatshirt — Carving the Roast</h3>
+              <p class="pcard-note">Black · Women's</p>
+              <div class="pcard-row"><span class="price">£40</span>
+                <!-- GRUMPY BUY SLOT [model=g] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="h">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-h-front.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-h-back.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Hoodie — Peeking Behind the Tree</h3>
+              <p class="pcard-note">Light grey</p>
+              <div class="pcard-row"><span class="price">£45</span>
+                <!-- GRUMPY BUY SLOT [model=h] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="i">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-i-front.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-i-back.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Hoodie — Wrapped Up in Paper</h3>
+              <p class="pcard-note">Red</p>
+              <div class="pcard-row"><span class="price">£45</span>
+                <!-- GRUMPY BUY SLOT [model=i] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="j">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-j-front.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-j-back.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? T-Shirt — The Great Sleigh Ride</h3>
+              <p class="pcard-note">Denim blue · Women's</p>
+              <div class="pcard-row"><span class="price">£30</span>
+                <!-- GRUMPY BUY SLOT [model=j] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="k">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-k-front.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-k-back.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Sweatshirt — Out of the Gift Box</h3>
+              <p class="pcard-note">Purple · Women's</p>
+              <div class="pcard-row"><span class="price">£40</span>
+                <!-- GRUMPY BUY SLOT [model=k] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="l">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-l-front.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-l-back.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? T-Shirt — Ice-Skating Wobble</h3>
+              <p class="pcard-note">Olive</p>
+              <div class="pcard-row"><span class="price">£30</span>
+                <!-- GRUMPY BUY SLOT [model=l] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="m">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-m-front.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-m-back.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Hoodie — The NAUGHTY List</h3>
+              <p class="pcard-note">Cream · Women's</p>
+              <div class="pcard-row"><span class="price">£45</span>
+                <!-- GRUMPY BUY SLOT [model=m] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="n">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-n-front.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-n-back.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? Sweatshirt — Asleep With the Present</h3>
+              <p class="pcard-note">Charcoal</p>
+              <div class="pcard-row"><span class="price">£40</span>
+                <!-- GRUMPY BUY SLOT [model=n] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          <article class="pcard" data-grumpy-model="o">
+            <div class="pcard-imgs">
+              <figure><img src="img/grumpy-o-front.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-o-back.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>GRUMPY? T-Shirt — The Crooked Star</h3>
+              <p class="pcard-note">Teal · Women's</p>
+              <div class="pcard-row"><span class="price">£30</span>
+                <!-- GRUMPY BUY SLOT [model=o] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
+                <span class="soon" data-i18n="coming_soon">Coming soon</span>
+              </div>
+            </div>
+          </article>
+          </div>
+          <div class="section-rule"></div>
+        </section>
+
+        <!-- ================= SECTION 2: TRIPPIN? =================
+             The existing 15 products. Every garment card shows front AND
+             back photos. Buying happens in the embedded Shopify Buy Button
+             collection below the grid (size choice + cart on this page;
+             only the secure checkout opens on Shopify). -->
+        <section class="shop-block" id="trippin">
+          <div class="section-head">
+            <h2 data-i18n="trippin_title">TRIPPIN?</h2>
+            <p data-i18n="trippin_sub">The ciuperca on the back, TRIPPIN? on the chest. Printed to order, shipped worldwide.</p>
+          </div>
+          <div class="grid">
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print" target="_blank" rel="noopener"><img src="img/hoodie-ciuperca-black.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black)" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/hoodie-ciuperca-black.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-ciuperca-black-back.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
               <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£45</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print-1" target="_blank" rel="noopener"><img src="img/hoodie-ciuperca-green.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green)" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/hoodie-ciuperca-green.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-ciuperca-green-back.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
               <p class="pcard-note">Forest green</p>
-              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print-1" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£45</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-scooter-back-print" target="_blank" rel="noopener"><img src="img/hoodie-scooter.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/hoodie-scooter.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-scooter-back.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Scooter Back Print</h3>
-              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-scooter-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£45</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-studio-back-print" target="_blank" rel="noopener"><img src="img/hoodie-studio.jpg" alt="TRIPPIN? Hoodie — Studio Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/hoodie-studio.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-studio-back.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Studio Back Print</h3>
-              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-studio-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£45</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-skate-back-print" target="_blank" rel="noopener"><img src="img/hoodie-skate.jpg" alt="TRIPPIN? Hoodie — Skate Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/hoodie-skate.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-skate-back.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Skate Back Print</h3>
-              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-skate-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£45</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-throne-back-print" target="_blank" rel="noopener"><img src="img/sweatshirt-throne.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/sweatshirt-throne.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/sweatshirt-throne-back.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Throne Back Print</h3>
-              <div class="pcard-row"><span class="price">£40</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-throne-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£40</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-money-back-print" target="_blank" rel="noopener"><img src="img/sweatshirt-money.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/sweatshirt-money.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/sweatshirt-money-back.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Money Back Print</h3>
-              <div class="pcard-row"><span class="price">£40</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-money-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£40</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-graffiti-back-print" target="_blank" rel="noopener"><img src="img/sweatshirt-graffiti.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/sweatshirt-graffiti.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/sweatshirt-graffiti-back.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Graffiti Back Print</h3>
-              <div class="pcard-row"><span class="price">£40</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-graffiti-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£40</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-studio-back-print" target="_blank" rel="noopener"><img src="img/tshirt-studio.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/tshirt-studio.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-studio-back.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Studio Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-studio-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£30</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-gym-back-print" target="_blank" rel="noopener"><img src="img/tshirt-gym.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/tshirt-gym.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-gym-back.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Gym Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-gym-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£30</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-driving-back-print" target="_blank" rel="noopener"><img src="img/tshirt-driving.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/tshirt-driving.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-driving-back.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Driving Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-driving-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£30</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-fishing-back-print" target="_blank" rel="noopener"><img src="img/tshirt-fishing.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/tshirt-fishing.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-fishing-back.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Fishing Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-fishing-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£30</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-money-back-print" target="_blank" rel="noopener"><img src="img/tshirt-money.jpg" alt="TRIPPIN? T-Shirt — Money Back Print" loading="lazy" /></a>
+            <div class="pcard-imgs">
+              <figure><img src="img/tshirt-money.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-money-back.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Money Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-money-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£30</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-cap-front-print" target="_blank" rel="noopener"><img src="img/cap.jpg" alt="TRIPPIN? Cap — Front Print" loading="lazy" /></a>
+            <div class="pcard-img"><img src="img/cap.jpg" alt="TRIPPIN? Cap — Front Print" loading="lazy" /></div>
             <div class="pcard-body">
               <h3>TRIPPIN? Cap — Front Print</h3>
-              <div class="pcard-row"><span class="price">£22</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-cap-front-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£22</span></div>
             </div>
           </article>
           <article class="pcard">
-            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-beanie-mushroom-front-print" target="_blank" rel="noopener"><img src="img/beanie.jpg" alt="TRIPPIN? Beanie — Mushroom Front Print" loading="lazy" /></a>
+            <div class="pcard-img"><img src="img/beanie.jpg" alt="TRIPPIN? Beanie — Mushroom Front Print" loading="lazy" /></div>
             <div class="pcard-body">
               <h3>TRIPPIN? Beanie — Mushroom Front Print</h3>
-              <div class="pcard-row"><span class="price">£18</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-beanie-mushroom-front-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+              <div class="pcard-row"><span class="price">£18</span></div>
             </div>
           </article>
-        </div>
+          </div>
+
+          <!-- TRIPPIN? buying grid — embedded Shopify Buy Button collection
+               (full contents of shopify-buybutton-trippin.html pasted below).
+               Browsing, size/colour choice and the cart all happen here on
+               center6.co.uk; only the secure checkout opens on Shopify. -->
+          <div class="buy-zone" id="trippin-buy">
+            <h3 data-i18n="trippin_buy_title">Order here — choose your size &amp; colour</h3>
+<div id='collection-component-1797539503681'></div>
+<script type="text/javascript">
+/*<![CDATA[*/
+(function () {
+  var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+  if (window.ShopifyBuy) {
+    if (window.ShopifyBuy.UI) {
+      ShopifyBuyInit();
+    } else {
+      loadScript();
+    }
+  } else {
+    loadScript();
+  }
+  function loadScript() {
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = scriptURL;
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
+    script.onload = ShopifyBuyInit;
+  }
+  function ShopifyBuyInit() {
+    var client = ShopifyBuy.buildClient({
+      domain: 'ew8rm3-jx.myshopify.com',
+      storefrontAccessToken: '634d64369af519ae909d541bde2e0feb',
+    });
+    ShopifyBuy.UI.onReady(client).then(function (ui) {
+      ui.createComponent('collection', {
+        id: '762261176711',
+        node: document.getElementById('collection-component-1797539503681'),
+        moneyFormat: '%C2%A3%7B%7Bamount%7D%7D',
+        options: {
+  "product": {
+    "styles": {
+      "product": {
+        "@media (min-width: 601px)": {
+          "max-width": "calc(25% - 20px)",
+          "margin-left": "20px",
+          "margin-bottom": "50px",
+          "width": "calc(25% - 20px)"
+        },
+        "img": {
+          "height": "calc(100% - 15px)",
+          "position": "absolute",
+          "left": "0",
+          "right": "0",
+          "top": "0"
+        },
+        "imgWrapper": {
+          "padding-top": "calc(75% + 15px)",
+          "position": "relative",
+          "height": "0"
+        }
+      },
+      "button": {
+        "color": "#000000",
+        ":hover": {
+          "color": "#000000",
+          "background-color": "#dab544"
+        },
+        "background-color": "#f2c94c",
+        ":focus": {
+          "background-color": "#dab544"
+        }
+      }
+    },
+    "text": {
+      "button": "Add to cart"
+    }
+  },
+  "productSet": {
+    "styles": {
+      "products": {
+        "@media (min-width: 601px)": {
+          "margin-left": "-20px"
+        }
+      }
+    }
+  },
+  "modalProduct": {
+    "contents": {
+      "img": false,
+      "imgWithCarousel": true,
+      "button": false,
+      "buttonWithQuantity": true
+    },
+    "styles": {
+      "product": {
+        "@media (min-width: 601px)": {
+          "max-width": "100%",
+          "margin-left": "0px",
+          "margin-bottom": "0px"
+        }
+      },
+      "button": {
+        "color": "#000000",
+        ":hover": {
+          "color": "#000000",
+          "background-color": "#dab544"
+        },
+        "background-color": "#f2c94c",
+        ":focus": {
+          "background-color": "#dab544"
+        }
+      }
+    },
+    "text": {
+      "button": "Add to cart"
+    }
+  },
+  "option": {},
+  "cart": {
+    "styles": {
+      "button": {
+        "color": "#000000",
+        ":hover": {
+          "color": "#000000",
+          "background-color": "#dab544"
+        },
+        "background-color": "#f2c94c",
+        ":focus": {
+          "background-color": "#dab544"
+        }
+      }
+    },
+    "text": {
+      "total": "Subtotal",
+      "button": "Checkout"
+    }
+  },
+  "toggle": {
+    "styles": {
+      "toggle": {
+        "background-color": "#f2c94c",
+        ":hover": {
+          "background-color": "#dab544"
+        },
+        "focus": {
+          "background-color": "#dab544"
+        }
+      },
+      "count": {
+        "color": "#000000",
+        ":hover": {
+          "color": "#000000"
+        }
+      },
+      "iconPath": {
+        "fill": "#000000"
+      }
+    }
+  }
+},
+      });
+    });
+  }
+})();
+/*]]>*/
+</script>
+          </div>
+        </section>
         <div class="store-banner">
           <p data-i18n="shop_note">Printed to order by Printify · Secure checkout on Shopify</p>
           <a class="buy" href="https://ew8rm3-jx.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_store_btn">Visit the full store on Shopify →</a>
@@ -391,63 +881,87 @@
       var CS_I18N = {
   "en": {
     "buy_btn": "Buy",
+    "coming_soon": "Coming soon",
     "doc_title_shop": "Shop | Center Six",
     "footer_created": "Created by 6IX · © 2026 6IX",
     "gate_sub": "Games & music by 6IX",
     "gate_title": "Choose your language",
-    "meta_desc_shop": "The Center Six shop — TRIPPIN? hoodies, sweatshirts, t-shirts, caps and beanies by 6IX. Order securely on Shopify.",
+    "grumpy_sub": "Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale here very soon.",
+    "grumpy_title": "GRUMPY? — Christmas Line",
+    "lbl_back": "Back",
+    "lbl_front": "Front",
+    "meta_desc_shop": "The Center Six shop — GRUMPY? Christmas merch and the TRIPPIN? line by 6IX. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order.",
     "nav_games": "Games",
     "nav_home": "Home",
     "nav_music": "Music",
-    "nav_shop": "Digital Shop",
+    "nav_shop": "The Shop",
     "nav_tales": "Tales",
     "online_now": "online now",
     "shop_empty": "No products yet — the first ones land here as soon as the shop opens.",
     "shop_kicker": "The Shop",
     "shop_note": "Printed to order by Printify · Secure checkout on Shopify",
-    "shop_soon": "TRIPPIN? merch by 6IX — hoodies, sweatshirts, t-shirts, caps and beanies. Printed to order and shipped worldwide. Tap BUY to order securely on Shopify.",
+    "shop_soon": "GRUMPY? Christmas merch first, then the TRIPPIN? line — hoodies, sweatshirts, t-shirts, caps and beanies by 6IX. Printed to order and shipped worldwide. Browse, pick your size and check out right here.",
     "shop_store_btn": "Visit the full store on Shopify →",
-    "shop_title": "SHOP"
+    "shop_title": "SHOP",
+    "trippin_buy_title": "Order here — choose your size & colour",
+    "trippin_sub": "The ciuperca on the back, TRIPPIN? on the chest. Printed to order, shipped worldwide.",
+    "trippin_title": "TRIPPIN?"
   },
   "ro": {
     "buy_btn": "Cumpără",
+    "coming_soon": "În curând",
     "doc_title_shop": "Magazin | Center Six",
     "footer_created": "Creat de 6IX · © 2026 6IX",
     "gate_sub": "Jocuri și muzică de 6IX",
     "gate_title": "Alege limba",
-    "meta_desc_shop": "Magazinul Center Six — hanorace, bluze, tricouri, șepci și fesuri TRIPPIN? de la 6IX. Comandă securizat pe Shopify.",
+    "grumpy_sub": "Morocănosul nostru de Crăciun pe spate, GRUMPY? pe piept. Printat la comandă — în curând la vânzare aici.",
+    "grumpy_title": "GRUMPY? — Colecția de Crăciun",
+    "lbl_back": "Spate",
+    "lbl_front": "Față",
+    "meta_desc_shop": "Magazinul Center Six — colecția de Crăciun GRUMPY? și linia TRIPPIN? de la 6IX. Hanorace, bluze, tricouri, șepci și fesuri, printate la comandă.",
     "nav_games": "Jocuri",
     "nav_home": "Acasă",
     "nav_music": "Muzică",
-    "nav_shop": "Magazin Digital",
+    "nav_shop": "Magazinul",
     "nav_tales": "Povești",
     "online_now": "online acum",
     "shop_empty": "Niciun produs încă — primele apar aici imediat ce se deschide magazinul.",
     "shop_kicker": "Magazinul",
     "shop_note": "Printat la comandă de Printify · Plată securizată pe Shopify",
-    "shop_soon": "Haine TRIPPIN? de la 6IX — hanorace, bluze, tricouri, șepci și fesuri. Printate la comandă și livrate oriunde în lume. Apasă CUMPĂRĂ pentru comanda securizată pe Shopify.",
+    "shop_soon": "Mai întâi colecția de Crăciun GRUMPY?, apoi linia TRIPPIN? — hanorace, bluze, tricouri, șepci și fesuri de la 6IX. Printate la comandă și livrate oriunde în lume. Răsfoiește, alege mărimea și plătește direct aici.",
     "shop_store_btn": "Vezi tot magazinul pe Shopify →",
-    "shop_title": "MAGAZIN"
+    "shop_title": "MAGAZIN",
+    "trippin_buy_title": "Comandă aici — alege mărimea și culoarea",
+    "trippin_sub": "Ciuperca pe spate, TRIPPIN? pe piept. Printat la comandă, livrare în toată lumea.",
+    "trippin_title": "TRIPPIN?"
   },
   "zh": {
     "buy_btn": "購買",
+    "coming_soon": "即將推出",
     "doc_title_shop": "商店 | Center Six",
     "footer_created": "由 6IX 創作 · © 2026 6IX",
     "gate_sub": "6IX 的遊戲與音樂",
     "gate_title": "選擇你的語言",
-    "meta_desc_shop": "Center Six 商店 — 6IX 的 TRIPPIN? 連帽衫、衛衣、T 恤、帽子與毛帽。在 Shopify 安全下單。",
+    "grumpy_sub": "背面是我們的聖誕壞脾氣怪,胸前是 GRUMPY?。接單印製 — 即將在此開賣。",
+    "grumpy_title": "GRUMPY? — 聖誕系列",
+    "lbl_back": "背面",
+    "lbl_front": "正面",
+    "meta_desc_shop": "Center Six 商店 — 6IX 的 GRUMPY? 聖誕系列與 TRIPPIN? 系列。連帽衫、衛衣、T 恤、帽子與毛帽,接單印製。",
     "nav_games": "遊戲",
     "nav_home": "主頁",
     "nav_music": "音樂",
-    "nav_shop": "數位商店",
+    "nav_shop": "商店",
     "nav_tales": "故事",
     "online_now": "目前在線",
     "shop_empty": "目前尚無產品 — 商店開幕後,首批產品就會出現在這裡。",
     "shop_kicker": "商店",
     "shop_note": "由 Printify 接單印製 · Shopify 安全結帳",
-    "shop_soon": "6IX 的 TRIPPIN? 商品 — 連帽衫、衛衣、T 恤、帽子與毛帽。接單印製,全球配送。點「購買」即可在 Shopify 安全下單。",
+    "shop_soon": "先是 GRUMPY? 聖誕系列,再是 TRIPPIN? 系列 — 6IX 的連帽衫、衛衣、T 恤、帽子與毛帽。接單印製,全球配送。在此瀏覽、選尺寸並結帳。",
     "shop_store_btn": "前往 Shopify 完整商店 →",
-    "shop_title": "商店"
+    "shop_title": "商店",
+    "trippin_buy_title": "在此下單 — 選擇尺寸與顏色",
+    "trippin_sub": "背面是蘑菇精靈,胸前是 TRIPPIN?。接單印製,全球配送。",
+    "trippin_title": "TRIPPIN?"
   }
 };
       var CS_LANG_KEY = "center6-lang";
