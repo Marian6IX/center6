@@ -200,6 +200,80 @@
       .foot .mark b { color: var(--gold-bright); }
       .foot p { margin: 8px 0 0; font-size: 0.85rem; color: var(--ink-faint); }
 
+      /* ---------- Photo lightbox ---------- */
+      .pcard-imgs img, .pcard-img img { cursor: zoom-in; }
+      .lightbox {
+        position: fixed; inset: 0; z-index: 300;
+        display: flex; align-items: center; justify-content: center;
+        animation: lbIn 0.18s ease;
+      }
+      .lightbox[hidden] { display: none; }
+      @keyframes lbIn { from { opacity: 0; } }
+      .lb-backdrop {
+        position: absolute; inset: 0;
+        background: rgba(3, 3, 4, 0.95);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      .lb-panel {
+        position: relative; display: flex; flex-direction: column;
+        width: 100%; height: 100%; max-height: 100dvh;
+        padding: calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+      }
+      .lb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 10px; }
+      .lb-title {
+        font-family: "Cinzel", Georgia, serif; font-weight: 700;
+        font-size: 1.02rem; letter-spacing: 0.02em; line-height: 1.3; margin: 10px 0 0;
+      }
+      .lb-close {
+        appearance: none; cursor: pointer; flex: none;
+        width: 48px; height: 48px; border-radius: 50%;
+        background: #17171b; border: 1px solid rgba(216, 171, 74, 0.55);
+        color: var(--ink); font-size: 1.15rem; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lb-close:active { transform: scale(0.94); }
+      .lb-close:focus-visible, .lb-nav:focus-visible, .lb-side:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .lb-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+      .lb-img {
+        max-width: 100%; max-height: 100%; object-fit: contain;
+        border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      }
+      .lb-nav {
+        appearance: none; cursor: pointer; z-index: 2;
+        position: absolute; top: 50%; transform: translateY(-50%);
+        width: 52px; height: 52px; border-radius: 50%;
+        background: rgba(10, 10, 12, 0.72); border: 1px solid rgba(216, 171, 74, 0.55);
+        color: var(--gold-bright); font-size: 1.9rem; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lb-nav:active { transform: translateY(-50%) scale(0.94); }
+      .lb-prev { left: 2px; }
+      .lb-next { right: 2px; }
+      .lb-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px 2px; min-height: 54px; }
+      .lb-toggle {
+        display: flex; gap: 4px; padding: 4px;
+        background: #121215; border: 1px solid var(--card-edge); border-radius: 999px;
+      }
+      .lb-toggle[hidden] { display: none; }
+      .lb-side {
+        appearance: none; cursor: pointer; border: 0; background: transparent;
+        color: var(--ink-dim); font-family: inherit;
+        font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase;
+        min-height: 44px; padding: 10px 22px; border-radius: 999px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lb-side.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        box-shadow: 0 4px 14px rgba(216, 171, 74, 0.35);
+      }
+      .lb-count { color: var(--ink-faint); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+      @media (min-width: 760px) {
+        .lb-panel { padding-left: 76px; padding-right: 76px; }
+        .lb-title { font-size: 1.2rem; }
+      }
+
       /* ---------- Language gate + switcher ---------- */
       .lang-gate {
         position: fixed; inset: 0; z-index: 200;
@@ -324,8 +398,8 @@
           <div class="grid">
           <article class="pcard" data-grumpy-model="a">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-a-front.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-a-back.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-a-front.jpg" data-full="img/grumpy-a-front-lg.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-a-back.jpg" data-full="img/grumpy-a-back-lg.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — Dragging the Christmas Tree</h3>
@@ -338,8 +412,8 @@
           </article>
           <article class="pcard" data-grumpy-model="b">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-b-front.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-b-back.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-b-front.jpg" data-full="img/grumpy-b-front-lg.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-b-back.jpg" data-full="img/grumpy-b-back-lg.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Stuffing the Present Sack</h3>
@@ -352,8 +426,8 @@
           </article>
           <article class="pcard" data-grumpy-model="c">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-c-front.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-c-back.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-c-front.jpg" data-full="img/grumpy-c-front-lg.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-c-back.jpg" data-full="img/grumpy-c-back-lg.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Tangled in Christmas Lights</h3>
@@ -366,8 +440,8 @@
           </article>
           <article class="pcard" data-grumpy-model="d">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-d-front.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-d-back.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-d-front.jpg" data-full="img/grumpy-d-front-lg.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-d-back.jpg" data-full="img/grumpy-d-back-lg.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Stuck in the Chimney</h3>
@@ -380,8 +454,8 @@
           </article>
           <article class="pcard" data-grumpy-model="e">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-e-front.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-e-back.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-e-front.jpg" data-full="img/grumpy-e-front-lg.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-e-back.jpg" data-full="img/grumpy-e-back-lg.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — The Stolen Stocking</h3>
@@ -394,8 +468,8 @@
           </article>
           <article class="pcard" data-grumpy-model="f">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-f-front.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-f-back.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-f-front.jpg" data-full="img/grumpy-f-front-lg.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-f-back.jpg" data-full="img/grumpy-f-back-lg.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Sledging Too Fast</h3>
@@ -408,8 +482,8 @@
           </article>
           <article class="pcard" data-grumpy-model="g">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-g-front.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-g-back.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-g-front.jpg" data-full="img/grumpy-g-front-lg.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-g-back.jpg" data-full="img/grumpy-g-back-lg.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Carving the Roast</h3>
@@ -422,8 +496,8 @@
           </article>
           <article class="pcard" data-grumpy-model="h">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-h-front.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-h-back.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-h-front.jpg" data-full="img/grumpy-h-front-lg.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-h-back.jpg" data-full="img/grumpy-h-back-lg.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — Peeking Behind the Tree</h3>
@@ -436,8 +510,8 @@
           </article>
           <article class="pcard" data-grumpy-model="i">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-i-front.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-i-back.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-i-front.jpg" data-full="img/grumpy-i-front-lg.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-i-back.jpg" data-full="img/grumpy-i-back-lg.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — Wrapped Up in Paper</h3>
@@ -450,8 +524,8 @@
           </article>
           <article class="pcard" data-grumpy-model="j">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-j-front.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-j-back.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-j-front.jpg" data-full="img/grumpy-j-front-lg.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-j-back.jpg" data-full="img/grumpy-j-back-lg.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — The Great Sleigh Ride</h3>
@@ -464,8 +538,8 @@
           </article>
           <article class="pcard" data-grumpy-model="k">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-k-front.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-k-back.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-k-front.jpg" data-full="img/grumpy-k-front-lg.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-k-back.jpg" data-full="img/grumpy-k-back-lg.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Out of the Gift Box</h3>
@@ -478,8 +552,8 @@
           </article>
           <article class="pcard" data-grumpy-model="l">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-l-front.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-l-back.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-l-front.jpg" data-full="img/grumpy-l-front-lg.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-l-back.jpg" data-full="img/grumpy-l-back-lg.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Ice-Skating Wobble</h3>
@@ -492,8 +566,8 @@
           </article>
           <article class="pcard" data-grumpy-model="m">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-m-front.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-m-back.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-m-front.jpg" data-full="img/grumpy-m-front-lg.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-m-back.jpg" data-full="img/grumpy-m-back-lg.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — The NAUGHTY List</h3>
@@ -506,8 +580,8 @@
           </article>
           <article class="pcard" data-grumpy-model="n">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-n-front.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-n-back.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-n-front.jpg" data-full="img/grumpy-n-front-lg.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-n-back.jpg" data-full="img/grumpy-n-back-lg.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Asleep With the Present</h3>
@@ -520,8 +594,8 @@
           </article>
           <article class="pcard" data-grumpy-model="o">
             <div class="pcard-imgs">
-              <figure><img src="img/grumpy-o-front.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-o-back.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/grumpy-o-front.jpg" data-full="img/grumpy-o-front-lg.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/grumpy-o-back.jpg" data-full="img/grumpy-o-back-lg.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — The Crooked Star</h3>
@@ -549,8 +623,8 @@
           <div class="grid">
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/hoodie-ciuperca-black.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-ciuperca-black-back.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/hoodie-ciuperca-black.jpg" data-full="img/hoodie-ciuperca-black-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-ciuperca-black-back.jpg" data-full="img/hoodie-ciuperca-black-back-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
@@ -560,8 +634,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/hoodie-ciuperca-green.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-ciuperca-green-back.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/hoodie-ciuperca-green.jpg" data-full="img/hoodie-ciuperca-green-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-ciuperca-green-back.jpg" data-full="img/hoodie-ciuperca-green-back-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
@@ -571,8 +645,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/hoodie-scooter.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-scooter-back.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/hoodie-scooter.jpg" data-full="img/hoodie-scooter-lg.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-scooter-back.jpg" data-full="img/hoodie-scooter-back-lg.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Scooter Back Print</h3>
@@ -581,8 +655,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/hoodie-studio.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-studio-back.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/hoodie-studio.jpg" data-full="img/hoodie-studio-lg.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-studio-back.jpg" data-full="img/hoodie-studio-back-lg.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Studio Back Print</h3>
@@ -591,8 +665,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/hoodie-skate.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-skate-back.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/hoodie-skate.jpg" data-full="img/hoodie-skate-lg.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/hoodie-skate-back.jpg" data-full="img/hoodie-skate-back-lg.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Skate Back Print</h3>
@@ -601,8 +675,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/sweatshirt-throne.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/sweatshirt-throne-back.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/sweatshirt-throne.jpg" data-full="img/sweatshirt-throne-lg.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/sweatshirt-throne-back.jpg" data-full="img/sweatshirt-throne-back-lg.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Throne Back Print</h3>
@@ -611,8 +685,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/sweatshirt-money.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/sweatshirt-money-back.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/sweatshirt-money.jpg" data-full="img/sweatshirt-money-lg.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/sweatshirt-money-back.jpg" data-full="img/sweatshirt-money-back-lg.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Money Back Print</h3>
@@ -621,8 +695,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/sweatshirt-graffiti.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/sweatshirt-graffiti-back.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/sweatshirt-graffiti.jpg" data-full="img/sweatshirt-graffiti-lg.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/sweatshirt-graffiti-back.jpg" data-full="img/sweatshirt-graffiti-back-lg.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Graffiti Back Print</h3>
@@ -631,8 +705,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/tshirt-studio.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-studio-back.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/tshirt-studio.jpg" data-full="img/tshirt-studio-lg.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-studio-back.jpg" data-full="img/tshirt-studio-back-lg.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Studio Back Print</h3>
@@ -641,8 +715,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/tshirt-gym.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-gym-back.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/tshirt-gym.jpg" data-full="img/tshirt-gym-lg.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-gym-back.jpg" data-full="img/tshirt-gym-back-lg.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Gym Back Print</h3>
@@ -651,8 +725,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/tshirt-driving.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-driving-back.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/tshirt-driving.jpg" data-full="img/tshirt-driving-lg.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-driving-back.jpg" data-full="img/tshirt-driving-back-lg.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Driving Back Print</h3>
@@ -661,8 +735,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/tshirt-fishing.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-fishing-back.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/tshirt-fishing.jpg" data-full="img/tshirt-fishing-lg.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-fishing-back.jpg" data-full="img/tshirt-fishing-back-lg.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Fishing Back Print</h3>
@@ -671,8 +745,8 @@
           </article>
           <article class="pcard">
             <div class="pcard-imgs">
-              <figure><img src="img/tshirt-money.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-money-back.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+              <figure><img src="img/tshirt-money.jpg" data-full="img/tshirt-money-lg.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/tshirt-money-back.jpg" data-full="img/tshirt-money-back-lg.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
             </div>
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Money Back Print</h3>
@@ -680,14 +754,14 @@
             </div>
           </article>
           <article class="pcard">
-            <div class="pcard-img"><img src="img/cap.jpg" alt="TRIPPIN? Cap — Front Print" loading="lazy" /></div>
+            <div class="pcard-img"><img src="img/cap.jpg" data-full="img/cap-lg.jpg" alt="TRIPPIN? Cap — Front Print" loading="lazy" /></div>
             <div class="pcard-body">
               <h3>TRIPPIN? Cap — Front Print</h3>
               <div class="pcard-row"><span class="price">£22</span></div>
             </div>
           </article>
           <article class="pcard">
-            <div class="pcard-img"><img src="img/beanie.jpg" alt="TRIPPIN? Beanie — Mushroom Front Print" loading="lazy" /></div>
+            <div class="pcard-img"><img src="img/beanie.jpg" data-full="img/beanie-lg.jpg" alt="TRIPPIN? Beanie — Mushroom Front Print" loading="lazy" /></div>
             <div class="pcard-body">
               <h3>TRIPPIN? Beanie — Mushroom Front Print</h3>
               <div class="pcard-row"><span class="price">£18</span></div>
@@ -877,6 +951,31 @@
     <div class="online-now" style="text-align:center;padding:12px 0 4px;font-size:13px;letter-spacing:.04em;opacity:.9"><span style="color:#3ddc84">●</span> <span data-i18n="online_now">online now</span>: <script id="_wau11x">var _wau = _wau || []; _wau.push(["dynamic", "gfssrh52tc", "11x", "c4302bffffff", "small"]);</script><script async src="//waust.at/d.js"></script></div>
 </footer>
 
+    <!-- Photo lightbox: tap any product photo to view it big.
+         Front/Back toggle flips within the same product; arrows move
+         between products. Built by the lightbox script at the end of body. -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo viewer">
+      <div class="lb-backdrop" id="lbBackdrop"></div>
+      <div class="lb-panel">
+        <div class="lb-head">
+          <h3 class="lb-title" id="lbTitle"></h3>
+          <button type="button" class="lb-close" id="lbClose" data-i18n-aria="lbl_close" aria-label="Close">&#10005;</button>
+        </div>
+        <div class="lb-stage" id="lbStage">
+          <button type="button" class="lb-nav lb-prev" id="lbPrev" data-i18n-aria="lbl_prev" aria-label="Previous product">&#8249;</button>
+          <img class="lb-img" id="lbImg" alt="" />
+          <button type="button" class="lb-nav lb-next" id="lbNext" data-i18n-aria="lbl_next" aria-label="Next product">&#8250;</button>
+        </div>
+        <div class="lb-foot">
+          <div class="lb-toggle" id="lbToggle">
+            <button type="button" class="lb-side" id="lbSideFront" data-i18n="lbl_front">Front</button>
+            <button type="button" class="lb-side" id="lbSideBack" data-i18n="lbl_back">Back</button>
+          </div>
+          <span class="lb-count" id="lbCount"></span>
+        </div>
+      </div>
+    </div>
+
     <script>
       var CS_I18N = {
   "en": {
@@ -889,7 +988,10 @@
     "grumpy_sub": "Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale here very soon.",
     "grumpy_title": "GRUMPY? — Christmas Line",
     "lbl_back": "Back",
+    "lbl_close": "Close",
     "lbl_front": "Front",
+    "lbl_next": "Next product",
+    "lbl_prev": "Previous product",
     "meta_desc_shop": "The Center Six shop — GRUMPY? Christmas merch and the TRIPPIN? line by 6IX. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order.",
     "nav_games": "Games",
     "nav_home": "Home",
@@ -917,7 +1019,10 @@
     "grumpy_sub": "Morocănosul nostru de Crăciun pe spate, GRUMPY? pe piept. Printat la comandă — în curând la vânzare aici.",
     "grumpy_title": "GRUMPY? — Colecția de Crăciun",
     "lbl_back": "Spate",
+    "lbl_close": "Închide",
     "lbl_front": "Față",
+    "lbl_next": "Produsul următor",
+    "lbl_prev": "Produsul anterior",
     "meta_desc_shop": "Magazinul Center Six — colecția de Crăciun GRUMPY? și linia TRIPPIN? de la 6IX. Hanorace, bluze, tricouri, șepci și fesuri, printate la comandă.",
     "nav_games": "Jocuri",
     "nav_home": "Acasă",
@@ -945,7 +1050,10 @@
     "grumpy_sub": "背面是我們的聖誕壞脾氣怪,胸前是 GRUMPY?。接單印製 — 即將在此開賣。",
     "grumpy_title": "GRUMPY? — 聖誕系列",
     "lbl_back": "背面",
+    "lbl_close": "關閉",
     "lbl_front": "正面",
+    "lbl_next": "下一個產品",
+    "lbl_prev": "上一個產品",
     "meta_desc_shop": "Center Six 商店 — 6IX 的 GRUMPY? 聖誕系列與 TRIPPIN? 系列。連帽衫、衛衣、T 恤、帽子與毛帽,接單印製。",
     "nav_games": "遊戲",
     "nav_home": "主頁",
@@ -1021,6 +1129,148 @@
           var g = document.getElementById("langGate");
           if (g) { g.hidden = false; document.body.style.overflow = "hidden"; }
         }
+      })();
+    </script>
+    <script>
+      /* ---------- Photo lightbox ----------
+         Collects every catalogue card (.pcard) in page order. Tapping a
+         card photo opens it big (data-full URL), with a Front/Back toggle
+         for the same product and prev/next arrows across products. */
+      (function () {
+        var box = document.getElementById("lightbox");
+        if (!box) return;
+        var imgEl = document.getElementById("lbImg");
+        var titleEl = document.getElementById("lbTitle");
+        var countEl = document.getElementById("lbCount");
+        var toggleEl = document.getElementById("lbToggle");
+        var btnFront = document.getElementById("lbSideFront");
+        var btnBack = document.getElementById("lbSideBack");
+
+        function sideOf(img) {
+          var fig = img.closest ? img.closest("figure") : null;
+          var cap = fig ? fig.querySelector("figcaption") : null;
+          var key = cap ? cap.getAttribute("data-i18n") : null;
+          if (key === "lbl_front") return "front";
+          if (key === "lbl_back") return "back";
+          return "single";
+        }
+        function fullOf(img) {
+          return img.getAttribute("data-full") || img.getAttribute("src");
+        }
+
+        var products = [];
+        document.querySelectorAll(".pcard").forEach(function (card) {
+          var h = card.querySelector("h3");
+          var p = { title: h ? h.textContent.trim() : "", front: null, back: null, single: null, card: card };
+          card.querySelectorAll("img").forEach(function (img) {
+            p[sideOf(img)] = fullOf(img);
+          });
+          if (p.front || p.back || p.single) products.push(p);
+        });
+        if (!products.length) return;
+
+        var cur = 0;          // product index
+        var side = "front";   // current side: front | back | single
+        var savedOverflow = "";
+
+        function hasPair(p) { return !!(p.front && p.back); }
+        function urlFor(p, s) {
+          if (s === "front" && p.front) return p.front;
+          if (s === "back" && p.back) return p.back;
+          if (s === "single" && p.single) return p.single;
+          return p.front || p.back || p.single;
+        }
+        function sideFor(p, s) {
+          if (s === "front" && p.front) return "front";
+          if (s === "back" && p.back) return "back";
+          if (s === "single" && p.single) return "single";
+          return p.front ? "front" : (p.back ? "back" : "single");
+        }
+        function sideLabel(s) {
+          return s === "back" ? csT("lbl_back") : (s === "front" ? csT("lbl_front") : "");
+        }
+        function render() {
+          var p = products[cur];
+          side = sideFor(p, side);
+          var url = urlFor(p, side);
+          if (imgEl.getAttribute("src") !== url) imgEl.setAttribute("src", url);
+          imgEl.setAttribute("alt", p.title + (sideLabel(side) ? " — " + sideLabel(side) : ""));
+          titleEl.textContent = p.title;
+          countEl.textContent = (cur + 1) + " / " + products.length;
+          toggleEl.hidden = !hasPair(p);
+          btnFront.classList.toggle("on", side === "front");
+          btnBack.classList.toggle("on", side === "back");
+          // Warm the neighbours so swiping feels instant.
+          [cur - 1, cur + 1].forEach(function (i) {
+            if (i >= 0 && i < products.length) {
+              var pre = new Image();
+              pre.src = urlFor(products[i], sideFor(products[i], side));
+            }
+          });
+        }
+        function openAt(index, s) {
+          cur = ((index % products.length) + products.length) % products.length;
+          side = s || "front";
+          savedOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          box.hidden = false;
+          render();
+          var c = document.getElementById("lbClose");
+          if (c) c.focus({ preventScroll: true });
+        }
+        function close() {
+          box.hidden = true;
+          document.body.style.overflow = savedOverflow;
+          imgEl.removeAttribute("src");
+        }
+        function step(d) {
+          cur = ((cur + d) % products.length + products.length) % products.length;
+          render();
+        }
+        function setSide(s) { side = s; render(); }
+
+        products.forEach(function (p, i) {
+          p.card.querySelectorAll("img").forEach(function (img) {
+            img.addEventListener("click", function () { openAt(i, sideOf(img)); });
+          });
+        });
+
+        document.getElementById("lbClose").addEventListener("click", close);
+        document.getElementById("lbBackdrop").addEventListener("click", close);
+        document.getElementById("lbPrev").addEventListener("click", function () { step(-1); });
+        document.getElementById("lbNext").addEventListener("click", function () { step(1); });
+        btnFront.addEventListener("click", function () { setSide("front"); });
+        btnBack.addEventListener("click", function () { setSide("back"); });
+
+        document.addEventListener("keydown", function (e) {
+          if (box.hidden) return;
+          if (e.key === "Escape") close();
+          else if (e.key === "ArrowLeft") step(-1);
+          else if (e.key === "ArrowRight") step(1);
+        });
+
+        // Swipe: left/right changes product, down closes.
+        var tx = 0, ty = 0, tracking = false;
+        var stage = document.getElementById("lbStage");
+        stage.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) return;
+          tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+        }, { passive: true });
+        stage.addEventListener("touchend", function (e) {
+          if (!tracking) return;
+          tracking = false;
+          var dx = e.changedTouches[0].clientX - tx;
+          var dy = e.changedTouches[0].clientY - ty;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+          else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+        }, { passive: true });
+
+        // If the language changes while the viewer is open, refresh labels/alt.
+        var prevHook = window.onLangApplied;
+        window.onLangApplied = function (lang, d) {
+          if (typeof prevHook === "function") prevHook(lang, d);
+          if (!box.hidden) render();
+        };
       })();
     </script>
   </body>
