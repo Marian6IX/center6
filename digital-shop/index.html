@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Digital services by 6IX on Fiverr — AI music videos, lyric and karaoke videos, and full song launch packages, delivered online." />
+    <link rel="icon" href="data:," />
+    <title>Digital Shop | Center Six</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #070708;
+        --bg-raise: #0e0e10;
+        --card: #121215;
+        --card-edge: #26262c;
+        --ink: #f2ede3;
+        --ink-dim: #b7b0a1;
+        --ink-faint: #8a8478;
+        --gold: #d8ab4a;
+        --gold-bright: #f0c96a;
+        --red: #c22730;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      button { font-family: inherit; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 0 4px;
+      }
+      .brandmark {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        letter-spacing: 0.1em; font-size: 0.95rem;
+      }
+      .brandmark b { color: var(--gold-bright); }
+      .brandgroup { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+      .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+      .tab {
+        text-decoration: none; font-weight: 800; font-size: 0.68rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 7px 13px; border-radius: 999px;
+        border: 1px solid var(--card-edge); color: var(--ink-dim); background: #121215;
+      }
+      .tab.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+        box-shadow: 0 4px 16px rgba(216, 171, 74, 0.35);
+      }
+      .hero { position: relative; text-align: center; padding: 30px 0 8px; overflow: hidden; }
+      .hero::before {
+        content: ""; position: absolute; inset: -40% -20% auto; height: 130%;
+        background:
+          radial-gradient(ellipse 55% 45% at 50% 38%, rgba(194, 39, 48, 0.20), transparent 65%),
+          radial-gradient(ellipse 40% 32% at 50% 30%, rgba(216, 171, 74, 0.13), transparent 70%);
+        pointer-events: none;
+      }
+      .kicker {
+        position: relative; margin: 0; font-size: 0.82rem; font-weight: 800;
+        letter-spacing: 0.3em; text-transform: uppercase; color: var(--red);
+      }
+      .hero h1 {
+        position: relative; font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(2.4rem, 10vw, 4.2rem); letter-spacing: 0.06em;
+        line-height: 1.05; margin: 10px 0 0;
+      }
+      .tagline { position: relative; margin: 12px auto 0; max-width: 36rem; color: var(--ink-dim); font-weight: 500; }
+      .rule {
+        height: 1px; margin: 30px auto 0; max-width: 1060px;
+        background: linear-gradient(90deg, transparent, rgba(216, 171, 74, 0.45), rgba(194, 39, 48, 0.45), transparent);
+      }
+
+      /* ---------- Services ---------- */
+      .shop { padding: 10px 0 10px; }
+      .shop-block { padding: 26px 0 6px; }
+      .grid {
+        display: grid; gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      }
+
+      /* ---------- Service cards ---------- */
+      .pcard {
+        background: linear-gradient(180deg, #17171b 0%, var(--card) 55%);
+        border: 1px solid var(--card-edge); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .pcard-body { padding: 20px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .pcard-body h3 {
+        font-family: "Cinzel", Georgia, serif; font-size: 1.1rem; font-weight: 700;
+        letter-spacing: 0.02em; line-height: 1.3; margin: 0;
+      }
+      .pcard-desc { margin: 0; color: var(--ink-dim); font-size: 0.95rem; font-weight: 500; }
+      .pkgs-label {
+        margin: 10px 0 0; font-size: 0.68rem; font-weight: 800;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);
+      }
+      .pkgs { display: flex; gap: 6px; flex-wrap: wrap; }
+      .pkg {
+        border: 1px solid var(--card-edge); border-radius: 999px;
+        padding: 5px 12px; font-size: 0.85rem; font-weight: 700;
+        color: var(--ink-dim); background: #0d0d0f; white-space: nowrap;
+      }
+      .pkg b { color: var(--gold-bright); }
+      .pcard-row { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 14px; }
+      .buy {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 10px 22px; border-radius: 12px;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        color: #171106; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.06em;
+        text-decoration: none; text-transform: uppercase;
+        box-shadow: 0 6px 18px rgba(216, 171, 74, 0.35);
+        transition: transform 0.12s ease, filter 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pcard-row .buy { flex: 1; }
+      .buy:hover { filter: brightness(1.08); }
+      .buy:active { transform: scale(0.97); }
+      .buy:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .store-banner {
+        margin-top: 26px; text-align: center;
+        border: 1px solid rgba(216, 171, 74, 0.45); border-radius: var(--radius);
+        padding: 26px 22px;
+        background: linear-gradient(180deg, #17171b, var(--card));
+      }
+      .store-banner p { margin: 0; color: var(--ink-dim); font-weight: 600; }
+
+      footer { margin-top: 40px; border-top: 1px solid #1e1e23; background: var(--bg-raise); }
+      .foot { padding: 26px 0 34px; text-align: center; }
+      .foot .mark { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.95rem; }
+      .foot .mark b { color: var(--gold-bright); }
+      .foot p { margin: 8px 0 0; font-size: 0.85rem; color: var(--ink-faint); }
+
+      /* ---------- Language gate + switcher ---------- */
+      .lang-gate {
+        position: fixed; inset: 0; z-index: 200;
+        background: rgba(5, 5, 6, 0.94);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 22px;
+      }
+      .lang-gate[hidden] { display: none; }
+      .gate-box { text-align: center; width: 100%; max-width: 620px; }
+      .gate-brand {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        letter-spacing: 0.12em; font-size: 1.05rem; color: var(--ink);
+      }
+      .gate-brand b { color: var(--gold-bright); }
+      .gate-title {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(1.6rem, 6.5vw, 2.4rem); letter-spacing: 0.04em;
+        margin: 16px 0 4px; color: var(--ink);
+      }
+      .gate-sub { margin: 0 0 28px; color: var(--ink-dim); font-weight: 500; }
+      .gate-opts { display: grid; gap: 14px; }
+      @media (min-width: 560px) { .gate-opts { grid-template-columns: repeat(3, 1fr); } }
+      .gate-opt {
+        appearance: none; cursor: pointer;
+        background: linear-gradient(180deg, #17171b 0%, var(--card) 55%);
+        border: 1px solid rgba(216, 171, 74, 0.45);
+        border-radius: 16px; padding: 26px 10px;
+        color: var(--ink); font-family: "Manrope", system-ui, sans-serif;
+        font-size: 1.22rem; font-weight: 800; letter-spacing: 0.03em;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .gate-opt:hover { border-color: var(--gold-bright); background: #1b1b20; }
+      .gate-opt:active { transform: scale(0.97); }
+      .gate-opt:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .lang-switch { display: flex; gap: 6px; align-items: center; }
+      .lang-switch button {
+        appearance: none; cursor: pointer;
+        background: #121215; border: 1px solid var(--card-edge);
+        color: var(--ink-dim); font-family: "Manrope", system-ui, sans-serif;
+        font-weight: 800; font-size: 0.78rem; letter-spacing: 0.05em;
+        padding: 8px 11px; border-radius: 999px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lang-switch button.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+      }
+      .navrow, .topbar { flex-wrap: wrap; gap: 10px; }
+
+      /* ---------- Wide-screen decorative backdrop ---------- */
+      @media (min-width: 1200px) {
+        html { background-color: var(--bg); }
+        body { background: transparent; }
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          background: url("../assets/site-backdrop.webp") center center / cover no-repeat;
+          opacity: 0.7;
+          pointer-events: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-cs-page="digital">
+    <div class="lang-gate" id="langGate" hidden>
+      <div class="gate-box">
+        <div class="gate-brand">CENTER <b>SIX</b></div>
+        <p class="gate-title" data-i18n="gate_title">Choose your language</p>
+        <p class="gate-sub" data-i18n="gate_sub">Games &amp; music by 6IX</p>
+        <div class="gate-opts">
+          <button type="button" class="gate-opt" data-setlang="en">English</button>
+          <button type="button" class="gate-opt" data-setlang="ro">Română</button>
+          <button type="button" class="gate-opt" data-setlang="zh">繁體中文</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="topbar">
+        <div class="brandgroup">
+          <span class="brandmark">CENTER <b>SIX</b></span>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-setlang="en">EN</button>
+            <button type="button" data-setlang="ro">RO</button>
+            <button type="button" data-setlang="zh">繁體</button>
+          </div>
+        </div>
+        <div class="tabs">
+          <a class="tab" href="../" data-i18n="nav_home">Home</a>
+          <a class="tab" href="../games/" data-i18n="nav_games">Games</a>
+          <a class="tab" href="../music/" data-i18n="nav_music">Music</a>
+          <a class="tab" href="../shop/" data-i18n="nav_shop">The Shop</a>
+          <a class="tab on" href="./" data-i18n="nav_digital">Digital Shop</a>
+          <a class="tab" href="../tales.html" data-i18n="nav_tales">Tales</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <p class="kicker" data-i18n="ds_kicker">Digital Shop</p>
+        <h1 data-i18n="ds_title">DIGITAL SHOP</h1>
+        <p class="tagline" data-i18n="ds_intro">Digital services by 6IX — AI music videos, lyric videos and launch packages, delivered online. Pick a service and order securely through Fiverr.</p>
+        <div class="rule"></div>
+      </header>
+
+      <main class="shop">
+        <!-- ============ Fiverr services ============
+             Three gig cards. Ordering and payment happen on Fiverr —
+             each card's gold button links to the gig page there. -->
+        <section class="shop-block" id="services">
+          <div class="grid">
+            <article class="pcard">
+              <div class="pcard-body">
+                <h3 data-i18n="gig1_title">AI Music Video</h3>
+                <p class="pcard-desc" data-i18n="gig1_desc">I create a cinematic AI music video with a consistent character, directed to your song and lyrics. Full song-length video with real motion in every scene — no slideshows — in 1080p, ready for YouTube, TikTok and Instagram.</p>
+                <p class="pkgs-label" data-i18n="ds_packages">Packages</p>
+                <div class="pkgs">
+                  <span class="pkg"><span data-i18n="gig1_pkg1">Demo</span> · <b>$5</b></span>
+                  <span class="pkg"><span data-i18n="gig1_pkg2">Full video</span> · <b>$65</b></span>
+                  <span class="pkg"><span data-i18n="gig1_pkg3">Outstanding</span> · <b>$190</b></span>
+                </div>
+                <div class="pcard-row">
+                  <a class="buy" href="https://www.fiverr.com/ex3marian/create-a-cinematic-ai-music-video-with-a-consistent-character" target="_blank" rel="noopener" data-i18n="ds_order">Order on Fiverr →</a>
+                </div>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="pcard-body">
+                <h3 data-i18n="gig2_title">Lyric / Karaoke Video</h3>
+                <p class="pcard-desc" data-i18n="gig2_desc">Animated lyric video or karaoke video for your song — your lyrics on screen, timed to the beat and styled to your track, with word-by-word karaoke timing on the higher packages.</p>
+                <p class="pkgs-label" data-i18n="ds_packages">Packages</p>
+                <div class="pkgs">
+                  <span class="pkg"><b>$90</b></span>
+                  <span class="pkg"><b>$120</b></span>
+                  <span class="pkg"><b>$150</b></span>
+                </div>
+                <div class="pcard-row">
+                  <a class="buy" href="https://www.fiverr.com/ex3marian/create-an-animated-lyric-video-or-karaoke-video-for-your-song" target="_blank" rel="noopener" data-i18n="ds_order">Order on Fiverr →</a>
+                </div>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="pcard-body">
+                <h3 data-i18n="gig3_title">Song Launch Package</h3>
+                <p class="pcard-desc" data-i18n="gig3_desc">Cover art + music video: the full launch package for your song — everything you need to release it in one order.</p>
+                <p class="pkgs-label" data-i18n="ds_packages">Packages</p>
+                <div class="pkgs">
+                  <span class="pkg"><b>$45</b></span>
+                  <span class="pkg"><b>$120</b></span>
+                  <span class="pkg"><b>$190</b></span>
+                </div>
+                <div class="pcard-row">
+                  <a class="buy" href="https://www.fiverr.com/ex3marian/build-your-full-song-launch-package-cover-art-and-music-video" target="_blank" rel="noopener" data-i18n="ds_order">Order on Fiverr →</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <div class="store-banner">
+          <p data-i18n="ds_note">Ordering and payment are handled securely by Fiverr — you pay on Fiverr, and your order is delivered there.</p>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap foot">
+        <div class="mark">CENTER <b>SIX</b></div>
+        <p data-i18n="footer_created">Created by 6IX · © 2026 6IX</p>
+      </div>
+    <div class="online-now" style="text-align:center;padding:12px 0 4px;font-size:13px;letter-spacing:.04em;opacity:.9"><span style="color:#3ddc84">●</span> <span data-i18n="online_now">online now</span>: <script id="_wau11x">var _wau = _wau || []; _wau.push(["dynamic", "gfssrh52tc", "11x", "c4302bffffff", "small"]);</script><script async src="//waust.at/d.js"></script></div>
+</footer>
+
+    <script>
+      var CS_I18N = {
+  "en": {
+    "doc_title_digital": "Digital Shop | Center Six",
+    "ds_intro": "Digital services by 6IX — AI music videos, lyric videos and launch packages, delivered online. Pick a service and order securely through Fiverr.",
+    "ds_kicker": "Digital Shop",
+    "ds_note": "Ordering and payment are handled securely by Fiverr — you pay on Fiverr, and your order is delivered there.",
+    "ds_order": "Order on Fiverr →",
+    "ds_packages": "Packages",
+    "ds_title": "DIGITAL SHOP",
+    "footer_created": "Created by 6IX · © 2026 6IX",
+    "gate_sub": "Games & music by 6IX",
+    "gate_title": "Choose your language",
+    "gig1_desc": "I create a cinematic AI music video with a consistent character, directed to your song and lyrics. Full song-length video with real motion in every scene — no slideshows — in 1080p, ready for YouTube, TikTok and Instagram.",
+    "gig1_pkg1": "Demo",
+    "gig1_pkg2": "Full video",
+    "gig1_pkg3": "Outstanding",
+    "gig1_title": "AI Music Video",
+    "gig2_desc": "Animated lyric video or karaoke video for your song — your lyrics on screen, timed to the beat and styled to your track, with word-by-word karaoke timing on the higher packages.",
+    "gig2_title": "Lyric / Karaoke Video",
+    "gig3_desc": "Cover art + music video: the full launch package for your song — everything you need to release it in one order.",
+    "gig3_title": "Song Launch Package",
+    "meta_desc_digital": "Digital services by 6IX on Fiverr — AI music videos, lyric and karaoke videos, and full song launch packages, delivered online.",
+    "nav_digital": "Digital Shop",
+    "nav_games": "Games",
+    "nav_home": "Home",
+    "nav_music": "Music",
+    "nav_shop": "The Shop",
+    "nav_tales": "Tales",
+    "online_now": "online now"
+  },
+  "ro": {
+    "doc_title_digital": "Magazin Digital | Center Six",
+    "ds_intro": "Servicii digitale de la 6IX — videoclipuri muzicale AI, videoclipuri cu versuri și pachete de lansare, livrate online. Alege un serviciu și comandă în siguranță prin Fiverr.",
+    "ds_kicker": "Magazin Digital",
+    "ds_note": "Comanda și plata se fac în siguranță prin Fiverr — plătești pe Fiverr, iar comanda îți este livrată tot acolo.",
+    "ds_order": "Comandă pe Fiverr →",
+    "ds_packages": "Pachete",
+    "ds_title": "MAGAZIN DIGITAL",
+    "footer_created": "Creat de 6IX · © 2026 6IX",
+    "gate_sub": "Jocuri și muzică de 6IX",
+    "gate_title": "Alege limba",
+    "gig1_desc": "Creez un videoclip muzical AI cinematografic, cu un personaj consecvent, regizat după piesa și versurile tale. Videoclip pe toată lungimea piesei, cu mișcare reală în fiecare scenă — fără slideshow-uri — în 1080p, gata pentru YouTube, TikTok și Instagram.",
+    "gig1_pkg1": "Demo",
+    "gig1_pkg2": "Videoclip complet",
+    "gig1_pkg3": "Excepțional",
+    "gig1_title": "Videoclip muzical AI",
+    "gig2_desc": "Videoclip animat cu versuri sau videoclip karaoke pentru piesa ta — versurile tale pe ecran, sincronizate pe ritm și stilizate după piesă, cu sincronizare karaoke cuvânt cu cuvânt la pachetele superioare.",
+    "gig2_title": "Videoclip cu versuri / Karaoke",
+    "gig3_desc": "Copertă + videoclip muzical: pachetul complet de lansare pentru piesa ta — tot ce ai nevoie ca să o lansezi, într-o singură comandă.",
+    "gig3_title": "Pachet de lansare a piesei",
+    "meta_desc_digital": "Servicii digitale de la 6IX pe Fiverr — videoclipuri muzicale AI, videoclipuri cu versuri și karaoke și pachete complete de lansare a pieselor, livrate online.",
+    "nav_digital": "Magazin Digital",
+    "nav_games": "Jocuri",
+    "nav_home": "Acasă",
+    "nav_music": "Muzică",
+    "nav_shop": "Magazinul",
+    "nav_tales": "Povești",
+    "online_now": "online acum"
+  },
+  "zh": {
+    "doc_title_digital": "數位商店 | Center Six",
+    "ds_intro": "6IX 的數位服務 — AI 音樂影片、歌詞影片與發行套裝,線上交付。挑選一項服務,透過 Fiverr 安全下單。",
+    "ds_kicker": "數位商店",
+    "ds_note": "下單與付款均由 Fiverr 安全處理 — 你在 Fiverr 付款,成品也會在 Fiverr 交付。",
+    "ds_order": "在 Fiverr 下單 →",
+    "ds_packages": "套裝",
+    "ds_title": "數位商店",
+    "footer_created": "由 6IX 創作 · © 2026 6IX",
+    "gate_sub": "6IX 的遊戲與音樂",
+    "gate_title": "選擇你的語言",
+    "gig1_desc": "我為你的歌曲與歌詞量身打造電影級 AI 音樂影片,角色形象全程一致。全長影片,每個畫面都有真實動態 — 絕非投影片 — 1080p 畫質,適用於 YouTube、TikTok 與 Instagram。",
+    "gig1_pkg1": "試看版",
+    "gig1_pkg2": "完整影片",
+    "gig1_pkg3": "旗艦版",
+    "gig1_title": "AI 音樂影片",
+    "gig2_desc": "為你的歌曲製作動畫歌詞影片或卡拉OK影片 — 歌詞隨節拍出現在畫面上,風格配合你的歌曲,高階套裝更含逐字卡拉OK同步。",
+    "gig2_title": "歌詞 / 卡拉OK 影片",
+    "gig3_desc": "封面設計 + 音樂影片:你歌曲的完整發行套裝 — 一次下單,備齊發行所需的一切。",
+    "gig3_title": "歌曲發行套裝",
+    "meta_desc_digital": "6IX 在 Fiverr 上的數位服務 — AI 音樂影片、歌詞與卡拉OK影片,以及完整的歌曲發行套裝,線上交付。",
+    "nav_digital": "數位商店",
+    "nav_games": "遊戲",
+    "nav_home": "主頁",
+    "nav_music": "音樂",
+    "nav_shop": "商店",
+    "nav_tales": "故事",
+    "online_now": "目前在線"
+  }
+};
+      var CS_LANG_KEY = "center6-lang";
+      var CS_LANGS = { en: "en", ro: "ro", zh: "zh-Hant" };
+      var csLang = "en";
+      function csT(k) { var d = CS_I18N[csLang] || CS_I18N.en; return (k in d) ? d[k] : (CS_I18N.en[k] || k); }
+      window.csT = csT; window.CS_I18N = CS_I18N;
+      window.csCurrentLang = function () { return csLang; };
+      function csApply(lang) {
+        if (!CS_I18N[lang]) lang = "en";
+        csLang = lang;
+        document.documentElement.lang = CS_LANGS[lang] || lang;
+        var d = CS_I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n")]; if (v != null) el.textContent = v;
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-html")]; if (v != null) el.innerHTML = v;
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-alt")]; if (v != null) el.setAttribute("alt", v);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-aria")]; if (v != null) el.setAttribute("aria-label", v);
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-title")]; if (v != null) el.setAttribute("title", v);
+        });
+        if (d["doc_title_digital"]) document.title = d["doc_title_digital"];
+        var md = document.querySelector('meta[name="description"]');
+        if (md && d["meta_desc_digital"]) md.setAttribute("content", d["meta_desc_digital"]);
+        document.querySelectorAll("[data-setlang]").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-setlang") === lang);
+        });
+        if (window.onLangApplied) window.onLangApplied(lang, d);
+      }
+      function csSetLang(lang, save) {
+        csApply(lang);
+        if (save) { try { localStorage.setItem(CS_LANG_KEY, lang); } catch (e) {} }
+        var g = document.getElementById("langGate");
+        if (g) g.hidden = true;
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll("[data-setlang]").forEach(function (b) {
+        b.addEventListener("click", function () { csSetLang(b.getAttribute("data-setlang"), true); });
+      });
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem(CS_LANG_KEY); } catch (e) {}
+        if (saved && CS_I18N[saved]) {
+          csApply(saved);
+        } else {
+          csApply("en");
+          var g = document.getElementById("langGate");
+          if (g) { g.hidden = false; document.body.style.overflow = "hidden"; }
+        }
+      })();
+    </script>
+  </body>
+</html>
