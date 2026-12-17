@@ -175,16 +175,17 @@
         font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
         background: rgba(216, 171, 74, 0.06); white-space: nowrap;
       }
-      /* Zone holding the embedded Shopify Buy Button collection */
-      .buy-zone {
-        margin-top: 30px; border: 1px solid var(--card-edge); border-radius: var(--radius);
-        background: linear-gradient(180deg, #101013, var(--card));
-        padding: 24px 18px 8px;
-      }
-      .buy-zone h3 {
-        font-family: "Cinzel", Georgia, serif; font-size: 1.25rem; font-weight: 700;
-        letter-spacing: 0.03em; text-align: center; margin: 0 0 18px;
-      }
+      /* Per-card Shopify Buy Button product component (options + Add to
+         cart). It renders in an iframe injected by the shared loader script
+         at the end of body and feeds the one shared cart. */
+      .card-buy { margin-top: 10px; }
+      .card-buy iframe { width: 100% !important; display: block; }
+      /* Buy area inside the photo lightbox: the viewed product's component,
+         or the Coming soon chip for products not on Shopify yet. */
+      .lb-buy { padding: 12px 2px 0; }
+      .lb-buy iframe { width: 100% !important; display: block; }
+      .lb-soon { display: flex; width: fit-content; margin: 0 auto; }
+      .lb-soon[hidden] { display: none; }
       .store-banner {
         margin-top: 26px; text-align: center;
         border: 1px solid rgba(216, 171, 74, 0.45); border-radius: var(--radius);
@@ -612,9 +613,10 @@
 
         <!-- ================= SECTION 2: TRIPPIN? =================
              The existing 15 products. Every garment card shows front AND
-             back photos. Buying happens in the embedded Shopify Buy Button
-             collection below the grid (size choice + cart on this page;
-             only the secure checkout opens on Shopify). -->
+             back photos, and every card carries its own Shopify Buy
+             Button product component (size/colour choice + Add to cart on
+             the card itself, one shared cart; only the secure checkout
+             opens on Shopify). -->
         <section class="shop-block" id="trippin">
           <div class="section-head">
             <h2 data-i18n="trippin_title">TRIPPIN?</h2>
@@ -630,6 +632,7 @@
               <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
               <p class="pcard-note">Black</p>
               <div class="pcard-row"><span class="price">£45</span></div>
+              <div class="card-buy" id="card-buy-hoodie-ciuperca-black"></div>
             </div>
           </article>
           <article class="pcard">
@@ -641,6 +644,7 @@
               <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
               <p class="pcard-note">Forest green</p>
               <div class="pcard-row"><span class="price">£45</span></div>
+              <div class="card-buy" id="card-buy-hoodie-ciuperca-green"></div>
             </div>
           </article>
           <article class="pcard">
@@ -651,6 +655,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Scooter Back Print</h3>
               <div class="pcard-row"><span class="price">£45</span></div>
+              <div class="card-buy" id="card-buy-hoodie-scooter"></div>
             </div>
           </article>
           <article class="pcard">
@@ -661,6 +666,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Studio Back Print</h3>
               <div class="pcard-row"><span class="price">£45</span></div>
+              <div class="card-buy" id="card-buy-hoodie-studio"></div>
             </div>
           </article>
           <article class="pcard">
@@ -671,6 +677,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Hoodie — Skate Back Print</h3>
               <div class="pcard-row"><span class="price">£45</span></div>
+              <div class="card-buy" id="card-buy-hoodie-skate"></div>
             </div>
           </article>
           <article class="pcard">
@@ -681,6 +688,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Throne Back Print</h3>
               <div class="pcard-row"><span class="price">£40</span></div>
+              <div class="card-buy" id="card-buy-sweatshirt-throne"></div>
             </div>
           </article>
           <article class="pcard">
@@ -691,6 +699,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Money Back Print</h3>
               <div class="pcard-row"><span class="price">£40</span></div>
+              <div class="card-buy" id="card-buy-sweatshirt-money"></div>
             </div>
           </article>
           <article class="pcard">
@@ -701,6 +710,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Sweatshirt — Graffiti Back Print</h3>
               <div class="pcard-row"><span class="price">£40</span></div>
+              <div class="card-buy" id="card-buy-sweatshirt-graffiti"></div>
             </div>
           </article>
           <article class="pcard">
@@ -711,6 +721,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Studio Back Print</h3>
               <div class="pcard-row"><span class="price">£30</span></div>
+              <div class="card-buy" id="card-buy-tshirt-studio"></div>
             </div>
           </article>
           <article class="pcard">
@@ -721,6 +732,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Gym Back Print</h3>
               <div class="pcard-row"><span class="price">£30</span></div>
+              <div class="card-buy" id="card-buy-tshirt-gym"></div>
             </div>
           </article>
           <article class="pcard">
@@ -731,6 +743,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Driving Back Print</h3>
               <div class="pcard-row"><span class="price">£30</span></div>
+              <div class="card-buy" id="card-buy-tshirt-driving"></div>
             </div>
           </article>
           <article class="pcard">
@@ -741,6 +754,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Fishing Back Print</h3>
               <div class="pcard-row"><span class="price">£30</span></div>
+              <div class="card-buy" id="card-buy-tshirt-fishing"></div>
             </div>
           </article>
           <article class="pcard">
@@ -751,6 +765,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? T-Shirt — Money Back Print</h3>
               <div class="pcard-row"><span class="price">£30</span></div>
+              <div class="card-buy" id="card-buy-tshirt-money"></div>
             </div>
           </article>
           <article class="pcard">
@@ -758,6 +773,7 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Cap — Front Print</h3>
               <div class="pcard-row"><span class="price">£22</span></div>
+              <div class="card-buy" id="card-buy-cap"></div>
             </div>
           </article>
           <article class="pcard">
@@ -765,176 +781,11 @@
             <div class="pcard-body">
               <h3>TRIPPIN? Beanie — Mushroom Front Print</h3>
               <div class="pcard-row"><span class="price">£18</span></div>
+              <div class="card-buy" id="card-buy-beanie"></div>
             </div>
           </article>
           </div>
 
-          <!-- TRIPPIN? buying grid — embedded Shopify Buy Button collection
-               (full contents of shopify-buybutton-trippin.html pasted below).
-               Browsing, size/colour choice and the cart all happen here on
-               center6.co.uk; only the secure checkout opens on Shopify. -->
-          <div class="buy-zone" id="trippin-buy">
-            <h3 data-i18n="trippin_buy_title">Order here — choose your size &amp; colour</h3>
-<div id='collection-component-1797539503681'></div>
-<script type="text/javascript">
-/*<![CDATA[*/
-(function () {
-  var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-  if (window.ShopifyBuy) {
-    if (window.ShopifyBuy.UI) {
-      ShopifyBuyInit();
-    } else {
-      loadScript();
-    }
-  } else {
-    loadScript();
-  }
-  function loadScript() {
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = scriptURL;
-    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
-    script.onload = ShopifyBuyInit;
-  }
-  function ShopifyBuyInit() {
-    var client = ShopifyBuy.buildClient({
-      domain: 'ew8rm3-jx.myshopify.com',
-      storefrontAccessToken: '634d64369af519ae909d541bde2e0feb',
-    });
-    ShopifyBuy.UI.onReady(client).then(function (ui) {
-      ui.createComponent('collection', {
-        id: '762261176711',
-        node: document.getElementById('collection-component-1797539503681'),
-        moneyFormat: '%C2%A3%7B%7Bamount%7D%7D',
-        options: {
-  "product": {
-    "styles": {
-      "product": {
-        "@media (min-width: 601px)": {
-          "max-width": "calc(25% - 20px)",
-          "margin-left": "20px",
-          "margin-bottom": "50px",
-          "width": "calc(25% - 20px)"
-        },
-        "img": {
-          "height": "calc(100% - 15px)",
-          "position": "absolute",
-          "left": "0",
-          "right": "0",
-          "top": "0"
-        },
-        "imgWrapper": {
-          "padding-top": "calc(75% + 15px)",
-          "position": "relative",
-          "height": "0"
-        }
-      },
-      "button": {
-        "color": "#000000",
-        ":hover": {
-          "color": "#000000",
-          "background-color": "#dab544"
-        },
-        "background-color": "#f2c94c",
-        ":focus": {
-          "background-color": "#dab544"
-        }
-      }
-    },
-    "text": {
-      "button": "Add to cart"
-    }
-  },
-  "productSet": {
-    "styles": {
-      "products": {
-        "@media (min-width: 601px)": {
-          "margin-left": "-20px"
-        }
-      }
-    }
-  },
-  "modalProduct": {
-    "contents": {
-      "img": false,
-      "imgWithCarousel": true,
-      "button": false,
-      "buttonWithQuantity": true
-    },
-    "styles": {
-      "product": {
-        "@media (min-width: 601px)": {
-          "max-width": "100%",
-          "margin-left": "0px",
-          "margin-bottom": "0px"
-        }
-      },
-      "button": {
-        "color": "#000000",
-        ":hover": {
-          "color": "#000000",
-          "background-color": "#dab544"
-        },
-        "background-color": "#f2c94c",
-        ":focus": {
-          "background-color": "#dab544"
-        }
-      }
-    },
-    "text": {
-      "button": "Add to cart"
-    }
-  },
-  "option": {},
-  "cart": {
-    "styles": {
-      "button": {
-        "color": "#000000",
-        ":hover": {
-          "color": "#000000",
-          "background-color": "#dab544"
-        },
-        "background-color": "#f2c94c",
-        ":focus": {
-          "background-color": "#dab544"
-        }
-      }
-    },
-    "text": {
-      "total": "Subtotal",
-      "button": "Checkout"
-    }
-  },
-  "toggle": {
-    "styles": {
-      "toggle": {
-        "background-color": "#f2c94c",
-        ":hover": {
-          "background-color": "#dab544"
-        },
-        "focus": {
-          "background-color": "#dab544"
-        }
-      },
-      "count": {
-        "color": "#000000",
-        ":hover": {
-          "color": "#000000"
-        }
-      },
-      "iconPath": {
-        "fill": "#000000"
-      }
-    }
-  }
-},
-      });
-    });
-  }
-})();
-/*]]>*/
-</script>
-          </div>
         </section>
         <div class="store-banner">
           <p data-i18n="shop_note">Printed to order by Printify · Secure checkout on Shopify</p>
@@ -972,6 +823,10 @@
             <button type="button" class="lb-side" id="lbSideBack" data-i18n="lbl_back">Back</button>
           </div>
           <span class="lb-count" id="lbCount"></span>
+        </div>
+        <div class="lb-buy" id="lbBuy">
+          <div id="lbBuyNode"></div>
+          <span class="soon lb-soon" id="lbSoon" data-i18n="coming_soon" hidden>Coming soon</span>
         </div>
       </div>
     </div>
@@ -1132,6 +987,147 @@
       })();
     </script>
     <script>
+      /* ---------- Shopify Buy Buttons — one shared loader ----------
+         Loads the Buy Button SDK once, builds ONE client and ONE UI
+         instance, then creates a product component (variant selectors +
+         Add to cart only — our cards already show photo, title and price)
+         inside every TRIPPIN? card and, on demand, inside the photo
+         lightbox. Every component feeds the single cart owned by this UI
+         instance. GRUMPY? products have no Shopify product yet, so the
+         lightbox shows its Coming soon chip for them instead. */
+      (function () {
+        var DOMAIN = "ew8rm3-jx.myshopify.com";
+        var TOKEN = "634d64369af519ae909d541bde2e0feb";
+        var MONEY_FORMAT = "%C2%A3%7B%7Bamount%7D%7D";
+        var PRODUCT_IDS = {
+          "hoodie-ciuperca-black": "16810894786951",
+          "hoodie-ciuperca-green": "16810911367559",
+          "hoodie-scooter": "16810906288519",
+          "hoodie-studio": "16810916118919",
+          "hoodie-skate": "16810916610439",
+          "sweatshirt-throne": "16810917527943",
+          "sweatshirt-money": "16810918183303",
+          "sweatshirt-graffiti": "16810942562695",
+          "tshirt-studio": "16810943119751",
+          "tshirt-gym": "16810944987527",
+          "tshirt-driving": "16810945741191",
+          "tshirt-fishing": "16810949607815",
+          "tshirt-money": "16810950951303",
+          "cap": "16810958291335",
+          "beanie": "16810959765895"
+        };
+        var BUTTON_STYLE = {
+          "color": "#000000",
+          "background-color": "#f2c94c",
+          ":hover": { "color": "#000000", "background-color": "#dab544" },
+          ":focus": { "background-color": "#dab544" }
+        };
+        function componentOptions() {
+          return {
+            "product": {
+              "contents": { "img": false, "title": false, "price": false },
+              "styles": { "button": BUTTON_STYLE },
+              "text": { "button": "Add to cart" }
+            },
+            "cart": {
+              "styles": { "button": BUTTON_STYLE },
+              "text": { "total": "Subtotal", "button": "Checkout" }
+            },
+            "toggle": {
+              "styles": {
+                "toggle": {
+                  "background-color": "#f2c94c",
+                  ":hover": { "background-color": "#dab544" },
+                  "focus": { "background-color": "#dab544" }
+                },
+                "count": { "color": "#000000", ":hover": { "color": "#000000" } },
+                "iconPath": { "fill": "#000000" }
+              }
+            }
+          };
+        }
+
+        var uiPromise = null;
+        function getUI() {
+          if (uiPromise) return uiPromise;
+          uiPromise = new Promise(function (resolve, reject) {
+            function init() {
+              var client = ShopifyBuy.buildClient({
+                domain: DOMAIN,
+                storefrontAccessToken: TOKEN
+              });
+              ShopifyBuy.UI.onReady(client).then(resolve, reject);
+            }
+            if (window.ShopifyBuy && window.ShopifyBuy.UI) { init(); return; }
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = "https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js";
+            s.onload = init;
+            s.onerror = reject;
+            (document.getElementsByTagName("head")[0] ||
+             document.getElementsByTagName("body")[0]).appendChild(s);
+          });
+          return uiPromise;
+        }
+        function createInto(ui, id, node) {
+          return ui.createComponent("product", {
+            id: id,
+            node: node,
+            moneyFormat: MONEY_FORMAT,
+            options: componentOptions()
+          });
+        }
+
+        /* One component per TRIPPIN? card, in its card-buy-<slug> node. */
+        getUI().then(function (ui) {
+          Object.keys(PRODUCT_IDS).forEach(function (slug) {
+            var node = document.getElementById("card-buy-" + slug);
+            if (node) createInto(ui, PRODUCT_IDS[slug], node);
+          });
+        }).catch(function () { /* SDK unreachable: cards keep photos/prices. */ });
+
+        /* Lightbox: one live component for the product being viewed,
+           destroyed and recreated whenever the viewed product changes.
+           Called from the lightbox script on every render/close. */
+        var lbNode = document.getElementById("lbBuyNode");
+        var lbSoon = document.getElementById("lbSoon");
+        var lbEntry = null; // { id, comp } currently mounted in the lightbox
+        function clearLb() {
+          if (lbEntry && lbEntry.comp && typeof lbEntry.comp.destroy === "function") {
+            try { lbEntry.comp.destroy(); } catch (e) {}
+          }
+          lbEntry = null;
+          if (lbNode) lbNode.innerHTML = "";
+        }
+        function slugForCard(card) {
+          if (!card) return null;
+          var node = card.querySelector("[id^='card-buy-']");
+          return node ? node.id.slice("card-buy-".length) : null;
+        }
+        window.csLbBuySync = function (card) {
+          var slug = slugForCard(card);
+          var id = slug ? PRODUCT_IDS[slug] : null;
+          if (!id) {
+            // GRUMPY? (no Shopify product yet) or lightbox closed.
+            clearLb();
+            if (lbSoon) lbSoon.hidden = !card;
+            return;
+          }
+          if (lbSoon) lbSoon.hidden = true;
+          if (lbEntry && lbEntry.id === id) return; // already mounted
+          clearLb();
+          var entry = { id: id, comp: null };
+          lbEntry = entry;
+          getUI().then(function (ui) {
+            if (lbEntry !== entry || !lbNode) return; // superseded meanwhile
+            return createInto(ui, id, lbNode).then(function (comp) {
+              entry.comp = comp;
+            });
+          }).catch(function () {});
+        };
+      })();
+    </script>
+    <script>
       /* ---------- Photo lightbox ----------
          Collects every catalogue card (.pcard) in page order. Tapping a
          card photo opens it big (data-full URL), with a Front/Back toggle
@@ -1200,6 +1196,9 @@
           toggleEl.hidden = !hasPair(p);
           btnFront.classList.toggle("on", side === "front");
           btnBack.classList.toggle("on", side === "back");
+          // Keep the lightbox buy area on the viewed product (Shopify
+          // component for TRIPPIN?, Coming soon chip for GRUMPY?).
+          if (window.csLbBuySync) window.csLbBuySync(p.card);
           // Warm the neighbours so swiping feels instant.
           [cur - 1, cur + 1].forEach(function (i) {
             if (i >= 0 && i < products.length) {
@@ -1222,6 +1221,7 @@
           box.hidden = true;
           document.body.style.overflow = savedOverflow;
           imgEl.removeAttribute("src");
+          if (window.csLbBuySync) window.csLbBuySync(null);
         }
         function step(d) {
           cur = ((cur + d) % products.length + products.length) % products.length;
