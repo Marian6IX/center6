@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="The Center Six shop — TRIPPIN? hoodies, sweatshirts, t-shirts, caps and beanies by 6IX. Order securely on Shopify." />
+    <link rel="icon" href="data:," />
+    <title>Shop | Center Six</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #070708;
+        --bg-raise: #0e0e10;
+        --card: #121215;
+        --card-edge: #26262c;
+        --ink: #f2ede3;
+        --ink-dim: #b7b0a1;
+        --ink-faint: #8a8478;
+        --gold: #d8ab4a;
+        --gold-bright: #f0c96a;
+        --red: #c22730;
+        --green: #1fa84a;
+        --green-bright: #2bc45e;
+        --green-ink: #04150a;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      button { font-family: inherit; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 0 4px;
+      }
+      .brandmark {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        letter-spacing: 0.1em; font-size: 0.95rem;
+      }
+      .brandmark b { color: var(--gold-bright); }
+      .brandgroup { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+      .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+      .tab {
+        text-decoration: none; font-weight: 800; font-size: 0.68rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 7px 13px; border-radius: 999px;
+        border: 1px solid var(--card-edge); color: var(--ink-dim); background: #121215;
+      }
+      .tab.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+        box-shadow: 0 4px 16px rgba(216, 171, 74, 0.35);
+      }
+      .hero { position: relative; text-align: center; padding: 30px 0 8px; overflow: hidden; }
+      .hero::before {
+        content: ""; position: absolute; inset: -40% -20% auto; height: 130%;
+        background:
+          radial-gradient(ellipse 55% 45% at 50% 38%, rgba(194, 39, 48, 0.20), transparent 65%),
+          radial-gradient(ellipse 40% 32% at 50% 30%, rgba(216, 171, 74, 0.13), transparent 70%);
+        pointer-events: none;
+      }
+      .kicker {
+        position: relative; margin: 0; font-size: 0.82rem; font-weight: 800;
+        letter-spacing: 0.3em; text-transform: uppercase; color: var(--red);
+      }
+      .hero h1 {
+        position: relative; font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(2.4rem, 10vw, 4.2rem); letter-spacing: 0.06em;
+        line-height: 1.05; margin: 10px 0 0;
+      }
+      .hero h1 .six { color: var(--gold-bright); text-shadow: 0 0 26px rgba(216, 171, 74, 0.45); }
+      .tagline { position: relative; margin: 12px auto 0; max-width: 36rem; color: var(--ink-dim); font-weight: 500; }
+      .rule {
+        height: 1px; margin: 30px auto 0; max-width: 1060px;
+        background: linear-gradient(90deg, transparent, rgba(216, 171, 74, 0.45), rgba(194, 39, 48, 0.45), transparent);
+      }
+
+      /* ---------- Product grid ---------- */
+      .shop { padding: 34px 0 10px; }
+      .grid {
+        display: grid; gap: 18px;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      }
+      .shop-empty {
+        border: 1px dashed #3a3a42; border-radius: var(--radius);
+        padding: 44px 22px; text-align: center;
+        color: var(--ink-faint); font-weight: 600;
+        background: linear-gradient(180deg, #101013, var(--card));
+      }
+
+      /* ---------- Product cards ---------- */
+      .pcard {
+        background: linear-gradient(180deg, #17171b 0%, var(--card) 55%);
+        border: 1px solid var(--card-edge); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .pcard-img { display: block; aspect-ratio: 4 / 5; background: #000; overflow: hidden; }
+      .pcard-img img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+        transition: transform 0.25s ease;
+      }
+      .pcard:hover .pcard-img img { transform: scale(1.04); }
+      .pcard-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .pcard-body h3 {
+        font-family: "Cinzel", Georgia, serif; font-size: 1.02rem; font-weight: 700;
+        letter-spacing: 0.02em; line-height: 1.3; margin: 0;
+      }
+      .pcard-note { margin: 0; color: var(--ink-faint); font-size: 0.82rem; font-weight: 600; }
+      .pcard-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
+      .price { font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.02em; }
+      .buy {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 10px 22px; border-radius: 12px;
+        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        color: #171106; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.06em;
+        text-decoration: none; text-transform: uppercase;
+        box-shadow: 0 6px 18px rgba(216, 171, 74, 0.35);
+        transition: transform 0.12s ease, filter 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .buy:hover { filter: brightness(1.08); }
+      .buy:active { transform: scale(0.97); }
+      .buy:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .store-banner {
+        margin-top: 26px; text-align: center;
+        border: 1px solid rgba(216, 171, 74, 0.45); border-radius: var(--radius);
+        padding: 26px 22px;
+        background: linear-gradient(180deg, #17171b, var(--card));
+      }
+      .store-banner p { margin: 0 0 14px; color: var(--ink-dim); font-weight: 600; }
+      .store-banner .buy { min-height: 50px; padding: 12px 28px; font-size: 1rem; }
+
+      footer { margin-top: 40px; border-top: 1px solid #1e1e23; background: var(--bg-raise); }
+      .foot { padding: 26px 0 34px; text-align: center; }
+      .foot .mark { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.95rem; }
+      .foot .mark b { color: var(--gold-bright); }
+      .foot p { margin: 8px 0 0; font-size: 0.85rem; color: var(--ink-faint); }
+
+      /* ---------- Language gate + switcher ---------- */
+      .lang-gate {
+        position: fixed; inset: 0; z-index: 200;
+        background: rgba(5, 5, 6, 0.94);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 22px;
+      }
+      .lang-gate[hidden] { display: none; }
+      .gate-box { text-align: center; width: 100%; max-width: 620px; }
+      .gate-brand {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        letter-spacing: 0.12em; font-size: 1.05rem; color: var(--ink);
+      }
+      .gate-brand b { color: var(--gold-bright); }
+      .gate-title {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(1.6rem, 6.5vw, 2.4rem); letter-spacing: 0.04em;
+        margin: 16px 0 4px; color: var(--ink);
+      }
+      .gate-sub { margin: 0 0 28px; color: var(--ink-dim); font-weight: 500; }
+      .gate-opts { display: grid; gap: 14px; }
+      @media (min-width: 560px) { .gate-opts { grid-template-columns: repeat(3, 1fr); } }
+      .gate-opt {
+        appearance: none; cursor: pointer;
+        background: linear-gradient(180deg, #17171b 0%, var(--card) 55%);
+        border: 1px solid rgba(216, 171, 74, 0.45);
+        border-radius: 16px; padding: 26px 10px;
+        color: var(--ink); font-family: "Manrope", system-ui, sans-serif;
+        font-size: 1.22rem; font-weight: 800; letter-spacing: 0.03em;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .gate-opt:hover { border-color: var(--gold-bright); background: #1b1b20; }
+      .gate-opt:active { transform: scale(0.97); }
+      .gate-opt:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .lang-switch { display: flex; gap: 6px; align-items: center; }
+      .lang-switch button {
+        appearance: none; cursor: pointer;
+        background: #121215; border: 1px solid var(--card-edge);
+        color: var(--ink-dim); font-family: "Manrope", system-ui, sans-serif;
+        font-weight: 800; font-size: 0.78rem; letter-spacing: 0.05em;
+        padding: 8px 11px; border-radius: 999px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lang-switch button.on {
+        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+        border-color: transparent;
+      }
+      .navrow, .topbar { flex-wrap: wrap; gap: 10px; }
+
+      /* ---------- Wide-screen decorative backdrop ---------- */
+      @media (min-width: 1200px) {
+        html { background-color: var(--bg); }
+        body { background: transparent; }
+        body::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          background: url("../assets/site-backdrop.webp") center center / cover no-repeat;
+          opacity: 0.7;
+          pointer-events: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-cs-page="shop">
+    <div class="lang-gate" id="langGate" hidden>
+      <div class="gate-box">
+        <div class="gate-brand">CENTER <b>SIX</b></div>
+        <p class="gate-title" data-i18n="gate_title">Choose your language</p>
+        <p class="gate-sub" data-i18n="gate_sub">Games &amp; music by 6IX</p>
+        <div class="gate-opts">
+          <button type="button" class="gate-opt" data-setlang="en">English</button>
+          <button type="button" class="gate-opt" data-setlang="ro">Română</button>
+          <button type="button" class="gate-opt" data-setlang="zh">繁體中文</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="topbar">
+        <div class="brandgroup">
+          <span class="brandmark">CENTER <b>SIX</b></span>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-setlang="en">EN</button>
+            <button type="button" data-setlang="ro">RO</button>
+            <button type="button" data-setlang="zh">繁體</button>
+          </div>
+        </div>
+        <div class="tabs">
+          <a class="tab" href="../" data-i18n="nav_home">Home</a>
+          <a class="tab" href="../games/" data-i18n="nav_games">Games</a>
+          <a class="tab" href="../music/" data-i18n="nav_music">Music</a>
+          <a class="tab on" href="./" data-i18n="nav_shop">Digital Shop</a>
+          <a class="tab" href="../tales.html" data-i18n="nav_tales">Tales</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <p class="kicker" data-i18n="shop_kicker">The Shop</p>
+        <h1 data-i18n="shop_title">SHOP</h1>
+        <p class="tagline" data-i18n="shop_soon">TRIPPIN? merch by 6IX — hoodies, sweatshirts, t-shirts, caps and beanies. Printed to order and shipped worldwide. Tap BUY to order securely on Shopify.</p>
+        <div class="rule"></div>
+      </header>
+
+      <main class="shop">
+        <!-- TRIPPIN? products — each BUY button opens the product on the
+             Center 6 Shopify store, where checkout happens. -->
+        <div id="shopify-products" class="grid">
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print" target="_blank" rel="noopener"><img src="img/hoodie-ciuperca-black.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black)" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
+              <p class="pcard-note">Black</p>
+              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print-1" target="_blank" rel="noopener"><img src="img/hoodie-ciuperca-green.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green)" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
+              <p class="pcard-note">Forest green</p>
+              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-ciuperca-back-print-1" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-scooter-back-print" target="_blank" rel="noopener"><img src="img/hoodie-scooter.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Hoodie — Scooter Back Print</h3>
+              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-scooter-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-studio-back-print" target="_blank" rel="noopener"><img src="img/hoodie-studio.jpg" alt="TRIPPIN? Hoodie — Studio Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Hoodie — Studio Back Print</h3>
+              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-studio-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-skate-back-print" target="_blank" rel="noopener"><img src="img/hoodie-skate.jpg" alt="TRIPPIN? Hoodie — Skate Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Hoodie — Skate Back Print</h3>
+              <div class="pcard-row"><span class="price">£45</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-hoodie-skate-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-throne-back-print" target="_blank" rel="noopener"><img src="img/sweatshirt-throne.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Sweatshirt — Throne Back Print</h3>
+              <div class="pcard-row"><span class="price">£40</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-throne-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-money-back-print" target="_blank" rel="noopener"><img src="img/sweatshirt-money.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Sweatshirt — Money Back Print</h3>
+              <div class="pcard-row"><span class="price">£40</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-money-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-graffiti-back-print" target="_blank" rel="noopener"><img src="img/sweatshirt-graffiti.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Sweatshirt — Graffiti Back Print</h3>
+              <div class="pcard-row"><span class="price">£40</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-sweatshirt-graffiti-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-studio-back-print" target="_blank" rel="noopener"><img src="img/tshirt-studio.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? T-Shirt — Studio Back Print</h3>
+              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-studio-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-gym-back-print" target="_blank" rel="noopener"><img src="img/tshirt-gym.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? T-Shirt — Gym Back Print</h3>
+              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-gym-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-driving-back-print" target="_blank" rel="noopener"><img src="img/tshirt-driving.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? T-Shirt — Driving Back Print</h3>
+              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-driving-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-fishing-back-print" target="_blank" rel="noopener"><img src="img/tshirt-fishing.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? T-Shirt — Fishing Back Print</h3>
+              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-fishing-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-money-back-print" target="_blank" rel="noopener"><img src="img/tshirt-money.jpg" alt="TRIPPIN? T-Shirt — Money Back Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? T-Shirt — Money Back Print</h3>
+              <div class="pcard-row"><span class="price">£30</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-t-shirt-money-back-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-cap-front-print" target="_blank" rel="noopener"><img src="img/cap.jpg" alt="TRIPPIN? Cap — Front Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Cap — Front Print</h3>
+              <div class="pcard-row"><span class="price">£22</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-cap-front-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+          <article class="pcard">
+            <a class="pcard-img" href="https://ew8rm3-jx.myshopify.com/products/trippin-beanie-mushroom-front-print" target="_blank" rel="noopener"><img src="img/beanie.jpg" alt="TRIPPIN? Beanie — Mushroom Front Print" loading="lazy" /></a>
+            <div class="pcard-body">
+              <h3>TRIPPIN? Beanie — Mushroom Front Print</h3>
+              <div class="pcard-row"><span class="price">£18</span><a class="buy" href="https://ew8rm3-jx.myshopify.com/products/trippin-beanie-mushroom-front-print" target="_blank" rel="noopener" data-i18n="buy_btn">Buy</a></div>
+            </div>
+          </article>
+        </div>
+        <div class="store-banner">
+          <p data-i18n="shop_note">Printed to order by Printify · Secure checkout on Shopify</p>
+          <a class="buy" href="https://ew8rm3-jx.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_store_btn">Visit the full store on Shopify →</a>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap foot">
+        <div class="mark">CENTER <b>SIX</b></div>
+        <p data-i18n="footer_created">Created by 6IX · © 2026 6IX</p>
+      </div>
+    <div class="online-now" style="text-align:center;padding:12px 0 4px;font-size:13px;letter-spacing:.04em;opacity:.9"><span style="color:#3ddc84">●</span> <span data-i18n="online_now">online now</span>: <script id="_wau11x">var _wau = _wau || []; _wau.push(["dynamic", "gfssrh52tc", "11x", "c4302bffffff", "small"]);</script><script async src="//waust.at/d.js"></script></div>
+</footer>
+
+    <script>
+      var CS_I18N = {
+  "en": {
+    "buy_btn": "Buy",
+    "doc_title_shop": "Shop | Center Six",
+    "footer_created": "Created by 6IX · © 2026 6IX",
+    "gate_sub": "Games & music by 6IX",
+    "gate_title": "Choose your language",
+    "meta_desc_shop": "The Center Six shop — TRIPPIN? hoodies, sweatshirts, t-shirts, caps and beanies by 6IX. Order securely on Shopify.",
+    "nav_games": "Games",
+    "nav_home": "Home",
+    "nav_music": "Music",
+    "nav_shop": "Digital Shop",
+    "nav_tales": "Tales",
+    "online_now": "online now",
+    "shop_empty": "No products yet — the first ones land here as soon as the shop opens.",
+    "shop_kicker": "The Shop",
+    "shop_note": "Printed to order by Printify · Secure checkout on Shopify",
+    "shop_soon": "TRIPPIN? merch by 6IX — hoodies, sweatshirts, t-shirts, caps and beanies. Printed to order and shipped worldwide. Tap BUY to order securely on Shopify.",
+    "shop_store_btn": "Visit the full store on Shopify →",
+    "shop_title": "SHOP"
+  },
+  "ro": {
+    "buy_btn": "Cumpără",
+    "doc_title_shop": "Magazin | Center Six",
+    "footer_created": "Creat de 6IX · © 2026 6IX",
+    "gate_sub": "Jocuri și muzică de 6IX",
+    "gate_title": "Alege limba",
+    "meta_desc_shop": "Magazinul Center Six — hanorace, bluze, tricouri, șepci și fesuri TRIPPIN? de la 6IX. Comandă securizat pe Shopify.",
+    "nav_games": "Jocuri",
+    "nav_home": "Acasă",
+    "nav_music": "Muzică",
+    "nav_shop": "Magazin Digital",
+    "nav_tales": "Povești",
+    "online_now": "online acum",
+    "shop_empty": "Niciun produs încă — primele apar aici imediat ce se deschide magazinul.",
+    "shop_kicker": "Magazinul",
+    "shop_note": "Printat la comandă de Printify · Plată securizată pe Shopify",
+    "shop_soon": "Haine TRIPPIN? de la 6IX — hanorace, bluze, tricouri, șepci și fesuri. Printate la comandă și livrate oriunde în lume. Apasă CUMPĂRĂ pentru comanda securizată pe Shopify.",
+    "shop_store_btn": "Vezi tot magazinul pe Shopify →",
+    "shop_title": "MAGAZIN"
+  },
+  "zh": {
+    "buy_btn": "購買",
+    "doc_title_shop": "商店 | Center Six",
+    "footer_created": "由 6IX 創作 · © 2026 6IX",
+    "gate_sub": "6IX 的遊戲與音樂",
+    "gate_title": "選擇你的語言",
+    "meta_desc_shop": "Center Six 商店 — 6IX 的 TRIPPIN? 連帽衫、衛衣、T 恤、帽子與毛帽。在 Shopify 安全下單。",
+    "nav_games": "遊戲",
+    "nav_home": "主頁",
+    "nav_music": "音樂",
+    "nav_shop": "數位商店",
+    "nav_tales": "故事",
+    "online_now": "目前在線",
+    "shop_empty": "目前尚無產品 — 商店開幕後,首批產品就會出現在這裡。",
+    "shop_kicker": "商店",
+    "shop_note": "由 Printify 接單印製 · Shopify 安全結帳",
+    "shop_soon": "6IX 的 TRIPPIN? 商品 — 連帽衫、衛衣、T 恤、帽子與毛帽。接單印製,全球配送。點「購買」即可在 Shopify 安全下單。",
+    "shop_store_btn": "前往 Shopify 完整商店 →",
+    "shop_title": "商店"
+  }
+};
+      var CS_LANG_KEY = "center6-lang";
+      var CS_LANGS = { en: "en", ro: "ro", zh: "zh-Hant" };
+      var csLang = "en";
+      function csT(k) { var d = CS_I18N[csLang] || CS_I18N.en; return (k in d) ? d[k] : (CS_I18N.en[k] || k); }
+      window.csT = csT; window.CS_I18N = CS_I18N;
+      window.csCurrentLang = function () { return csLang; };
+      function csApply(lang) {
+        if (!CS_I18N[lang]) lang = "en";
+        csLang = lang;
+        document.documentElement.lang = CS_LANGS[lang] || lang;
+        var d = CS_I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n")]; if (v != null) el.textContent = v;
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-html")]; if (v != null) el.innerHTML = v;
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-alt")]; if (v != null) el.setAttribute("alt", v);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-aria")]; if (v != null) el.setAttribute("aria-label", v);
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          var v = d[el.getAttribute("data-i18n-title")]; if (v != null) el.setAttribute("title", v);
+        });
+        var page = document.body.getAttribute("data-cs-page");
+        var tk = page === "shop" ? "doc_title_shop" : "doc_title_index";
+        var mk = page === "shop" ? "meta_desc_shop" : "meta_desc_index";
+        if (d[tk]) document.title = d[tk];
+        var md = document.querySelector('meta[name="description"]');
+        if (md && d[mk]) md.setAttribute("content", d[mk]);
+        document.querySelectorAll("[data-setlang]").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-setlang") === lang);
+        });
+        if (window.onLangApplied) window.onLangApplied(lang, d);
+      }
+      function csSetLang(lang, save) {
+        csApply(lang);
+        if (save) { try { localStorage.setItem(CS_LANG_KEY, lang); } catch (e) {} }
+        var g = document.getElementById("langGate");
+        if (g) g.hidden = true;
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll("[data-setlang]").forEach(function (b) {
+        b.addEventListener("click", function () { csSetLang(b.getAttribute("data-setlang"), true); });
+      });
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem(CS_LANG_KEY); } catch (e) {}
+        if (saved && CS_I18N[saved]) {
+          csApply(saved);
+        } else {
+          csApply("en");
+          var g = document.getElementById("langGate");
+          if (g) { g.hidden = false; document.body.style.overflow = "hidden"; }
+        }
+      })();
+    </script>
+  </body>
+</html>
