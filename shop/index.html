@@ -180,12 +180,9 @@
          at the end of body and feeds the one shared cart. */
       .card-buy { margin-top: 10px; }
       .card-buy iframe { width: 100% !important; display: block; }
-      /* Buy area inside the photo lightbox: the viewed product's component,
-         or the Coming soon chip for products not on Shopify yet. */
+      /* Buy area inside the photo lightbox: the viewed product's component. */
       .lb-buy { padding: 12px 2px 0; }
       .lb-buy iframe { width: 100% !important; display: block; }
-      .lb-soon { display: flex; width: fit-content; margin: 0 auto; }
-      .lb-soon[hidden] { display: none; }
       .store-banner {
         margin-top: 26px; text-align: center;
         border: 1px solid rgba(216, 171, 74, 0.45); border-radius: var(--radius);
@@ -386,15 +383,15 @@
       <main class="shop">
         <!-- ================= SECTION 1: GRUMPY? — Christmas line =================
              One card per model A–O. Front + back photos both shown on the card.
-             Buy buttons are NOT wired yet: the Shopify products are being
-             created in parallel. Each card carries a clearly marked
-             GRUMPY BUY SLOT comment, keyed by model letter — when a product
-             goes live in Shopify, paste its Buy Button product component
-             into that slot, replacing the "Coming soon" chip. -->
+             Every card carries a GRUMPY BUY SLOT comment, keyed by model
+             letter, above its card-buy-grumpy-<letter> node — the shared
+             loader script mounts that product's Shopify Buy Button product
+             component (size/colour choice + Add to cart, one shared cart)
+             there; the photo lightbox mounts the same component. -->
         <section class="shop-block" id="grumpy">
           <div class="section-head">
             <h2 data-i18n="grumpy_title">GRUMPY? — <span class="accent">Christmas Line</span></h2>
-            <p data-i18n="grumpy_sub">Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale here very soon.</p>
+            <p data-i18n="grumpy_sub">Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale now.</p>
           </div>
           <div class="grid">
           <article class="pcard" data-grumpy-model="a">
@@ -405,10 +402,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — Dragging the Christmas Tree</h3>
               <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price">£45</span>
-                <!-- GRUMPY BUY SLOT [model=a] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£45</span></div>
+                <!-- GRUMPY BUY SLOT [model=a] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-a"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="b">
@@ -419,10 +415,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Stuffing the Present Sack</h3>
               <p class="pcard-note">White · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span>
-                <!-- GRUMPY BUY SLOT [model=b] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£30</span></div>
+                <!-- GRUMPY BUY SLOT [model=b] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-b"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="c">
@@ -433,10 +428,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Tangled in Christmas Lights</h3>
               <p class="pcard-note">Navy</p>
-              <div class="pcard-row"><span class="price">£40</span>
-                <!-- GRUMPY BUY SLOT [model=c] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£40</span></div>
+                <!-- GRUMPY BUY SLOT [model=c] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-c"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="d">
@@ -447,10 +441,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Stuck in the Chimney</h3>
               <p class="pcard-note">Burgundy</p>
-              <div class="pcard-row"><span class="price">£30</span>
-                <!-- GRUMPY BUY SLOT [model=d] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£30</span></div>
+                <!-- GRUMPY BUY SLOT [model=d] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-d"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="e">
@@ -461,10 +454,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — The Stolen Stocking</h3>
               <p class="pcard-note">Forest green</p>
-              <div class="pcard-row"><span class="price">£45</span>
-                <!-- GRUMPY BUY SLOT [model=e] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£45</span></div>
+                <!-- GRUMPY BUY SLOT [model=e] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-e"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="f">
@@ -475,10 +467,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Sledging Too Fast</h3>
               <p class="pcard-note">Mustard · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span>
-                <!-- GRUMPY BUY SLOT [model=f] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£30</span></div>
+                <!-- GRUMPY BUY SLOT [model=f] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-f"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="g">
@@ -489,10 +480,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Carving the Roast</h3>
               <p class="pcard-note">Black · Women's</p>
-              <div class="pcard-row"><span class="price">£40</span>
-                <!-- GRUMPY BUY SLOT [model=g] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£40</span></div>
+                <!-- GRUMPY BUY SLOT [model=g] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-g"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="h">
@@ -503,10 +493,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — Peeking Behind the Tree</h3>
               <p class="pcard-note">Light grey</p>
-              <div class="pcard-row"><span class="price">£45</span>
-                <!-- GRUMPY BUY SLOT [model=h] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£45</span></div>
+                <!-- GRUMPY BUY SLOT [model=h] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-h"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="i">
@@ -517,10 +506,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — Wrapped Up in Paper</h3>
               <p class="pcard-note">Red</p>
-              <div class="pcard-row"><span class="price">£45</span>
-                <!-- GRUMPY BUY SLOT [model=i] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£45</span></div>
+                <!-- GRUMPY BUY SLOT [model=i] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-i"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="j">
@@ -531,10 +519,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — The Great Sleigh Ride</h3>
               <p class="pcard-note">Denim blue · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span>
-                <!-- GRUMPY BUY SLOT [model=j] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£30</span></div>
+                <!-- GRUMPY BUY SLOT [model=j] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-j"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="k">
@@ -545,10 +532,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Out of the Gift Box</h3>
               <p class="pcard-note">Purple · Women's</p>
-              <div class="pcard-row"><span class="price">£40</span>
-                <!-- GRUMPY BUY SLOT [model=k] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£40</span></div>
+                <!-- GRUMPY BUY SLOT [model=k] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-k"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="l">
@@ -559,10 +545,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — Ice-Skating Wobble</h3>
               <p class="pcard-note">Olive</p>
-              <div class="pcard-row"><span class="price">£30</span>
-                <!-- GRUMPY BUY SLOT [model=l] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£30</span></div>
+                <!-- GRUMPY BUY SLOT [model=l] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-l"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="m">
@@ -573,10 +558,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Hoodie — The NAUGHTY List</h3>
               <p class="pcard-note">Cream · Women's</p>
-              <div class="pcard-row"><span class="price">£45</span>
-                <!-- GRUMPY BUY SLOT [model=m] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£45</span></div>
+                <!-- GRUMPY BUY SLOT [model=m] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-m"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="n">
@@ -587,10 +571,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? Sweatshirt — Asleep With the Present</h3>
               <p class="pcard-note">Charcoal</p>
-              <div class="pcard-row"><span class="price">£40</span>
-                <!-- GRUMPY BUY SLOT [model=n] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£40</span></div>
+                <!-- GRUMPY BUY SLOT [model=n] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-n"></div>
             </div>
           </article>
           <article class="pcard" data-grumpy-model="o">
@@ -601,10 +584,9 @@
             <div class="pcard-body">
               <h3>GRUMPY? T-Shirt — The Crooked Star</h3>
               <p class="pcard-note">Teal · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span>
-                <!-- GRUMPY BUY SLOT [model=o] — paste the Shopify Buy Button product component for this product here, replacing the chip below. -->
-                <span class="soon" data-i18n="coming_soon">Coming soon</span>
-              </div>
+              <div class="pcard-row"><span class="price">£30</span></div>
+                <!-- GRUMPY BUY SLOT [model=o] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-grumpy-o"></div>
             </div>
           </article>
           </div>
@@ -826,7 +808,6 @@
         </div>
         <div class="lb-buy" id="lbBuy">
           <div id="lbBuyNode"></div>
-          <span class="soon lb-soon" id="lbSoon" data-i18n="coming_soon" hidden>Coming soon</span>
         </div>
       </div>
     </div>
@@ -840,7 +821,7 @@
     "footer_created": "Created by 6IX · © 2026 6IX",
     "gate_sub": "Games & music by 6IX",
     "gate_title": "Choose your language",
-    "grumpy_sub": "Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale here very soon.",
+    "grumpy_sub": "Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale now.",
     "grumpy_title": "GRUMPY? — Christmas Line",
     "lbl_back": "Back",
     "lbl_close": "Close",
@@ -871,7 +852,7 @@
     "footer_created": "Creat de 6IX · © 2026 6IX",
     "gate_sub": "Jocuri și muzică de 6IX",
     "gate_title": "Alege limba",
-    "grumpy_sub": "Morocănosul nostru de Crăciun pe spate, GRUMPY? pe piept. Printat la comandă — în curând la vânzare aici.",
+    "grumpy_sub": "Morocănosul nostru de Crăciun pe spate, GRUMPY? pe piept. Printat la comandă — acum la vânzare aici.",
     "grumpy_title": "GRUMPY? — Colecția de Crăciun",
     "lbl_back": "Spate",
     "lbl_close": "Închide",
@@ -902,7 +883,7 @@
     "footer_created": "由 6IX 創作 · © 2026 6IX",
     "gate_sub": "6IX 的遊戲與音樂",
     "gate_title": "選擇你的語言",
-    "grumpy_sub": "背面是我們的聖誕壞脾氣怪,胸前是 GRUMPY?。接單印製 — 即將在此開賣。",
+    "grumpy_sub": "背面是我們的聖誕壞脾氣怪,胸前是 GRUMPY?。接單印製 — 現已在此開賣。",
     "grumpy_title": "GRUMPY? — 聖誕系列",
     "lbl_back": "背面",
     "lbl_close": "關閉",
@@ -991,15 +972,29 @@
          Loads the Buy Button SDK once, builds ONE client and ONE UI
          instance, then creates a product component (variant selectors +
          Add to cart only — our cards already show photo, title and price)
-         inside every TRIPPIN? card and, on demand, inside the photo
-         lightbox. Every component feeds the single cart owned by this UI
-         instance. GRUMPY? products have no Shopify product yet, so the
-         lightbox shows its Coming soon chip for them instead. */
+         inside every product card (GRUMPY? and TRIPPIN?) and, on
+         demand, inside the photo lightbox. Every component feeds the
+         single cart owned by this UI instance. */
       (function () {
         var DOMAIN = "ew8rm3-jx.myshopify.com";
         var TOKEN = "634d64369af519ae909d541bde2e0feb";
         var MONEY_FORMAT = "%C2%A3%7B%7Bamount%7D%7D";
         var PRODUCT_IDS = {
+          "grumpy-a": "16811362255239",
+          "grumpy-b": "16811376411015",
+          "grumpy-c": "16811380244871",
+          "grumpy-d": "16811390239111",
+          "grumpy-e": "16811408621959",
+          "grumpy-f": "16811392270727",
+          "grumpy-g": "16811398136199",
+          "grumpy-h": "16811398496647",
+          "grumpy-i": "16811400102279",
+          "grumpy-j": "16811405836679",
+          "grumpy-k": "16811409080711",
+          "grumpy-l": "16811406328199",
+          "grumpy-m": "16811404558727",
+          "grumpy-n": "16811407081863",
+          "grumpy-o": "16811413275015",
           "hoodie-ciuperca-black": "16810894786951",
           "hoodie-ciuperca-green": "16810911367559",
           "hoodie-scooter": "16810906288519",
@@ -1078,7 +1073,7 @@
           });
         }
 
-        /* One component per TRIPPIN? card, in its card-buy-<slug> node. */
+        /* One component per product card, in its card-buy-<slug> node. */
         getUI().then(function (ui) {
           Object.keys(PRODUCT_IDS).forEach(function (slug) {
             var node = document.getElementById("card-buy-" + slug);
@@ -1090,7 +1085,6 @@
            destroyed and recreated whenever the viewed product changes.
            Called from the lightbox script on every render/close. */
         var lbNode = document.getElementById("lbBuyNode");
-        var lbSoon = document.getElementById("lbSoon");
         var lbEntry = null; // { id, comp } currently mounted in the lightbox
         function clearLb() {
           if (lbEntry && lbEntry.comp && typeof lbEntry.comp.destroy === "function") {
@@ -1108,12 +1102,10 @@
           var slug = slugForCard(card);
           var id = slug ? PRODUCT_IDS[slug] : null;
           if (!id) {
-            // GRUMPY? (no Shopify product yet) or lightbox closed.
+            // Lightbox closed (or a card with no wired product).
             clearLb();
-            if (lbSoon) lbSoon.hidden = !card;
             return;
           }
-          if (lbSoon) lbSoon.hidden = true;
           if (lbEntry && lbEntry.id === id) return; // already mounted
           clearLb();
           var entry = { id: id, comp: null };
@@ -1196,8 +1188,8 @@
           toggleEl.hidden = !hasPair(p);
           btnFront.classList.toggle("on", side === "front");
           btnBack.classList.toggle("on", side === "back");
-          // Keep the lightbox buy area on the viewed product (Shopify
-          // component for TRIPPIN?, Coming soon chip for GRUMPY?).
+          // Keep the lightbox buy area on the viewed product (its Shopify
+          // component, mounted by the shared loader's csLbBuySync).
           if (window.csLbBuySync) window.csLbBuySync(p.card);
           // Warm the neighbours so swiping feels instant.
           [cur - 1, cur + 1].forEach(function (i) {
