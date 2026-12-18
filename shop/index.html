@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="The Center Six shop — GRUMPY? Christmas merch and the TRIPPIN? line by 6IX. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order." />
+    <meta name="description" content="The Center Six shop — three lines by 6IX: PROJECT 6IX, the GRUMPY? Christmas line and TRIPPIN?. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order." />
     <link rel="icon" href="data:," />
     <title>Shop | Center Six</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -347,6 +347,52 @@
           pointer-events: none;
         }
       }
+
+      /* ---------- Collection pages: hero seal + back link ---------- */
+      .hero-seal {
+        position: relative; width: 132px; height: auto; margin: 8px auto 2px;
+        filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.65));
+      }
+      .back-row { position: relative; margin: 18px 0 0; }
+      .back-link {
+        color: var(--ink-dim); font-weight: 800; font-size: 0.8rem;
+        letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none;
+      }
+      .back-link:hover { color: var(--gold-bright); }
+
+      /* ---------- Shop hub: collection cards ---------- */
+      .ccards { display: grid; gap: 18px; padding: 26px 0 6px; }
+      @media (min-width: 760px) { .ccards { grid-template-columns: repeat(3, 1fr); } }
+      .ccard {
+        display: flex; flex-direction: column; text-decoration: none;
+        background: linear-gradient(180deg, #17171b 0%, var(--card) 55%);
+        border: 1px solid var(--card-edge); border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        transition: transform 0.12s ease, border-color 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ccard:hover { border-color: rgba(216, 171, 74, 0.55); transform: translateY(-2px); }
+      .ccard:active { transform: scale(0.99); }
+      .ccard:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .ccard-img { display: block; aspect-ratio: 4 / 5; background: #000; overflow: hidden; }
+      .ccard-img img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+        transition: transform 0.25s ease;
+      }
+      .ccard:hover .ccard-img img { transform: scale(1.04); }
+      .ccard-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .ccard-title {
+        font-family: "Cinzel", Georgia, serif; font-size: 1.28rem; font-weight: 800;
+        letter-spacing: 0.04em; line-height: 1.15;
+      }
+      .ccard-title b { color: var(--gold-bright); text-shadow: 0 0 18px rgba(216, 171, 74, 0.4); }
+      .ccard-desc { color: var(--ink-dim); font-weight: 500; font-size: 0.92rem; }
+      .ccard-row { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+      .ccard-view {
+        color: var(--gold-bright); font-weight: 800; font-size: 0.85rem;
+        letter-spacing: 0.06em; text-transform: uppercase;
+      }
     </style>
   </head>
   <body data-cs-page="shop">
@@ -391,481 +437,35 @@
       </header>
 
       <main class="shop">
-        <!-- ================= SECTION 1: PROJECT 6IX =================
-             Five black hoodies, one per back design (Collage / World /
-             Roots / Music / Street). Same front on all five: the raven
-             seal printed small on the left chest, PROJECT 6IX arced under
-             it; the big collage print is on the back. Front + back photos
-             both shown on the card. Launch offer: £75 (full price £100)
-             for the first month. Every card carries a PROJECT 6IX BUY
-             SLOT comment, keyed by design name, above its
-             card-buy-project6ix-<name> node — the shared loader script
-             mounts that product's Shopify Buy Button product component
-             (size choice + Add to cart, one shared cart) there; the
-             photo lightbox mounts the same component. -->
-        <section class="shop-block" id="project6ix">
-          <div class="section-head">
-            <h2 data-i18n="p6ix_title">PROJECT <span class="accent">6IX</span></h2>
-            <p data-i18n="p6ix_sub">The raven seal printed on the left chest, a big collage print on the back. Black hoodie, printed to order — launch offer: £75 instead of £100 for the first month.</p>
-          </div>
-          <div class="grid">
-          <article class="pcard" data-p6ix-design="collage">
-            <div class="pcard-imgs">
-              <figure><img src="img/project6ix-collage-front.jpg" data-full="img/project6ix-collage-front-lg.jpg" alt="PROJECT 6IX Hoodie — Collage (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/project6ix-collage-back.jpg" data-full="img/project6ix-collage-back-lg.jpg" alt="PROJECT 6IX Hoodie — Collage (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>PROJECT 6IX Hoodie — Collage</h3>
-              <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
-                <!-- PROJECT 6IX BUY SLOT [design=collage] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-project6ix-collage"></div>
-            </div>
-          </article>
-          <article class="pcard" data-p6ix-design="world">
-            <div class="pcard-imgs">
-              <figure><img src="img/project6ix-world-front.jpg" data-full="img/project6ix-world-front-lg.jpg" alt="PROJECT 6IX Hoodie — World (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/project6ix-world-back.jpg" data-full="img/project6ix-world-back-lg.jpg" alt="PROJECT 6IX Hoodie — World (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>PROJECT 6IX Hoodie — World</h3>
-              <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
-                <!-- PROJECT 6IX BUY SLOT [design=world] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-project6ix-world"></div>
-            </div>
-          </article>
-          <article class="pcard" data-p6ix-design="roots">
-            <div class="pcard-imgs">
-              <figure><img src="img/project6ix-roots-front.jpg" data-full="img/project6ix-roots-front-lg.jpg" alt="PROJECT 6IX Hoodie — Roots (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/project6ix-roots-back.jpg" data-full="img/project6ix-roots-back-lg.jpg" alt="PROJECT 6IX Hoodie — Roots (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>PROJECT 6IX Hoodie — Roots</h3>
-              <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
-                <!-- PROJECT 6IX BUY SLOT [design=roots] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-project6ix-roots"></div>
-            </div>
-          </article>
-          <article class="pcard" data-p6ix-design="music">
-            <div class="pcard-imgs">
-              <figure><img src="img/project6ix-music-front.jpg" data-full="img/project6ix-music-front-lg.jpg" alt="PROJECT 6IX Hoodie — Music (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/project6ix-music-back.jpg" data-full="img/project6ix-music-back-lg.jpg" alt="PROJECT 6IX Hoodie — Music (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>PROJECT 6IX Hoodie — Music</h3>
-              <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
-                <!-- PROJECT 6IX BUY SLOT [design=music] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-project6ix-music"></div>
-            </div>
-          </article>
-          <article class="pcard" data-p6ix-design="street">
-            <div class="pcard-imgs">
-              <figure><img src="img/project6ix-street-front.jpg" data-full="img/project6ix-street-front-lg.jpg" alt="PROJECT 6IX Hoodie — Street (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/project6ix-street-back.jpg" data-full="img/project6ix-street-back-lg.jpg" alt="PROJECT 6IX Hoodie — Street (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>PROJECT 6IX Hoodie — Street</h3>
-              <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
-                <!-- PROJECT 6IX BUY SLOT [design=street] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-project6ix-street"></div>
-            </div>
-          </article>
-          </div>
-          <div class="section-rule"></div>
-        </section>
-
-        <!-- ================= SECTION 2: GRUMPY? — Christmas line =================
-             One card per model A–O. Front + back photos both shown on the card.
-             Every card carries a GRUMPY BUY SLOT comment, keyed by model
-             letter, above its card-buy-grumpy-<letter> node — the shared
-             loader script mounts that product's Shopify Buy Button product
-             component (size/colour choice + Add to cart, one shared cart)
-             there; the photo lightbox mounts the same component. -->
-        <section class="shop-block" id="grumpy">
-          <div class="section-head">
-            <h2 data-i18n="grumpy_title">GRUMPY? — <span class="accent">Christmas Line</span></h2>
-            <p data-i18n="grumpy_sub">Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale now.</p>
-          </div>
-          <div class="grid">
-          <article class="pcard" data-grumpy-model="a">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-a-front.jpg" data-full="img/grumpy-a-front-lg.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-a-back.jpg" data-full="img/grumpy-a-back-lg.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Hoodie — Dragging the Christmas Tree</h3>
-              <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price">£45</span></div>
-                <!-- GRUMPY BUY SLOT [model=a] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-a"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="b">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-b-front.jpg" data-full="img/grumpy-b-front-lg.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-b-back.jpg" data-full="img/grumpy-b-back-lg.jpg" alt="GRUMPY? T-Shirt — Stuffing the Present Sack (white), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? T-Shirt — Stuffing the Present Sack</h3>
-              <p class="pcard-note">White · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span></div>
-                <!-- GRUMPY BUY SLOT [model=b] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-b"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="c">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-c-front.jpg" data-full="img/grumpy-c-front-lg.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-c-back.jpg" data-full="img/grumpy-c-back-lg.jpg" alt="GRUMPY? Sweatshirt — Tangled in Christmas Lights (navy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Sweatshirt — Tangled in Christmas Lights</h3>
-              <p class="pcard-note">Navy</p>
-              <div class="pcard-row"><span class="price">£40</span></div>
-                <!-- GRUMPY BUY SLOT [model=c] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-c"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="d">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-d-front.jpg" data-full="img/grumpy-d-front-lg.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-d-back.jpg" data-full="img/grumpy-d-back-lg.jpg" alt="GRUMPY? T-Shirt — Stuck in the Chimney (burgundy), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? T-Shirt — Stuck in the Chimney</h3>
-              <p class="pcard-note">Burgundy</p>
-              <div class="pcard-row"><span class="price">£30</span></div>
-                <!-- GRUMPY BUY SLOT [model=d] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-d"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="e">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-e-front.jpg" data-full="img/grumpy-e-front-lg.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-e-back.jpg" data-full="img/grumpy-e-back-lg.jpg" alt="GRUMPY? Hoodie — The Stolen Stocking (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Hoodie — The Stolen Stocking</h3>
-              <p class="pcard-note">Forest green</p>
-              <div class="pcard-row"><span class="price">£45</span></div>
-                <!-- GRUMPY BUY SLOT [model=e] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-e"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="f">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-f-front.jpg" data-full="img/grumpy-f-front-lg.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-f-back.jpg" data-full="img/grumpy-f-back-lg.jpg" alt="GRUMPY? T-Shirt — Sledging Too Fast (mustard), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? T-Shirt — Sledging Too Fast</h3>
-              <p class="pcard-note">Mustard · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span></div>
-                <!-- GRUMPY BUY SLOT [model=f] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-f"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="g">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-g-front.jpg" data-full="img/grumpy-g-front-lg.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-g-back.jpg" data-full="img/grumpy-g-back-lg.jpg" alt="GRUMPY? Sweatshirt — Carving the Roast (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Sweatshirt — Carving the Roast</h3>
-              <p class="pcard-note">Black · Women's</p>
-              <div class="pcard-row"><span class="price">£40</span></div>
-                <!-- GRUMPY BUY SLOT [model=g] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-g"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="h">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-h-front.jpg" data-full="img/grumpy-h-front-lg.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-h-back.jpg" data-full="img/grumpy-h-back-lg.jpg" alt="GRUMPY? Hoodie — Peeking Behind the Tree (light grey), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Hoodie — Peeking Behind the Tree</h3>
-              <p class="pcard-note">Light grey</p>
-              <div class="pcard-row"><span class="price">£45</span></div>
-                <!-- GRUMPY BUY SLOT [model=h] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-h"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="i">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-i-front.jpg" data-full="img/grumpy-i-front-lg.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-i-back.jpg" data-full="img/grumpy-i-back-lg.jpg" alt="GRUMPY? Hoodie — Wrapped Up in Paper (red), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Hoodie — Wrapped Up in Paper</h3>
-              <p class="pcard-note">Red</p>
-              <div class="pcard-row"><span class="price">£45</span></div>
-                <!-- GRUMPY BUY SLOT [model=i] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-i"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="j">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-j-front.jpg" data-full="img/grumpy-j-front-lg.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-j-back.jpg" data-full="img/grumpy-j-back-lg.jpg" alt="GRUMPY? T-Shirt — The Great Sleigh Ride (denim blue), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? T-Shirt — The Great Sleigh Ride</h3>
-              <p class="pcard-note">Denim blue · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span></div>
-                <!-- GRUMPY BUY SLOT [model=j] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-j"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="k">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-k-front.jpg" data-full="img/grumpy-k-front-lg.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-k-back.jpg" data-full="img/grumpy-k-back-lg.jpg" alt="GRUMPY? Sweatshirt — Out of the Gift Box (purple), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Sweatshirt — Out of the Gift Box</h3>
-              <p class="pcard-note">Purple · Women's</p>
-              <div class="pcard-row"><span class="price">£40</span></div>
-                <!-- GRUMPY BUY SLOT [model=k] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-k"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="l">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-l-front.jpg" data-full="img/grumpy-l-front-lg.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-l-back.jpg" data-full="img/grumpy-l-back-lg.jpg" alt="GRUMPY? T-Shirt — Ice-Skating Wobble (olive), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? T-Shirt — Ice-Skating Wobble</h3>
-              <p class="pcard-note">Olive</p>
-              <div class="pcard-row"><span class="price">£30</span></div>
-                <!-- GRUMPY BUY SLOT [model=l] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-l"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="m">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-m-front.jpg" data-full="img/grumpy-m-front-lg.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-m-back.jpg" data-full="img/grumpy-m-back-lg.jpg" alt="GRUMPY? Hoodie — The NAUGHTY List (cream), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Hoodie — The NAUGHTY List</h3>
-              <p class="pcard-note">Cream · Women's</p>
-              <div class="pcard-row"><span class="price">£45</span></div>
-                <!-- GRUMPY BUY SLOT [model=m] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-m"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="n">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-n-front.jpg" data-full="img/grumpy-n-front-lg.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-n-back.jpg" data-full="img/grumpy-n-back-lg.jpg" alt="GRUMPY? Sweatshirt — Asleep With the Present (charcoal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? Sweatshirt — Asleep With the Present</h3>
-              <p class="pcard-note">Charcoal</p>
-              <div class="pcard-row"><span class="price">£40</span></div>
-                <!-- GRUMPY BUY SLOT [model=n] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-n"></div>
-            </div>
-          </article>
-          <article class="pcard" data-grumpy-model="o">
-            <div class="pcard-imgs">
-              <figure><img src="img/grumpy-o-front.jpg" data-full="img/grumpy-o-front-lg.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/grumpy-o-back.jpg" data-full="img/grumpy-o-back-lg.jpg" alt="GRUMPY? T-Shirt — The Crooked Star (teal), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>GRUMPY? T-Shirt — The Crooked Star</h3>
-              <p class="pcard-note">Teal · Women's</p>
-              <div class="pcard-row"><span class="price">£30</span></div>
-                <!-- GRUMPY BUY SLOT [model=o] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
-                <div class="card-buy" id="card-buy-grumpy-o"></div>
-            </div>
-          </article>
-          </div>
-          <div class="section-rule"></div>
-        </section>
-
-        <!-- ================= SECTION 3: TRIPPIN? =================
-             The existing 15 products. Every garment card shows front AND
-             back photos, and every card carries its own Shopify Buy
-             Button product component (size/colour choice + Add to cart on
-             the card itself, one shared cart; only the secure checkout
-             opens on Shopify). -->
-        <section class="shop-block" id="trippin">
-          <div class="section-head">
-            <h2 data-i18n="trippin_title">TRIPPIN?</h2>
-            <p data-i18n="trippin_sub">The ciuperca on the back, TRIPPIN? on the chest. Printed to order, shipped worldwide.</p>
-          </div>
-          <div class="grid">
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/hoodie-ciuperca-black.jpg" data-full="img/hoodie-ciuperca-black-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-ciuperca-black-back.jpg" data-full="img/hoodie-ciuperca-black-back-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
-              <p class="pcard-note">Black</p>
-              <div class="pcard-row"><span class="price">£45</span></div>
-              <div class="card-buy" id="card-buy-hoodie-ciuperca-black"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/hoodie-ciuperca-green.jpg" data-full="img/hoodie-ciuperca-green-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-ciuperca-green-back.jpg" data-full="img/hoodie-ciuperca-green-back-lg.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print (forest green), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Hoodie — Ciuperca Back Print</h3>
-              <p class="pcard-note">Forest green</p>
-              <div class="pcard-row"><span class="price">£45</span></div>
-              <div class="card-buy" id="card-buy-hoodie-ciuperca-green"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/hoodie-scooter.jpg" data-full="img/hoodie-scooter-lg.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-scooter-back.jpg" data-full="img/hoodie-scooter-back-lg.jpg" alt="TRIPPIN? Hoodie — Scooter Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Hoodie — Scooter Back Print</h3>
-              <div class="pcard-row"><span class="price">£45</span></div>
-              <div class="card-buy" id="card-buy-hoodie-scooter"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/hoodie-studio.jpg" data-full="img/hoodie-studio-lg.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-studio-back.jpg" data-full="img/hoodie-studio-back-lg.jpg" alt="TRIPPIN? Hoodie — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Hoodie — Studio Back Print</h3>
-              <div class="pcard-row"><span class="price">£45</span></div>
-              <div class="card-buy" id="card-buy-hoodie-studio"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/hoodie-skate.jpg" data-full="img/hoodie-skate-lg.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/hoodie-skate-back.jpg" data-full="img/hoodie-skate-back-lg.jpg" alt="TRIPPIN? Hoodie — Skate Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Hoodie — Skate Back Print</h3>
-              <div class="pcard-row"><span class="price">£45</span></div>
-              <div class="card-buy" id="card-buy-hoodie-skate"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/sweatshirt-throne.jpg" data-full="img/sweatshirt-throne-lg.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/sweatshirt-throne-back.jpg" data-full="img/sweatshirt-throne-back-lg.jpg" alt="TRIPPIN? Sweatshirt — Throne Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Sweatshirt — Throne Back Print</h3>
-              <div class="pcard-row"><span class="price">£40</span></div>
-              <div class="card-buy" id="card-buy-sweatshirt-throne"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/sweatshirt-money.jpg" data-full="img/sweatshirt-money-lg.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/sweatshirt-money-back.jpg" data-full="img/sweatshirt-money-back-lg.jpg" alt="TRIPPIN? Sweatshirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Sweatshirt — Money Back Print</h3>
-              <div class="pcard-row"><span class="price">£40</span></div>
-              <div class="card-buy" id="card-buy-sweatshirt-money"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/sweatshirt-graffiti.jpg" data-full="img/sweatshirt-graffiti-lg.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/sweatshirt-graffiti-back.jpg" data-full="img/sweatshirt-graffiti-back-lg.jpg" alt="TRIPPIN? Sweatshirt — Graffiti Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Sweatshirt — Graffiti Back Print</h3>
-              <div class="pcard-row"><span class="price">£40</span></div>
-              <div class="card-buy" id="card-buy-sweatshirt-graffiti"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/tshirt-studio.jpg" data-full="img/tshirt-studio-lg.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-studio-back.jpg" data-full="img/tshirt-studio-back-lg.jpg" alt="TRIPPIN? T-Shirt — Studio Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? T-Shirt — Studio Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span></div>
-              <div class="card-buy" id="card-buy-tshirt-studio"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/tshirt-gym.jpg" data-full="img/tshirt-gym-lg.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-gym-back.jpg" data-full="img/tshirt-gym-back-lg.jpg" alt="TRIPPIN? T-Shirt — Gym Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? T-Shirt — Gym Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span></div>
-              <div class="card-buy" id="card-buy-tshirt-gym"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/tshirt-driving.jpg" data-full="img/tshirt-driving-lg.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-driving-back.jpg" data-full="img/tshirt-driving-back-lg.jpg" alt="TRIPPIN? T-Shirt — Driving Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? T-Shirt — Driving Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span></div>
-              <div class="card-buy" id="card-buy-tshirt-driving"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/tshirt-fishing.jpg" data-full="img/tshirt-fishing-lg.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-fishing-back.jpg" data-full="img/tshirt-fishing-back-lg.jpg" alt="TRIPPIN? T-Shirt — Fishing Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? T-Shirt — Fishing Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span></div>
-              <div class="card-buy" id="card-buy-tshirt-fishing"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-imgs">
-              <figure><img src="img/tshirt-money.jpg" data-full="img/tshirt-money-lg.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
-              <figure><img src="img/tshirt-money-back.jpg" data-full="img/tshirt-money-back-lg.jpg" alt="TRIPPIN? T-Shirt — Money Back Print, back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
-            </div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? T-Shirt — Money Back Print</h3>
-              <div class="pcard-row"><span class="price">£30</span></div>
-              <div class="card-buy" id="card-buy-tshirt-money"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-img"><img src="img/cap.jpg" data-full="img/cap-lg.jpg" alt="TRIPPIN? Cap — Front Print" loading="lazy" /></div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Cap — Front Print</h3>
-              <div class="pcard-row"><span class="price">£22</span></div>
-              <div class="card-buy" id="card-buy-cap"></div>
-            </div>
-          </article>
-          <article class="pcard">
-            <div class="pcard-img"><img src="img/beanie.jpg" data-full="img/beanie-lg.jpg" alt="TRIPPIN? Beanie — Mushroom Front Print" loading="lazy" /></div>
-            <div class="pcard-body">
-              <h3>TRIPPIN? Beanie — Mushroom Front Print</h3>
-              <div class="pcard-row"><span class="price">£18</span></div>
-              <div class="card-buy" id="card-buy-beanie"></div>
-            </div>
-          </article>
-          </div>
-
-        </section>
+        <div class="ccards">
+          <a class="ccard" href="project-6ix.html">
+            <span class="ccard-img"><img src="img/project6ix-collage-back.jpg" alt="PROJECT 6IX Hoodie — Collage, back" loading="lazy" /></span>
+            <span class="ccard-body">
+              <span class="ccard-title">PROJECT <b>6IX</b></span>
+              <span class="ccard-desc" data-i18n="hub_p6ix_desc">Five black hoodies — the raven seal on the chest, a different collage print on each back.</span>
+              <span class="ccard-row"><span class="price" data-i18n="hub_p6ix_price">From £75</span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></span>
+              <span class="ccard-view" data-i18n="hub_view">View the collection →</span>
+            </span>
+          </a>
+          <a class="ccard" href="grumpy.html">
+            <span class="ccard-img"><img src="img/grumpy-a-back.jpg" alt="GRUMPY? Hoodie — Dragging the Christmas Tree, back" loading="lazy" /></span>
+            <span class="ccard-body">
+              <span class="ccard-title">GRUMPY?</span>
+              <span class="ccard-desc" data-i18n="hub_grumpy_desc">Our Christmas grump on the back, GRUMPY? on the chest — hoodies, sweatshirts and t-shirts.</span>
+              <span class="ccard-row"><span class="price" data-i18n="hub_grumpy_price">From £30</span></span>
+              <span class="ccard-view" data-i18n="hub_view">View the collection →</span>
+            </span>
+          </a>
+          <a class="ccard" href="trippin.html">
+            <span class="ccard-img"><img src="img/hoodie-ciuperca-black-back.jpg" alt="TRIPPIN? Hoodie — Ciuperca Back Print, back" loading="lazy" /></span>
+            <span class="ccard-body">
+              <span class="ccard-title">TRIPPIN?</span>
+              <span class="ccard-desc" data-i18n="hub_trippin_desc">The ciuperca on the back, TRIPPIN? on the chest — hoodies, sweatshirts, t-shirts, caps and beanies.</span>
+              <span class="ccard-row"><span class="price" data-i18n="hub_trippin_price">From £18</span></span>
+              <span class="ccard-view" data-i18n="hub_view">View the collection →</span>
+            </span>
+          </a>
+        </div>
         <div class="store-banner">
           <p data-i18n="shop_note">Printed to order by Printify · Secure checkout on Shopify</p>
           <a class="buy" href="https://ew8rm3-jx.myshopify.com" target="_blank" rel="noopener" data-i18n="shop_store_btn">Visit the full store on Shopify →</a>
@@ -881,65 +481,51 @@
     <div class="online-now" style="text-align:center;padding:12px 0 4px;font-size:13px;letter-spacing:.04em;opacity:.9"><span style="color:#3ddc84">●</span> <span data-i18n="online_now">online now</span>: <script id="_wau11x">var _wau = _wau || []; _wau.push(["dynamic", "gfssrh52tc", "11x", "c4302bffffff", "small"]);</script><script async src="//waust.at/d.js"></script></div>
 </footer>
 
-    <!-- Photo lightbox: tap any product photo to view it big.
-         Front/Back toggle flips within the same product; arrows move
-         between products. Built by the lightbox script at the end of body. -->
-    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo viewer">
-      <div class="lb-backdrop" id="lbBackdrop"></div>
-      <div class="lb-panel">
-        <div class="lb-head">
-          <h3 class="lb-title" id="lbTitle"></h3>
-          <button type="button" class="lb-close" id="lbClose" data-i18n-aria="lbl_close" aria-label="Close">&#10005;</button>
-        </div>
-        <div class="lb-stage" id="lbStage">
-          <button type="button" class="lb-nav lb-prev" id="lbPrev" data-i18n-aria="lbl_prev" aria-label="Previous product">&#8249;</button>
-          <img class="lb-img" id="lbImg" alt="" />
-          <button type="button" class="lb-nav lb-next" id="lbNext" data-i18n-aria="lbl_next" aria-label="Next product">&#8250;</button>
-        </div>
-        <div class="lb-foot">
-          <div class="lb-toggle" id="lbToggle">
-            <button type="button" class="lb-side" id="lbSideFront" data-i18n="lbl_front">Front</button>
-            <button type="button" class="lb-side" id="lbSideBack" data-i18n="lbl_back">Back</button>
-          </div>
-          <span class="lb-count" id="lbCount"></span>
-        </div>
-        <div class="lb-buy" id="lbBuy">
-          <div id="lbBuyNode"></div>
-        </div>
-      </div>
-    </div>
-
     <script>
       var CS_I18N = {
   "en": {
     "buy_btn": "Buy",
     "coming_soon": "Coming soon",
+    "doc_title_grumpy": "GRUMPY? Christmas Line | Center Six",
+    "doc_title_p6ix": "PROJECT 6IX | Center Six",
     "doc_title_shop": "Shop | Center Six",
+    "doc_title_trippin": "TRIPPIN? | Center Six",
     "footer_created": "Created by 6IX · © 2026 6IX",
     "gate_sub": "Games & music by 6IX",
     "gate_title": "Choose your language",
     "grumpy_sub": "Our Christmas grump on the back, GRUMPY? on the chest. Printed to order — on sale now.",
     "grumpy_title": "GRUMPY? — Christmas Line",
+    "hub_grumpy_desc": "Our Christmas grump on the back, GRUMPY? on the chest — hoodies, sweatshirts and t-shirts.",
+    "hub_grumpy_price": "From £30",
+    "hub_p6ix_desc": "Five black hoodies — the raven seal on the chest, a different collage print on each back.",
+    "hub_p6ix_price": "From £75",
+    "hub_trippin_desc": "The ciuperca on the back, TRIPPIN? on the chest — hoodies, sweatshirts, t-shirts, caps and beanies.",
+    "hub_trippin_price": "From £18",
+    "hub_view": "View the collection →",
     "lbl_back": "Back",
     "lbl_close": "Close",
     "lbl_front": "Front",
     "lbl_next": "Next product",
     "lbl_prev": "Previous product",
-    "meta_desc_shop": "The Center Six shop — GRUMPY? Christmas merch and the TRIPPIN? line by 6IX. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order.",
+    "meta_desc_grumpy": "The GRUMPY? Christmas line — our Christmas grump on the back, GRUMPY? on the chest. Hoodies, sweatshirts and t-shirts, printed to order.",
+    "meta_desc_p6ix": "PROJECT 6IX — five black hoodies with the raven seal printed on the chest and a different collage print on each back. Launch offer £75 (full price £100), printed to order.",
+    "meta_desc_shop": "The Center Six shop — three lines by 6IX: PROJECT 6IX, the GRUMPY? Christmas line and TRIPPIN?. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order.",
+    "meta_desc_trippin": "The TRIPPIN? line — the ciuperca on the back, TRIPPIN? on the chest. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order.",
+    "nav_digital": "Digital Shop",
     "nav_games": "Games",
     "nav_home": "Home",
     "nav_music": "Music",
     "nav_shop": "The Shop",
-    "nav_digital": "Digital Shop",
     "nav_tales": "Tales",
     "online_now": "online now",
     "p6ix_badge": "−25% launch offer",
     "p6ix_sub": "The raven seal printed on the left chest, a big collage print on the back. Black hoodie, printed to order — launch offer: £75 instead of £100 for the first month.",
     "p6ix_title": "PROJECT 6IX",
+    "shop_back": "← All collections",
     "shop_empty": "No products yet — the first ones land here as soon as the shop opens.",
     "shop_kicker": "The Shop",
     "shop_note": "Printed to order by Printify · Secure checkout on Shopify",
-    "shop_soon": "GRUMPY? Christmas merch first, then the TRIPPIN? line — hoodies, sweatshirts, t-shirts, caps and beanies by 6IX. Printed to order and shipped worldwide. Browse, pick your size and check out right here.",
+    "shop_soon": "Three lines by 6IX — PROJECT 6IX, the GRUMPY? Christmas line and TRIPPIN?. Hoodies, sweatshirts, t-shirts, caps and beanies, printed to order and shipped worldwide. Pick a collection, choose your size and check out right here.",
     "shop_store_btn": "Visit the full store on Shopify →",
     "shop_title": "SHOP",
     "trippin_buy_title": "Order here — choose your size & colour",
@@ -949,32 +535,46 @@
   "ro": {
     "buy_btn": "Cumpără",
     "coming_soon": "În curând",
+    "doc_title_grumpy": "GRUMPY? — Colecția de Crăciun | Center Six",
+    "doc_title_p6ix": "PROJECT 6IX | Center Six",
     "doc_title_shop": "Magazin | Center Six",
+    "doc_title_trippin": "TRIPPIN? | Center Six",
     "footer_created": "Creat de 6IX · © 2026 6IX",
     "gate_sub": "Jocuri și muzică de 6IX",
     "gate_title": "Alege limba",
     "grumpy_sub": "Morocănosul nostru de Crăciun pe spate, GRUMPY? pe piept. Printat la comandă — acum la vânzare aici.",
     "grumpy_title": "GRUMPY? — Colecția de Crăciun",
+    "hub_grumpy_desc": "Morocănosul nostru de Crăciun pe spate, GRUMPY? pe piept — hanorace, bluze și tricouri.",
+    "hub_grumpy_price": "De la 30 £",
+    "hub_p6ix_desc": "Cinci hanorace negre — sigiliul cu corb pe piept, un print tip colaj diferit pe fiecare spate.",
+    "hub_p6ix_price": "De la 75 £",
+    "hub_trippin_desc": "Ciuperca pe spate, TRIPPIN? pe piept — hanorace, bluze, tricouri, șepci și fesuri.",
+    "hub_trippin_price": "De la 18 £",
+    "hub_view": "Vezi colecția →",
     "lbl_back": "Spate",
     "lbl_close": "Închide",
     "lbl_front": "Față",
     "lbl_next": "Produsul următor",
     "lbl_prev": "Produsul anterior",
-    "meta_desc_shop": "Magazinul Center Six — colecția de Crăciun GRUMPY? și linia TRIPPIN? de la 6IX. Hanorace, bluze, tricouri, șepci și fesuri, printate la comandă.",
+    "meta_desc_grumpy": "Linia de Crăciun GRUMPY? — morocănosul nostru de Crăciun pe spate, GRUMPY? pe piept. Hanorace, bluze și tricouri, printate la comandă.",
+    "meta_desc_p6ix": "PROJECT 6IX — cinci hanorace negre cu sigiliul cu corb printat pe piept și un print mare tip colaj, diferit pe fiecare spate. Ofertă de lansare: 75 £ în loc de 100 £, printate la comandă.",
+    "meta_desc_shop": "Magazinul Center Six — trei linii de la 6IX: PROJECT 6IX, colecția de Crăciun GRUMPY? și TRIPPIN?. Hanorace, bluze, tricouri, șepci și fesuri, printate la comandă.",
+    "meta_desc_trippin": "Linia TRIPPIN? — ciuperca pe spate, TRIPPIN? pe piept. Hanorace, bluze, tricouri, șepci și fesuri, printate la comandă.",
+    "nav_digital": "Magazin Digital",
     "nav_games": "Jocuri",
     "nav_home": "Acasă",
     "nav_music": "Muzică",
     "nav_shop": "Magazinul",
-    "nav_digital": "Magazin Digital",
     "nav_tales": "Povești",
     "online_now": "online acum",
     "p6ix_badge": "−25% ofertă de lansare",
     "p6ix_sub": "Sigiliul cu corb printat pe piept, în stânga, și un print mare tip colaj pe spate. Hanorac negru, printat la comandă — ofertă de lansare: 75 £ în loc de 100 £ în prima lună.",
     "p6ix_title": "PROJECT 6IX",
+    "shop_back": "← Toate colecțiile",
     "shop_empty": "Niciun produs încă — primele apar aici imediat ce se deschide magazinul.",
     "shop_kicker": "Magazinul",
     "shop_note": "Printat la comandă de Printify · Plată securizată pe Shopify",
-    "shop_soon": "Mai întâi colecția de Crăciun GRUMPY?, apoi linia TRIPPIN? — hanorace, bluze, tricouri, șepci și fesuri de la 6IX. Printate la comandă și livrate oriunde în lume. Răsfoiește, alege mărimea și plătește direct aici.",
+    "shop_soon": "Trei linii de la 6IX — PROJECT 6IX, colecția de Crăciun GRUMPY? și TRIPPIN?. Hanorace, bluze, tricouri, șepci și fesuri, printate la comandă și livrate oriunde în lume. Alege o colecție, alege mărimea și plătește direct aici.",
     "shop_store_btn": "Vezi tot magazinul pe Shopify →",
     "shop_title": "MAGAZIN",
     "trippin_buy_title": "Comandă aici — alege mărimea și culoarea",
@@ -984,32 +584,46 @@
   "zh": {
     "buy_btn": "購買",
     "coming_soon": "即將推出",
+    "doc_title_grumpy": "GRUMPY? 聖誕系列 | Center Six",
+    "doc_title_p6ix": "PROJECT 6IX | Center Six",
     "doc_title_shop": "商店 | Center Six",
+    "doc_title_trippin": "TRIPPIN? | Center Six",
     "footer_created": "由 6IX 創作 · © 2026 6IX",
     "gate_sub": "6IX 的遊戲與音樂",
     "gate_title": "選擇你的語言",
     "grumpy_sub": "背面是我們的聖誕壞脾氣怪,胸前是 GRUMPY?。接單印製 — 現已在此開賣。",
     "grumpy_title": "GRUMPY? — 聖誕系列",
+    "hub_grumpy_desc": "背面是聖誕壞脾氣怪,胸前是 GRUMPY? — 連帽衫、衛衣與 T 恤。",
+    "hub_grumpy_price": "£30 起",
+    "hub_p6ix_desc": "五款黑色連帽衫 — 胸前渡鴉印章,背面各有不同的拼貼印花。",
+    "hub_p6ix_price": "£75 起",
+    "hub_trippin_desc": "背面是蘑菇精靈,胸前是 TRIPPIN? — 連帽衫、衛衣、T 恤、帽子與毛帽。",
+    "hub_trippin_price": "£18 起",
+    "hub_view": "查看系列 →",
     "lbl_back": "背面",
     "lbl_close": "關閉",
     "lbl_front": "正面",
     "lbl_next": "下一個產品",
     "lbl_prev": "上一個產品",
-    "meta_desc_shop": "Center Six 商店 — 6IX 的 GRUMPY? 聖誕系列與 TRIPPIN? 系列。連帽衫、衛衣、T 恤、帽子與毛帽,接單印製。",
+    "meta_desc_grumpy": "GRUMPY? 聖誕系列 — 背面是我們的聖誕壞脾氣怪,胸前是 GRUMPY?。連帽衫、衛衣與 T 恤,接單印製。",
+    "meta_desc_p6ix": "PROJECT 6IX — 五款黑色連帽衫,胸前印有渡鴉印章,背面各有不同的大型拼貼印花。首發優惠 £75(原價 £100),接單印製。",
+    "meta_desc_shop": "Center Six 商店 — 6IX 的三個系列:PROJECT 6IX、GRUMPY? 聖誕系列與 TRIPPIN?。連帽衫、衛衣、T 恤、帽子與毛帽,接單印製。",
+    "meta_desc_trippin": "TRIPPIN? 系列 — 背面是蘑菇精靈,胸前是 TRIPPIN?。連帽衫、衛衣、T 恤、帽子與毛帽,接單印製。",
+    "nav_digital": "數位商店",
     "nav_games": "遊戲",
     "nav_home": "主頁",
     "nav_music": "音樂",
     "nav_shop": "商店",
-    "nav_digital": "數位商店",
     "nav_tales": "故事",
     "online_now": "目前在線",
     "p6ix_badge": "−25% 首發優惠",
     "p6ix_sub": "左胸印有渡鴉印章,背面是大幅拼貼印花。黑色連帽衫,接單印製 — 首發優惠:首月 £75(原價 £100)。",
     "p6ix_title": "PROJECT 6IX",
+    "shop_back": "← 全部系列",
     "shop_empty": "目前尚無產品 — 商店開幕後,首批產品就會出現在這裡。",
     "shop_kicker": "商店",
     "shop_note": "由 Printify 接單印製 · Shopify 安全結帳",
-    "shop_soon": "先是 GRUMPY? 聖誕系列,再是 TRIPPIN? 系列 — 6IX 的連帽衫、衛衣、T 恤、帽子與毛帽。接單印製,全球配送。在此瀏覽、選尺寸並結帳。",
+    "shop_soon": "6IX 的三個系列 — PROJECT 6IX、GRUMPY? 聖誕系列與 TRIPPIN?。連帽衫、衛衣、T 恤、帽子與毛帽,接單印製,全球配送。選一個系列、選尺寸,即可在此結帳。",
     "shop_store_btn": "前往 Shopify 完整商店 →",
     "shop_title": "商店",
     "trippin_buy_title": "在此下單 — 選擇尺寸與顏色",
@@ -1044,8 +658,8 @@
           var v = d[el.getAttribute("data-i18n-title")]; if (v != null) el.setAttribute("title", v);
         });
         var page = document.body.getAttribute("data-cs-page");
-        var tk = page === "shop" ? "doc_title_shop" : "doc_title_index";
-        var mk = page === "shop" ? "meta_desc_shop" : "meta_desc_index";
+        var tk = page === "shop" ? "doc_title_shop" : page === "shop-p6ix" ? "doc_title_p6ix" : page === "shop-grumpy" ? "doc_title_grumpy" : page === "shop-trippin" ? "doc_title_trippin" : "doc_title_index";
+        var mk = page === "shop" ? "meta_desc_shop" : page === "shop-p6ix" ? "meta_desc_p6ix" : page === "shop-grumpy" ? "meta_desc_grumpy" : page === "shop-trippin" ? "meta_desc_trippin" : "meta_desc_index";
         if (d[tk]) document.title = d[tk];
         var md = document.querySelector('meta[name="description"]');
         if (md && d[mk]) md.setAttribute("content", d[mk]);
@@ -1088,43 +702,7 @@
         var DOMAIN = "ew8rm3-jx.myshopify.com";
         var TOKEN = "634d64369af519ae909d541bde2e0feb";
         var MONEY_FORMAT = "%C2%A3%7B%7Bamount%7D%7D";
-        var PRODUCT_IDS = {
-          "project6ix-collage": "16812380356999",
-          "project6ix-world": "16812474728839",
-          "project6ix-roots": "16812510871943",
-          "project6ix-music": "16812534497671",
-          "project6ix-street": "16812575129991",
-          "grumpy-a": "16811362255239",
-          "grumpy-b": "16811376411015",
-          "grumpy-c": "16811380244871",
-          "grumpy-d": "16811390239111",
-          "grumpy-e": "16811408621959",
-          "grumpy-f": "16811392270727",
-          "grumpy-g": "16811398136199",
-          "grumpy-h": "16811398496647",
-          "grumpy-i": "16811400102279",
-          "grumpy-j": "16811405836679",
-          "grumpy-k": "16811409080711",
-          "grumpy-l": "16811406328199",
-          "grumpy-m": "16811404558727",
-          "grumpy-n": "16811407081863",
-          "grumpy-o": "16811413275015",
-          "hoodie-ciuperca-black": "16810894786951",
-          "hoodie-ciuperca-green": "16810911367559",
-          "hoodie-scooter": "16810906288519",
-          "hoodie-studio": "16810916118919",
-          "hoodie-skate": "16810916610439",
-          "sweatshirt-throne": "16810917527943",
-          "sweatshirt-money": "16810918183303",
-          "sweatshirt-graffiti": "16810942562695",
-          "tshirt-studio": "16810943119751",
-          "tshirt-gym": "16810944987527",
-          "tshirt-driving": "16810945741191",
-          "tshirt-fishing": "16810949607815",
-          "tshirt-money": "16810950951303",
-          "cap": "16810958291335",
-          "beanie": "16810959765895"
-        };
+        var PRODUCT_IDS = {};
         var BUTTON_STYLE = {
           "color": "#000000",
           "background-color": "#f2c94c",
@@ -1230,152 +808,6 @@
               entry.comp = comp;
             });
           }).catch(function () {});
-        };
-      })();
-    </script>
-    <script>
-      /* ---------- Photo lightbox ----------
-         Collects every catalogue card (.pcard) in page order. Tapping a
-         card photo opens it big (data-full URL), with a Front/Back toggle
-         for the same product and prev/next arrows across products. */
-      (function () {
-        var box = document.getElementById("lightbox");
-        if (!box) return;
-        var imgEl = document.getElementById("lbImg");
-        var titleEl = document.getElementById("lbTitle");
-        var countEl = document.getElementById("lbCount");
-        var toggleEl = document.getElementById("lbToggle");
-        var btnFront = document.getElementById("lbSideFront");
-        var btnBack = document.getElementById("lbSideBack");
-
-        function sideOf(img) {
-          var fig = img.closest ? img.closest("figure") : null;
-          var cap = fig ? fig.querySelector("figcaption") : null;
-          var key = cap ? cap.getAttribute("data-i18n") : null;
-          if (key === "lbl_front") return "front";
-          if (key === "lbl_back") return "back";
-          return "single";
-        }
-        function fullOf(img) {
-          return img.getAttribute("data-full") || img.getAttribute("src");
-        }
-
-        var products = [];
-        document.querySelectorAll(".pcard").forEach(function (card) {
-          var h = card.querySelector("h3");
-          var p = { title: h ? h.textContent.trim() : "", front: null, back: null, single: null, card: card };
-          card.querySelectorAll("img").forEach(function (img) {
-            p[sideOf(img)] = fullOf(img);
-          });
-          if (p.front || p.back || p.single) products.push(p);
-        });
-        if (!products.length) return;
-
-        var cur = 0;          // product index
-        var side = "front";   // current side: front | back | single
-        var savedOverflow = "";
-
-        function hasPair(p) { return !!(p.front && p.back); }
-        function urlFor(p, s) {
-          if (s === "front" && p.front) return p.front;
-          if (s === "back" && p.back) return p.back;
-          if (s === "single" && p.single) return p.single;
-          return p.front || p.back || p.single;
-        }
-        function sideFor(p, s) {
-          if (s === "front" && p.front) return "front";
-          if (s === "back" && p.back) return "back";
-          if (s === "single" && p.single) return "single";
-          return p.front ? "front" : (p.back ? "back" : "single");
-        }
-        function sideLabel(s) {
-          return s === "back" ? csT("lbl_back") : (s === "front" ? csT("lbl_front") : "");
-        }
-        function render() {
-          var p = products[cur];
-          side = sideFor(p, side);
-          var url = urlFor(p, side);
-          if (imgEl.getAttribute("src") !== url) imgEl.setAttribute("src", url);
-          imgEl.setAttribute("alt", p.title + (sideLabel(side) ? " — " + sideLabel(side) : ""));
-          titleEl.textContent = p.title;
-          countEl.textContent = (cur + 1) + " / " + products.length;
-          toggleEl.hidden = !hasPair(p);
-          btnFront.classList.toggle("on", side === "front");
-          btnBack.classList.toggle("on", side === "back");
-          // Keep the lightbox buy area on the viewed product (its Shopify
-          // component, mounted by the shared loader's csLbBuySync).
-          if (window.csLbBuySync) window.csLbBuySync(p.card);
-          // Warm the neighbours so swiping feels instant.
-          [cur - 1, cur + 1].forEach(function (i) {
-            if (i >= 0 && i < products.length) {
-              var pre = new Image();
-              pre.src = urlFor(products[i], sideFor(products[i], side));
-            }
-          });
-        }
-        function openAt(index, s) {
-          cur = ((index % products.length) + products.length) % products.length;
-          side = s || "front";
-          savedOverflow = document.body.style.overflow;
-          document.body.style.overflow = "hidden";
-          box.hidden = false;
-          render();
-          var c = document.getElementById("lbClose");
-          if (c) c.focus({ preventScroll: true });
-        }
-        function close() {
-          box.hidden = true;
-          document.body.style.overflow = savedOverflow;
-          imgEl.removeAttribute("src");
-          if (window.csLbBuySync) window.csLbBuySync(null);
-        }
-        function step(d) {
-          cur = ((cur + d) % products.length + products.length) % products.length;
-          render();
-        }
-        function setSide(s) { side = s; render(); }
-
-        products.forEach(function (p, i) {
-          p.card.querySelectorAll("img").forEach(function (img) {
-            img.addEventListener("click", function () { openAt(i, sideOf(img)); });
-          });
-        });
-
-        document.getElementById("lbClose").addEventListener("click", close);
-        document.getElementById("lbBackdrop").addEventListener("click", close);
-        document.getElementById("lbPrev").addEventListener("click", function () { step(-1); });
-        document.getElementById("lbNext").addEventListener("click", function () { step(1); });
-        btnFront.addEventListener("click", function () { setSide("front"); });
-        btnBack.addEventListener("click", function () { setSide("back"); });
-
-        document.addEventListener("keydown", function (e) {
-          if (box.hidden) return;
-          if (e.key === "Escape") close();
-          else if (e.key === "ArrowLeft") step(-1);
-          else if (e.key === "ArrowRight") step(1);
-        });
-
-        // Swipe: left/right changes product, down closes.
-        var tx = 0, ty = 0, tracking = false;
-        var stage = document.getElementById("lbStage");
-        stage.addEventListener("touchstart", function (e) {
-          if (e.touches.length !== 1) return;
-          tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
-        }, { passive: true });
-        stage.addEventListener("touchend", function (e) {
-          if (!tracking) return;
-          tracking = false;
-          var dx = e.changedTouches[0].clientX - tx;
-          var dy = e.changedTouches[0].clientY - ty;
-          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
-          else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
-        }, { passive: true });
-
-        // If the language changes while the viewer is open, refresh labels/alt.
-        var prevHook = window.onLangApplied;
-        window.onLangApplied = function (lang, d) {
-          if (typeof prevHook === "function") prevHook(lang, d);
-          if (!box.hidden) render();
         };
       })();
     </script>
