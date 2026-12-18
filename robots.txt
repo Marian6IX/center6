@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://center6.co.uk/sitemap.xml
