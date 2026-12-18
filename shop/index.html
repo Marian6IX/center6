@@ -154,6 +154,15 @@
       .pcard-note { margin: 0; color: var(--ink-faint); font-size: 0.82rem; font-weight: 600; }
       .pcard-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
       .price { font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.02em; }
+      .price-was { font-size: 1rem; font-weight: 700; color: var(--ink-faint); text-decoration: line-through; letter-spacing: 0.02em; }
+      .price-group { display: inline-flex; align-items: baseline; gap: 8px; }
+      .offer-badge {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 5px 11px; border-radius: 999px;
+        border: 1px solid rgba(216, 171, 74, 0.55); color: var(--gold-bright);
+        font-weight: 800; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+        background: rgba(216, 171, 74, 0.08); white-space: nowrap;
+      }
       .buy {
         display: inline-flex; align-items: center; justify-content: center;
         min-height: 44px; padding: 10px 22px; border-radius: 12px;
@@ -382,7 +391,94 @@
       </header>
 
       <main class="shop">
-        <!-- ================= SECTION 1: GRUMPY? — Christmas line =================
+        <!-- ================= SECTION 1: PROJECT 6IX =================
+             Five black hoodies, one per back design (Collage / World /
+             Roots / Music / Street). Same front on all five: the raven
+             seal printed small on the left chest, PROJECT 6IX arced under
+             it; the big collage print is on the back. Front + back photos
+             both shown on the card. Launch offer: £75 (full price £100)
+             for the first month. Every card carries a PROJECT 6IX BUY
+             SLOT comment, keyed by design name, above its
+             card-buy-project6ix-<name> node — the shared loader script
+             mounts that product's Shopify Buy Button product component
+             (size choice + Add to cart, one shared cart) there; the
+             photo lightbox mounts the same component. -->
+        <section class="shop-block" id="project6ix">
+          <div class="section-head">
+            <h2 data-i18n="p6ix_title">PROJECT <span class="accent">6IX</span></h2>
+            <p data-i18n="p6ix_sub">The raven seal printed on the left chest, a big collage print on the back. Black hoodie, printed to order — launch offer: £75 instead of £100 for the first month.</p>
+          </div>
+          <div class="grid">
+          <article class="pcard" data-p6ix-design="collage">
+            <div class="pcard-imgs">
+              <figure><img src="img/project6ix-collage-front.jpg" data-full="img/project6ix-collage-front-lg.jpg" alt="PROJECT 6IX Hoodie — Collage (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/project6ix-collage-back.jpg" data-full="img/project6ix-collage-back-lg.jpg" alt="PROJECT 6IX Hoodie — Collage (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>PROJECT 6IX Hoodie — Collage</h3>
+              <p class="pcard-note">Black</p>
+              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
+                <!-- PROJECT 6IX BUY SLOT [design=collage] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-project6ix-collage"></div>
+            </div>
+          </article>
+          <article class="pcard" data-p6ix-design="world">
+            <div class="pcard-imgs">
+              <figure><img src="img/project6ix-world-front.jpg" data-full="img/project6ix-world-front-lg.jpg" alt="PROJECT 6IX Hoodie — World (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/project6ix-world-back.jpg" data-full="img/project6ix-world-back-lg.jpg" alt="PROJECT 6IX Hoodie — World (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>PROJECT 6IX Hoodie — World</h3>
+              <p class="pcard-note">Black</p>
+              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
+                <!-- PROJECT 6IX BUY SLOT [design=world] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-project6ix-world"></div>
+            </div>
+          </article>
+          <article class="pcard" data-p6ix-design="roots">
+            <div class="pcard-imgs">
+              <figure><img src="img/project6ix-roots-front.jpg" data-full="img/project6ix-roots-front-lg.jpg" alt="PROJECT 6IX Hoodie — Roots (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/project6ix-roots-back.jpg" data-full="img/project6ix-roots-back-lg.jpg" alt="PROJECT 6IX Hoodie — Roots (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>PROJECT 6IX Hoodie — Roots</h3>
+              <p class="pcard-note">Black</p>
+              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
+                <!-- PROJECT 6IX BUY SLOT [design=roots] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-project6ix-roots"></div>
+            </div>
+          </article>
+          <article class="pcard" data-p6ix-design="music">
+            <div class="pcard-imgs">
+              <figure><img src="img/project6ix-music-front.jpg" data-full="img/project6ix-music-front-lg.jpg" alt="PROJECT 6IX Hoodie — Music (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/project6ix-music-back.jpg" data-full="img/project6ix-music-back-lg.jpg" alt="PROJECT 6IX Hoodie — Music (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>PROJECT 6IX Hoodie — Music</h3>
+              <p class="pcard-note">Black</p>
+              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
+                <!-- PROJECT 6IX BUY SLOT [design=music] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-project6ix-music"></div>
+            </div>
+          </article>
+          <article class="pcard" data-p6ix-design="street">
+            <div class="pcard-imgs">
+              <figure><img src="img/project6ix-street-front.jpg" data-full="img/project6ix-street-front-lg.jpg" alt="PROJECT 6IX Hoodie — Street (black), front" loading="lazy" /><figcaption data-i18n="lbl_front">Front</figcaption></figure>
+              <figure><img src="img/project6ix-street-back.jpg" data-full="img/project6ix-street-back-lg.jpg" alt="PROJECT 6IX Hoodie — Street (black), back" loading="lazy" /><figcaption data-i18n="lbl_back">Back</figcaption></figure>
+            </div>
+            <div class="pcard-body">
+              <h3>PROJECT 6IX Hoodie — Street</h3>
+              <p class="pcard-note">Black</p>
+              <div class="pcard-row"><span class="price-group"><span class="price">£75</span><span class="price-was">£100</span></span><span class="offer-badge" data-i18n="p6ix_badge">−25% launch offer</span></div>
+                <!-- PROJECT 6IX BUY SLOT [design=street] — wired: the Shopify Buy Button product component for this product mounts in the node below (PRODUCT_IDS, shared loader script). -->
+                <div class="card-buy" id="card-buy-project6ix-street"></div>
+            </div>
+          </article>
+          </div>
+          <div class="section-rule"></div>
+        </section>
+
+        <!-- ================= SECTION 2: GRUMPY? — Christmas line =================
              One card per model A–O. Front + back photos both shown on the card.
              Every card carries a GRUMPY BUY SLOT comment, keyed by model
              letter, above its card-buy-grumpy-<letter> node — the shared
@@ -594,7 +690,7 @@
           <div class="section-rule"></div>
         </section>
 
-        <!-- ================= SECTION 2: TRIPPIN? =================
+        <!-- ================= SECTION 3: TRIPPIN? =================
              The existing 15 products. Every garment card shows front AND
              back photos, and every card carries its own Shopify Buy
              Button product component (size/colour choice + Add to cart on
@@ -837,6 +933,9 @@
     "nav_digital": "Digital Shop",
     "nav_tales": "Tales",
     "online_now": "online now",
+    "p6ix_badge": "−25% launch offer",
+    "p6ix_sub": "The raven seal printed on the left chest, a big collage print on the back. Black hoodie, printed to order — launch offer: £75 instead of £100 for the first month.",
+    "p6ix_title": "PROJECT 6IX",
     "shop_empty": "No products yet — the first ones land here as soon as the shop opens.",
     "shop_kicker": "The Shop",
     "shop_note": "Printed to order by Printify · Secure checkout on Shopify",
@@ -869,6 +968,9 @@
     "nav_digital": "Magazin Digital",
     "nav_tales": "Povești",
     "online_now": "online acum",
+    "p6ix_badge": "−25% ofertă de lansare",
+    "p6ix_sub": "Sigiliul cu corb printat pe piept, în stânga, și un print mare tip colaj pe spate. Hanorac negru, printat la comandă — ofertă de lansare: 75 £ în loc de 100 £ în prima lună.",
+    "p6ix_title": "PROJECT 6IX",
     "shop_empty": "Niciun produs încă — primele apar aici imediat ce se deschide magazinul.",
     "shop_kicker": "Magazinul",
     "shop_note": "Printat la comandă de Printify · Plată securizată pe Shopify",
@@ -901,6 +1003,9 @@
     "nav_digital": "數位商店",
     "nav_tales": "故事",
     "online_now": "目前在線",
+    "p6ix_badge": "−25% 首發優惠",
+    "p6ix_sub": "左胸印有渡鴉印章,背面是大幅拼貼印花。黑色連帽衫,接單印製 — 首發優惠:首月 £75(原價 £100)。",
+    "p6ix_title": "PROJECT 6IX",
     "shop_empty": "目前尚無產品 — 商店開幕後,首批產品就會出現在這裡。",
     "shop_kicker": "商店",
     "shop_note": "由 Printify 接單印製 · Shopify 安全結帳",
@@ -976,7 +1081,7 @@
          Loads the Buy Button SDK once, builds ONE client and ONE UI
          instance, then creates a product component (variant selectors +
          Add to cart only — our cards already show photo, title and price)
-         inside every product card (GRUMPY? and TRIPPIN?) and, on
+         inside every product card (PROJECT 6IX, GRUMPY? and TRIPPIN?) and, on
          demand, inside the photo lightbox. Every component feeds the
          single cart owned by this UI instance. */
       (function () {
@@ -984,6 +1089,11 @@
         var TOKEN = "634d64369af519ae909d541bde2e0feb";
         var MONEY_FORMAT = "%C2%A3%7B%7Bamount%7D%7D";
         var PRODUCT_IDS = {
+          "project6ix-collage": "16812380356999",
+          "project6ix-world": "16812474728839",
+          "project6ix-roots": "16812510871943",
+          "project6ix-music": "16812534497671",
+          "project6ix-street": "16812575129991",
           "grumpy-a": "16811362255239",
           "grumpy-b": "16811376411015",
           "grumpy-c": "16811380244871",
