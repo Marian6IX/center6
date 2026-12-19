@@ -21,38 +21,34 @@
     <title>PROJECT 6IX VOL 2 | Center Six</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <style>      :root {
-        --bg: #050506;
-        --bg-raise: #0a0a0c;
-        --card: #101013;
-        --card-edge: #26262c;
-        --ink: #f2ede3;
-        --ink-dim: #b7b0a1;
-        --ink-faint: #8a8478;
-        --gold: #d8ab4a;
-        --gold-bright: #f0c96a;
-        --red: #c22730;
-        --green: #1fa84a;
-        --green-bright: #2bc45e;
-        --green-ink: #04150a;
-        --radius: 18px;
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    
+    
+    <style>
+      :root {
+        --bg: #060607;
+        --panel: #0d0d0f;
+        --panel2: #151517;
+        --line: #26262a;
+        --line2: #3a3a40;
+        --text: #ece9e2;
+        --muted: #97948c;
+        --bone: #d8d2c4;
+        --accent: #e8ff3a;
+        --blood: #c8102e;
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; background: var(--bg); }
       body {
         margin: 0;
         background: transparent; /* page black lives on <html>; the watermark layers sit on body::before/::after above it */
-        color: var(--ink);
-        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size: 16px;
-        line-height: 1.55;
+        color: var(--text);
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 14px;
+        line-height: 1.6;
         overflow-x: hidden;
       }
-      /* ---------- Backdrop: black, with a discreet repeating watermark of
-           the collection names in rows (PROJECT 6IX / TRIPPIN? / GRUMPY?)
-           plus the ciuperca mascot sprinkled faintly. Both layers are
-           fixed, behind everything, and never touch the content. ---------- */
       body::before {
         content: "";
         position: fixed;
@@ -77,179 +73,389 @@
         background-position: right -30px top 120px, left -24px top 46%, right 6% bottom -40px;
         pointer-events: none;
       }
-      ::selection { background: rgba(216, 171, 74, 0.35); }
+      .scan {
+        position: fixed; inset: 0; z-index: 150; pointer-events: none;
+        background: repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0, rgba(0,0,0,.35) 1px, transparent 1px, transparent 3px);
+        opacity: .14;
+      }
+      ::selection { background: rgba(232, 255, 58, 0.35); }
       ::-webkit-scrollbar { width: 10px; }
       ::-webkit-scrollbar-track { background: #070708; }
-      ::-webkit-scrollbar-thumb { background: #26262c; border-radius: 8px; border: 2px solid #070708; }
+      ::-webkit-scrollbar-thumb { background: #26262a; border: 2px solid #070708; }
       img { max-width: 100%; display: block; }
       a { color: inherit; }
       button { font-family: inherit; }
-      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 
-      .topbar {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 16px 0 4px;
+      /* ---------- Sticky top bar ---------- */
+      .bar {
+        position: sticky; top: 0; z-index: 90;
+        background: rgba(6, 6, 7, 0.92);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line2);
       }
+      .bar-in { max-width: 1240px; margin: 0 auto; padding: 10px 16px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
       .brandmark {
-        font-family: "Cinzel", Georgia, serif; font-weight: 800;
-        letter-spacing: 0.1em; font-size: 0.95rem;
+        font-family: "Cinzel", Georgia, serif; font-weight: 900;
+        letter-spacing: 0.1em; font-size: 20px; line-height: 1;
       }
-      .brandmark b { color: var(--gold-bright); }
+      .brandmark b { color: var(--accent); }
       .brandgroup { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-
       .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
       .tab {
-        text-decoration: none; font-weight: 800; font-size: 0.68rem;
-        letter-spacing: 0.1em; text-transform: uppercase;
-        padding: 7px 13px; border-radius: 999px;
-        border: 1px solid var(--card-edge); color: var(--ink-dim); background: rgba(13, 13, 16, 0.88);
+        text-decoration: none; font-weight: 600; font-size: 12px;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 8px 12px; border: 1px solid var(--line2); color: var(--muted); background: transparent;
       }
-      .tab:hover { border-color: rgba(216, 171, 74, 0.5); color: var(--ink); }
-      .tab.on {
-        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-        border-color: transparent;
-        box-shadow: 0 4px 16px rgba(216, 171, 74, 0.35);
+      .tab:hover { border-color: var(--text); color: var(--text); }
+      .tab.on { color: #060607; background: var(--text); border-color: var(--text); }
+      .lang-switch { display: flex; gap: 6px; align-items: center; }
+      .lang-switch button {
+        appearance: none; cursor: pointer;
+        background: transparent; border: 1px solid var(--line2);
+        color: var(--muted); font-family: inherit;
+        font-weight: 600; font-size: 12px; letter-spacing: 0.05em;
+        padding: 7px 10px;
+        -webkit-tap-highlight-color: transparent;
       }
-      .hero { position: relative; text-align: center; padding: 34px 0 8px; }
+      .lang-switch button.on { color: #060607; background: var(--text); border-color: var(--text); }
+
+      /* ---------- Hero stage (draggable front/back photo stage) ---------- */
+      .stagewrap {
+        position: relative; height: min(78vh, 780px); min-height: 480px;
+        background: radial-gradient(ellipse at 50% 42%, #3d3d46 0%, #232329 52%, #0b0b0d 100%);
+        overflow: hidden; border: 1px solid var(--line); border-top: 0;
+        touch-action: pan-y;
+      }
+      @media (max-width: 700px) { .stagewrap { height: 72vh; min-height: 420px; } }
+      .hs-img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 24%;
+        transition: opacity 0.45s ease; will-change: transform;
+        user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+      }
+      .hs-back { object-fit: contain; background: #e8e8e6; opacity: 0; }
+      .stagewrap[data-side="back"] .hs-back { opacity: 1; }
+      .stagewrap[data-side="back"] .hs-front { opacity: 0; }
+      .hs-ember { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.9; pointer-events: none; }
+      .hs-spot {
+        position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(232,255,58,.14), transparent 70%);
+      }
+      .stagewrap:hover .hs-spot { opacity: 1; }
+      .fc { position: absolute; width: 26px; height: 26px; pointer-events: none; opacity: 0.85; }
+      .fc.tl { top: 12px; left: 12px; border-top: 2px solid #ece9e2; border-left: 2px solid #ece9e2; }
+      .fc.tr { top: 12px; right: 12px; border-top: 2px solid #ece9e2; border-right: 2px solid #ece9e2; }
+      .fc.bl { bottom: 12px; left: 12px; border-bottom: 2px solid #ece9e2; border-left: 2px solid #ece9e2; }
+      .fc.br { bottom: 12px; right: 12px; border-bottom: 2px solid #ece9e2; border-right: 2px solid #ece9e2; }
+      .hs-tc {
+        position: absolute; top: 16px; right: 52px; font-size: 12px; letter-spacing: 0.18em;
+        color: var(--text); text-shadow: 0 1px 8px rgba(0,0,0,.6); pointer-events: none;
+      }
+      .hs-hint {
+        position: absolute; top: 48px; left: 12px;
+        background: rgba(6,6,7,.72); border: 1px solid var(--line2);
+        padding: 6px 10px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--bone); pointer-events: none;
+      }
+      .hs-dots { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; pointer-events: none; }
+      .hs-dots span { width: 26px; height: 3px; background: rgba(236,233,226,.30); }
+      .hs-dots span.on { background: var(--accent); }
+      .hs-btns { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+      .hs-btns button {
+        appearance: none; cursor: pointer; min-width: 104px;
+        font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+        padding: 10px 14px; background: rgba(6,6,7,.78); border: 1px solid var(--line2); color: var(--text);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .hs-btns button.on { background: var(--accent); color: #060607; border-color: var(--accent); }
+      .hs-hot {
+        position: absolute; width: 32px; height: 32px; border-radius: 50%;
+        background: rgba(6,6,7,.55); border: 1px solid rgba(236,233,226,.7);
+        color: #fff; font-size: 18px; line-height: 1; cursor: pointer; z-index: 5;
+        display: flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .hs-hot::after {
+        content: ""; position: absolute; inset: -7px; border-radius: 50%;
+        border: 1px solid var(--accent); opacity: 0.6; animation: hsPulse 2.2s ease-out infinite;
+      }
+      @keyframes hsPulse { 0% { transform: scale(0.7); opacity: 0.8; } 70% { transform: scale(1.15); opacity: 0; } 100% { opacity: 0; } }
+      .hs-hotcard {
+        position: absolute; left: 14px; bottom: 14px; z-index: 6;
+        max-width: min(420px, 78%); background: rgba(6,6,7,.92);
+        border: 1px solid var(--line2); padding: 12px 14px;
+        font-size: 12.5px; color: var(--bone);
+      }
+      .hs-hotcard[hidden] { display: none; }
+      .hs-hotcard b {
+        display: block; color: var(--accent); text-transform: uppercase;
+        letter-spacing: 0.14em; font-size: 11px; margin-bottom: 4px;
+      }
+
+      /* ---------- Hero copy block (below the stage, never over the product) ---------- */
+      .copy { padding: 26px 0 30px; }
       .kicker {
-        position: relative; margin: 0; font-size: 0.82rem; font-weight: 800;
-        letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold);
+        margin: 0; font-size: 12px; font-weight: 600;
+        letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
       }
-      .hero h1 {
-        position: relative; font-family: "Cinzel", Georgia, serif; font-weight: 800;
-        font-size: clamp(2.4rem, 10vw, 4.2rem); letter-spacing: 0.06em;
-        line-height: 1.05; margin: 10px 0 0;
+      .copy h1 {
+        font-family: "Cinzel", Georgia, serif; font-weight: 900;
+        font-size: clamp(42px, 8vw, 96px); letter-spacing: 0.02em;
+        line-height: 0.95; margin: 12px 0 0; text-transform: uppercase;
       }
-      .hero h1 .six { color: var(--gold-bright); text-shadow: 0 0 26px rgba(216, 171, 74, 0.45); }
-      .tagline { position: relative; margin: 12px auto 0; max-width: 36rem; color: var(--ink-dim); font-weight: 500; }
-      .rule {
-        height: 1px; margin: 30px auto 0; max-width: 1060px;
-        background: linear-gradient(90deg, transparent, rgba(216, 171, 74, 0.45), rgba(194, 39, 48, 0.4), transparent);
+      .copy h1 .six { color: var(--accent); }
+      .hero-seal { width: 132px; height: auto; margin: 14px 0 2px; filter: drop-shadow(0 12px 30px rgba(0,0,0,.65)); }
+      .tagline { margin: 14px 0 0; max-width: 600px; color: #cfccc2; font-size: 14px; line-height: 1.6; }
+      .back-row { margin: 16px 0 0; }
+      .back-link {
+        color: var(--muted); font-weight: 600; font-size: 12px;
+        letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
       }
+      .back-link:hover { color: var(--accent); }
+      .rule { display: none; }
+      .hs-label { margin: 16px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+      .hs-label b { color: var(--bone); font-weight: 600; }
+      .copy-btns { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+      .btn-solid, .btn-ghost {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 12px 20px;
+        font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+        text-decoration: none; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn-solid { background: var(--text); color: #060607; border: 1px solid var(--text); }
+      .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line2); }
+      .btn-ghost:hover { border-color: var(--text); }
+      .swatches { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+      .swatches button {
+        appearance: none; cursor: pointer;
+        font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 9px 13px; background: transparent; border: 1px solid var(--line2); color: var(--text);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .swatches button.on { background: var(--accent); color: #060607; border-color: var(--accent); }
+      .swatches[hidden] { display: none; }
 
-      /* ---------- Catalogue sections ---------- */
-      .shop { padding: 10px 0 10px; }
-      .shop-block { padding: 26px 0 6px; }
-      .section-head { text-align: center; margin: 0 auto 22px; max-width: 40rem; }
-      .section-head h2 {
+      /* ---------- Ticker ---------- */
+      .ticker { overflow: hidden; background: #0a0a0b; border-block: 1px solid var(--line); padding: 10px 0; }
+      .ticker-in { display: inline-flex; white-space: nowrap; animation: tickmove 30s linear infinite; will-change: transform; }
+      .ticker-in span { padding: 0 14px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+      .ticker-in i { color: var(--accent); font-style: normal; }
+      @keyframes tickmove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+      /* ---------- Filmstrip (hub) ---------- */
+      .film { padding: 28px 0 4px; }
+      .film h2 {
         font-family: "Cinzel", Georgia, serif; font-weight: 800;
-        font-size: clamp(1.7rem, 6vw, 2.5rem); letter-spacing: 0.05em;
-        line-height: 1.1; margin: 0;
+        font-size: clamp(22px, 4vw, 34px); letter-spacing: 0.03em;
+        line-height: 1.05; margin: 0 0 16px; text-transform: uppercase;
       }
-      .section-head h2 .accent { color: var(--gold-bright); text-shadow: 0 0 22px rgba(216, 171, 74, 0.4); }
-      .section-head p { margin: 10px 0 0; color: var(--ink-dim); font-weight: 500; }
-      .section-rule {
-        height: 1px; margin: 34px auto 0; max-width: 1060px;
-        background: linear-gradient(90deg, transparent, rgba(216, 171, 74, 0.35), transparent);
+      .film-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      @media (max-width: 800px) { .film-grid { grid-template-columns: repeat(2, 1fr); } }
+      .film-grid figure { margin: 0; border: 1px solid var(--line); background: var(--panel); }
+      .film-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; }
+      .film-grid figcaption {
+        padding: 8px 10px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--muted); border-top: 1px solid var(--line);
+      }
+      .film-grid figcaption b { color: var(--accent); font-weight: 600; margin-right: 8px; }
+
+      /* ---------- Spec strip ---------- */
+      .specs {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line); background: var(--panel); margin-top: 26px;
+      }
+      .spec { padding: 18px 14px; }
+      .spec + .spec { border-left: 1px solid var(--line); }
+      .spec-n { font-family: "Cinzel", Georgia, serif; font-size: 24px; font-weight: 800; color: var(--bone); line-height: 1.1; }
+      .spec-l { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+      @media (max-width: 800px) {
+        .specs { grid-template-columns: repeat(2, 1fr); }
+        .spec:nth-child(3) { border-left: 0; }
+        .spec:nth-child(n+3) { border-top: 1px solid var(--line); }
       }
 
-      /* ---------- Product grid ---------- */
-      .grid {
-        display: grid; gap: 18px;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      /* ---------- Pinned scroll story (collection pages) ---------- */
+      .story { height: 300vh; position: relative; margin-top: 10px; }
+      .story-in {
+        position: sticky; top: 0; height: 100svh;
+        display: grid; grid-template-columns: 1.08fr 0.92fr;
+        border-block: 1px solid var(--line); background: var(--bg);
       }
+      @media (max-width: 800px) {
+        .story-in { grid-template-columns: 1fr; grid-template-rows: 54% 46%; }
+      }
+      .story-stage {
+        position: relative; overflow: hidden;
+        background: radial-gradient(ellipse at 50% 42%, #34343e 0%, #080809 78%);
+      }
+      .st-img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 24%;
+        opacity: 0; transition: opacity 0.5s ease;
+        user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+      }
+      .st-img.on { opacity: 1; }
+      .st-2 { object-position: 50% 28%; transform: scale(1.55); }
+      .st-3 { object-fit: contain; background: #e8e8e6; }
+      .story-copy { padding: 34px 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+      .story-copy .kicker { margin-bottom: 2px; }
+      .st-step {
+        display: flex; gap: 12px; align-items: baseline;
+        border: 1px solid var(--line); padding: 12px 14px;
+        font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+        opacity: 0.38; transition: opacity 0.3s, border-color 0.3s;
+      }
+      .st-step.on { opacity: 1; border-color: var(--accent); }
+      .st-step b { color: var(--accent); font-weight: 600; }
+      .st-bar { height: 3px; background: var(--line); }
+      .st-bar span { display: block; height: 100%; width: 0%; background: var(--accent); }
+
+      /* ---------- Range head + catalogue ---------- */
+      .range-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 36px 0 16px; }
+      .range-head h2 {
+        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-size: clamp(24px, 5vw, 38px); letter-spacing: 0.03em;
+        line-height: 1.05; margin: 0; text-transform: uppercase;
+      }
+      .range-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
+      .shop { padding: 0 0 10px; }
+      .shop-block { padding: 0; }
+      .section-head { text-align: left; margin: 0 auto 22px; max-width: 40rem; }
+      .grid { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+      @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
       .shop-empty {
-        border: 1px dashed #3a3a42; border-radius: var(--radius);
-        padding: 44px 22px; text-align: center;
-        color: var(--ink-faint); font-weight: 600;
-        background: linear-gradient(180deg, #0d0d10, var(--card));
+        border: 1px dashed var(--line2); padding: 44px 22px; text-align: center;
+        color: var(--muted); font-weight: 600; background: var(--panel);
       }
 
-      /* ---------- Product cards ---------- */
+      /* ---------- Product cards (flip cards) ---------- */
       .pcard {
-        background: linear-gradient(180deg, #141417 0%, var(--card) 55%);
-        border: 1px solid var(--card-edge); border-radius: var(--radius);
+        background: linear-gradient(180deg, #101013, #0d0d0f);
+        border: 1px solid var(--line);
         overflow: hidden; display: flex; flex-direction: column;
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
         transition: border-color 0.15s ease;
       }
-      .pcard:hover { border-color: rgba(216, 171, 74, 0.45); }
-      .pcard-img { display: block; aspect-ratio: 4 / 5; background: #000; overflow: hidden; }
-      .pcard-img img {
-        width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
-        transition: transform 0.25s ease;
+      .pcard:hover { border-color: var(--line2); }
+      .pcard-imgs { position: relative; aspect-ratio: 4 / 5; background: #0a0a0b; overflow: hidden; }
+      .pcard-imgs figure {
+        position: absolute; inset: 0; margin: 0;
+        display: flex; flex-direction: column;
+        transition: opacity 0.35s ease, transform 0.35s ease;
       }
-      .pcard:hover .pcard-img img { transform: scale(1.04); }
-      /* Front + back side by side, both visible on the page */
-      .pcard-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #000; }
-      .pcard-imgs figure { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
-      .pcard-imgs img {
-        width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
-        transition: transform 0.25s ease;
+      .pcard-imgs figure img {
+        flex: 1; min-height: 0; width: 100%;
+        object-fit: cover; object-position: center 18%;
+        cursor: zoom-in;
       }
-      .pcard:hover .pcard-imgs img { transform: scale(1.04); }
+      .pcard-imgs figure.fig-back { opacity: 0; pointer-events: none; transform: rotateY(8deg); }
+      .pcard-imgs figure.fig-back img { object-fit: contain; background: #e8e8e6; }
+      .pcard.show-back figure.fig-back { opacity: 1; pointer-events: auto; transform: none; }
+      .pcard.show-back figure.fig-front { opacity: 0; pointer-events: none; }
       .pcard-imgs figcaption {
-        position: absolute; left: 8px; bottom: 8px;
-        font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-        color: var(--ink); background: rgba(5, 5, 6, 0.72);
-        border: 1px solid rgba(216, 171, 74, 0.5); border-radius: 999px;
-        padding: 3px 9px; pointer-events: none;
+        flex: none; padding: 6px 10px;
+        font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--muted); background: #0a0a0b; border-top: 1px solid var(--line);
+        pointer-events: none;
       }
-      .pcard-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .pcard-imgs::after {
+        content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+        background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.09) 50%, transparent 60%);
+        transform: translateX(-120%); transition: transform 0.6s ease;
+      }
+      .pcard:hover .pcard-imgs::after { transform: translateX(120%); }
+      .pcard-img { display: block; aspect-ratio: 4 / 5; background: #0a0a0b; overflow: hidden; }
+      .pcard-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; cursor: zoom-in; }
+      .pcard-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
       .pcard-body h3 {
-        font-family: "Cinzel", Georgia, serif; font-size: 1.02rem; font-weight: 700;
+        font-family: "Cinzel", Georgia, serif; font-size: 15px; font-weight: 700;
         letter-spacing: 0.02em; line-height: 1.3; margin: 0;
       }
-      .pcard-note { margin: 0; color: var(--ink-faint); font-size: 0.82rem; font-weight: 600; }
+      .pcard-note { margin: 0; color: var(--muted); font-size: 12.5px; }
       .pcard-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; }
-      .price { font-size: 1.25rem; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.02em; }
-      .price-was { font-size: 1rem; font-weight: 700; color: var(--ink-faint); text-decoration: line-through; letter-spacing: 0.02em; }
+      .price { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+      .price-was { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: line-through; }
       .price-group { display: inline-flex; align-items: baseline; gap: 8px; }
       .offer-badge {
         display: inline-flex; align-items: center; justify-content: center;
-        padding: 5px 11px; border-radius: 999px;
-        border: 1px solid rgba(216, 171, 74, 0.55); color: var(--gold-bright);
-        font-weight: 800; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
-        background: rgba(216, 171, 74, 0.08); white-space: nowrap;
+        padding: 4px 8px; border: 1px solid var(--accent); color: var(--accent);
+        font-weight: 600; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+        background: rgba(232, 255, 58, 0.07); white-space: nowrap;
       }
-      .buy {
-        display: inline-flex; align-items: center; justify-content: center;
-        min-height: 44px; padding: 10px 22px; border-radius: 12px;
-        background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-        color: #171106; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.06em;
-        text-decoration: none; text-transform: uppercase;
-        box-shadow: 0 6px 18px rgba(216, 171, 74, 0.35);
-        transition: transform 0.12s ease, filter 0.12s ease;
+      .card-flip {
+        appearance: none; cursor: pointer; width: 100%; margin-top: 10px;
+        background: transparent; border: 1px solid var(--line2); color: var(--text);
+        font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+        min-height: 44px; padding: 10px;
         -webkit-tap-highlight-color: transparent;
       }
-      .buy:hover { filter: brightness(1.08); }
-      .buy:active { transform: scale(0.97); }
-      .buy:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-      /* Placeholder chip shown until a product's buy component is wired in */
-      .soon {
-        display: inline-flex; align-items: center; justify-content: center;
-        min-height: 44px; padding: 10px 18px; border-radius: 12px;
-        border: 1px dashed rgba(216, 171, 74, 0.55); color: var(--gold-bright);
-        font-weight: 800; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
-        background: rgba(216, 171, 74, 0.06); white-space: nowrap;
-      }
-      /* Per-card Shopify Buy Button product component (options + Add to
-         cart). It renders in an iframe injected by the shared loader script
-         at the end of body and feeds the one shared cart. */
+      .card-flip:hover { border-color: var(--accent); color: var(--accent); }
       .card-buy { margin-top: 10px; }
       .card-buy iframe { width: 100% !important; display: block; }
-      /* Buy area inside the photo viewer: the viewed product's component. */
       .lb-buy { padding: 12px 2px 0; }
       .lb-buy iframe { width: 100% !important; display: block; }
+      .buy {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 12px 20px;
+        background: var(--text); color: #060607; border: 1px solid var(--text);
+        font-weight: 700; font-size: 13px; letter-spacing: 0.08em;
+        text-decoration: none; text-transform: uppercase;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .soon {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 10px 18px;
+        border: 1px dashed var(--line2); color: var(--muted);
+        font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+        white-space: nowrap;
+      }
       .store-banner {
         margin-top: 26px; text-align: center;
-        border: 1px solid rgba(216, 171, 74, 0.45); border-radius: var(--radius);
-        padding: 26px 22px;
-        background: linear-gradient(180deg, #141417, var(--card));
+        border: 1px solid var(--line2); padding: 26px 22px; background: var(--panel);
       }
-      .store-banner p { margin: 0 0 14px; color: var(--ink-dim); font-weight: 600; }
-      .store-banner .buy { min-height: 50px; padding: 12px 28px; font-size: 1rem; }
+      .store-banner p { margin: 0 0 14px; color: var(--muted); }
+      .shop-note { text-align: center; color: var(--muted); font-size: 12px; letter-spacing: 0.06em; padding: 22px 0 2px; margin: 0; }
 
-      footer { margin-top: 40px; border-top: 1px solid #1b1b20; background: rgba(8, 8, 10, 0.82); }
-      .foot { padding: 26px 0 34px; text-align: center; }
-      .foot .mark { font-family: "Cinzel", Georgia, serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.95rem; }
-      .foot .mark b { color: var(--gold-bright); }
-      .foot p { margin: 8px 0 0; font-size: 0.85rem; color: var(--ink-faint); }
+      /* ---------- Hub collection cards ---------- */
+      .ccards { display: grid; gap: 14px; padding: 0; grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 700px) { .ccards { grid-template-columns: 1fr; } }
+      .ccard {
+        display: flex; flex-direction: column; text-decoration: none;
+        background: linear-gradient(180deg, #101013, #0d0d0f);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        transition: border-color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ccard:hover { border-color: var(--line2); }
+      .ccard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .ccard-img { display: block; aspect-ratio: 16 / 10; background: #0a0a0b; overflow: hidden; }
+      .ccard-img img {
+        width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+        transition: transform 0.25s ease;
+      }
+      .ccard:hover .ccard-img img { transform: scale(1.04); }
+      .ccard-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .ccard-title {
+        font-family: "Cinzel", Georgia, serif; font-size: 22px; font-weight: 800;
+        letter-spacing: 0.04em; line-height: 1.15;
+      }
+      .ccard-title b { color: var(--accent); }
+      .ccard-desc { color: var(--muted); font-size: 13px; }
+      .ccard-row { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+      .ccard-view { color: var(--accent); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 
-      /* ---------- Product viewer (tap a photo: FRONT/BACK buttons or
-           drag to turn the piece; the back photo is always shown whole,
-           never cropped) ---------- */
-      .pcard-imgs img, .pcard-img img { cursor: zoom-in; }
+      /* ---------- Footer ---------- */
+      footer { margin-top: 40px; border-top: 1px solid var(--line); background: rgba(8, 8, 10, 0.82); }
+      .foot { padding: 24px 0 34px; text-align: center; }
+      .foot .mark { font-family: "Cinzel", Georgia, serif; font-weight: 800; letter-spacing: 0.1em; font-size: 15px; }
+      .foot .mark b { color: var(--accent); }
+      .foot p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+
+      /* ---------- Product viewer (full-screen) ---------- */
       .lightbox {
         position: fixed; inset: 0; z-index: 300;
         display: flex; align-items: center; justify-content: center;
@@ -270,18 +476,18 @@
       .lb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 2px 2px 10px; }
       .lb-title {
         font-family: "Cinzel", Georgia, serif; font-weight: 700;
-        font-size: 1.02rem; letter-spacing: 0.02em; line-height: 1.3; margin: 10px 0 0;
+        font-size: 18px; letter-spacing: 0.02em; line-height: 1.3; margin: 10px 0 0;
       }
       .lb-close {
         appearance: none; cursor: pointer; flex: none;
-        width: 48px; height: 48px; border-radius: 50%;
-        background: #121215; border: 1px solid rgba(216, 171, 74, 0.55);
-        color: var(--ink); font-size: 1.15rem; line-height: 1;
+        width: 48px; height: 48px;
+        background: var(--panel); border: 1px solid var(--line2);
+        color: var(--text); font-size: 1.15rem; line-height: 1;
         display: inline-flex; align-items: center; justify-content: center;
         -webkit-tap-highlight-color: transparent;
       }
       .lb-close:active { transform: scale(0.94); }
-      .lb-close:focus-visible, .lb-nav:focus-visible, .lb-side:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .lb-close:focus-visible, .lb-nav:focus-visible, .lb-side:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .lb-stage {
         position: relative; flex: 1; min-height: 0;
         display: flex; align-items: center; justify-content: center;
@@ -290,7 +496,7 @@
       .lb-stage:active { cursor: grabbing; }
       .lb-img {
         width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain;
-        border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
         user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
         will-change: transform;
       }
@@ -303,9 +509,9 @@
       .lb-nav {
         appearance: none; cursor: pointer; z-index: 2;
         position: absolute; top: 50%; transform: translateY(-50%);
-        width: 52px; height: 52px; border-radius: 50%;
-        background: rgba(8, 8, 10, 0.78); border: 1px solid rgba(216, 171, 74, 0.55);
-        color: var(--gold-bright); font-size: 1.9rem; line-height: 1;
+        width: 52px; height: 52px;
+        background: rgba(6, 6, 7, 0.8); border: 1px solid var(--line2);
+        color: var(--accent); font-size: 1.9rem; line-height: 1;
         display: inline-flex; align-items: center; justify-content: center;
         -webkit-tap-highlight-color: transparent;
       }
@@ -315,24 +521,21 @@
       .lb-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 2px 2px; min-height: 54px; }
       .lb-toggle {
         display: flex; gap: 4px; padding: 4px;
-        background: #0c0c0f; border: 1px solid var(--card-edge); border-radius: 999px;
+        background: var(--panel); border: 1px solid var(--line);
       }
       .lb-toggle[hidden] { display: none; }
       .lb-side {
         appearance: none; cursor: pointer; border: 0; background: transparent;
-        color: var(--ink-dim); font-family: inherit;
-        font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase;
-        min-height: 44px; padding: 10px 22px; border-radius: 999px;
+        color: var(--muted); font-family: inherit;
+        font-weight: 600; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+        min-height: 44px; padding: 10px 22px;
         -webkit-tap-highlight-color: transparent;
       }
-      .lb-side.on {
-        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-        box-shadow: 0 4px 14px rgba(216, 171, 74, 0.35);
-      }
-      .lb-count { color: var(--ink-faint); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+      .lb-side.on { color: #060607; background: var(--accent); }
+      .lb-count { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
       @media (min-width: 760px) {
         .lb-panel { padding-left: 76px; padding-right: 76px; }
-        .lb-title { font-size: 1.2rem; }
+        .lb-title { font-size: 20px; }
       }
 
       /* ---------- Language gate + switcher ---------- */
@@ -346,97 +549,36 @@
       .lang-gate[hidden] { display: none; }
       .gate-box { text-align: center; width: 100%; max-width: 620px; }
       .gate-brand {
-        font-family: "Cinzel", Georgia, serif; font-weight: 800;
-        letter-spacing: 0.12em; font-size: 1.05rem; color: var(--ink);
+        font-family: "Cinzel", Georgia, serif; font-weight: 900;
+        letter-spacing: 0.12em; font-size: 20px; color: var(--text);
       }
-      .gate-brand b { color: var(--gold-bright); }
+      .gate-brand b { color: var(--accent); }
       .gate-title {
-        font-family: "Cinzel", Georgia, serif; font-weight: 800;
+        font-family: "Cinzel", Georgia, serif; font-weight: 900;
         font-size: clamp(1.6rem, 6.5vw, 2.4rem); letter-spacing: 0.04em;
-        margin: 16px 0 4px; color: var(--ink);
+        margin: 16px 0 4px; color: var(--text); text-transform: uppercase;
       }
-      .gate-sub { margin: 0 0 28px; color: var(--ink-dim); font-weight: 500; }
-      .gate-opts { display: grid; gap: 14px; }
+      .gate-sub { margin: 0 0 28px; color: var(--muted); }
+      .gate-opts { display: grid; gap: 10px; }
       @media (min-width: 560px) { .gate-opts { grid-template-columns: repeat(3, 1fr); } }
       .gate-opt {
         appearance: none; cursor: pointer;
-        background: linear-gradient(180deg, #141417 0%, var(--card) 55%);
-        border: 1px solid rgba(216, 171, 74, 0.45);
-        border-radius: 16px; padding: 26px 10px;
-        color: var(--ink); font-family: "Manrope", system-ui, sans-serif;
-        font-size: 1.22rem; font-weight: 800; letter-spacing: 0.03em;
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-        transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+        background: var(--panel);
+        border: 1px solid var(--line2);
+        padding: 26px 10px;
+        color: var(--text); font-family: inherit;
+        font-size: 1.1rem; font-weight: 600; letter-spacing: 0.03em;
+        transition: border-color 0.12s ease, background 0.12s ease;
         -webkit-tap-highlight-color: transparent;
       }
-      .gate-opt:hover { border-color: var(--gold-bright); background: #17171b; }
+      .gate-opt:hover { border-color: var(--accent); background: var(--panel2); }
       .gate-opt:active { transform: scale(0.97); }
-      .gate-opt:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-      .lang-switch { display: flex; gap: 6px; align-items: center; }
-      .lang-switch button {
-        appearance: none; cursor: pointer;
-        background: rgba(13, 13, 16, 0.88); border: 1px solid var(--card-edge);
-        color: var(--ink-dim); font-family: "Manrope", system-ui, sans-serif;
-        font-weight: 800; font-size: 0.78rem; letter-spacing: 0.05em;
-        padding: 8px 11px; border-radius: 999px;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .lang-switch button.on {
-        color: #171106; background: linear-gradient(180deg, var(--gold-bright), var(--gold));
-        border-color: transparent;
-      }
-      .navrow, .topbar { flex-wrap: wrap; gap: 10px; }
-
-      /* ---------- Collection pages: hero seal + back link ---------- */
-      .hero-seal {
-        position: relative; width: 132px; height: auto; margin: 8px auto 2px;
-        filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.65));
-      }
-      .back-row { position: relative; margin: 18px 0 0; }
-      .back-link {
-        color: var(--ink-dim); font-weight: 800; font-size: 0.8rem;
-        letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none;
-      }
-      .back-link:hover { color: var(--gold-bright); }
-
-      /* ---------- Shop hub: collection cards ---------- */
-      .ccards { display: grid; gap: 18px; padding: 26px 0 6px; }
-      @media (min-width: 760px) { .ccards { grid-template-columns: repeat(3, 1fr); } }
-      .ccard {
-        display: flex; flex-direction: column; text-decoration: none;
-        background: linear-gradient(180deg, #141417 0%, var(--card) 55%);
-        border: 1px solid var(--card-edge); border-radius: var(--radius);
-        overflow: hidden;
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-        transition: transform 0.12s ease, border-color 0.12s ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .ccard:hover { border-color: rgba(216, 171, 74, 0.55); transform: translateY(-2px); }
-      .ccard:active { transform: scale(0.99); }
-      .ccard:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-      .ccard-img { display: block; aspect-ratio: 4 / 5; background: #000; overflow: hidden; }
-      .ccard-img img {
-        width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
-        transition: transform 0.25s ease;
-      }
-      .ccard:hover .ccard-img img { transform: scale(1.04); }
-      .ccard-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-      .ccard-title {
-        font-family: "Cinzel", Georgia, serif; font-size: 1.28rem; font-weight: 800;
-        letter-spacing: 0.04em; line-height: 1.15;
-      }
-      .ccard-title b { color: var(--gold-bright); text-shadow: 0 0 18px rgba(216, 171, 74, 0.4); }
-      .ccard-desc { color: var(--ink-dim); font-weight: 500; font-size: 0.92rem; }
-      .ccard-row { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
-      .ccard-view {
-        color: var(--gold-bright); font-weight: 800; font-size: 0.85rem;
-        letter-spacing: 0.06em; text-transform: uppercase;
-      }
-
+      .gate-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     </style>
   </head>
-  <body data-cs-page="shop-vol2">
-    <div class="lang-gate" id="langGate" hidden>
+  
+<body data-cs-page="shop-vol2">
+<div class="lang-gate" id="langGate" hidden>
       <div class="gate-box">
         <div class="gate-brand">CENTER <b>SIX</b></div>
         <p class="gate-title" data-i18n="gate_title">Choose your language</p>
@@ -448,9 +590,9 @@
         </div>
       </div>
     </div>
-
-    <div class="wrap">
-      <nav class="topbar">
+    <div class="scan" aria-hidden="true"></div>
+    <div class="bar"><div class="bar-in">
+<nav class="topbar">
         <div class="brandgroup">
           <span class="brandmark">CENTER <b>SIX</b></span>
           <div class="lang-switch" role="group" aria-label="Language">
@@ -468,17 +610,65 @@
           <a class="tab" href="../tales.html" data-i18n="nav_tales">Tales</a>
         </div>
       </nav>
-
-      <header class="hero">
-        <p class="kicker" data-i18n="shop_kicker">The Shop</p>
+    </div></div>
+    <div class="wrap">
+<section class="stagewrap" id="hs" data-side="front" data-front="img/vol2-empire-front-lg.jpg" data-back="img/vol2-empire-back-lg.jpg" data-title="PROJECT 6IX VOL 2 Hoodie — Empire" data-swatches="1" aria-label="Featured product">
+          <canvas class="hs-ember" id="hsEmber"></canvas>
+          <div class="hs-spot"></div>
+          <img class="hs-img hs-front" id="hsFront" src="img/vol2-empire-front-lg.jpg" alt="" />
+          <img class="hs-img hs-back" id="hsBack" src="img/vol2-empire-back-lg.jpg" alt="" />
+          <span class="fc tl"></span><span class="fc tr"></span><span class="fc bl"></span><span class="fc br"></span>
+          <div class="hs-tc" id="hsTc">TC 00:00:00:IX</div>
+          <div class="hs-hint">&#8635; <span data-i18n="lbl_front">Front</span> &#8596; <span data-i18n="lbl_back">Back</span></div>
+          <button type="button" class="hs-hot" id="hsHotF" style="left:58%;top:34%" aria-label="Front">+</button>
+          <button type="button" class="hs-hot" id="hsHotB" style="left:44%;top:68%" aria-label="Back">+</button>
+          <div class="hs-hotcard" id="hsHotCard" hidden></div>
+          <div class="hs-dots"><span class="on" id="hsDotF"></span><span id="hsDotB"></span></div>
+          <div class="hs-btns">
+            <button type="button" id="hsBtnF" class="on"><span data-i18n="lbl_front">Front</span></button>
+            <button type="button" id="hsBtnB"><span data-i18n="lbl_back">Back</span></button>
+            <button type="button" id="hsBtnA" class="on">AUTO</button>
+          </div>
+        </section>
+      <section class="copy">
+<p class="kicker" data-i18n="shop_kicker">The Shop</p>
         <img class="hero-seal" src="img/project6ix-vol2-gate.png" alt="PROJECT 6IX VOL 2 — The Gate emblem" />
         <h1 data-i18n="vol2_title">PROJECT <span class="six">6IX</span> VOL 2</h1>
         <p class="tagline" data-i18n="vol2_sub">The premium line — heavyweight 620gsm black hoodies. The Gate emblem big on the chest, a different dark gothic print on each back. Printed to order.</p>
         <p class="back-row"><a class="back-link" href="./" data-i18n="shop_back">← All collections</a></p>
         <div class="rule"></div>
-      </header>
-
-      <main class="shop">
+        <p class="hs-label" id="hsLabel"></p>
+        <div class="copy-btns"><a class="btn-solid" href="#range"><span data-i18n="buy_btn">Buy</span></a></div>
+        <div class="swatches" id="hsSwatches" hidden></div>
+      </section>
+    </div>
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><span>CENTER SIX <i>✦</i></span><span>PROJECT 6IX <i>✦</i></span><span>VOL 2 <i>✦</i></span><span>TRIPPIN? <i>✦</i></span><span>GRUMPY? <i>✦</i></span><span>620GSM <i>✦</i></span><span>60 × 60CM <i>✦</i></span><span>S–2XL <i>✦</i></span><span>CENTER SIX <i>✦</i></span><span>PROJECT 6IX <i>✦</i></span><span>VOL 2 <i>✦</i></span><span>TRIPPIN? <i>✦</i></span><span>GRUMPY? <i>✦</i></span><span>620GSM <i>✦</i></span><span>60 × 60CM <i>✦</i></span><span>S–2XL <i>✦</i></span></div></div>
+    <div class="wrap">
+<section class="story" id="story">
+          <div class="story-in">
+            <div class="story-stage">
+              <img class="st-img st-1 on" src="img/vol2-empire-front-lg.jpg" alt="" />
+              <img class="st-img st-2" src="img/vol2-empire-front-lg.jpg" alt="" />
+              <img class="st-img st-3" src="img/vol2-empire-back-lg.jpg" alt="" />
+            </div>
+            <div class="story-copy">
+              <p class="kicker" id="stTitle">PROJECT 6IX VOL 2 Hoodie — Empire</p>
+              <div class="st-step on"><b>01</b><span data-i18n="lbl_front">Front</span></div>
+              <div class="st-step"><b>02</b><span id="stDesign">PROJECT 6IX VOL 2 Hoodie — Empire</span></div>
+              <div class="st-step"><b>03</b><span data-i18n="lbl_back">Back</span></div>
+              <div class="st-bar"><span id="stBar"></span></div>
+              <div><a class="btn-solid" href="#range"><span data-i18n="buy_btn">Buy</span></a></div>
+            </div>
+          </div>
+        </section>
+<div class="specs">
+          <div class="spec"><div class="spec-n">620gsm</div><div class="spec-l" data-i18n="hub_vol2_badge">620gsm Heavyweight</div></div>
+          <div class="spec"><div class="spec-n">60 × 60cm</div><div class="spec-l" data-i18n="lbl_back">Back</div></div>
+          <div class="spec"><div class="spec-n">1200 DPI</div><div class="spec-l"><span data-i18n="lbl_front">Front</span> + <span data-i18n="lbl_back">Back</span></div></div>
+          <div class="spec"><div class="spec-n">S–2XL</div><div class="spec-l">S · M · L · XL · 2XL</div></div>
+        </div>
+      <div class="range-head" id="range"><h2 data-i18n="vol2_title">PROJECT 6IX VOL 2</h2><span class="range-count">05</span></div>
+<main class="shop">
         <!-- ================= SECTION 1: PROJECT 6IX VOL 2 =================
              Five premium heavyweight (620gsm) black hoodies, one per back
              design (Empire / Midnight / Dynasty / Underground / Arsenal).
@@ -561,17 +751,16 @@
           </div>
         </section>
       </main>
+      <p class="shop-note" data-i18n="shop_note">Printed to order by Printify · Secure checkout on Shopify</p>
     </div>
-
-    <footer>
+<footer>
       <div class="wrap foot">
         <div class="mark">CENTER <b>SIX</b></div>
         <p data-i18n="footer_created">Created by 6IX · © 2026 6IX</p>
       </div>
     <div class="online-now" style="text-align:center;padding:12px 0 4px;font-size:13px;letter-spacing:.04em;opacity:.9"><span style="color:#3ddc84">●</span> <span data-i18n="online_now">online now</span>: <script id="_wau11x">var _wau = _wau || []; _wau.push(["dynamic", "gfssrh52tc", "11x", "c4302bffffff", "small"]);</script><script async src="//waust.at/d.js"></script></div>
 </footer>
-
-    <!-- Photo lightbox: tap any product photo to view it big.
+<!-- Photo lightbox: tap any product photo to view it big.
          Front/Back toggle flips within the same product; arrows move
          between products. Built by the lightbox script at the end of body. -->
     <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Product photo viewer">
@@ -598,7 +787,6 @@
         </div>
       </div>
     </div>
-
     <script>
       var CS_I18N = {
   "en": {
@@ -1142,6 +1330,276 @@
           if (typeof prevHook === "function") prevHook(lang, d);
           if (!box.hidden) render();
         };
+      })();
+    </script>
+    <script>
+      /* ---------- Pass 2 showcase: hero stage, card flips, scroll story ----------
+         Presentation only. Product data, prices and Buy Buttons come from
+         the catalogue cards and the shared Shopify loader above. */
+      (function () {
+        function $(s, c) { return (c || document).querySelector(s); }
+        function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+        function T(k) { return window.csT ? window.csT(k) : k; }
+
+        /* ---- Tag card figures + add flip buttons ---- */
+        $$(".pcard").forEach(function (card) {
+          var figs = $$(".pcard-imgs figure", card);
+          figs.forEach(function (f) {
+            var cap = f.querySelector("figcaption");
+            var k = cap ? cap.getAttribute("data-i18n") : null;
+            f.classList.add(k === "lbl_back" ? "fig-back" : k === "lbl_front" ? "fig-front" : "fig-single");
+          });
+          if (figs.length > 1) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "card-flip";
+            btn.innerHTML = '<span data-i18n="lbl_front"></span> / <span data-i18n="lbl_back"></span>';
+            $$("span", btn).forEach(function (sp) { sp.textContent = T(sp.getAttribute("data-i18n")); });
+            btn.addEventListener("click", function () { card.classList.toggle("show-back"); });
+            var body = card.querySelector(".pcard-body");
+            var buy = body ? body.querySelector(".card-buy") : null;
+            if (body) { if (buy) body.insertBefore(btn, buy); else body.appendChild(btn); }
+          }
+        });
+
+        /* ---- Hero stage ---- */
+        var stage = $("#hs");
+        var heroProducts = [];
+        var heroCur = 0, heroSide = "front", heroAuto = true, heroTimer = null;
+
+        function cardProduct(card) {
+          var h = card.querySelector("h3");
+          var front = null, back = null;
+          $$("img", card).forEach(function (img) {
+            var fig = img.closest ? img.closest("figure") : null;
+            var cap = fig ? fig.querySelector("figcaption") : null;
+            var key = cap ? cap.getAttribute("data-i18n") : null;
+            var url = img.getAttribute("data-full") || img.getAttribute("src");
+            if (key === "lbl_front") front = url;
+            else if (key === "lbl_back") back = url;
+            else if (!front) front = url;
+          });
+          var design = "";
+          for (var i = 0; i < card.attributes.length; i++) {
+            var a = card.attributes[i];
+            if (a.name.match(/^data-.*-(design|model)$/)) { design = a.value.toUpperCase(); break; }
+          }
+          if (!design && h) {
+            var parts = h.textContent.split("—");
+            design = (parts[parts.length - 1] || "").trim().toUpperCase();
+          }
+          return { title: h ? h.textContent.trim() : "", front: front, back: back, design: design };
+        }
+
+        var stImgs = $$(".st-img");
+        function setStory(p) {
+          if (!p || !stImgs.length) return;
+          if (p.front) { stImgs[0].src = p.front; stImgs[1].src = p.front; }
+          if (p.back) { stImgs[2].src = p.back; }
+          var t = $("#stTitle"); if (t) t.textContent = p.title;
+          var d = $("#stDesign"); if (d) d.textContent = p.title;
+        }
+
+        if (stage) {
+          $$(".pcard").forEach(function (card) {
+            var p = cardProduct(card);
+            if (p.front || p.back) heroProducts.push(p);
+          });
+          if (!heroProducts.length) {
+            heroProducts.push({
+              title: stage.getAttribute("data-title") || "",
+              front: stage.getAttribute("data-front"),
+              back: stage.getAttribute("data-back"),
+              design: ""
+            });
+          }
+          var imgF = $("#hsFront"), imgB = $("#hsBack");
+          var dotF = $("#hsDotF"), dotB = $("#hsDotB");
+          var btnF = $("#hsBtnF"), btnB = $("#hsBtnB"), btnA = $("#hsBtnA");
+          var label = $("#hsLabel"), hotCard = $("#hsHotCard");
+
+          function renderHero() {
+            var p = heroProducts[heroCur];
+            if (p.front && imgF.getAttribute("src") !== p.front) imgF.setAttribute("src", p.front);
+            if (p.back && imgB.getAttribute("src") !== p.back) imgB.setAttribute("src", p.back);
+            stage.setAttribute("data-side", heroSide);
+            dotF.classList.toggle("on", heroSide === "front");
+            dotB.classList.toggle("on", heroSide === "back");
+            btnF.classList.toggle("on", heroSide === "front");
+            btnB.classList.toggle("on", heroSide === "back");
+            if (label) label.innerHTML = "";
+            if (label) {
+              var b = document.createElement("b");
+              b.textContent = (heroSide === "back" ? T("lbl_back") : T("lbl_front")) + " — ";
+              label.appendChild(b);
+              label.appendChild(document.createTextNode(p.title));
+            }
+            if (hotCard) hotCard.hidden = true;
+            $$("#hsSwatches button").forEach(function (b, i) { b.classList.toggle("on", i === heroCur); });
+            setStory(p);
+          }
+          function heroStep(d) {
+            var p = heroProducts[heroCur];
+            if (d > 0) {
+              if (heroSide === "front" && p.back) { heroSide = "back"; }
+              else { heroCur = (heroCur + 1) % heroProducts.length; heroSide = "front"; }
+            } else {
+              if (heroSide === "back") { heroSide = "front"; }
+              else {
+                heroCur = ((heroCur - 1) + heroProducts.length) % heroProducts.length;
+                heroSide = heroProducts[heroCur].back ? "back" : "front";
+              }
+            }
+            renderHero();
+          }
+          function heroAuto() {
+            if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+            if (heroAuto) heroTimer = setInterval(function () { if (!document.hidden) heroStep(1); }, 3800);
+            btnA.classList.toggle("on", heroAuto);
+          }
+          btnF.addEventListener("click", function () { heroSide = "front"; renderHero(); });
+          btnB.addEventListener("click", function () { heroSide = "back"; renderHero(); });
+          btnA.addEventListener("click", function () { heroAuto = !heroAuto; heroAuto(); });
+
+          /* drag to turn */
+          var dragId = null, dragX = 0;
+          stage.addEventListener("pointerdown", function (e) {
+            if (dragId !== null) return;
+            if (e.target && e.target.closest && e.target.closest("button")) return;
+            dragId = e.pointerId; dragX = e.clientX;
+            try { stage.setPointerCapture(dragId); } catch (err) {}
+          });
+          stage.addEventListener("pointermove", function (e) {
+            if (e.pointerId !== dragId) return;
+            var dx = e.clientX - dragX;
+            if (Math.abs(dx) > 6) {
+              var t = "translateX(" + (dx * 0.30) + "px)";
+              imgF.style.transform = t; imgB.style.transform = t;
+            }
+          });
+          function endDrag(e) {
+            if (e.pointerId !== dragId) return;
+            dragId = null;
+            var dx = e.clientX - dragX;
+            imgF.style.transform = ""; imgB.style.transform = "";
+            if (Math.abs(dx) > 52) heroStep(dx < 0 ? 1 : -1);
+          }
+          stage.addEventListener("pointerup", endDrag);
+          stage.addEventListener("pointercancel", endDrag);
+
+          /* spotlight follows the pointer */
+          stage.addEventListener("pointermove", function (e) {
+            var r = stage.getBoundingClientRect();
+            stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+            stage.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+          });
+
+          /* hotspots */
+          function hot(side) {
+            return function () {
+              var p = heroProducts[heroCur];
+              if (!hotCard) return;
+              if (!hotCard.hidden && hotCard.getAttribute("data-side") === side) { hotCard.hidden = true; return; }
+              hotCard.setAttribute("data-side", side);
+              hotCard.innerHTML = "";
+              var b = document.createElement("b");
+              b.textContent = side === "back" ? T("lbl_back") : T("lbl_front");
+              hotCard.appendChild(b);
+              hotCard.appendChild(document.createTextNode(p.title));
+              hotCard.hidden = false;
+            };
+          }
+          var hf = $("#hsHotF"), hb = $("#hsHotB");
+          if (hf) hf.addEventListener("click", hot("front"));
+          if (hb) hb.addEventListener("click", hot("back"));
+
+          /* print/design swatches (pages that opt in) */
+          if (stage.getAttribute("data-swatches") === "1" && heroProducts.length > 1) {
+            var sw = $("#hsSwatches");
+            if (sw) {
+              sw.hidden = false;
+              heroProducts.forEach(function (p, i) {
+                var b = document.createElement("button");
+                b.type = "button";
+                b.textContent = p.design || p.title;
+                b.addEventListener("click", function () { heroCur = i; heroSide = "front"; renderHero(); });
+                sw.appendChild(b);
+              });
+            }
+          }
+
+          /* timecode */
+          var tc = $("#hsTc"), t0 = Date.now();
+          if (tc) setInterval(function () {
+            var s = Math.floor((Date.now() - t0) / 1000);
+            function pad(n) { return (n < 10 ? "0" : "") + n; }
+            tc.textContent = "TC " + pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) + ":IX";
+          }, 250);
+
+          /* ember dust */
+          var cv = $("#hsEmber");
+          if (cv && cv.getContext) {
+            var ctx = cv.getContext("2d"), W = 0, H = 0, parts = [];
+            function sizeCv() {
+              var r = stage.getBoundingClientRect();
+              W = cv.width = Math.max(2, Math.floor(r.width));
+              H = cv.height = Math.max(2, Math.floor(r.height));
+            }
+            sizeCv();
+            window.addEventListener("resize", sizeCv);
+            for (var i = 0; i < 42; i++) {
+              parts.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.7, s: 0.0006 + Math.random() * 0.0016, drift: Math.random() * 6.28, warm: Math.random() < 0.72 });
+            }
+            (function tick(now) {
+              requestAnimationFrame(tick);
+              if (!W || document.hidden) return;
+              var rect = stage.getBoundingClientRect();
+              if (rect.bottom < 0 || rect.top > innerHeight) return;
+              ctx.clearRect(0, 0, W, H);
+              parts.forEach(function (pt) {
+                pt.y -= pt.s;
+                pt.x += Math.sin(now / 1600 + pt.drift) * 0.00035;
+                if (pt.y < -0.02) { pt.y = 1.02; pt.x = Math.random(); }
+                ctx.beginPath();
+                ctx.arc(pt.x * W, pt.y * H, pt.r, 0, 6.2832);
+                ctx.fillStyle = pt.warm ? "rgba(255,150,60,.55)" : "rgba(232,255,58,.5)";
+                ctx.fill();
+              });
+            })(0);
+          }
+
+          renderHero();
+          heroAuto();
+
+          /* keep the hero label in step with language changes */
+          var prevHook = window.onLangApplied;
+          window.onLangApplied = function (lang, d) {
+            if (prevHook) prevHook(lang, d);
+            renderHero();
+          };
+        }
+
+        /* ---- Pinned scroll story ---- */
+        var story = $("#story");
+        if (story && stImgs.length) {
+          var steps = $$(".st-step", story);
+          var bar = $("#stBar");
+          var ticking = false;
+          function upd() {
+            ticking = false;
+            var total = story.offsetHeight - window.innerHeight;
+            if (total <= 0) return;
+            var p = Math.min(1, Math.max(0, -story.getBoundingClientRect().top / total));
+            var idx = Math.min(2, Math.floor(p * 3));
+            stImgs.forEach(function (im, i) { im.classList.toggle("on", i === idx); });
+            steps.forEach(function (st, i) { st.classList.toggle("on", i === idx); });
+            if (bar) bar.style.width = (p * 100) + "%";
+          }
+          window.addEventListener("scroll", function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(upd); }
+          }, { passive: true });
+          upd();
+        }
       })();
     </script>
   </body>
