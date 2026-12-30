@@ -123,6 +123,7 @@
       }
       .btn3d.ghost:hover{box-shadow:0 10px 0 var(--line), 0 24px 36px rgba(0,0,0,.16), inset 0 0 0 1px var(--line)}
       .btn3d.ghost:active{box-shadow:0 2px 0 var(--line), inset 0 0 0 1px var(--line)}
+      .btn3d[disabled]{opacity:.45; pointer-events:none; box-shadow:0 4px 0 var(--lime-deep)}
       .btn3d.small{padding:.65rem 1.1rem; font-size:.85rem; border-radius:.8rem; box-shadow:0 5px 0 var(--lime-deep), 0 12px 20px rgba(0,0,0,.22)}
       .btn3d.small:active{box-shadow:0 1px 0 var(--lime-deep)}
       .btn3d.pink{background:linear-gradient(180deg,#ff7ab5,var(--pink) 60%,#b30f5c 170%); color:#fff; box-shadow:0 7px 0 #8f0b4a, 0 18px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.4)}
@@ -454,7 +455,6 @@
               <h2>Shop</h2>
               <p data-i18n="shopLead">Hoodies, sweatshirts, tees, sets and headwear from all five collections — real prints, real embroidery, honest prices. Front and back, exactly as each piece comes.</p>
             </div>
-            <a class="btn3d ghost" href="https://center6.co.uk/shop" target="_blank" rel="noopener" data-i18n="realShop">Real shop ↗</a>
           </div>
           <div class="filters" id="filters" role="group" aria-label="Product filters"></div>
           <div class="grid" id="grid"></div>
@@ -594,7 +594,6 @@
         </div>
         <div class="foot-links">
           <a href="https://center6.co.uk" target="_blank" rel="noopener">center6.co.uk ↗</a>
-          <a href="https://center6.co.uk/shop" target="_blank" rel="noopener" data-i18n="realShop">Real shop ↗</a>
           <a href="https://center6.co.uk/games" target="_blank" rel="noopener" data-i18n="gamesLbl">Games</a>
         </div>
         <div class="online-row">
@@ -646,7 +645,7 @@
           onlineNow:"ONLINE NOW",
           cartTitle:"Your cart", closeCart:"Close the cart", cartAria:"Shopping cart",
           cartEmpty:"Your cart is empty.<br />Turn a piece 360°, pick a size and put it here.",
-          total:"Total", checkout:"Check out on the real shop ↗", sizeWord:"Size",
+          total:"Total", checkout:"CHECKOUT", sizeWord:"Size",
           qtyDown:"Decrease quantity", qtyUp:"Increase quantity",
           toastAdded:"✔ Added to cart: ", bestseller:"Bestseller", fullset:"Full set",
           catAll:"All", catHoodies:"Hoodies", catSweats:"Sweatshirts", catTees:"Tees", catSets:"Sets", catAcc:"Accessories",
@@ -687,7 +686,7 @@
           onlineNow:"ONLINE ACUM",
           cartTitle:"Coșul tău", closeCart:"Închide coșul", cartAria:"Coș de cumpărături",
           cartEmpty:"Coșul e gol.<br />Întoarce o piesă la 360°, alege mărimea și pune-o aici.",
-          total:"Total", checkout:"Finalizează pe shop-ul real ↗", sizeWord:"Mărime",
+          total:"Total", checkout:"FINALIZEAZĂ COMANDA", sizeWord:"Mărime",
           qtyDown:"Scade cantitatea", qtyUp:"Crește cantitatea",
           toastAdded:"✔ Adăugat în coș: ", bestseller:"Bestseller", fullset:"Set complet",
           catAll:"Toate", catHoodies:"Hoodies", catSweats:"Sweatshirts", catTees:"Tricouri", catSets:"Seturi", catAcc:"Accesorii",
@@ -728,7 +727,7 @@
           onlineNow:"現在在線",
           cartTitle:"你的購物車", closeCart:"關閉購物車", cartAria:"購物車",
           cartEmpty:"購物車是空的。<br />把一件單品轉 360°，選好尺碼，放進來吧。",
-          total:"總計", checkout:"在真實商店結帳 ↗", sizeWord:"尺碼",
+          total:"總計", checkout:"結帳", sizeWord:"尺碼",
           qtyDown:"減少數量", qtyUp:"增加數量",
           toastAdded:"✔ 已加入購物車：", bestseller:"熱銷", fullset:"完整套裝",
           catAll:"全部", catHoodies:"連帽衫", catSweats:"衛衣", catTees:"T恤", catSets:"套裝", catAcc:"配飾",
@@ -1021,6 +1020,75 @@
           zh:"TRIPPIN? 毛線帽，正面有蘑菇。均碼。" } }
       ];
       PRODUCTS.forEach(function(p){ if (!p.col) p.col = "spring"; });
+
+      /* ============ SHOPIFY — VARIANTE REALE (mărime → variant id) ============ */
+      var SHOPIFY_STORE = "https://ew8rm3-jx.myshopify.com";
+      var VARIANTS = {
+  "night-city": {"S": 68837394973063, "M": 68837395005831, "L": 68837395038599, "XL": 68837395071367, "2XL": 68837395104135},
+  "district-6": {"S": 68837512774023, "M": 68837512806791, "L": 68837512839559, "XL": 68837512872327, "2XL": 68837512905095},
+  "neon-dragon": {"S": 68837552259463, "M": 68837552292231, "L": 68837552324999, "XL": 68837552357767, "2XL": 68837552390535},
+  "dragon-zip": {"S": 68837981716871, "M": 68837981749639, "L": 68837981782407, "XL": 68837981815175, "2XL": 68837981847943},
+  "neon-zip": {"S": 68837954257287, "M": 68837954290055, "L": 68837954322823, "XL": 68837954355591, "2XL": 68837954388359},
+  "tt-hoodie": {"S": 68838010356103, "M": 68838010388871, "L": 68838010421639, "XL": 68838010454407, "2XL": 68838010487175},
+  "tt-joggers": {"M": 68838043451783, "L": 68838043484551, "XL": 68838043517319, "2XL": 68838043550087},
+  "hotel-6": {"S": 68837562909063, "M": 68837562941831, "L": 68837562974599, "XL": 68837563007367, "2XL": 68837563040135},
+  "trip-beyond": {"S": 68837556224391, "M": 68837556257159, "L": 68837556289927, "XL": 68837556322695, "2XL": 68837556355463},
+  "midnight": {"S": 68837573493127, "M": 68837573525895, "L": 68837573558663, "XL": 68837573591431, "2XL": 68837573624199},
+  "next-battle": {"S": 68837591449991, "M": 68837591482759, "L": 68837591515527, "XL": 68837591548295, "2XL": 68837591581063},
+  "brewed": {"S": 68837604229511, "M": 68837604262279, "L": 68837604295047, "XL": 68837604327815, "2XL": 68837604360583},
+  "gate-tee": {"S": 68837630247303, "M": 68837630280071, "L": 68837630312839, "XL": 68837630345607, "2XL": 68837630378375},
+  "flame-his": {"S": 68837817024903, "M": 68837817057671, "L": 68837817090439, "XL": 68837817123207, "2XL": 68837817155975},
+  "flame-hers": {"M": 68837854970247, "L": 68837855003015, "XL": 68837855035783, "2XL": 68837855068551},
+  "cap": {"OS": 68837652758919},
+  "beanie": {"OS": 68837630837127},
+  "beanie-hotel": {"OS": 68837632147847},
+  "cap-midnight": {"OS": 68837706269063},
+  "p6ix-collage": {"S": 68599187702151, "M": 68599187734919, "L": 68599187767687, "XL": 68599187800455, "2XL": 68599187833223},
+  "p6ix-world": {"S": 68599328768391, "M": 68599328801159, "L": 68599328833927, "XL": 68599328866695, "2XL": 68599328899463},
+  "p6ix-roots": {"S": 68599399874951, "M": 68599399907719, "L": 68599399940487, "XL": 68599399973255, "2XL": 68599400006023},
+  "p6ix-music": {"S": 68599522591111, "M": 68599522623879, "L": 68599522656647, "XL": 68599522689415, "2XL": 68599522722183},
+  "p6ix-street": {"S": 68599692689799, "M": 68599692722567, "L": 68599692755335, "XL": 68599692788103, "2XL": 68599692820871},
+  "vol2-empire": {"S": 68606863212935, "M": 68606863245703, "L": 68606863278471, "XL": 68606863311239, "2XL": 68606863344007},
+  "vol2-midnight": {"S": 68606881333639, "M": 68606881366407, "L": 68606881399175, "XL": 68606881431943, "2XL": 68606881464711},
+  "vol2-dynasty": {"S": 68606923604359, "M": 68606923637127, "L": 68606923669895, "XL": 68606923702663, "2XL": 68606923735431},
+  "vol2-underground": {"S": 68606924718471, "M": 68606924751239, "L": 68606924784007, "XL": 68606924816775, "2XL": 68606924849543},
+  "vol2-arsenal": {"S": 68606927896967, "M": 68606927929735, "L": 68606927962503, "XL": 68606927995271, "2XL": 68606928028039},
+  "grumpy-a": {"S": 68596030079367, "M": 68596030275975, "L": 68596030472583, "XL": 68596030669191, "2XL": 68596030865799},
+  "grumpy-b": {"S": 68596134150535, "M": 68596134740359, "L": 68596135362951, "XL": 68596136018311, "2XL": 68596136640903},
+  "grumpy-c": {"S": 68596141097351, "M": 68596141326727, "L": 68596141556103, "XL": 68596141785479, "2XL": 68596142014855},
+  "grumpy-d": {"S": 68596169998727, "M": 68596170523015, "L": 68596171080071, "XL": 68596171637127, "2XL": 68596172194183},
+  "grumpy-e": {"S": 68596274102663, "M": 68596274299271, "L": 68596274495879, "XL": 68596274692487, "2XL": 68596274889095},
+  "grumpy-f": {"S": 68596181074311, "M": 68596181598599, "L": 68596182155655, "XL": 68596182712711, "2XL": 68596183269767},
+  "grumpy-g": {"S": 68596240122247, "M": 68596240351623, "L": 68596240580999, "XL": 68596240810375, "2XL": 68596241039751},
+  "grumpy-h": {"S": 68596244251015, "M": 68596244578695, "L": 68596244906375, "XL": 68596245234055, "2XL": 68596245561735},
+  "grumpy-i": {"S": 68596250182023, "M": 68596250509703, "L": 68596250837383, "XL": 68596251165063, "2XL": 68596251492743},
+  "grumpy-j": {"S": 68596260176263, "M": 68596260700551, "L": 68596261257607, "XL": 68596261814663, "2XL": 68596262371719},
+  "grumpy-k": {"S": 68596276068743, "M": 68596276298119, "L": 68596276527495, "XL": 68596276756871, "2XL": 68596276986247},
+  "grumpy-l": {"S": 68596265222535, "M": 68596265746823, "L": 68596266303879, "XL": 68596266860935, "2XL": 68596267417991},
+  "grumpy-m": {"S": 68596256833927, "M": 68596257161607, "L": 68596257489287, "XL": 68596257816967, "2XL": 68596258144647},
+  "grumpy-n": {"S": 68596270563719, "M": 68596270793095, "L": 68596271022471, "XL": 68596271251847, "2XL": 68596271481223},
+  "grumpy-o": {"S": 68596280754567, "M": 68596281278855, "L": 68596281835911, "XL": 68596282392967, "2XL": 68596282950023},
+  "trippin-ciuperca-black": {"S": 68594929369479, "M": 68594929402247, "L": 68594929435015, "XL": 68594929467783, "2XL": 68594929500551},
+  "trippin-ciuperca-green": {"S": 68594976653703, "M": 68594976686471, "L": 68594976719239, "XL": 68594976752007, "2XL": 68594976784775},
+  "trippin-scooter": {"S": 68595009618311, "M": 68595009782151, "L": 68595009945991, "XL": 68595010109831, "2XL": 68595010273671},
+  "trippin-studio-h": {"S": 68595037045127, "M": 68595037208967, "L": 68595037372807, "XL": 68595037536647, "2XL": 68595037700487},
+  "trippin-skate": {"S": 68595038945671, "M": 68595039109511, "L": 68595039273351, "XL": 68595039437191, "2XL": 68595039601031},
+  "trippin-throne": {"S": 68595039797639, "M": 68595039961479, "L": 68595040125319, "XL": 68595040289159, "2XL": 68595040452999},
+  "trippin-money-s": {"S": 68594993693063, "M": 68594993725831, "L": 68594993758599, "XL": 68594993791367, "2XL": 68594993824135},
+  "trippin-graffiti": {"S": 68595054313863, "M": 68595054543239, "L": 68595054772615, "XL": 68595055001991, "2XL": 68595055231367},
+  "trippin-studio-t": {"S": 68595057951111, "M": 68595058180487, "L": 68595058409863, "XL": 68595058639239, "2XL": 68595058868615},
+  "trippin-gym": {"S": 68595062899079, "M": 68595063128455, "L": 68595063357831, "XL": 68595063587207, "2XL": 68595063816583},
+  "trippin-driving": {"S": 68595066438023, "M": 68595066667399, "L": 68595066896775, "XL": 68595067126151, "2XL": 68595067355527},
+  "trippin-fishing": {"S": 68595081281927, "M": 68595081511303, "L": 68595081740679, "XL": 68595081970055, "2XL": 68595082199431},
+  "trippin-money-t": {"S": 68595098943879, "M": 68595099173255, "L": 68595099402631, "XL": 68595099632007, "2XL": 68595099861383},
+  "trippin-cap": {"OS": 68595110281607},
+  "trippin-beanie": {"OS": 68595117654407}
+      };
+      function variantIdFor(p, size){
+        var m = VARIANTS[p.id]; if (!m) return null;
+        if (p.oneSize) return m.OS || null;
+        return m[size] || null;
+      }
       var COLNAMES = { p6ix:"PROJECT 6IX", vol2:"PROJECT 6IX VOL 2", grumpy:"GRUMPY?", trippin:"TRIPPIN?", spring:"Spring Collection" };
       var CATS = ["toate","p6ix","vol2","grumpy","trippin","spring"];
       var SIZES = ["S","M","L","XL","2XL"];
@@ -1082,7 +1150,7 @@
               '<div class="sizes">' + (p.oneSize
                 ? '<span class="size on" style="pointer-events:none">' + t("oneSize") + '</span>'
                 : SIZES.map(function(s){
-                  var off = (p.id==="flame-hers" && s==="S") ? " off" : "";
+                  var off = (!VARIANTS[p.id] || !VARIANTS[p.id][s]) ? " off" : "";
                   return '<button class="size' + (s==="M" ? " on" : "") + off + '" data-size="' + s + '">' + s + '</button>';
                 }).join("")) + '</div>' +
               '<div class="row"><span class="price">' + (p.was ? '<s>£' + p.was + '</s>' : '') + '£' + p.price + '</span>' +
@@ -1192,6 +1260,7 @@
 
       function renderStudio() {
         studioViews = viewsFor(studioProduct);
+        if (!studioProduct.oneSize && VARIANTS[studioProduct.id] && !VARIANTS[studioProduct.id][studioSize]) studioSize = "M";
         spinStage.classList.toggle("tall", !!studioProduct.fitFull);
         spinStage.classList.toggle("mid", !!studioProduct.fitTall);
         lastSeg = -1;
@@ -1204,7 +1273,7 @@
           ss.innerHTML = '<span class="size on" style="pointer-events:none">' + t("oneSize") + '</span>';
         } else {
           ss.innerHTML = SIZES.map(function(s){
-            var off = (studioProduct.id==="flame-hers" && s==="S") ? " off" : "";
+            var off = (!VARIANTS[studioProduct.id] || !VARIANTS[studioProduct.id][s]) ? " off" : "";
             return '<button class="size' + (s===studioSize ? " on" : "") + off + '" data-ssize="' + s + '">' + s + '</button>';
           }).join("");
         }
@@ -1225,7 +1294,7 @@
       function setStudioProduct(id, size) {
         studioProduct = PRODUCTS.find(function(p){ return p.id===id; }) || PRODUCTS[0];
         if (studioProduct.oneSize) studioSize = t("oneSize");
-        else if (size && SIZES.indexOf(size) >= 0) studioSize = size;
+        else if (size && SIZES.indexOf(size) >= 0 && VARIANTS[studioProduct.id] && VARIANTS[studioProduct.id][size]) studioSize = size;
         else if (SIZES.indexOf(studioSize) < 0) studioSize = "M";
         picker.querySelectorAll(".pick").forEach(function(x){ x.classList.toggle("on", x.dataset.pid===studioProduct.id); });
         renderStudio();
@@ -1326,6 +1395,8 @@
         cartCount.textContent = count;
         if (!drawerBuilt) return;
         cartTotal.textContent = "£" + total;
+        var coBtn = document.getElementById("checkoutBtn");
+        if (coBtn) coBtn.disabled = !cart.length;
         if (!cart.length) {
           cartItems.innerHTML = '<p class="cart-empty">' + t("cartEmpty") + '</p>';
           return;
@@ -1355,15 +1426,26 @@
         showToast(t("toastAdded") + p.name + " (" + size + ") — £" + p.price);
       }
       document.getElementById("studioAdd").addEventListener("click", function(){ addToCart(studioProduct, studioSize); });
+      function goCheckout(){
+        if (!cart.length) return;
+        var parts = [];
+        cart.forEach(function(item){
+          var vid = variantIdFor(item.p, item.size);
+          if (vid) parts.push(vid + ":" + item.qty);
+        });
+        if (!parts.length) return;
+        window.location.href = SHOPIFY_STORE + "/cart/" + parts.join(",");
+      }
       function buildDrawer(){
         document.getElementById("drawerInner").innerHTML =
           '<header><h3>' + t("cartTitle") + '</h3><button class="x-btn" id="closeCart" aria-label="' + t("closeCart") + '">✕</button></header>' +
           '<div class="cart-items" id="cartItems"></div>' +
           '<footer><div class="total-row"><span>' + t("total") + '</span><span id="cartTotal">£0</span></div>' +
-          '<a class="btn3d" href="https://center6.co.uk/shop" target="_blank" rel="noopener">' + t("checkout") + '</a></footer>';
+          '<button class="btn3d" id="checkoutBtn" type="button">' + t("checkout") + '</button></footer>';
         cartItems = document.getElementById("cartItems");
         cartTotal = document.getElementById("cartTotal");
         document.getElementById("closeCart").addEventListener("click", closeCartFn);
+        document.getElementById("checkoutBtn").addEventListener("click", goCheckout);
         drawerBuilt = true;
         renderCart();
       }
